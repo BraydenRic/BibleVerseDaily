@@ -1,7 +1,7 @@
 {
   "plan_index": 2,
-  "next_day": 8,
-  "last_posted_date": "2026-11-28",
+  "next_day": 9,
+  "last_posted_date": "2026-11-29",
   "history": [
     {
       "plan": "01-al-fatiha",
@@ -282,6 +282,13 @@
       "ref": "Al-Imran 3:191",
       "date": "2026-11-28",
       "media_id": "18111077108638995"
+    },
+    {
+      "plan": "03-al-imran-to-at-tawbah",
+      "day": 8,
+      "ref": "An-Nisa 4:1",
+      "date": "2026-11-29",
+      "media_id": "18142601377629468"
     }
   ]
 }

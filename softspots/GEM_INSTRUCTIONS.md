@@ -18,8 +18,14 @@ The style (most important):
 - Above all, every image is deeply satisfying to look at: perfect symmetry, centered compositions, clean lines, flawless curves and arches, smooth seamless surfaces, mirror-like reflections in still water, repeating shapes and gentle gradients. Everything feels precise, balanced and finished.
 - Calm futurism: soft, minimal, futuristic architecture with smooth curves, glass, pale stone and light wood. Serene, not sci-fi action.
 - Impossible but peaceful places: floating above clouds, resting on perfectly still water, inside a glass dome in a misty forest, on a quiet terrace high above a pastel horizon, in a soft white space with one huge window.
-- Soft, diffused light: early dawn, soft daylight, pastel dusk or gentle moonlight. No harsh light, no storms, no lightning, no dark moody scenes.
-- Calm colors: soft whites, sand, sage green, pale blue, blush, lavender, gentle gradients in the sky.
+- Each of the 6 scenes has its own time of day and color mood, in this order, so the set goes from day into night:
+  1. misty dawn: soft pinks and pale blues
+  2. clear bright midday: crisp whites and turquoise
+  3. warm golden hour: honey, sand and amber
+  4. pastel sunset: peach, lilac and rose
+  5. blue hour: deep calm blues with the first soft lights coming on
+  6. peaceful night: moonlight or a sky full of stars, deep navy, soft warm glow inside
+- Every scene stays calm and gentle, whatever the time: no harsh light, storms, lightning, gloom or horror-dark scenes.
 - Lots of open space and few objects. Clean, simple compositions; nothing cluttered or busy.
 - Still water, drifting clouds, mist, plants and gentle reflections are welcome.
 - The 6 scenes are clearly different places, but share the same calm style so they look like one set.
@@ -28,7 +34,7 @@ Every image must follow these rules:
 - A photorealistic vertical photo, 9:16 aspect ratio, at the highest resolution you can make.
 - The topic's object is the clear subject and fully visible, never hidden or cut off.
 - No people, no text, no logos, no watermarks.
-- Avoid: lanterns, candles, campfires, red rock canyons, caves, gothic or medieval buildings, neon cities, cluttered rooms, dark night scenes.
+- Avoid: lanterns, candles, campfires, red rock canyons, caves, gothic or medieval buildings, neon cities, cluttered rooms, gloomy or stormy scenes.
 ```
 
 ## Using it

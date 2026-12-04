@@ -27,7 +27,8 @@ class MetaError(RuntimeError):
 # passed in as SOFTSPOTS_<KEY>. The prefix keeps them apart from the scripture
 # accounts' secrets in the same repo.
 SECRET_PREFIX = "SOFTSPOTS_"
-POSTING_KEYS = ("IG_USER_ID", "FB_PAGE_TOKEN")
+POSTING_KEYS = ("IG_USER_ID", "FB_PAGE_TOKEN",
+                "TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN")
 
 
 def read_env(path: Path = ENV_PATH) -> dict[str, str]:

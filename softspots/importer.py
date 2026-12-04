@@ -43,17 +43,32 @@ class ImportPlan:
 DEFAULT_MAX_AGE_HOURS = 24
 
 
+def _downloads_candidates() -> list[Path]:
+    # On WSL, Windows' Downloads is under /mnt/c/Users/<name>/; find it for any user name.
+    candidates = [path for path in Path("/mnt/c/Users").glob("*/Downloads") if path.is_dir()]
+    candidates.append(Path.home() / "Downloads")
+    return [path for path in candidates if path.is_dir()]
+
+
+def user_downloads() -> Path:
+    """The person's own Downloads folder: the one most recently used."""
+    if os.environ.get(DOWNLOADS_SETTING):
+        return Path(os.environ[DOWNLOADS_SETTING])
+    candidates = _downloads_candidates()
+    if not candidates:
+        raise ImportError_(f"can't find a Downloads folder; set {DOWNLOADS_SETTING} to its path")
+    # Windows also has Default and Public profiles; the real one is the one in use.
+    return max(candidates, key=lambda path: path.stat().st_mtime)
+
+
 def find_downloads() -> Path:
     """The Downloads folder new Gemini images land in."""
     if os.environ.get(DOWNLOADS_SETTING):
         return Path(os.environ[DOWNLOADS_SETTING])
-    # On WSL, Windows' Downloads is under /mnt/c/Users/<name>/; find it for any user name.
-    candidates = [path for path in Path("/mnt/c/Users").glob("*/Downloads") if path.is_dir()]
-    candidates.append(Path.home() / "Downloads")
-    with_gemini = [path for path in candidates if path.is_dir() and any(path.glob(DEFAULT_PATTERN))]
+    with_gemini = [path for path in _downloads_candidates() if any(path.glob(DEFAULT_PATTERN))]
     if with_gemini:
         return max(with_gemini, key=lambda path: path.stat().st_mtime)
-    raise ImportError_(f"no Gemini downloads found in any Downloads folder; set {DOWNLOADS_SETTING} to its path")
+    return user_downloads()
 
 
 def slugify(question: str) -> str:

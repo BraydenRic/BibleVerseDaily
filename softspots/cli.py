@@ -4,6 +4,8 @@
     python -m softspots preview softspots/scenes/<reel>    render it with the song mixed in, to check timing
     python -m softspots post    softspots/scenes/<reel>    render and post it (--check: test without publishing)
     python -m softspots next                     post the next Reel in scenes/ that hasn't gone up
+    python -m softspots tiktok-files             save TikTok copies of new Reels to Downloads/softspots-tiktok
+    python -m softspots tiktok  softspots/scenes/<reel>    send one Reel to the TikTok app's inbox instead
     python -m softspots queue                    list the Reels and which are posted
     python -m softspots import "<question>"       file new Gemini downloads as the next Reel
 """
@@ -11,15 +13,18 @@
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
 
 from .caption import CaptionError, build_caption
 from .frames import FPS, FrameError
-from .importer import DEFAULT_MAX_AGE_HOURS, DEFAULT_PATTERN, ImportError_, find_downloads, plan_import, run_import
+from .importer import (DEFAULT_MAX_AGE_HOURS, DEFAULT_PATTERN, ImportError_, find_downloads, plan_import,
+                       run_import, user_downloads)
 from .meta import MetaError
 from .postqueue import ROOT, load_state, posted_folders, posted_today, record_post, reel_folders
+from . import tiktok
 from .publish import load_account, post_reel, song_preview
 from .reel import (DEFAULT_INTRO_SECONDS, DEFAULT_QUESTION, DEFAULT_SCENE_SECONDS,
                    RenderError, build_reel, even_cut_times, song_cut_times)
@@ -109,6 +114,75 @@ def _post_folder(folder: Path, args: argparse.Namespace) -> int:
     record_post(folder, result.media_id, result.permalink)
     print(f"posted: {result.permalink or result.media_id}")
     return 0
+
+
+def _send_to_tiktok(folder: Path, video: Path) -> int:
+    if not tiktok.configured():
+        print("tiktok: not set up, skipping")
+        return 0
+    try:
+        song = song_preview(SONG_PREVIEW_PATH)
+        copy = tiktok.with_song(video, song, OUTPUT_FOLDER / f"{folder.name}.tiktok.mp4")
+        tiktok.send_to_drafts(copy)
+    except (MetaError, subprocess.CalledProcessError, OSError) as error:
+        print(f"error: Instagram is posted, but sending to TikTok failed: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+# TikTok copies for uploading and scheduling by hand in TikTok Studio on desktop.
+# Which Reels already got one is remembered locally (out/ is never committed),
+# so each Reel lands in the folder exactly once.
+TIKTOK_FOLDER_NAME = "softspots-tiktok"
+TIKTOK_EXPORTED_PATH = OUTPUT_FOLDER / "tiktok-exported.json"
+TIKTOK_CAPTION = "comment your number 👇 #aesthetic #vibes #cozy"
+
+
+def _tiktok_exported() -> list[str]:
+    return json.loads(TIKTOK_EXPORTED_PATH.read_text()) if TIKTOK_EXPORTED_PATH.exists() else []
+
+
+def _tiktok_files(args: argparse.Namespace) -> int:
+    destination = Path(args.folder) if args.folder else user_downloads() / TIKTOK_FOLDER_NAME
+    done = set(_tiktok_exported())
+    todo = []
+    for folder in reel_folders():
+        if folder.name in done and not args.again:
+            continue
+        try:
+            find_scenes(folder)
+        except SceneError:
+            continue   # still waiting for its pictures
+        todo.append(folder)
+    if not todo:
+        print(f"nothing new: every ready Reel already has a TikTok copy (in {destination} or already uploaded)")
+        return 0
+
+    destination.mkdir(parents=True, exist_ok=True)
+    song = song_preview(SONG_PREVIEW_PATH)
+    made = []
+    for folder in todo:
+        _, _, video = _render(folder, args)
+        output = destination / f"{folder.name}.mp4"
+        tiktok.with_song(video, song, output)
+        done.add(folder.name)
+        # Saved after each one, so an interruption never makes a Reel twice.
+        TIKTOK_EXPORTED_PATH.parent.mkdir(parents=True, exist_ok=True)
+        TIKTOK_EXPORTED_PATH.write_text(json.dumps(sorted(done), indent=2) + "\n")
+        made.append(output.name)
+
+    print(f"\nTikTok copies (song built in) in {destination}:")
+    for name in made:
+        print(f"  {name}")
+    print("\nUpload them at https://www.tiktok.com/tiktokstudio/upload in name order, one per day,")
+    print(f"schedule each, and use this caption:\n  {TIKTOK_CAPTION}")
+    return 0
+
+
+def _tiktok(args: argparse.Namespace) -> int:
+    folder = Path(args.folder)
+    _, _, video = _render(folder, args)
+    return _send_to_tiktok(folder, video)
 
 
 def _post(args: argparse.Namespace) -> int:
@@ -220,6 +294,17 @@ def main(argv: list[str] | None = None) -> int:
     next_parser.add_argument("--daily", action="store_true",
                              help="do nothing if a Reel already went up today (for the schedule)")
     next_parser.set_defaults(handler=_next, question=None)
+
+    files = commands.add_parser("tiktok-files", help="save TikTok copies (song built in) of new Reels to Downloads")
+    files.add_argument("--folder", help=f"where to save them (default: Downloads/{TIKTOK_FOLDER_NAME})")
+    files.add_argument("--again", action="store_true", help="also remake Reels that already got a TikTok copy")
+    _add_render_options(files, with_question=False)
+    files.set_defaults(handler=_tiktok_files, question=None)
+
+    tiktok_parser = commands.add_parser("tiktok", help="send one Reel (song built in) to the TikTok app's inbox")
+    tiktok_parser.add_argument("folder")
+    _add_render_options(tiktok_parser, with_question=False)
+    tiktok_parser.set_defaults(handler=_tiktok, question=None)
 
     importer = commands.add_parser("import", help="turn new Gemini downloads into the next Reel folder")
     importer.add_argument("question", help='the question the Gem gave you, e.g. "which shower are you choosing?"')

@@ -87,7 +87,7 @@ def test_slugify():
 
 def test_cli_dry_run_moves_nothing(downloads, scenes, monkeypatch, capsys):
     monkeypatch.setattr("softspots.importer.SCENES_ROOT", scenes)
-    monkeypatch.setattr(cli, "plan_import", lambda q, d, count, pattern, max_age_hours: plan_import(q, d, scenes, count=count, pattern=pattern, now=1000))
+    monkeypatch.setattr(cli, "plan_import", lambda q, d, count, first, pattern, max_age_hours: plan_import(q, d, scenes, count=count, first=first, pattern=pattern, now=1000))
     assert cli.main(["import", "which bath?", "--downloads", str(downloads), "--dry-run"]) == 0
     assert "would move 4 files" in capsys.readouterr().out
     assert len(list(downloads.glob("Gemini_Generated_*"))) == 5
@@ -112,3 +112,15 @@ def test_same_name_copies_sort_by_their_number_when_times_tie(tmp_path, scenes):
     plan = plan_import("q?", folder, scenes, now=1000)
     assert [s.name for s, _ in plan.moves] == [
         "Gemini_Generated_Image_x.jpg", "Gemini_Generated_Image_x (1).jpg", "Gemini_Generated_Image_x (2).jpg"]
+
+
+def test_first_takes_the_oldest_set_when_several_were_downloaded(tmp_path, scenes):
+    folder = tmp_path / "dl"
+    folder.mkdir()
+    for n in range(12):   # two sets of 6, downloaded one after the other
+        _download(folder, f"Gemini_Generated_Image_{n:02d}.jpg", 100 + n)
+    plan = plan_import("showers?", folder, scenes, first=6, now=1000)
+    assert [s.name for s, _ in plan.moves] == [f"Gemini_Generated_Image_{n:02d}.jpg" for n in range(6)]
+    run_import(plan)
+    second = plan_import("hot tubs?", folder, scenes, first=6, now=1000)
+    assert [s.name for s, _ in second.moves] == [f"Gemini_Generated_Image_{n:02d}.jpg" for n in range(6, 12)]

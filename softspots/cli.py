@@ -244,7 +244,7 @@ def _has_media(folder: Path) -> bool:
 
 def _import(args: argparse.Namespace) -> int:
     downloads = Path(args.downloads) if args.downloads else find_downloads()
-    plan = plan_import(args.question, downloads, count=args.count, pattern=args.pattern,
+    plan = plan_import(args.question, downloads, count=args.count, first=args.first, pattern=args.pattern,
                        max_age_hours=args.max_age_hours)
     print(f"{'would move' if args.dry_run else 'moving'} {len(plan.moves)} files from {downloads} into {plan.folder}:")
     for source, destination in plan.moves:
@@ -339,6 +339,8 @@ def main(argv: list[str] | None = None) -> int:
     importer = commands.add_parser("import", help="turn new Gemini downloads into the next Reel folder")
     importer.add_argument("question", help='the question the Gem gave you, e.g. "which shower are you choosing?"')
     importer.add_argument("--count", type=int, help="take only the newest COUNT downloads")
+    importer.add_argument("--first", type=int,
+                          help="take only the oldest FIRST downloads (several sets downloaded at once)")
     importer.add_argument("--downloads", help="the Downloads folder (default: found automatically)")
     importer.add_argument("--pattern", default=DEFAULT_PATTERN, help=f"which files count (default: {DEFAULT_PATTERN})")
     importer.add_argument("--max-age-hours", type=float, default=DEFAULT_MAX_AGE_HOURS,

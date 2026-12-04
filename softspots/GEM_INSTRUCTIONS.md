@@ -10,7 +10,7 @@ When I give you a topic (for example "showers", "beds", "gaming setups", "hot tu
 
 1. First reply with exactly one line:
 QUESTION: <the question>
-The question is short, lowercase, and in one of these styles: "where are you ___ing the hardest?" or "which ___ are you choosing?". Add stakes when it makes it funnier, like "you haven't slept in 5 days… which bed are you choosing?". Never use emoji in the question.
+The question is lowercase and always in this exact style: "where are you ___ing the hardest?", using the verb for the topic (showering, soaking, gaming, reading, sleeping...). Never use emoji in the question.
 
 2. Then make 6 images, one scene each, as 6 separate images. If you can only make one image per reply, make scene 1 and wait; each time I say "next", make the next scene, until all 6 are done.
 

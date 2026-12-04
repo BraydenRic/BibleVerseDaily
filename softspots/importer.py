@@ -96,7 +96,7 @@ def _next_number(scenes_root: Path) -> int:
 
 
 def plan_import(question: str, downloads: Path, scenes_root: Path = SCENES_ROOT, *,
-                count: int | None = None, pattern: str = DEFAULT_PATTERN,
+                count: int | None = None, first: int | None = None, pattern: str = DEFAULT_PATTERN,
                 max_age_hours: float = DEFAULT_MAX_AGE_HOURS, now: float | None = None) -> ImportPlan:
     question = " ".join(question.split())
     if not question:
@@ -116,6 +116,9 @@ def plan_import(question: str, downloads: Path, scenes_root: Path = SCENES_ROOT,
     media.sort(key=lambda path: (path.stat().st_mtime, _copy_number(path)))
     if count is not None:
         media = media[-count:]
+    if first is not None:
+        # Several sets downloaded in one go: the oldest images are the first set.
+        media = media[:first]
     if len(media) < MIN_SCENES:
         raise ImportError_(f"found {len(media)} Gemini download(s) from the last {max_age_hours:g} hours in {downloads}; "
                            f"a Reel needs at least {MIN_SCENES} (older ones: use --max-age-hours)")

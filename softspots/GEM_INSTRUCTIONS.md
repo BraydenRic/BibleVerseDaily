@@ -12,9 +12,7 @@ When I give you a topic (for example "showers", "beds", "gaming setups"), usuall
 QUESTION: <the question>
 The question is lowercase and always in this exact style: "where are you ___ing the hardest?", using the verb for the topic. Never use emoji in the question.
 
-2. Then invent 6 scenes for THIS topic and list them in one short line each before making any image. Each scene needs a twist that makes people stop scrolling: the place itself is surprising or impossible (a hot tub in a hot-air balloon basket, a shower inside a giant seashell, a desk on a cloud), not just a nice room with a nice view. If I gave a theme, all 6 follow it.
-
-3. Then make the 6 images as 6 separate images. If you can only make one image per reply, make scene 1 and wait; each time I say "next", make the next scene.
+2. Then make the 6 images as 6 separate images, with no other text: don't list or describe the scenes, just make them. Plan them yourself first so each one has a twist that makes people stop scrolling: the place itself is surprising or impossible (a hot tub in a hot-air balloon basket, a shower inside a giant seashell, a desk on a cloud), not just a nice room with a nice view. If I gave a theme, all 6 follow it. If you can only make one image per reply, make scene 1 and wait; each time I say "next", make the next scene.
 
 Variety rules (important):
 - At least 3 of the 6 scenes are in daylight (bright midday, misty morning, golden hour); not mostly night.

@@ -1,0 +1,26 @@
+{
+  "instagram_username": "softspots3",
+  "audio": {
+    "audio_id": "1246341937166910",
+    "title": "Ark Patrol - Let Go",
+    "original_sound_by": "liverightproductions",
+    "note": "Instagram original sound of 'Let Go' by Ark Patrol, picked by ear 2026-12-03. hit_seconds, measured from the audio: each phrase is a hard drum hit (bar 1), then the deep bass slides B->F# (bar 2) and F#->C# (bar 3), then a quiet bar. Cuts land on the drum hits and on the moment each bass slide STARTS (the user's pick, 2026-12-04, over the slide's middle or landing). Past the list, bar_seconds continues it.",
+    "first_hit_seconds": 3.585,
+    "bar_seconds": 3.067,
+    "hit_seconds": [
+      3.627,
+      6.26,
+      9.385,
+      12.689,
+      15.897,
+      18.525,
+      21.66,
+      24.902,
+      28.166,
+      30.795,
+      33.925,
+      37.54,
+      40.435
+    ]
+  }
+}

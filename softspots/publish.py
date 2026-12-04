@@ -1,0 +1,131 @@
+"""Post a finished Reel to softspots3 with the account's song attached.
+
+The four steps, from Meta's Content Publishing guide:
+1. create a Reel container (with the song's audio_id),
+2. upload the .mp4 straight from this computer (resumable upload, so no
+   public hosting is needed),
+3. wait for Instagram to finish processing it,
+4. publish.
+
+Passing publish=False stops after step 3: Instagram has checked the video and
+the song, but nothing appears on the account. Unpublished containers expire
+by themselves after 24 hours.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+
+from .meta import GRAPH, MetaError, graph_get, graph_post, read_env, require, send
+
+ACCOUNT_PATH = Path(__file__).resolve().parent / "account.json"
+
+# Processing a 20 second Reel usually takes well under a minute; five minutes
+# leaves room for a slow day without hanging forever.
+STATUS_POLL_SECONDS = 5
+STATUS_TIMEOUT_SECONDS = 300
+UPLOAD_TIMEOUT_SECONDS = 300
+
+
+@dataclass(frozen=True)
+class PostResult:
+    container_id: str
+    media_id: str | None = None
+    permalink: str | None = None
+
+
+def load_account(path: Path = ACCOUNT_PATH) -> dict:
+    if not path.exists():
+        raise MetaError(f"{path} is missing; it holds the account's username and song")
+    account = json.loads(path.read_text())
+    if not account.get("audio", {}).get("audio_id"):
+        raise MetaError(f"{path} has no audio.audio_id; the song can't be attached")
+    return account
+
+
+def _create_container(ig_user_id: str, token: str, caption: str, audio_id: str) -> str:
+    response = graph_post(
+        f"{ig_user_id}/media",
+        media_type="REELS",
+        upload_type="resumable",
+        caption=caption,
+        audio_configuration=json.dumps({"audio_id": audio_id}),
+        # The first frame is the question screen, the best hook for the grid.
+        thumb_offset="0",
+        share_to_feed="true",
+        access_token=token,
+    )
+    return response["id"]
+
+
+def _upload(container_id: str, token: str, video: Path) -> None:
+    data = video.read_bytes()
+    request = urllib.request.Request(
+        f"https://rupload.facebook.com/ig-api-upload/{GRAPH.rsplit('/', 1)[1]}/{container_id}",
+        data=data, method="POST",
+        # The token goes in a header here, as Meta's guide shows, never the URL.
+        headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))},
+    )
+    response = send(request, "upload", timeout=UPLOAD_TIMEOUT_SECONDS)
+    if not response.get("success"):
+        raise MetaError(f"upload wasn't accepted: {response.get('message', response)}")
+
+
+def _wait_until_processed(container_id: str, token: str, sleep=time.sleep, clock=time.monotonic) -> None:
+    deadline = clock() + STATUS_TIMEOUT_SECONDS
+    while True:
+        info = graph_get(container_id, fields="status_code,status", access_token=token)
+        code = info.get("status_code")
+        if code == "FINISHED":
+            return
+        if code in {"ERROR", "EXPIRED"}:
+            # "status" carries Instagram's reason, for example a bad audio_id.
+            raise MetaError(f"Instagram couldn't process the Reel ({code}): {info.get('status', 'no details')}")
+        if clock() >= deadline:
+            raise MetaError(f"Instagram was still processing after {STATUS_TIMEOUT_SECONDS}s (last status: {code})")
+        sleep(STATUS_POLL_SECONDS)
+
+
+def post_reel(video: Path, caption: str, *, publish: bool = True, progress=print) -> PostResult:
+    env = read_env()
+    ig_user_id, token = require(env, "IG_USER_ID", "FB_PAGE_TOKEN")
+    audio_id = load_account()["audio"]["audio_id"]
+
+    progress("creating the Reel with the song attached")
+    container_id = _create_container(ig_user_id, token, caption, audio_id)
+    progress(f"uploading {video.name} ({video.stat().st_size / 1_000_000:.1f} MB)")
+    _upload(container_id, token, video)
+    progress("waiting for Instagram to process it")
+    _wait_until_processed(container_id, token)
+
+    if not publish:
+        progress("checked: Instagram accepted the video and the song (not published)")
+        return PostResult(container_id=container_id)
+
+    media_id = graph_post(f"{ig_user_id}/media_publish", creation_id=container_id, access_token=token)["id"]
+    permalink = graph_get(media_id, fields="permalink", access_token=token).get("permalink")
+    return PostResult(container_id=container_id, media_id=media_id, permalink=permalink)
+
+
+def song_preview(path: Path) -> Path:
+    """Download the account's song (Instagram's preview of it) for local previews.
+
+    The preview link Meta gives out expires after about a day and a half, so a
+    fresh one is asked for each time the cached file is missing.
+    """
+    if path.exists():
+        return path
+    env = read_env()
+    ig_user_id, token = require(env, "IG_USER_ID", "FB_PAGE_TOKEN")
+    audio_id = load_account()["audio"]["audio_id"]
+    info = graph_get(audio_id, user_id=ig_user_id, access_token=token)
+    url = info.get("download_url")
+    if not url:
+        raise MetaError("Instagram didn't offer a preview of the song")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    urllib.request.urlretrieve(url, path)
+    return path

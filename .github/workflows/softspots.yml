@@ -1,0 +1,83 @@
+name: Soft Spots
+
+# The softspots3 account: posts the next Reel from softspots/scenes/ once a day,
+# with the song attached by Instagram. Entirely separate from the scripture
+# workflows: its own folder, secrets, state file and concurrency group.
+on:
+  schedule:
+    # Four tries each evening (22:17 to 23:47 UTC, about 2:17 to 3:47 pm Pacific).
+    # GitHub delays and drops scheduled runs when it's busy, so one try a day
+    # could miss a day; `next --daily` makes the later tries stop once today's
+    # Reel is up.
+    - cron: "17,47 22,23 * * *"
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "Test only: Instagram processes the next Reel with the song, nothing is published"
+        type: boolean
+        default: false
+  push:
+    # Run the tests when Soft Spots changes. Pushes never post.
+    branches: [main]
+    paths: ["softspots/**", ".github/workflows/softspots.yml"]
+
+permissions:
+  contents: write   # save softspots/state.json after a post
+
+concurrency:
+  group: softspots
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # The tip of main, so a delayed run sees what the last run recorded.
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Python packages
+        run: pip install -r softspots/requirements-dev.txt
+
+      - name: Test
+        run: python -m pytest -q softspots
+
+      - name: Post the next Reel
+        if: github.event_name != 'push'
+        env:
+          # Passed by name, never the whole secrets map.
+          SOFTSPOTS_IG_USER_ID: ${{ secrets.SOFTSPOTS_IG_USER_ID }}
+          SOFTSPOTS_FB_PAGE_TOKEN: ${{ secrets.SOFTSPOTS_FB_PAGE_TOKEN }}
+          CHECK: ${{ inputs.check }}
+        run: |
+          if [ "$CHECK" = "true" ]; then
+            python -m softspots next --check
+          else
+            python -m softspots next --daily
+          fi
+
+      - name: Save progress
+        if: always() && github.event_name != 'push'
+        run: |
+          if [ -n "$(git status --porcelain softspots/state.json)" ]; then
+            git config user.name "softspots-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add softspots/state.json
+            git commit -q -m "Soft Spots: record today's post"
+            # The scripture bot pushes to main too; retry so a race can't lose
+            # the record (a lost record would post the same Reel again).
+            for attempt in 1 2 3; do
+              git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+              sleep 10
+            done
+            exit 1
+          fi

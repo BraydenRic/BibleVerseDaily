@@ -1,0 +1,155 @@
+"""The only two pieces of text in a Reel: the question and the scene numbers.
+
+Each is drawn once as a transparent full-frame layer, then laid over every
+frame of its scene. White text with a soft dark shadow reads on any scene,
+from a dark cabin to bright snow, without a box that would cover the view.
+"""
+
+from __future__ import annotations
+
+from itertools import combinations
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+from .frames import HEIGHT, WIDTH
+
+# Inter (SIL Open Font License), picked over TikTok Sans, Poppins and two
+# serifs on 2026-12-04: clean and modern without looking like a template.
+FONT_PATH = Path(__file__).resolve().parent / "assets" / "fonts" / "Inter-Variable.ttf"
+FONT_WEIGHT = "SemiBold"
+
+# The question: large, centered a little above the middle, where the eye lands
+# first and clear of Instagram's caption and buttons at the bottom.
+QUESTION_FONT_SIZE = 76
+QUESTION_MAX_WIDTH = 880
+QUESTION_CENTER_Y = round(HEIGHT * 0.40)
+QUESTION_LINE_HEIGHT = 1.22
+# Dims the opening screen slightly so the question is the clear focus.
+QUESTION_SCRIM_ALPHA = 60
+
+# The number: small and quiet, so the place is the star, but still easy to
+# find near the top. Instagram's own header sits above about y=200.
+NUMBER_FONT_SIZE = 60
+NUMBER_TOP_Y = 250
+
+# (blur radius, opacity, downward offset): a wide soft glow that lifts the text
+# off bright backgrounds, plus a tight shadow that keeps the edges crisp.
+_SHADOWS = ((16, 0.55, 4), (3, 0.40, 2))
+
+
+# A code point no font covers, so drawing it shows the font's "missing" box.
+_MISSING_PROBE = "\U0010FFFD"
+
+
+def _font(size: int) -> ImageFont.FreeTypeFont:
+    font = ImageFont.truetype(str(FONT_PATH), size)
+    # One variable font file holds every weight; pick the one we use.
+    font.set_variation_by_name(FONT_WEIGHT)
+    return font
+
+
+def _glyph_pixels(char: str, font: ImageFont.FreeTypeFont) -> bytes:
+    canvas = font.size * 2
+    image = Image.new("L", (canvas, canvas), 0)
+    ImageDraw.Draw(image).text((canvas // 4, canvas // 4), char, font=font, fill=255)
+    return image.tobytes()
+
+
+def characters_the_font_cant_draw(text: str, font: ImageFont.FreeTypeFont) -> list[str]:
+    """Characters that would show as empty boxes, emoji above all.
+
+    Found by comparing each one with the font's own missing-character box,
+    so it stays right for any font instead of guessing from Unicode ranges.
+    """
+    missing_box = _glyph_pixels(_MISSING_PROBE, font)
+    return [char for char in dict.fromkeys(text)
+            if not char.isspace() and _glyph_pixels(char, font) == missing_box]
+
+
+def wrap_lines(text: str, font: ImageFont.FreeTypeFont, max_width: int) -> list[str]:
+    """Break text into as few lines as fit max_width, with the lines as even as possible.
+
+    Filling each line before starting the next can leave one word alone on the
+    last line ("where are you shitting the / hardest?"), which looks broken.
+    So: find how many lines are needed, then pick the breaks that make the
+    widest line as narrow as possible.
+    """
+    measure = ImageDraw.Draw(Image.new("L", (1, 1)))
+    words = text.split()
+    if not words:
+        return []
+
+    def width(start: int, end: int) -> float:
+        return measure.textlength(" ".join(words[start:end]), font=font)
+
+    # How many lines filling greedily takes: the fewest possible.
+    line_count, current = 1, ""
+    for word in words:
+        candidate = f"{current} {word}".strip()
+        if current and measure.textlength(candidate, font=font) > max_width:
+            line_count, current = line_count + 1, word
+        else:
+            current = candidate
+    if line_count == 1:
+        return [" ".join(words)]
+
+    # Questions are a handful of words, so trying every set of breaks is quick.
+    best: tuple[float, tuple[int, ...]] | None = None
+    for breaks in combinations(range(1, len(words)), line_count - 1):
+        edges = (0, *breaks, len(words))
+        widest = max(width(start, end) for start, end in zip(edges, edges[1:]))
+        if widest <= max_width and (best is None or widest < best[0]):
+            best = (widest, edges)
+    if best is None:
+        # A single word wider than the screen: fall back to one word per line.
+        return words
+    edges = best[1]
+    return [" ".join(words[start:end]) for start, end in zip(edges, edges[1:])]
+
+
+def _text_layer(lines: list[str], font: ImageFont.FreeTypeFont, top: float,
+                line_height: float, scrim_alpha: int = 0) -> Image.Image:
+    def text_mask(dy: float) -> Image.Image:
+        mask = Image.new("L", (WIDTH, HEIGHT), 0)
+        draw = ImageDraw.Draw(mask)
+        for index, line in enumerate(lines):
+            # Anchor "ma": x is the middle of the line, y its ascender, so
+            # every line centers exactly and lines stack evenly.
+            draw.text((WIDTH / 2, top + index * line_height + dy), line,
+                      font=font, fill=255, anchor="ma")
+        return mask
+
+    layer = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, scrim_alpha))
+    for radius, opacity, dy in _SHADOWS:
+        shadow_alpha = text_mask(dy).filter(ImageFilter.GaussianBlur(radius))
+        shadow_alpha = shadow_alpha.point(lambda value: round(value * opacity))
+        shadow = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+        shadow.putalpha(shadow_alpha)
+        layer.alpha_composite(shadow)
+
+    text = Image.new("RGBA", (WIDTH, HEIGHT), (255, 255, 255, 0))
+    text.putalpha(text_mask(0))
+    layer.alpha_composite(text)
+    return layer
+
+
+def question_layer(question: str) -> Image.Image:
+    question = question.strip()
+    if not question:
+        raise ValueError("the question can't be empty")
+    font = _font(QUESTION_FONT_SIZE)
+    # Refuse rather than drop them: the question is the hook, and a silently
+    # changed hook is worse than a build that asks for a fix.
+    unsupported = characters_the_font_cant_draw(question, font)
+    if unsupported:
+        raise ValueError(f"the opening screen can't show {' '.join(unsupported)}; "
+                         f"take it out of the question and put it in the caption instead")
+    lines = wrap_lines(question, font, QUESTION_MAX_WIDTH)
+    line_height = QUESTION_FONT_SIZE * QUESTION_LINE_HEIGHT
+    top = QUESTION_CENTER_Y - line_height * len(lines) / 2
+    return _text_layer(lines, font, top, line_height, scrim_alpha=QUESTION_SCRIM_ALPHA)
+
+
+def number_layer(number: int) -> Image.Image:
+    return _text_layer([str(number)], _font(NUMBER_FONT_SIZE), NUMBER_TOP_Y, NUMBER_FONT_SIZE)

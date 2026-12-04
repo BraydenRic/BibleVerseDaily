@@ -1,0 +1,215 @@
+"""Command line.
+
+    python -m softspots build   softspots/scenes/<reel>    render the Reel to out/
+    python -m softspots preview softspots/scenes/<reel>    render it with the song mixed in, to check timing
+    python -m softspots post    softspots/scenes/<reel>    render and post it (--check: test without publishing)
+    python -m softspots next                     post the next Reel in scenes/ that hasn't gone up
+    python -m softspots queue                    list the Reels and which are posted
+"""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+from .caption import CaptionError, build_caption
+from .frames import FPS, FrameError
+from .meta import MetaError
+from .postqueue import ROOT, load_state, posted_folders, posted_today, record_post, reel_folders
+from .publish import load_account, post_reel, song_preview
+from .reel import (DEFAULT_INTRO_SECONDS, DEFAULT_QUESTION, DEFAULT_SCENE_SECONDS,
+                   RenderError, build_reel, even_cut_times, song_cut_times)
+from .scenes import COVER_STEM, IMAGE_EXTENSIONS, VIDEO_EXTENSIONS, SceneError, SceneSet, find_scenes
+
+OUTPUT_FOLDER = ROOT / "out"
+SONG_PREVIEW_PATH = OUTPUT_FOLDER / "song-preview.m4a"
+
+
+def _question_for(scene_set: SceneSet, flag: str | None) -> tuple[str, str]:
+    # The flag wins for one-off tries; question.txt is the normal place, so a
+    # queue of folders can each carry its own question; the default is last.
+    if flag is not None:
+        return flag, "--question"
+    if scene_set.question is not None:
+        return scene_set.question, "question.txt"
+    return DEFAULT_QUESTION, "default"
+
+
+def _render(folder: Path, args: argparse.Namespace, output: Path | None = None) -> tuple[SceneSet, str, Path]:
+    scene_set = find_scenes(folder)
+    question, source = _question_for(scene_set, getattr(args, "question", None))
+    output = output or OUTPUT_FOLDER / f"{folder.name}.mp4"
+
+    cut_times, timing = _cut_times(args, len(scene_set.scenes))
+
+    kinds = ["video" if scene.is_video else "picture" for scene in scene_set.scenes]
+    cover = scene_set.cover.path.name if scene_set.cover else "none (blurred scene 1)"
+    print(f'question ({source}): "{question}"')
+    print(f"{len(kinds)} scenes ({kinds.count('picture')} pictures, {kinds.count('video')} videos), "
+          f"cover: {cover}, length: {cut_times[-1]:.1f}s at {FPS} fps, timing: {timing}")
+
+    build_reel(scene_set, output, question=question, cut_times=cut_times)
+    print(f"wrote {output} and {output.with_suffix('.jpg')}")
+    return scene_set, question, output
+
+
+def _cut_times(args: argparse.Namespace, scene_count: int) -> tuple[list[float], str]:
+    # Lengths typed on the command line win, for one-off experiments.
+    if args.intro_seconds is not None or args.seconds is not None:
+        intro = args.intro_seconds if args.intro_seconds is not None else DEFAULT_INTRO_SECONDS
+        scene = args.seconds if args.seconds is not None else DEFAULT_SCENE_SECONDS
+        return even_cut_times(intro, scene, scene_count), f"even ({intro}s intro, {scene}s scenes)"
+    # Normally the cuts follow the song's hits, measured once and kept in account.json.
+    try:
+        audio = load_account().get("audio", {})
+    except MetaError:
+        audio = {}
+    if audio.get("hit_seconds") and audio.get("bar_seconds"):
+        return (song_cut_times(audio["hit_seconds"], audio["bar_seconds"], scene_count),
+                f"on the song's measured hits (first at {audio['hit_seconds'][0]}s)")
+    return (even_cut_times(DEFAULT_INTRO_SECONDS, DEFAULT_SCENE_SECONDS, scene_count),
+            f"even ({DEFAULT_INTRO_SECONDS}s intro, {DEFAULT_SCENE_SECONDS}s scenes; no song timing in account.json)")
+
+
+def _build(args: argparse.Namespace) -> int:
+    _render(Path(args.folder), args, Path(args.output) if args.output else None)
+    return 0
+
+
+def _preview(args: argparse.Namespace) -> int:
+    folder = Path(args.folder)
+    _, _, video = _render(folder, args)
+    song = song_preview(SONG_PREVIEW_PATH)
+    preview = OUTPUT_FOLDER / f"{folder.name}.preview.mp4"
+    # Only for checking the timing locally. The posted Reel stays silent and
+    # Instagram attaches the song itself.
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(song),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-shortest", str(preview)],
+                   check=True)
+    print(f"preview with the song: {preview}")
+    return 0
+
+
+def _post_folder(folder: Path, args: argparse.Namespace) -> int:
+    if folder.name in posted_folders(load_state()) and not args.again:
+        print(f"error: {folder.name} was already posted (see state.json); use --again to post it anyway",
+              file=sys.stderr)
+        return 1
+    scene_set, question, video = _render(folder, args)
+    caption = build_caption(question, scene_set.caption)
+    print("caption:\n  " + caption.replace("\n", "\n  "))
+
+    result = post_reel(video, caption, publish=not args.check)
+    if args.check:
+        return 0
+    record_post(folder, result.media_id, result.permalink)
+    print(f"posted: {result.permalink or result.media_id}")
+    return 0
+
+
+def _post(args: argparse.Namespace) -> int:
+    return _post_folder(Path(args.folder), args)
+
+
+def _next(args: argparse.Namespace) -> int:
+    if args.daily and posted_today(load_state()):
+        # The schedule tries several times a day in case GitHub drops a run;
+        # once today's Reel is up, the later tries stop here.
+        print("already posted today")
+        return 0
+    done = posted_folders(load_state())
+    for folder in reel_folders():
+        if folder.name in done:
+            continue
+        if not _has_media(folder):
+            # A folder with only its question.txt is still being made; skip it
+            # rather than fail every day. One with scenes but a problem (a bad
+            # file, a single scene) still stops the run, since that's a mistake.
+            print(f"skipping {folder.name}: no pictures or clips yet")
+            continue
+        print(f"next up: {folder.name}")
+        return _post_folder(folder, args)
+    # Not a failure: the queue just ran dry. Say so plainly.
+    print("nothing ready to post: make more scenes in softspots/scenes/")
+    return 0
+
+
+def _has_media(folder: Path) -> bool:
+    return any(path.is_file() and path.suffix.lower() in IMAGE_EXTENSIONS | VIDEO_EXTENSIONS
+               and path.stem.lower() != COVER_STEM for path in folder.iterdir())
+
+
+def _queue(args: argparse.Namespace) -> int:
+    done = posted_folders(load_state())
+    folders = reel_folders()
+    if not folders:
+        print("scenes/ has no Reel folders yet")
+    for folder in folders:
+        if folder.name in done:
+            status = "posted"
+        else:
+            try:
+                status = f"ready ({len(find_scenes(folder).scenes)} scenes)"
+            except SceneError as error:
+                status = f"not ready: {error}"
+        print(f"{folder.name:<32} {status}")
+    return 0
+
+
+def _add_render_options(parser: argparse.ArgumentParser, with_question: bool = True) -> None:
+    if with_question:
+        parser.add_argument("--question",
+                            help="text on the opening screen (default: the folder's question.txt, "
+                                 f'else "{DEFAULT_QUESTION}")')
+    parser.add_argument("--intro-seconds", type=float,
+                        help="how long the question shows (default: until the song's first hit)")
+    parser.add_argument("--seconds", type=float,
+                        help="give every scene this length instead of cutting on the song's hits")
+
+
+def _add_post_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--check", action="store_true",
+                        help="upload and let Instagram check the video and song, but don't publish")
+    parser.add_argument("--again", action="store_true", help="post even if this folder was posted before")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="softspots",
+                                     description="Make and post 'which one would you pick' Reels.")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    build = commands.add_parser("build", help="turn a folder of scenes into a Reel")
+    build.add_argument("folder", help="folder of scenes: 01.jpg, 02.mp4, ... and an optional cover.*")
+    build.add_argument("-o", "--output", help="where to write the .mp4 (default: out/<folder name>.mp4)")
+    _add_render_options(build)
+    build.set_defaults(handler=_build)
+
+    preview = commands.add_parser("preview", help="build a Reel with the song mixed in, to check timing")
+    preview.add_argument("folder")
+    _add_render_options(preview)
+    preview.set_defaults(handler=_preview)
+
+    post = commands.add_parser("post", help="build a Reel and post it with the song")
+    post.add_argument("folder")
+    _add_render_options(post, with_question=False)
+    _add_post_options(post)
+    post.set_defaults(handler=_post, question=None)
+
+    next_parser = commands.add_parser("next", help="post the next Reel in scenes/ that hasn't gone up")
+    _add_render_options(next_parser, with_question=False)
+    _add_post_options(next_parser)
+    next_parser.add_argument("--daily", action="store_true",
+                             help="do nothing if a Reel already went up today (for the schedule)")
+    next_parser.set_defaults(handler=_next, question=None)
+
+    queue = commands.add_parser("queue", help="list the Reels in scenes/ and which are posted")
+    queue.set_defaults(handler=_queue)
+
+    args = parser.parse_args(argv)
+    try:
+        return args.handler(args)
+    except (SceneError, FrameError, RenderError, CaptionError, MetaError, ValueError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1

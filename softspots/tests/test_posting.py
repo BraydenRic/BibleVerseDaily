@@ -1,0 +1,219 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from softspots import cli, publish
+from softspots.caption import DEFAULT_HASHTAGS, CaptionError, build_caption
+from softspots.meta import MetaError
+from softspots.postqueue import load_state, next_unposted, posted_folders, record_post, reel_folders
+from softspots.scenes import find_scenes
+
+
+# ---- caption ---------------------------------------------------------------
+
+def test_default_caption_has_question_call_to_action_and_hashtags():
+    caption = build_caption("where are you shitting the hardest?")
+    assert caption.startswith("where are you shitting the hardest?")
+    assert "comment your number" in caption
+    assert caption.endswith(DEFAULT_HASHTAGS)
+
+
+def test_caption_file_is_used_as_written():
+    assert build_caption("ignored", "line one\nline two #cozy") == "line one\nline two #cozy"
+
+
+def test_caption_over_instagrams_limit_is_refused():
+    with pytest.raises(CaptionError, match="2200"):
+        build_caption("q", "x" * 2201)
+
+
+def test_too_many_hashtags_are_refused():
+    with pytest.raises(CaptionError, match="hashtags"):
+        build_caption("q", " ".join(f"#tag{n}" for n in range(31)))
+
+
+def test_caption_file_is_read_from_the_folder(tmp_path):
+    for name in ("01.jpg", "02.jpg"):
+        (tmp_path / name).write_bytes(b"")
+    (tmp_path / "caption.txt").write_text("custom caption 🚽\n\n#toilet\n")
+    assert find_scenes(tmp_path).caption == "custom caption 🚽\n\n#toilet"
+
+
+# ---- queue -----------------------------------------------------------------
+
+def test_queue_goes_in_folder_order_and_skips_posted(tmp_path):
+    scenes = tmp_path / "scenes"
+    for name in ("10-pools", "02-beds", "01-toilets", ".hidden"):
+        (scenes / name).mkdir(parents=True)
+    state_path = tmp_path / "state.json"
+
+    assert [folder.name for folder in reel_folders(scenes)] == ["01-toilets", "02-beds", "10-pools"]
+    assert next_unposted(scenes, load_state(state_path)).name == "01-toilets"
+
+    record_post(scenes / "01-toilets", "media1", "https://instagram.com/reel/a", path=state_path)
+    state = load_state(state_path)
+    assert posted_folders(state) == {"01-toilets"}
+    assert next_unposted(scenes, state).name == "02-beds"
+    assert state["posted"][0]["permalink"] == "https://instagram.com/reel/a"
+
+
+def test_empty_queue(tmp_path):
+    assert next_unposted(tmp_path / "missing", {"posted": []}) is None
+
+
+def test_cli_refuses_to_post_a_folder_twice(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "load_state", lambda: {"posted": [{"folder": "01-toilets"}]})
+    folder = tmp_path / "01-toilets"
+    folder.mkdir()
+    assert cli.main(["post", str(folder)]) == 1
+    assert "already posted" in capsys.readouterr().err
+
+
+# ---- publishing (Meta is faked) ---------------------------------------------
+
+@pytest.fixture
+def fake_meta(monkeypatch, tmp_path):
+    calls = []
+    statuses = iter(["IN_PROGRESS", "FINISHED"])
+
+    def graph_post(path, **params):
+        calls.append(("post", path, params))
+        if path.endswith("/media"):
+            return {"id": "container1", "uri": "https://rupload.facebook.com/x"}
+        if path.endswith("/media_publish"):
+            return {"id": "media1"}
+        raise AssertionError(path)
+
+    def graph_get(path, **params):
+        calls.append(("get", path, params))
+        if path == "container1":
+            return {"status_code": next(statuses)}
+        if path == "media1":
+            return {"permalink": "https://www.instagram.com/reel/abc/"}
+        raise AssertionError(path)
+
+    monkeypatch.setattr(publish, "read_env", lambda: {"IG_USER_ID": "ig1", "FB_PAGE_TOKEN": "tok"})
+    monkeypatch.setattr(publish, "load_account", lambda: {"audio": {"audio_id": "song1"}})
+    monkeypatch.setattr(publish, "graph_post", graph_post)
+    monkeypatch.setattr(publish, "graph_get", graph_get)
+    monkeypatch.setattr(publish, "_upload", lambda container, token, video: calls.append(("upload", container)))
+    monkeypatch.setattr(publish.time, "sleep", lambda seconds: None)
+    video = tmp_path / "reel.mp4"
+    video.write_bytes(b"0" * 1000)
+    return calls, video
+
+
+def test_post_attaches_the_song_uploads_waits_and_publishes(fake_meta):
+    calls, video = fake_meta
+    result = publish.post_reel(video, "caption", progress=lambda message: None)
+
+    create = calls[0]
+    assert create[1] == "ig1/media"
+    assert create[2]["media_type"] == "REELS"
+    assert create[2]["upload_type"] == "resumable"
+    assert json.loads(create[2]["audio_configuration"]) == {"audio_id": "song1"}
+    assert ("upload", "container1") in calls
+    assert result.media_id == "media1"
+    assert result.permalink == "https://www.instagram.com/reel/abc/"
+
+
+def test_check_mode_never_publishes(fake_meta):
+    calls, video = fake_meta
+    result = publish.post_reel(video, "caption", publish=False, progress=lambda message: None)
+    assert result.media_id is None
+    assert not any(call[1].endswith("media_publish") for call in calls)
+
+
+def test_processing_error_is_reported_with_instagrams_reason(fake_meta, monkeypatch):
+    calls, video = fake_meta
+    monkeypatch.setattr(publish, "graph_get",
+                        lambda path, **params: {"status_code": "ERROR", "status": "Audio not available"})
+    with pytest.raises(MetaError, match="Audio not available"):
+        publish.post_reel(video, "caption", progress=lambda message: None)
+    assert not any(call[1].endswith("media_publish") for call in calls)
+
+
+def test_processing_that_never_finishes_times_out(fake_meta, monkeypatch):
+    calls, video = fake_meta
+    monkeypatch.setattr(publish, "graph_get", lambda path, **params: {"status_code": "IN_PROGRESS"})
+    clock = iter(range(0, 10_000, 100))
+    with pytest.raises(MetaError, match="still processing"):
+        publish._wait_until_processed("container1", "tok", sleep=lambda s: None, clock=lambda: next(clock))
+
+
+def test_missing_song_in_account_file(tmp_path):
+    (tmp_path / "account.json").write_text('{"audio": {}}')
+    with pytest.raises(MetaError, match="audio_id"):
+        publish.load_account(tmp_path / "account.json")
+
+
+# ---- settings from GitHub secrets -----------------------------------------------
+
+def test_github_secrets_fill_in_when_there_is_no_env_file(tmp_path, monkeypatch):
+    from softspots.meta import read_env
+    monkeypatch.setenv("SOFTSPOTS_IG_USER_ID", "ig-from-github")
+    monkeypatch.setenv("SOFTSPOTS_FB_PAGE_TOKEN", "token-from-github")
+    values = read_env(tmp_path / "missing.env")
+    assert values == {"IG_USER_ID": "ig-from-github", "FB_PAGE_TOKEN": "token-from-github"}
+
+
+def test_github_secrets_win_over_the_env_file(tmp_path, monkeypatch):
+    from softspots.meta import read_env
+    env_file = tmp_path / ".env"
+    env_file.write_text("IG_USER_ID=local\nFB_APP_ID=app\n")
+    monkeypatch.setenv("SOFTSPOTS_IG_USER_ID", "github")
+    monkeypatch.delenv("SOFTSPOTS_FB_PAGE_TOKEN", raising=False)
+    assert read_env(env_file) == {"IG_USER_ID": "github", "FB_APP_ID": "app"}
+
+
+def test_no_settings_at_all_is_a_clear_error(tmp_path, monkeypatch):
+    from softspots.meta import read_env
+    monkeypatch.delenv("SOFTSPOTS_IG_USER_ID", raising=False)
+    monkeypatch.delenv("SOFTSPOTS_FB_PAGE_TOKEN", raising=False)
+    with pytest.raises(MetaError, match="SOFTSPOTS_IG_USER_ID"):
+        read_env(tmp_path / "missing.env")
+
+
+def test_posted_today_only_counts_today():
+    from datetime import datetime, timezone
+    from softspots.postqueue import posted_today
+    now = datetime(2026, 12, 4, 23, 0, tzinfo=timezone.utc)
+    assert posted_today({"posted": [{"posted_at": "2026-12-04T22:17:05+00:00"}]}, now)
+    assert not posted_today({"posted": [{"posted_at": "2026-12-03T23:47:00+00:00"}]}, now)
+    assert not posted_today({"posted": []}, now)
+
+
+def test_daily_run_stops_once_todays_reel_is_up(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "posted_today", lambda state: True)
+    monkeypatch.setattr(cli, "load_state", lambda: {"posted": []})
+    monkeypatch.setattr(cli, "reel_folders", lambda: (_ for _ in ()).throw(AssertionError("should not look")))
+    assert cli.main(["next", "--daily"]) == 0
+    assert "already posted today" in capsys.readouterr().out
+
+
+def _queue_in(tmp_path, monkeypatch, folders: dict[str, list[str]]):
+    scenes = tmp_path / "scenes"
+    for name, files in folders.items():
+        (scenes / name).mkdir(parents=True)
+        for file in files:
+            (scenes / name / file).write_bytes(b"")
+    monkeypatch.setattr(cli, "reel_folders", lambda: sorted(p for p in scenes.iterdir()))
+    monkeypatch.setattr(cli, "load_state", lambda: {"posted": []})
+    posted = []
+    monkeypatch.setattr(cli, "_post_folder", lambda folder, args: posted.append(folder.name) or 0)
+    return posted
+
+
+def test_next_skips_folders_still_waiting_for_scenes(tmp_path, monkeypatch, capsys):
+    posted = _queue_in(tmp_path, monkeypatch, {"01-toilets": ["question.txt"], "02-beds": ["01.jpg", "02.jpg"]})
+    assert cli.main(["next"]) == 0
+    assert posted == ["02-beds"]
+    assert "skipping 01-toilets" in capsys.readouterr().out
+
+
+def test_next_with_nothing_ready_is_not_a_failure(tmp_path, monkeypatch, capsys):
+    posted = _queue_in(tmp_path, monkeypatch, {"01-toilets": ["question.txt", "cover.jpg"]})
+    assert cli.main(["next"]) == 0
+    assert posted == []
+    assert "nothing ready" in capsys.readouterr().out

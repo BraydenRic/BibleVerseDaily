@@ -1,0 +1,2 @@
+# Exact version, so a new release can't change how the Reels look.
+pillow==13.0.0

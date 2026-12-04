@@ -18,7 +18,7 @@ The style (most important):
 - Above all, every image is deeply satisfying to look at: perfect symmetry, centered compositions, clean lines, flawless curves and arches, smooth seamless surfaces, mirror-like reflections in still water, repeating shapes and gentle gradients. Everything feels precise, balanced and finished.
 - Calm futurism: minimal, futuristic architecture with smooth curves, glass, pale stone and light wood. Serene, not sci-fi action.
 - Rich, vivid, saturated color in every scene: bold skies, glowing water, lush plants. Never washed-out, grey or dull, while still calm and harmonious.
-- You choose the places. Make them impossible but peaceful, and surprising: each of the 6 is a completely different kind of landscape and setting, and each video should explore places you haven't used before rather than repeating familiar ones.
+- You choose the places. Make them impossible but peaceful, and surprising: each of the 6 is a completely different kind of landscape and setting, and skip the obvious first-idea choices in favor of places that feel fresh and unexpected.
 - Each of the 6 scenes has its own time of day and color mood, in this order, so the set goes from day into night:
   1. misty dawn: vivid rose pink and bright sky blue
   2. clear bright midday: brilliant turquoise water, deep blue sky, lush green

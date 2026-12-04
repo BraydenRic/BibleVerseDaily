@@ -23,8 +23,8 @@ from .frames import FPS, FrameError
 from .importer import (DEFAULT_MAX_AGE_HOURS, DEFAULT_PATTERN, ImportError_, find_downloads, plan_import,
                        run_import, user_downloads)
 from .meta import MetaError
-from .postqueue import ROOT, load_state, posted_folders, posted_today, record_post, reel_folders
-from . import tiktok
+from .postqueue import ROOT, load_state, posted_folders, posted_today, record_extra, record_post, reel_folders
+from . import facebook, tiktok
 from .publish import load_account, post_reel, song_preview
 from .reel import (DEFAULT_INTRO_SECONDS, DEFAULT_QUESTION, DEFAULT_SCENE_SECONDS,
                    RenderError, build_reel, even_cut_times, song_cut_times)
@@ -116,7 +116,29 @@ def _post_folder(folder: Path, args: argparse.Namespace) -> int:
         return 0
     record_post(folder, result.media_id, result.permalink)
     print(f"posted: {result.permalink or result.media_id}")
+    # Instagram is recorded first, so a Facebook problem can never cause a
+    # double post on Instagram; it still fails the run so GitHub emails.
+    return _post_to_facebook(folder, with_song, caption)
+
+
+def _post_to_facebook(folder: Path, video: Path, caption: str) -> int:
+    try:
+        link = facebook.post_reel_to_page(video, caption)
+    except MetaError as error:
+        print(f"error: Instagram is posted, but Facebook failed: {error}", file=sys.stderr)
+        return 1
+    record_extra(folder, "facebook", link)
+    print(f"facebook: {link}")
     return 0
+
+
+def _facebook(args: argparse.Namespace) -> int:
+    """Post one Reel to the Facebook Page by itself (for example after a Facebook failure)."""
+    folder = Path(args.folder)
+    scene_set, question, video = _render(folder, args)
+    caption = build_caption(question, scene_set.caption)
+    with_song = tiktok.with_song(video, song_preview(SONG_PREVIEW_PATH), OUTPUT_FOLDER / f"{folder.name}.withsong.mp4")
+    return _post_to_facebook(folder, with_song, caption)
 
 
 def _send_to_tiktok(folder: Path, video: Path) -> int:
@@ -297,6 +319,11 @@ def main(argv: list[str] | None = None) -> int:
     next_parser.add_argument("--daily", action="store_true",
                              help="do nothing if a Reel already went up today (for the schedule)")
     next_parser.set_defaults(handler=_next, question=None)
+
+    fb = commands.add_parser("facebook", help="post one Reel to the Facebook Page only")
+    fb.add_argument("folder")
+    _add_render_options(fb, with_question=False)
+    fb.set_defaults(handler=_facebook, question=None)
 
     files = commands.add_parser("tiktok-files", help="save TikTok copies (song built in) of new Reels to Downloads")
     files.add_argument("--folder", help=f"where to save them (default: Downloads/{TIKTOK_FOLDER_NAME})")

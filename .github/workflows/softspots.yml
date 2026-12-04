@@ -57,6 +57,8 @@ jobs:
           # Passed by name, never the whole secrets map.
           SOFTSPOTS_IG_USER_ID: ${{ secrets.SOFTSPOTS_IG_USER_ID }}
           SOFTSPOTS_FB_PAGE_TOKEN: ${{ secrets.SOFTSPOTS_FB_PAGE_TOKEN }}
+          # The Page also gets each Reel directly (auto-share only works for in-app posts).
+          SOFTSPOTS_FB_PAGE_ID: ${{ secrets.SOFTSPOTS_FB_PAGE_ID }}
           CHECK: ${{ inputs.check }}
         run: |
           if [ "$CHECK" = "true" ]; then

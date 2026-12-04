@@ -64,3 +64,17 @@ def record_post(folder: Path, media_id: str, permalink: str | None, path: Path =
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(state, indent=2) + "\n")
     temporary.replace(path)
+
+
+def record_extra(folder: Path, key: str, value: str, path: Path = STATE_PATH) -> None:
+    """Add a detail (like the Facebook link) to the latest record of a folder's post."""
+    state = load_state(path)
+    for entry in reversed(state.get("posted", [])):
+        if entry["folder"] == folder.name:
+            entry[key] = value
+            break
+    else:
+        return
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(state, indent=2) + "\n")
+    temporary.replace(path)

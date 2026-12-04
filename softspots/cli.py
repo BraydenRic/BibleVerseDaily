@@ -5,6 +5,7 @@
     python -m softspots post    softspots/scenes/<reel>    render and post it (--check: test without publishing)
     python -m softspots next                     post the next Reel in scenes/ that hasn't gone up
     python -m softspots queue                    list the Reels and which are posted
+    python -m softspots import "<question>"       file new Gemini downloads as the next Reel
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from pathlib import Path
 
 from .caption import CaptionError, build_caption
 from .frames import FPS, FrameError
+from .importer import DEFAULT_MAX_AGE_HOURS, DEFAULT_PATTERN, ImportError_, find_downloads, plan_import, run_import
 from .meta import MetaError
 from .postqueue import ROOT, load_state, posted_folders, posted_today, record_post, reel_folders
 from .publish import load_account, post_reel, song_preview
@@ -141,6 +143,21 @@ def _has_media(folder: Path) -> bool:
                and path.stem.lower() != COVER_STEM for path in folder.iterdir())
 
 
+def _import(args: argparse.Namespace) -> int:
+    downloads = Path(args.downloads) if args.downloads else find_downloads()
+    plan = plan_import(args.question, downloads, count=args.count, pattern=args.pattern,
+                       max_age_hours=args.max_age_hours)
+    print(f"{'would move' if args.dry_run else 'moving'} {len(plan.moves)} files from {downloads} into {plan.folder}:")
+    for source, destination in plan.moves:
+        print(f"  {source.name} -> {destination.name}")
+    if args.dry_run:
+        return 0
+    run_import(plan)
+    print(f'question: "{plan.question}"')
+    print(f"next: python -m softspots preview {plan.folder.relative_to(ROOT.parent)}")
+    return 0
+
+
 def _queue(args: argparse.Namespace) -> int:
     done = posted_folders(load_state())
     folders = reel_folders()
@@ -204,12 +221,22 @@ def main(argv: list[str] | None = None) -> int:
                              help="do nothing if a Reel already went up today (for the schedule)")
     next_parser.set_defaults(handler=_next, question=None)
 
+    importer = commands.add_parser("import", help="turn new Gemini downloads into the next Reel folder")
+    importer.add_argument("question", help='the question the Gem gave you, e.g. "which shower are you choosing?"')
+    importer.add_argument("--count", type=int, help="take only the newest COUNT downloads")
+    importer.add_argument("--downloads", help="the Downloads folder (default: found automatically)")
+    importer.add_argument("--pattern", default=DEFAULT_PATTERN, help=f"which files count (default: {DEFAULT_PATTERN})")
+    importer.add_argument("--max-age-hours", type=float, default=DEFAULT_MAX_AGE_HOURS,
+                          help=f"only downloads from the last N hours count (default: {DEFAULT_MAX_AGE_HOURS})")
+    importer.add_argument("--dry-run", action="store_true", help="show what would move, without moving anything")
+    importer.set_defaults(handler=_import)
+
     queue = commands.add_parser("queue", help="list the Reels in scenes/ and which are posted")
     queue.set_defaults(handler=_queue)
 
     args = parser.parse_args(argv)
     try:
         return args.handler(args)
-    except (SceneError, FrameError, RenderError, CaptionError, MetaError, ValueError) as error:
+    except (SceneError, FrameError, RenderError, CaptionError, MetaError, ImportError_, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1

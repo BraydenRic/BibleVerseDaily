@@ -12,11 +12,9 @@ from softspots.scenes import find_scenes
 
 # ---- caption ---------------------------------------------------------------
 
-def test_default_caption_has_question_call_to_action_and_hashtags():
-    caption = build_caption("where are you shitting the hardest?")
-    assert caption.startswith("where are you shitting the hardest?")
-    assert "comment your number" in caption
-    assert caption.endswith(DEFAULT_HASHTAGS)
+def test_default_caption_matches_the_tiktok_format():
+    # One line, no question (it's on screen already), same as the TikTok caption.
+    assert build_caption("where are you shitting the hardest?") == "comment your number 👇 #aesthetic #vibes #cozy"
 
 
 def test_caption_file_is_used_as_written():
@@ -112,7 +110,7 @@ def test_post_attaches_the_song_uploads_waits_and_publishes(fake_meta):
     assert create[1] == "ig1/media"
     assert create[2]["media_type"] == "REELS"
     assert create[2]["upload_type"] == "resumable"
-    assert json.loads(create[2]["audio_configuration"]) == {"audio_id": "song1"}
+    assert "audio_configuration" not in create[2]   # the song is in the file instead
     assert ("upload", "container1") in calls
     assert result.media_id == "media1"
     assert result.permalink == "https://www.instagram.com/reel/abc/"

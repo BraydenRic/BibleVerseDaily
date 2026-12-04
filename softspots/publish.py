@@ -1,15 +1,18 @@
-"""Post a finished Reel to softspots3 with the account's song attached.
+"""Post a finished Reel to softspots3.
 
-The four steps, from Meta's Content Publishing guide:
-1. create a Reel container (with the song's audio_id),
+The steps, from Meta's Content Publishing guide:
+1. create a Reel container,
 2. upload the .mp4 straight from this computer (resumable upload, so no
    public hosting is needed),
 3. wait for Instagram to finish processing it,
 4. publish.
 
-Passing publish=False stops after step 3: Instagram has checked the video and
-the song, but nothing appears on the account. Unpublished containers expire
-by themselves after 24 hours.
+The song is inside the uploaded file: Instagram ignored songs attached
+through its Audio API (it showed "Original audio", silent, on both tries).
+
+Passing publish=False stops after step 3: Instagram has checked the video,
+but nothing appears on the account. Unpublished containers expire by
+themselves after 24 hours.
 """
 
 from __future__ import annotations
@@ -47,13 +50,15 @@ def load_account(path: Path = ACCOUNT_PATH) -> dict:
     return account
 
 
-def _create_container(ig_user_id: str, token: str, caption: str, audio_id: str) -> str:
+def _create_container(ig_user_id: str, token: str, caption: str) -> str:
+    # No audio_configuration: Meta's Audio API accepted the song but silently
+    # dropped it on both tries (Page token and user token, 2026-12-04), so the
+    # song now comes inside the video file instead.
     response = graph_post(
         f"{ig_user_id}/media",
         media_type="REELS",
         upload_type="resumable",
         caption=caption,
-        audio_configuration=json.dumps({"audio_id": audio_id}),
         # The first frame is the question screen, the best hook for the grid.
         thumb_offset="0",
         share_to_feed="true",
@@ -93,17 +98,16 @@ def _wait_until_processed(container_id: str, token: str, sleep=time.sleep, clock
 def post_reel(video: Path, caption: str, *, publish: bool = True, progress=print) -> PostResult:
     env = read_env()
     ig_user_id, token = require(env, "IG_USER_ID", "FB_PAGE_TOKEN")
-    audio_id = load_account()["audio"]["audio_id"]
 
-    progress("creating the Reel with the song attached")
-    container_id = _create_container(ig_user_id, token, caption, audio_id)
+    progress("creating the Reel")
+    container_id = _create_container(ig_user_id, token, caption)
     progress(f"uploading {video.name} ({video.stat().st_size / 1_000_000:.1f} MB)")
     _upload(container_id, token, video)
     progress("waiting for Instagram to process it")
     _wait_until_processed(container_id, token)
 
     if not publish:
-        progress("checked: Instagram accepted the video and the song (not published)")
+        progress("checked: Instagram accepted the video (not published)")
         return PostResult(container_id=container_id)
 
     media_id = graph_post(f"{ig_user_id}/media_publish", creation_id=container_id, access_token=token)["id"]

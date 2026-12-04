@@ -136,12 +136,20 @@ def refresh_tokens() -> dict:
     return saved
 
 
+# The song as uploaded measured -15.9 LUFS with peaks at -0.4 dBTP. Taking
+# 1.1 dB off lands it near -17 LUFS (a touch softer, which suits the calm
+# style) with peaks at -1.5 dBTP, so Instagram's and TikTok's re-encoding
+# can't push it into crackle. Same song every time, so a fixed gain is enough.
+SONG_GAIN_DB = -1.1
+
+
 def with_song(video: Path, song: Path, output: Path) -> Path:
     """The TikTok copy: the Reel with the song mixed in from the start, so its
     cuts land on the beats. TikTok's API can't attach a sound from its library,
     so the song travels inside the file instead."""
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(song),
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-af", f"volume={SONG_GAIN_DB}dB", "-c:a", "aac", "-b:a", "128k",
                     "-movflags", "+faststart", "-shortest", str(output)], check=True)
     return output
 

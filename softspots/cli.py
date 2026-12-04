@@ -108,7 +108,10 @@ def _post_folder(folder: Path, args: argparse.Namespace) -> int:
     caption = build_caption(question, scene_set.caption)
     print("caption:\n  " + caption.replace("\n", "\n  "))
 
-    result = post_reel(video, caption, publish=not args.check)
+    # The song goes inside the file (the same copy TikTok gets), because
+    # Instagram ignored songs attached through its Audio API.
+    with_song = tiktok.with_song(video, song_preview(SONG_PREVIEW_PATH), OUTPUT_FOLDER / f"{folder.name}.withsong.mp4")
+    result = post_reel(with_song, caption, publish=not args.check)
     if args.check:
         return 0
     record_post(folder, result.media_id, result.permalink)

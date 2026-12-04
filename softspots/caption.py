@@ -11,8 +11,10 @@ from __future__ import annotations
 import re
 import sys
 
-DEFAULT_CALL_TO_ACTION = "comment your number 👇 or your top 3 🥇🥈🥉"
-DEFAULT_HASHTAGS = "#whichonewouldyoupick #pickone #aesthetic #vibes #cozy"
+# Same as the TikTok caption, on one line (the user's format, 2026-12-04). The
+# question is already on screen, so the caption doesn't repeat it.
+DEFAULT_CALL_TO_ACTION = "comment your number 👇"
+DEFAULT_HASHTAGS = "#aesthetic #vibes #cozy"
 
 # Instagram's hard limits (Meta's media reference).
 MAX_CAPTION_CHARACTERS = 2200
@@ -29,7 +31,7 @@ def build_caption(question: str, caption_file_text: str | None = None) -> str:
     if caption_file_text is not None:
         caption = caption_file_text.strip()
     else:
-        caption = f"{question}\n\n{DEFAULT_CALL_TO_ACTION}\n\n{DEFAULT_HASHTAGS}"
+        caption = f"{DEFAULT_CALL_TO_ACTION} {DEFAULT_HASHTAGS}"
     check_caption(caption)
     return caption
 

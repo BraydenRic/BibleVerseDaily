@@ -1,0 +1,272 @@
+{
+  "_about": "Reel ideas for Soft Spots. Every Reel has its own theme; its 6 scenes are 6 different takes on that theme (Gemini picks the exact place). One new Gemini chat per image. A question can come back later with a new theme. status: idea -> made (scenes folder) .",
+  "prompt_template": "Create a photorealistic image, like a real photo from a professional camera (not an illustration, painting or 3D render), of {scene}. {mood} You choose the exact place and style. Deeply satisfying to look at, like a comforting memory. The {thing} is the clear subject. Vertical 9:16, no people, no text, signs, logos or brands.",
+  "reels": [
+    {
+      "question": "which path are you walking down?",
+      "thing": "path",
+      "mood": "Dark, cozy and nostalgic, a quiet walk on a moody night.",
+      "scenes": [
+        "a path through a forest in thick fog at night, lit by a row of old glowing lanterns",
+        "a narrow snowy village lane at night with snow falling and warm Christmas lights glowing in the cottage windows",
+        "a rainy cobblestone alley at night, wet stones reflecting the warm glow of little shop windows",
+        "a winding path through autumn woods at dusk, fallen orange leaves and soft fog between the trees",
+        "a misty mountain trail at blue hour leading to a small cabin with one warm lit window far ahead",
+        "a stone path through a bamboo forest on a rainy night, lit by small paper lanterns"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "which christmas town are you walking through?",
+      "thing": "snowy Christmas town",
+      "mood": "Christmas Eve night, snow gently falling, warm golden Christmas lights everywhere, cozy and nostalgic.",
+      "scenes": [
+        "a tiny alpine village street at night",
+        "an old European town square with a Christmas market",
+        "a small-town main street with old brick shops decorated for Christmas",
+        "a quiet Nordic harbor town with lights reflecting on the water",
+        "a little mountain railway town with a snowy station",
+        "a narrow old Japanese street with winter illuminations"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you driving the hardest?",
+      "thing": "road seen through the windshield",
+      "mood": "A late night drive seen from the empty driver seat of a cozy unbranded old car (plain steering wheel with no logo, no hands), dashboard softly glowing, dark and nostalgic.",
+      "scenes": [
+        "a snowy mountain road at night through the windshield, snowflakes in the headlights",
+        "a rainy city at night through the windshield, raindrops on the glass and blurry warm lights",
+        "a foggy coastal highway at night through the windshield",
+        "an empty desert highway under a sky full of stars through the windshield",
+        "a forest road in autumn at night through the windshield, leaves in the headlights",
+        "a quiet small town decorated for Christmas through the windshield on a snowy night"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you watching the snow fall the hardest?",
+      "thing": "window with snow falling outside",
+      "mood": "Night, heavy snow falling outside, warm lamp light inside, very cozy and quiet.",
+      "scenes": [
+        "a cushioned window seat with blankets in an old cabin",
+        "a big glass window in a mountain lodge living room",
+        "a small attic bedroom window with fairy lights",
+        "a train compartment window",
+        "a cafe window table with a warm drink",
+        "a city apartment window high above snowy streets"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you sitting by the fire the hardest?",
+      "thing": "fireplace",
+      "mood": "Dark room lit only by the warm orange firelight, cozy and nostalgic, cold night outside.",
+      "scenes": [
+        "a stone fireplace in a log cabin with snow outside the window",
+        "a huge old fireplace in a castle-like hall",
+        "a small fireplace in a cozy cottage reading corner",
+        "an outdoor fire pit surrounded by snow and pine trees",
+        "a fireplace in an old library full of books",
+        "a fireplace in a living room decorated for Christmas"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "which train are you riding?",
+      "thing": "train",
+      "mood": "Night journey, warm lamp light inside the train, dark and nostalgic.",
+      "scenes": [
+        "a cozy sleeper cabin on a night train, snowy forest outside the window",
+        "an old wooden dining car at night, rain streaking the windows",
+        "a vintage train crossing a snowy mountain bridge at night, every window glowing warm",
+        "a quiet train seat by the window looking out at a city at night",
+        "a little train stopped at a snowy countryside station at night",
+        "a train moving along the coast at dusk, warm lights inside"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you listening to the rain the hardest?",
+      "thing": "sheltered spot in the rain",
+      "mood": "Heavy rain falling all around at night or dusk, warm lantern light in the shelter, calm, cozy and nostalgic.",
+      "scenes": [
+        "a covered wooden porch of a forest cabin with a rocking chair and blankets",
+        "a glass greenhouse full of plants, rain running down the glass roof",
+        "a traditional Japanese wooden veranda facing a rainy moss garden",
+        "an old covered wooden bridge in rainy autumn woods",
+        "a little garden gazebo strung with warm lights",
+        "an old wooden boathouse on a misty lake"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you camping the hardest?",
+      "thing": "tent",
+      "mood": "Night, the tent glowing warm from the lantern inside, dark and cozy.",
+      "scenes": [
+        "a tent in a snowy pine forest",
+        "a tent by a still lake under a sky full of stars",
+        "a tent under a tarp in rainy woods",
+        "a tent on a mountain ridge above the clouds",
+        "a tent in a desert canyon next to a small campfire",
+        "a tent on a quiet beach at dusk"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you drinking hot cocoa the hardest?",
+      "thing": "mug of hot cocoa",
+      "mood": "Christmas time at night, warm lights, snow outside, cozy and nostalgic.",
+      "scenes": [
+        "a mug of hot cocoa by a Christmas tree",
+        "a mug of hot cocoa at a Christmas market stall",
+        "a mug of hot cocoa on a cabin windowsill",
+        "a mug of hot cocoa next to a fireplace",
+        "a mug of hot cocoa on a sled in the snow by a lantern",
+        "a mug of hot cocoa in a cozy old diner booth"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "which cabin are you staying in?",
+      "thing": "cabin",
+      "mood": "Night, every window glowing warm, dark and cozy.",
+      "scenes": [
+        "a cabin in a snowy pine forest with snow falling",
+        "a cabin by a misty lake",
+        "a cabin on a mountainside with the stars above",
+        "a cabin in autumn woods on a rainy night",
+        "a cabin decorated with Christmas lights",
+        "a tiny cabin on a cliff by a stormy sea"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you eating ramen the hardest?",
+      "thing": "bowl of ramen",
+      "mood": "Late at night, warm lamp light, steam rising, cozy and nostalgic. Plain lanterns and curtains with no writing or characters on them.",
+      "scenes": [
+        "a bowl of ramen at a tiny street stall on a rainy night",
+        "a bowl of ramen in a small shop with snow outside",
+        "a bowl of ramen at a counter by a window over a city at night",
+        "a bowl of ramen in a quiet train station shop",
+        "a bowl of ramen on a low table in a traditional room",
+        "a bowl of ramen at a little night market"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you ice skating the hardest?",
+      "thing": "ice rink",
+      "mood": "Winter night, snow on the ground, warm string lights and lanterns glowing over the ice, cozy and nostalgic.",
+      "scenes": [
+        "a frozen pond in a snowy pine forest with lanterns around the edge",
+        "a small outdoor rink in an old town square next to a Christmas tree",
+        "a frozen lake in the mountains with a warm lit cabin on the shore",
+        "a frozen canal lined with old houses glowing warm",
+        "a rink in a park under bare trees wrapped in fairy lights",
+        "a frozen river under an old stone bridge lit by lamps"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you bathing the hardest?",
+      "thing": "bathtub",
+      "mood": "Candlelit at night, steam rising, dark and very cozy.",
+      "scenes": [
+        "a bathtub by a window with snow falling outside",
+        "a bathtub in a stone room with rain on the window",
+        "a wooden bathtub on a covered porch in the forest",
+        "a bathtub in a cave-like room full of candles",
+        "a bathtub looking out at a city at night",
+        "a bathtub in an old cottage with Christmas lights"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "which bookstore are you getting lost in?",
+      "thing": "bookstore",
+      "mood": "Night, warm lamps glowing between the shelves, cozy and nostalgic. No shop signs, and no readable titles or lettering anywhere.",
+      "scenes": [
+        "an old bookstore on a rainy street",
+        "a tiny bookstore decorated for Christmas with snow outside",
+        "a bookstore in an old church",
+        "a bookstore on a canal boat",
+        "a crooked bookstore with spiral stairs",
+        "a bookstore cafe by a fireplace"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you studying the hardest?",
+      "thing": "desk",
+      "mood": "Late at night, one warm desk lamp, dark room, calm and nostalgic. Books, notebooks and a warm drink, no laptops or screens, no readable writing.",
+      "scenes": [
+        "a desk by a rainy window",
+        "a desk in an attic with a slanted roof",
+        "a desk in an old library",
+        "a desk in a cabin with snow outside",
+        "a desk overlooking a city at night",
+        "a desk in a dorm room with fairy lights"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "which lighthouse are you staying in?",
+      "thing": "lighthouse",
+      "mood": "Stormy night at sea, warm light inside, cozy against the weather.",
+      "scenes": [
+        "a cozy room at the top of a lighthouse",
+        "a lighthouse on a rocky cliff in the rain",
+        "a lighthouse in the snow",
+        "a lighthouse keeper's cottage with glowing windows",
+        "a lighthouse on a misty island",
+        "a lighthouse decorated with Christmas lights"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you watching movies the hardest?",
+      "thing": "movie screen",
+      "mood": "Night, the screen glowing in the dark showing only soft abstract warm light (no recognizable movie, characters or words), blankets and warm lights, cozy and nostalgic.",
+      "scenes": [
+        "a projector movie in an attic full of pillows",
+        "a drive-in theater on a snowy night",
+        "a living room with a Christmas tree and an old TV",
+        "an outdoor movie screen in a backyard with string lights",
+        "a tiny old cinema with red seats",
+        "a blanket fort with a projector"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you spending fall?",
+      "thing": "autumn place",
+      "mood": "Autumn evening, golden lamp light, fallen leaves, cozy and nostalgic.",
+      "scenes": [
+        "a front porch with pumpkins, candles and a rocking chair",
+        "an apple orchard at dusk with lanterns hanging in the trees",
+        "a pumpkin patch at dusk beside an old barn with glowing windows",
+        "an old wooden barn loft with hay bales, blankets and lanterns",
+        "a little roadside cider and apple stand glowing at dusk",
+        "a lake house dock on a foggy autumn evening with lanterns"
+      ],
+      "status": "made"
+    },
+    {
+      "question": "where are you swimming the hardest?",
+      "thing": "heated pool",
+      "mood": "Winter night, steam rising off warm water, snow around it, soft warm lights.",
+      "scenes": [
+        "a heated outdoor pool in the snowy mountains",
+        "an old indoor pool with big windows and snow outside",
+        "a heated pool on a rooftop on a snowy night",
+        "a pool in a glass house in a snowy forest",
+        "a heated pool by a frozen lake",
+        "a heated pool at a mountain hotel decorated for Christmas"
+      ],
+      "status": "made"
+    }
+  ]
+}

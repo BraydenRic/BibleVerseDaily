@@ -23,7 +23,7 @@ from .frames import FPS, FrameError
 from .importer import (DEFAULT_MAX_AGE_HOURS, DEFAULT_PATTERN, ImportError_, find_downloads, plan_import,
                        run_import, user_downloads)
 from .meta import MetaError
-from .postqueue import ROOT, load_state, posted_folders, posted_today, record_extra, record_post, reel_folders
+from .postqueue import ROOT, is_due, load_schedule, load_state, posted_folders, record_extra, record_post, reel_folders
 from . import facebook, tiktok
 from .publish import load_account, post_reel, song_preview
 from .reel import (DEFAULT_INTRO_SECONDS, DEFAULT_QUESTION, DEFAULT_SCENE_SECONDS,
@@ -215,11 +215,13 @@ def _post(args: argparse.Namespace) -> int:
 
 
 def _next(args: argparse.Namespace) -> int:
-    if args.daily and posted_today(load_state()):
-        # The schedule tries several times a day in case GitHub drops a run;
-        # once today's Reel is up, the later tries stop here.
-        print("already posted today")
-        return 0
+    if args.daily:
+        # The workflow checks every 30 minutes; only post when a slot is due
+        # (see account.json "schedule"), so repeat runs never double up.
+        due, reason = is_due(load_state(), load_schedule())
+        if not due:
+            print(f"not due: {reason}")
+            return 0
     done = posted_folders(load_state())
     for folder in reel_folders():
         if folder.name in done:
@@ -317,7 +319,7 @@ def main(argv: list[str] | None = None) -> int:
     _add_render_options(next_parser, with_question=False)
     _add_post_options(next_parser)
     next_parser.add_argument("--daily", action="store_true",
-                             help="do nothing if a Reel already went up today (for the schedule)")
+                             help="only post if a scheduled slot is due (for the workflow)")
     next_parser.set_defaults(handler=_next, question=None)
 
     fb = commands.add_parser("facebook", help="post one Reel to the Facebook Page only")

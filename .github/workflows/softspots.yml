@@ -5,11 +5,11 @@ name: Soft Spots
 # workflows: its own folder, secrets, state file and concurrency group.
 on:
   schedule:
-    # Four tries each evening (22:17 to 23:47 UTC, about 2:17 to 3:47 pm Pacific).
-    # GitHub delays and drops scheduled runs when it's busy, so one try a day
-    # could miss a day; `next --daily` makes the later tries stop once today's
-    # Reel is up.
-    - cron: "17,47 22,23 * * *"
+    # Every 30 minutes. Two Reels a day at the times in account.json
+    # ("schedule": 12:00 and 19:00 Pacific). GitHub delays and drops scheduled
+    # runs when it's busy, so checking often lets a late run still post;
+    # most runs stop at "Anything due?" within seconds.
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       check:
@@ -42,17 +42,25 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Anything due?
+        id: due
+        if: github.event_name == 'schedule'
+        run: python -m softspots.postqueue
+
       - name: Install ffmpeg
+        if: github.event_name != 'schedule' || steps.due.outputs.due == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Install Python packages
+        if: github.event_name != 'schedule' || steps.due.outputs.due == 'true'
         run: pip install -r softspots/requirements-dev.txt
 
       - name: Test
+        if: github.event_name != 'schedule' || steps.due.outputs.due == 'true'
         run: python -m pytest -q softspots
 
       - name: Post the next Reel
-        if: github.event_name != 'push'
+        if: github.event_name == 'workflow_dispatch' || steps.due.outputs.due == 'true'
         env:
           # Passed by name, never the whole secrets map.
           SOFTSPOTS_IG_USER_ID: ${{ secrets.SOFTSPOTS_IG_USER_ID }}
@@ -63,8 +71,10 @@ jobs:
         run: |
           if [ "$CHECK" = "true" ]; then
             python -m softspots next --check
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            python -m softspots next --daily   # only when a slot is due
           else
-            python -m softspots next --daily
+            python -m softspots next           # started by hand: post now
           fi
 
       - name: Save progress

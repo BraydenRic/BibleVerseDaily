@@ -173,21 +173,54 @@ def test_no_settings_at_all_is_a_clear_error(tmp_path, monkeypatch):
         read_env(tmp_path / "missing.env")
 
 
-def test_posted_today_only_counts_today():
-    from datetime import datetime, timezone
-    from softspots.postqueue import posted_today
-    now = datetime(2026, 12, 4, 23, 0, tzinfo=timezone.utc)
-    assert posted_today({"posted": [{"posted_at": "2026-12-04T22:17:05+00:00"}]}, now)
-    assert not posted_today({"posted": [{"posted_at": "2026-12-03T23:47:00+00:00"}]}, now)
-    assert not posted_today({"posted": []}, now)
+def _schedule():
+    return {"timezone": "America/Los_Angeles", "post_times": ["12:00", "19:00"], "min_hours_between_posts": 3}
 
 
-def test_daily_run_stops_once_todays_reel_is_up(monkeypatch, capsys):
-    monkeypatch.setattr(cli, "posted_today", lambda state: True)
+def _at(hour, minute=0, day=5):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime(2026, 12, day, hour, minute, tzinfo=ZoneInfo("America/Los_Angeles"))
+
+
+def _posted(*moments):
+    return {"posted": [{"folder": f"0{i}", "posted_at": m.isoformat()} for i, m in enumerate(moments)]}
+
+
+def test_nothing_is_due_before_the_first_slot():
+    from softspots.postqueue import is_due
+    assert is_due(_posted(), _schedule(), _at(11, 59))[0] is False
+
+
+def test_each_slot_posts_once():
+    from softspots.postqueue import is_due
+    assert is_due(_posted(), _schedule(), _at(12, 7))[0] is True
+    assert is_due(_posted(_at(12, 8)), _schedule(), _at(12, 37))[0] is False      # noon slot used
+    assert is_due(_posted(_at(12, 8)), _schedule(), _at(19, 7))[0] is True        # evening slot
+    assert is_due(_posted(_at(12, 8), _at(19, 8)), _schedule(), _at(21, 7))[0] is False
+
+
+def test_yesterdays_posts_dont_count_today():
+    from softspots.postqueue import is_due
+    assert is_due(_posted(_at(12, 8, day=4), _at(19, 8, day=4)), _schedule(), _at(12, 7))[0] is True
+
+
+def test_missed_slots_catch_up_but_never_back_to_back():
+    from softspots.postqueue import is_due
+    # GitHub skipped the noon runs: at 19:07 nothing is up yet, so one posts.
+    assert is_due(_posted(), _schedule(), _at(19, 7))[0] is True
+    # The second catch-up post waits until 3 hours after the first.
+    due, reason = is_due(_posted(_at(19, 8)), _schedule(), _at(19, 37))
+    assert due is False and "3h" in reason
+    assert is_due(_posted(_at(19, 8)), _schedule(), _at(22, 10))[0] is True
+
+
+def test_daily_run_does_nothing_when_no_slot_is_due(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "is_due", lambda state, schedule: (False, "1 posted today, 1 slot(s) passed"))
     monkeypatch.setattr(cli, "load_state", lambda: {"posted": []})
     monkeypatch.setattr(cli, "reel_folders", lambda: (_ for _ in ()).throw(AssertionError("should not look")))
     assert cli.main(["next", "--daily"]) == 0
-    assert "already posted today" in capsys.readouterr().out
+    assert "not due" in capsys.readouterr().out
 
 
 def _queue_in(tmp_path, monkeypatch, folders: dict[str, list[str]]):

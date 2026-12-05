@@ -8,14 +8,18 @@ repeated.
 from __future__ import annotations
 
 import json
+import os
 import re
-from datetime import datetime, timezone
+import sys
+from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 # The softspots/ folder: its scenes, state and output all live inside it.
 ROOT = Path(__file__).resolve().parent
 SCENES_ROOT = ROOT / "scenes"
 STATE_PATH = ROOT / "state.json"
+ACCOUNT_PATH = ROOT / "account.json"
 
 
 def _natural_key(path: Path) -> list:
@@ -78,3 +82,43 @@ def record_extra(folder: Path, key: str, value: str, path: Path = STATE_PATH) ->
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(state, indent=2) + "\n")
     temporary.replace(path)
+
+
+def load_schedule(path: Path = ACCOUNT_PATH) -> dict:
+    schedule = json.loads(path.read_text()).get("schedule", {})
+    return {"timezone": schedule.get("timezone", "America/Los_Angeles"),
+            "post_times": schedule.get("post_times", ["12:00"]),
+            "min_hours_between_posts": schedule.get("min_hours_between_posts", 3)}
+
+
+def is_due(state: dict, schedule: dict, now: datetime | None = None) -> tuple[bool, str]:
+    """Whether a Reel should go up now, and why (for the log).
+
+    Each post time that has passed today (in the account's time zone) is a
+    slot; a Reel is due when fewer Reels went up today than slots have passed.
+    Missed slots are caught up, but never within min_hours_between_posts of
+    the last post, so two Reels can't land back to back.
+    """
+    zone = ZoneInfo(schedule["timezone"])
+    now = (now or datetime.now(timezone.utc)).astimezone(zone)
+    slots = [time.fromisoformat(value) for value in schedule["post_times"]]
+    passed = sum(1 for slot in slots if now.time() >= slot)
+    times = [datetime.fromisoformat(entry["posted_at"]).astimezone(zone)
+             for entry in state.get("posted", []) if entry.get("posted_at")]
+    today = sum(1 for moment in times if moment.date() == now.date())
+    if today >= passed:
+        return False, f"{today} posted today, {passed} slot(s) passed"
+    if times and now - max(times) < timedelta(hours=schedule["min_hours_between_posts"]):
+        return False, f"last post was under {schedule['min_hours_between_posts']}h ago"
+    return True, f"{today} posted today, {passed} slot(s) passed"
+
+
+if __name__ == "__main__":
+    # Used by the workflow before it installs anything: standard library only.
+    due, reason = is_due(load_state(), load_schedule())
+    print(f"due: {due} ({reason})")
+    output = os.environ.get("GITHUB_OUTPUT")
+    if output:
+        with open(output, "a") as handle:
+            handle.write(f"due={'true' if due else 'false'}\n")
+    sys.exit(0)

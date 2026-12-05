@@ -22,5 +22,14 @@
       37.54,
       40.435
     ]
+  },
+  "schedule": {
+    "timezone": "America/Los_Angeles",
+    "post_times": [
+      "12:00",
+      "19:00"
+    ],
+    "min_hours_between_posts": 3,
+    "note": "Two Reels a day (the user's call, 2026-12-04). The workflow checks every 30 minutes; a slot posts once its time has passed, catching up if GitHub skipped runs, but never within min_hours_between_posts of the last post."
   }
 }

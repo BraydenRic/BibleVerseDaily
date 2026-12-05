@@ -94,23 +94,45 @@ def load_schedule(path: Path = ACCOUNT_PATH) -> dict:
 def is_due(state: dict, schedule: dict, now: datetime | None = None) -> tuple[bool, str]:
     """Whether a Reel should go up now, and why (for the log).
 
-    Each post time that has passed today (in the account's time zone) is a
-    slot; a Reel is due when fewer Reels went up today than slots have passed.
+    Every post time (in the account's time zone) is a slot. Each post fills
+    the earliest open slot at or before the moment it went up, so a late
+    catch-up post fills the slot it was late for, not the next one: a Reel
+    posted at 1 am for last night's missed 7 pm slot still leaves today's
+    noon slot open. TikTok is scheduled slot by slot, so this keeps both
+    platforms on the same Reel.
+
+    Only the last 24 hours of slots count (a long outage can't trigger a
+    flood of catch-ups), and none from before the day of the first post.
     Missed slots are caught up, but never within min_hours_between_posts of
     the last post, so two Reels can't land back to back.
     """
     zone = ZoneInfo(schedule["timezone"])
     now = (now or datetime.now(timezone.utc)).astimezone(zone)
-    slots = [time.fromisoformat(value) for value in schedule["post_times"]]
-    passed = sum(1 for slot in slots if now.time() >= slot)
-    times = [datetime.fromisoformat(entry["posted_at"]).astimezone(zone)
-             for entry in state.get("posted", []) if entry.get("posted_at")]
-    today = sum(1 for moment in times if moment.date() == now.date())
-    if today >= passed:
-        return False, f"{today} posted today, {passed} slot(s) passed"
-    if times and now - max(times) < timedelta(hours=schedule["min_hours_between_posts"]):
+    times = sorted(datetime.fromisoformat(entry["posted_at"]).astimezone(zone)
+                   for entry in state.get("posted", []) if entry.get("posted_at"))
+    first_day = times[0].date() if times else now.date()
+    window_start = max(now - timedelta(hours=24),
+                       datetime.combine(first_day, time(0), tzinfo=zone))
+    slots = sorted(
+        datetime.combine(day, time.fromisoformat(value), tzinfo=zone)
+        for day in (now.date() - timedelta(days=1), now.date())
+        for value in schedule["post_times"])
+    slots = [slot for slot in slots if window_start < slot <= now]
+
+    # Fill slots in order, each with the earliest unused post made at or after it.
+    unused = [moment for moment in times if moment > window_start]
+    open_slots = 0
+    for slot in slots:
+        filler = next((moment for moment in unused if moment >= slot), None)
+        if filler is None:
+            open_slots += 1
+        else:
+            unused.remove(filler)
+    if not open_slots:
+        return False, f"no open slot ({len(slots)} in the last 24h, all filled)"
+    if times and now - times[-1] < timedelta(hours=schedule["min_hours_between_posts"]):
         return False, f"last post was under {schedule['min_hours_between_posts']}h ago"
-    return True, f"{today} posted today, {passed} slot(s) passed"
+    return True, f"{open_slots} open slot(s) in the last 24h"
 
 
 if __name__ == "__main__":

@@ -215,6 +215,29 @@ def test_missed_slots_catch_up_but_never_back_to_back():
     assert is_due(_posted(_at(19, 8)), _schedule(), _at(22, 10))[0] is True
 
 
+def test_a_late_catch_up_fills_the_slot_it_missed_not_the_next_one():
+    from softspots.postqueue import is_due
+    # 2026-12-04: the 7 pm run never came, so that Reel went up at 1:20 am.
+    state = _posted(_at(12, 46, day=4), _at(1, 20, day=5))
+    assert is_due(state, _schedule(), _at(11, 59))[0] is False
+    assert is_due(state, _schedule(), _at(12, 7))[0] is True       # noon still owed
+    after_noon = _posted(_at(12, 46, day=4), _at(1, 20, day=5), _at(12, 8))
+    assert is_due(after_noon, _schedule(), _at(12, 37))[0] is False
+    assert is_due(after_noon, _schedule(), _at(19, 7))[0] is True
+
+
+def test_a_missed_evening_is_caught_up_after_midnight():
+    from softspots.postqueue import is_due
+    assert is_due(_posted(_at(12, 8, day=4)), _schedule(), _at(0, 20))[0] is True
+
+
+def test_a_long_outage_owes_at_most_a_days_slots():
+    from softspots.postqueue import is_due
+    state = _posted(_at(12, 8, day=1))
+    due, reason = is_due(state, _schedule(), _at(19, 7))
+    assert due is True and reason.startswith("2 open")
+
+
 def test_daily_run_does_nothing_when_no_slot_is_due(monkeypatch, capsys):
     monkeypatch.setattr(cli, "is_due", lambda state, schedule: (False, "1 posted today, 1 slot(s) passed"))
     monkeypatch.setattr(cli, "load_state", lambda: {"posted": []})

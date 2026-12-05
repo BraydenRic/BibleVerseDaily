@@ -12,6 +12,13 @@ on:
     - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
+      scheduled:
+        # The outside timer (cron-job.org) sets this at 12:00 and 19:00 Pacific,
+        # because GitHub's own schedule fires only every few hours on this repo.
+        # Same rules as the schedule: posts only when a slot is due.
+        description: "Timer run: post only if a slot is due"
+        type: boolean
+        default: false
       check:
         description: "Test only: Instagram processes the next Reel with the song, nothing is published"
         type: boolean
@@ -44,23 +51,23 @@ jobs:
 
       - name: Anything due?
         id: due
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.scheduled
         run: python -m softspots.postqueue
 
       - name: Install ffmpeg
-        if: github.event_name != 'schedule' || steps.due.outputs.due == 'true'
+        if: (github.event_name != 'schedule' && !inputs.scheduled) || steps.due.outputs.due == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Install Python packages
-        if: github.event_name != 'schedule' || steps.due.outputs.due == 'true'
+        if: (github.event_name != 'schedule' && !inputs.scheduled) || steps.due.outputs.due == 'true'
         run: pip install -r softspots/requirements-dev.txt
 
       - name: Test
-        if: github.event_name != 'schedule' || steps.due.outputs.due == 'true'
+        if: (github.event_name != 'schedule' && !inputs.scheduled) || steps.due.outputs.due == 'true'
         run: python -m pytest -q softspots
 
       - name: Post the next Reel
-        if: github.event_name == 'workflow_dispatch' || steps.due.outputs.due == 'true'
+        if: (github.event_name == 'workflow_dispatch' && !inputs.scheduled) || steps.due.outputs.due == 'true'
         env:
           # Passed by name, never the whole secrets map.
           SOFTSPOTS_IG_USER_ID: ${{ secrets.SOFTSPOTS_IG_USER_ID }}
@@ -68,10 +75,11 @@ jobs:
           # The Page also gets each Reel directly (auto-share only works for in-app posts).
           SOFTSPOTS_FB_PAGE_ID: ${{ secrets.SOFTSPOTS_FB_PAGE_ID }}
           CHECK: ${{ inputs.check }}
+          SCHEDULED: ${{ inputs.scheduled }}
         run: |
           if [ "$CHECK" = "true" ]; then
             python -m softspots next --check
-          elif [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$SCHEDULED" = "true" ]; then
             python -m softspots next --daily   # only when a slot is due
           else
             python -m softspots next           # started by hand: post now

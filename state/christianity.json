@@ -1,7 +1,7 @@
 {
   "plan_index": 1,
   "next_day": 1,
-  "last_posted_date": "2026-12-04",
+  "last_posted_date": "2026-12-05",
   "history": [
     {
       "plan": "01-gospel-of-mark",
@@ -303,6 +303,13 @@
       "ref": "Jeremiah 23:5",
       "date": "2026-12-04",
       "media_id": "18140697148642446"
+    },
+    {
+      "plan": "02-advent",
+      "day": 7,
+      "ref": "Micah 5:2",
+      "date": "2026-12-05",
+      "media_id": "17915165871591533"
     }
   ]
 }

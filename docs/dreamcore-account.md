@@ -61,9 +61,17 @@ free. See `docs/google-flow.md`.
 
 - Same as Soft Spots: Instagram (Creator account) + a Facebook Page linked to
   it + TikTok, with a Gmail `+alias` of the user's Gmail as the email.
-- **Must not link to the personal Instagram (braydenstach1).** The user's
-  Chrome is logged into it, so the new account can't be created from that
-  session (Instagram would put it in the personal Accounts Center).
+- **Name chosen: `the.endless.place`** (2026-12-06).
+- **Accounts Center:** the user's Meta account (Facebook "Brayden Stach",
+  braydenstach1, bibleatnoon, quranatnoon, gitaatnoon, softspots3 and the
+  Soft Spots Page) already holds every account, and the user asked to add
+  this one the same way (2026-12-06). That link is private, not public.
+- **Instagram's website can't create an account while logged in:** "Create
+  new account" in the Accounts Center add flow bounces back to login, and the
+  web account switcher only offers "Log into an Existing Account". Create it
+  in the phone app instead (Instagram Help: profile → tap your name at the
+  top → Add Instagram account → Create new account → Continue → Allow and
+  continue), or log the website out first.
 - Names checked 2026-12-06 by opening the profile pages (a page that "isn't
   available" can still be blocked at signup, so the signup form is the final
   check):

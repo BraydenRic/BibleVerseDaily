@@ -1,10 +1,13 @@
 {
-  "_about": "Posting settings for @the.endless.place, read by reelpost (python -m reelpost endlessplace …). Reels are endlessplace/reels/NN/ folders, posted in name order; each posts its reel-main.mp4 unless a post.json there names another file, with the caption below unless the folder has a caption.txt. Secrets: ENDLESSPLACE_IG_USER_ID, ENDLESSPLACE_FB_PAGE_ID, ENDLESSPLACE_FB_PAGE_TOKEN (locally endlessplace/.env).",
+  "_about": "Posting settings for @the.endless.place, read by reelpost (python -m reelpost endlessplace …). Reels are endlessplace/reels/NN/ folders, posted in name order; the sounds alternate: odd-numbered Reels post reel-main.mp4, even ones reel-heavens.mp4 (the user's call, 2026-12-07), unless a folder's post.json names another file, with the caption below unless the folder has a caption.txt. Secrets: ENDLESSPLACE_IG_USER_ID, ENDLESSPLACE_FB_PAGE_ID, ENDLESSPLACE_FB_PAGE_TOKEN (locally endlessplace/.env).",
   "posting": {
     "instagram_username": "the.endless.place",
     "secret_prefix": "ENDLESSPLACE_",
     "reels_folder": "reels",
-    "video": "reel-main.mp4",
+    "video": [
+      "reel-main.mp4",
+      "reel-heavens.mp4"
+    ],
     "caption": "lost somewhere vast #dreamcore #liminalspace #weirdcore #surreal",
     "facebook": true,
     "enabled": true,

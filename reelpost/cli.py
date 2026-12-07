@@ -23,7 +23,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from .account import (REPO_ROOT, SECRET_KEYS, Account, AccountError, discover_accounts, load_account, load_reel,
+from .account import (REPO_ROOT, SECRET_KEYS, Account, AccountError, default_video_name, discover_accounts,
+                      load_account, load_reel,
                       read_secrets, reel_folders, write_secrets)
 from .meta import MetaError, find_page_for, post_facebook_reel, post_instagram_reel, token_expiry
 from . import tiktok_studio
@@ -85,13 +86,14 @@ def _queue(account: Account, args: argparse.Namespace) -> int:
           f"{', '.join(account.schedule['post_times'])} ({account.schedule['timezone']})")
     ready = 0
     for folder in reel_folders(account):
+        reel = None if folder.name in links else load_reel(account, folder)
         if folder.name in links:
             print(f"  posted  {folder.name}  {links[folder.name]}")
-        elif load_reel(account, folder) is None:
-            print(f"  making  {folder.name}  (no {account.video_name} yet)")
+        elif reel is None:
+            print(f"  making  {folder.name}  (no {default_video_name(account, folder)} yet)")
         else:
             ready += 1
-            print(f"  ready   {folder.name}")
+            print(f"  ready   {folder.name}  ({reel.video.name})")
     print(f"{ready} ready to post")
     return 0
 
@@ -103,7 +105,7 @@ def _post(account: Account, folder: Path, args: argparse.Namespace) -> int:
         return 1
     reel = load_reel(account, folder)
     if reel is None:
-        print(f"error: {folder} has no {account.video_name}", file=sys.stderr)
+        print(f"error: {folder} has no {default_video_name(account, folder)}", file=sys.stderr)
         return 1
     secrets = read_secrets(account)
     ig_user_id, token = _require(secrets, account, "IG_USER_ID", "FB_PAGE_TOKEN")
@@ -144,7 +146,7 @@ def _next(account: Account, args: argparse.Namespace) -> int:
             return 0
     reel, skipped = _next_reel(account)
     for name in skipped:
-        print(f"skipping {name}: no {account.video_name} yet")
+        print(f"skipping {name}: no {default_video_name(account, account.reels_folder / name)} yet")
     if reel is None:
         # Not a failure: the queue ran dry. Say so plainly.
         print(f"nothing ready to post: add Reels to {account.reels_folder}")
@@ -155,7 +157,7 @@ def _next(account: Account, args: argparse.Namespace) -> int:
 def _facebook(account: Account, folder: Path, args: argparse.Namespace) -> int:
     reel = load_reel(account, folder)
     if reel is None:
-        print(f"error: {folder} has no {account.video_name}", file=sys.stderr)
+        print(f"error: {folder} has no {default_video_name(account, folder)}", file=sys.stderr)
         return 1
     return _post_to_facebook(account, reel, read_secrets(account))
 

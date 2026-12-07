@@ -66,7 +66,7 @@ def commands(account: Account, reel_name: str, when: datetime | None) -> str:
     """The Browser MCP batch for one Reel; when=None posts right away instead of scheduling."""
     reel = load_reel(account, account.reels_folder / reel_name)
     if reel is None:
-        raise AccountError(f"{reel_name} has no {account.video_name} yet")
+        raise AccountError(f"{reel_name} has no video yet")
     file_path = f"{reel_name}/{reel.video.name}"
     caption = tiktok_caption(reel.caption)
     caption_start = json.dumps(caption.split()[0])

@@ -67,7 +67,7 @@ On GitHub: `gh workflow run reels.yml` (posts if a slot is due),
 
 ```
 <name>/account.json     "posting": username, secret prefix, video file name, caption, schedule, enabled
-<name>/reels/NN/        one Reel; posts <video> (post.json can name another file), caption.txt overrides the caption
+<name>/reels/NN/        one Reel; posts "video" (a list rotates per Reel, e.g. alternating sounds; post.json can name another file), caption.txt overrides the caption
 <name>/state.json       what has posted (committed by the bot); never edit by hand while it's running
 <name>/.env             local secrets (git-ignored)
 ```

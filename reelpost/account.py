@@ -7,7 +7,9 @@ account.json has a "posting" section:
       "instagram_username": "the.endless.place",
       "secret_prefix": "ENDLESSPLACE_",       GitHub secrets: <prefix>IG_USER_ID, …
       "reels_folder": "reels",               one sub-folder per Reel, posted in name order
-      "video": "reel-main.mp4",              the file to post from each Reel folder
+      "video": "reel-main.mp4",              the file to post from each Reel folder, or a list
+                                             to rotate through: Reel 1 gets the first, Reel 2
+                                             the second, and so on (by folder order)
       "caption": "…",                        default caption (a folder's caption.txt wins)
       "facebook": true,                      also post to the linked Facebook Page
       "enabled": false,                      the schedule posts only when true
@@ -58,7 +60,7 @@ class Account:
     instagram_username: str
     secret_prefix: str
     reels_folder: Path
-    video_name: str
+    video_names: tuple[str, ...]
     caption: str
     facebook: bool
     enabled: bool = False
@@ -96,7 +98,8 @@ def load_account(name: str, root: Path = REPO_ROOT) -> Account:
         instagram_username=posting["instagram_username"],
         secret_prefix=posting["secret_prefix"],
         reels_folder=folder / posting.get("reels_folder", "reels"),
-        video_name=posting["video"],
+        # One name, or a list rotated across the Reels (e.g. alternating sounds).
+        video_names=tuple(posting["video"]) if isinstance(posting["video"], list) else (posting["video"],),
         caption=posting["caption"],
         facebook=bool(posting.get("facebook", True)),
         # Off unless switched on, so a new account never starts posting by surprise.
@@ -178,9 +181,19 @@ def reel_folders(account: Account) -> list[Path]:
                    if path.is_dir() and not path.name.startswith(".")), key=_natural_key)
 
 
+def default_video_name(account: Account, folder: Path) -> str:
+    """The video this folder posts unless its post.json says otherwise."""
+    names = account.video_names
+    if len(names) == 1:
+        return names[0]
+    folders = [path.name for path in reel_folders(account)]
+    position = folders.index(folder.name) if folder.name in folders else 0
+    return names[position % len(names)]
+
+
 def load_reel(account: Account, folder: Path) -> Reel | None:
     """The Reel in a folder, or None while its video hasn't been built yet."""
-    video_name = account.video_name
+    video_name = default_video_name(account, folder)
     override = folder / "post.json"
     if override.exists():
         video_name = json.loads(override.read_text()).get("video", video_name)

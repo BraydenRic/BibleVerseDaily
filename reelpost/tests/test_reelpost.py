@@ -248,3 +248,12 @@ def test_tiktok_post_now_batch_clicks_post_only_after_the_guard(tmp_path):
     guard = next(i for i, line in enumerate(lines) if "checks not clear" in line)
     post = next(i for i, line in enumerate(lines) if "name: 'Post', exact: true" in line)
     assert guard < post
+
+
+def test_a_list_of_videos_rotates_across_the_reels(tmp_path):
+    folder = make_account(tmp_path, video=["reel-main.mp4", "reel-heavens.mp4"])
+    for name, video in (("01", "reel-main.mp4"), ("02", "reel-heavens.mp4"), ("03", "reel-main.mp4")):
+        add_reel(folder, name, video=video)
+    account = load_account("dreamy", tmp_path)
+    picked = [load_reel(account, path).video.name for path in reel_folders(account)]
+    assert picked == ["reel-main.mp4", "reel-heavens.mp4", "reel-main.mp4"]

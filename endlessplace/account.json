@@ -7,12 +7,14 @@
     "video": "reel-main.mp4",
     "caption": "lost somewhere vast #dreamcore #liminalspace #weirdcore #surreal",
     "facebook": true,
-    "enabled": false,
+    "enabled": true,
     "schedule": {
       "timezone": "America/Los_Angeles",
-      "post_times": ["15:00"],
+      "post_times": [
+        "15:00"
+      ],
       "min_hours_between_posts": 3,
-      "note": "Proposed 2026-12-07: one Reel a day at 3 pm Pacific (6 pm Eastern), clear of Soft Spots' 12:00 and 19:00."
+      "note": "The user's call, 2026-12-07: one Reel a day at 3 pm Pacific (6 pm Eastern), clear of Soft Spots' 12:00 and 19:00. Caption approved the same day."
     }
   }
 }

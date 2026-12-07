@@ -5,6 +5,18 @@ this file whenever something is learned or decided** (the user asked for it,
 2026-12-06). Account setup, references and sound research:
 `docs/dreamcore-account.md`. Flow how-to and gotchas: `docs/google-flow.md`.
 
+## Status (update every session)
+
+As of **2026-12-07**: Reel 01 posted (Instagram https://www.instagram.com/reel/DgqCQSbK9Ft/,
+Facebook https://www.facebook.com/reel/1186532523888955/), audio shows as
+"Original audio · the.endless.place", not muted. The daily scheduler is **on**
+(`account.json` → `"enabled": true`, one Reel a day at 15:00 Pacific, workflow
+`reels.yml`). **The queue is empty:** every new Reel goes in `reels/NN/` as
+`reel-main.mp4` (or a `post.json` naming the file) and posts at the next 15:00.
+Caption (approved 2026-12-07): `lost somewhere vast #dreamcore #liminalspace
+#weirdcore #surreal`; a folder's `caption.txt` overrides it. Posting how-to:
+`reelpost/README.md`. TikTok isn't automated yet.
+
 ## Approved (2026-12-06, test Reel 1)
 
 The user: "reel-heavens is absolutely perfect", "reel-main is also

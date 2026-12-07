@@ -78,18 +78,18 @@ for recommendation problems.
     first version could reuse those, or keep one walking clip and swap
     backgrounds per beat.
 
-## Account 4: multi-theme, **nowhere.visions** (started 2026-12-07)
+## Account 4: multi-theme, **never.places** (started 2026-12-07)
 
-Name chosen by the user 2026-12-07: **nowhere.visions** (picked dreamt.places
-first, then switched the same night). Its folder is
-`nowherevisions/` (status in `nowherevisions/PLAYBOOK.md`).
+Name chosen by the user 2026-12-07: **never.places** (dreamt.places, then
+nowhere.visions, which Instagram's sign-up refused). Its folder is
+`neverplaces/` (status in `neverplaces/PLAYBOOK.md`).
 
 The user's call (2026-12-07): the next account covers **a number of
 different themes**, not one specific world like The Endless Place. It rotates
 through documented styles (`docs/style-library.md`, research sweep of every
 reference above done 2026-12-07). Remaining steps, in order:
 
-1. ~~Name~~ **done: nowhere.visions.** Other handles that showed no Instagram
+1. ~~Name~~ **done: never.places.** Other handles that showed no Instagram
    profile on 2026-12-07 (the sign-up screen has the final word), kept for
    later accounts: `dreamt.places`, `places.you.dream`, `seen.in.dreams`, `the.dreaming.eye`,
    `otherworld.daily`, `the.wonder.reel`, `the.slow.wonder`,

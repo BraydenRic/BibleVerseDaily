@@ -1,0 +1,27 @@
+# dreamt.places playbook (@dreamt.places)
+
+The multi-theme account: one account, several distinct styles in rotation
+(the user's call, 2026-12-07: "a number of different themes, not as specific"
+as The Endless Place). Style formulas and the reference research live in
+**`docs/style-library.md`**; this file holds the account's own status and
+decisions. **Update it whenever something is learned or decided.**
+
+## Decided
+
+- 2026-12-07: name **dreamt.places** (user). No "AI" in the name: Instagram's
+  AI label and TikTok's AI-content switch disclose it.
+- TikTok AI-content label on for every upload (the user's rule since
+  2026-12-07 for The Endless Place, applied here from the start).
+- Songs get built into the video file when the API can't attach them.
+
+## Status
+
+As of **2026-12-07**:
+- Repo folder and `account.json` made (`"enabled": false`).
+- Waiting on the user: create the Instagram account in the phone app (not
+  while logged into their personal Instagram, never in its Accounts Center),
+  then a Facebook Page and a TikTok, all named dreamt.places.
+- To decide: which 3–4 styles to start with (`docs/style-library.md`, S1–S6),
+  the song per style, the post time (17:00 Pacific proposed).
+- Credits: about 285 Flow credits left; daily posting here needs the
+  bigger Google plan.

@@ -14,6 +14,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | Posting for the video accounts (Endless Place and later ones) | `reelpost/README.md` |
 | Adding more video accounts (rules, ideas) | `docs/growth-plan.md` |
 | Style library (formats for the multi-theme account, reference research) | `docs/style-library.md` |
+| dreamt.places (@dreamt.places, multi-theme; being set up) | `dreamtplaces/PLAYBOOK.md`, `docs/style-library.md` |
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:

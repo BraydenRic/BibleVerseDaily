@@ -78,7 +78,10 @@ for recommendation problems.
     first version could reuse those, or keep one walking clip and swap
     backgrounds per beat.
 
-## Account 4: multi-theme (started 2026-12-07, name not chosen yet)
+## Account 4: multi-theme, **dreamt.places** (started 2026-12-07)
+
+Name chosen by the user 2026-12-07: **dreamt.places**. Its folder is
+`dreamtplaces/` (status in `dreamtplaces/PLAYBOOK.md`).
 
 The user's call (2026-12-07): the next account covers **a number of
 different themes**, not one specific world like The Endless Place. It rotates

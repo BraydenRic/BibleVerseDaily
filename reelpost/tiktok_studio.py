@@ -77,6 +77,10 @@ wait 6000
 eval "() => {{ window.__attach='fetching'; fetch('http://localhost:{PORT}/{file_path}').then(r=>r.blob()).then(b=>{{ const f=new File([b], '{reel.video.name}', {{type: 'video/mp4'}}); const dt=new DataTransfer(); dt.items.add(f); const i=document.querySelector('input[type=file]'); i.files=dt.files; i.dispatchEvent(new Event('change', {{bubbles: true}})); window.__attach='attached '+b.size; }}).catch(e=>{{ window.__attach='failed: '+e.message; }}); return 'fetch started'; }}"
 wait --text "Uploaded"
 eval "() => {{ for (const name of ['Turn on','Got it']) {{ const b=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()===name && x.offsetParent); if(b) b.click(); }} return 'first-time popups cleared'; }}"
+eval "() => {{ const s=document.querySelector('[data-e2e=aigc_container] [role=switch]'); return s ? (s.checked ? 'AI label already on' : 'AI label off: turning on') : 'no AI label switch found'; }}"
+click "[data-e2e=aigc_container] .Switch__thumb"
+wait 1500
+eval "() => {{ const d=[...document.querySelectorAll('[role=dialog]')].filter(e=>e.offsetParent).map(e=>e.innerText.slice(0,200)); const s=document.querySelector('[data-e2e=aigc_container] [role=switch]'); if(!s || !s.checked) throw new Error('AI label not on; dialogs: '+d.join(' / ')); return 'AI label on'; }}"
 wait 1000
 click div[contenteditable='true']
 press Control+a

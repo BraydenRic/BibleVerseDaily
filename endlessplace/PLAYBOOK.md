@@ -18,8 +18,11 @@ As of **2026-12-07 late night**:
 - TikTok: the music check switch came up **off** on one of five uploads;
   a real click on `[data-e2e=copyright_container] .Switch__thumb` turns it
   on (a script click doesn't). TikTok Studio also has an **"AI-generated
-  content" label switch** (`aigc_container`), currently left off: a decision
-  for the user.
+  content" label switch** (`aigc_container`). **User's call 2026-12-07: turn
+  it on for every upload from now on** (safer). Reels 01-10 went out / were
+  scheduled without it; TikTok only offers "Delete" on a scheduled post (no
+  edit), so changing those means delete + re-upload (uses content checks,
+  ~17 a day).
 - Downloads: Chrome blocked Flow's downloads after many in a row until the
   user allowed "download multiple files" for flow.google.com (once per PC).
   Flow's 1080p upscale runs **one job at a time** ("Refrain from starting

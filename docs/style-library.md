@@ -65,6 +65,27 @@ sideways" card (like the reference account). **S3 Impossible object, S4 One
 color and S2 Rain POV**: liked. **S6 Look up: dropped** (the user didn't get
 it). **S5 Walker**: only with the background switching, see below.
 
+### S1 Sideways: how it's built (2026-12-07)
+
+- Generate **true 16:9 landscapes** (Flow aspect 16:9; prompts "Wide 16:9
+  cinematic landscape photograph, horizon level …, hyper-vibrant
+  saturated colors …"). Square/3:2 prompts gave mixed results (some came
+  out pre-rotated, some not), so rotate ourselves.
+- Each scene: scale to 2200 wide, pan a 1920x1080 window left→right over
+  the scene's length, then `transpose=2` (90° counterclockwise), so it's
+  upright when the viewer turns the phone **clockwise**, matching the
+  reference accounts.
+- Opening card, 2 s (`neverplaces/intro.py <first frame> <out.mp4>`): the
+  first frame blurred and darkened, a phone outline turning 90° clockwise,
+  "for the best experience / turn your phone sideways" (DejaVu Sans, free
+  font). Goes on the front of every Sideways Reel.
+- Preview 1: card + 5 worlds (autumn lantern valley, Milky Way over red
+  arches and flowers, floating cherry-blossom islands) cut on the shader
+  song's beats; the real song for this style is still open.
+- Flow aspect menu: `getByRole('menuitemradio', {name: '9:16 Stories'})`
+  clicks landed on the wrong ratio twice; a JS `.click()` on the item whose
+  text starts with "9:16" works.
+
 ### S5 Walker / "choose your character" (user's idea, 2026-12-07)
 
 The same man walks left→right in side profile while **his outfit and the

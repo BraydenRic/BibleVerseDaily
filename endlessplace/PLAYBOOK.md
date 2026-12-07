@@ -7,14 +7,14 @@ this file whenever something is learned or decided** (the user asked for it,
 
 ## Status (update every session)
 
-As of **2026-12-07 night**:
-- **01** posted Dec 7 (Instagram, Facebook, TikTok; TikTok had 52 views by evening).
-- **02-08** queued one a day at 15:00 Pacific, **Dec 8-14**, on all three:
+As of **2026-12-07 late night**:
+- **01** posted Dec 7 (Instagram, Facebook, TikTok).
+- **02-10** queued one a day at 15:00 Pacific, **Dec 8-16**, on all three:
   Instagram/Facebook by the workflow (each folder's `post.json` "not_before"),
   TikTok scheduled in TikTok Studio. Sounds alternate (odd main, even heavens).
-- **Next empty slot: Dec 15 15:00.** Reels 09-10 in progress (giant eerie
-  cities, @dreamcode_films + @lawsonthing look).
-- Flow credits about 381 (Reels 04-08 used 240).
+  09-10 are the @lawsonthing-style eerie megacities (wall city, mirror city).
+- **Next empty slot: Dec 17 15:00.**
+- Flow credits about 285 (Reels 09-10 used 96).
 - TikTok: the music check switch came up **off** on one of five uploads;
   a real click on `[data-e2e=copyright_container] .Switch__thumb` turns it
   on (a script click doesn't). TikTok Studio also has an **"AI-generated

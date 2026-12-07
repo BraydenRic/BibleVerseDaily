@@ -125,6 +125,25 @@ Takeaways for us (proposed 2026-12-07): bigger clouds and scale anchors,
 warmer light now and then, the wanderer even smaller, vertigo angles, and
 short titled captions. Keep the red raincoat: it's our signature.
 
+## Research sweep: @lawsonthing (2026-12-07): eerie giant cities
+
+21.4K followers, 29 posts, all "AI content". Top Reels: **20.8M views / 1.8M
+likes** ("Between the walls and sea."), **10.3M** ("Divide."), **3.2M**
+("Overlook."), 1M. What they share:
+- **One single 8.08 s shot** per Reel (no cuts).
+- **Hans Zimmer** soundtrack pieces ("Mountains", "S.T.A.Y.") from the music
+  library: we can't build those into our files (copyright), so we keep ours.
+- **One-word captions with a full stop.**
+- Composition: a small figure (white cloak, often **sitting**) on a grassy
+  slope in the lower foreground, overlooking an **impossibly vast, hyper-
+  detailed megacity** far below: a colossal ring-shaped wall-city curving
+  across the ocean, endless spires to the horizon, clouds below the hill.
+- Muted, cool blue-green film-still look; eerie and silent, no sun flare.
+- Some show numbers on structures; we avoid all text.
+
+Used for Endless Place Reels 09-10 (2026-12-07): their kind of world, in our
+4-clip format, with our wanderer and sounds.
+
 ## Prompt formula the user called perfect
 
 - **Mode A (closed loop / inverted gravity):** "Vertical 9:16 [wide-angle /

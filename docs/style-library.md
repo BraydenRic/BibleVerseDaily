@@ -72,13 +72,19 @@ it). **S5 Walker**: only with the background switching, see below.
   saturated colors …"). Square/3:2 prompts gave mixed results (some came
   out pre-rotated, some not), so rotate ourselves.
 - Each scene: scale to 2200 wide, pan a 1920x1080 window left→right over
-  the scene's length, then `transpose=2` (90° counterclockwise), so it's
-  upright when the viewer turns the phone **clockwise**, matching the
-  reference accounts.
-- Opening card, 2 s (`neverplaces/intro.py <first frame> <out.mp4>`): the
-  first frame blurred and darkened, a phone outline turning 90° clockwise,
-  "for the best experience / turn your phone sideways" (DejaVu Sans, free
-  font). Goes on the front of every Sideways Reel.
+  the scene's length, then **`transpose=1` (90° clockwise)**, so it's
+  upright when the viewer turns the phone **counterclockwise** (the user
+  chose that direction, 2026-12-07; the first preview used the opposite).
+- Opening cards (`neverplaces/intro.py <out.mp4> [card1 s] [card2 s]`),
+  copied from how @agiaayush.arts and @voidseasonart open (checked frame by
+  frame 2026-12-07): **black background**; card 1 ~4.5 s, a thin phone
+  outline turns 90° counterclockwise between two curved gold arrows, then a
+  gold **checkmark draws itself** on its screen (user's idea), gold "Rotate
+  Your Phone" above and "For Better Experience" below; card 2 ~2.5 s, small
+  white "USE HEADPHONES FOR THE BEST EXPERIENCE" with a headphone icon,
+  written sideways. Content starts ~7 s in (theirs: 6.5–8 s). Lengths are
+  arguments so the cards end on the song's first big hit. The user rejected
+  a blurred-frame card and wanted it longer (2026-12-07).
 - Preview 1: card + 5 worlds (autumn lantern valley, Milky Way over red
   arches and flowers, floating cherry-blossom islands) cut on the shader
   song's beats; the real song for this style is still open.

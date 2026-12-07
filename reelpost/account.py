@@ -28,7 +28,9 @@ import json
 import os
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SECRET_KEYS = ("IG_USER_ID", "FB_PAGE_ID", "FB_PAGE_TOKEN")
@@ -47,6 +49,9 @@ class Reel:
     folder: Path
     video: Path
     caption: str
+    # From post.json "not_before" (account time zone): the Reel and everything
+    # after it waits until then, e.g. to keep one Reel a day after an off-slot post.
+    not_before: datetime | None = None
 
     @property
     def name(self) -> str:
@@ -194,13 +199,18 @@ def default_video_name(account: Account, folder: Path) -> str:
 def load_reel(account: Account, folder: Path) -> Reel | None:
     """The Reel in a folder, or None while its video hasn't been built yet."""
     video_name = default_video_name(account, folder)
-    override = folder / "post.json"
-    if override.exists():
-        video_name = json.loads(override.read_text()).get("video", video_name)
-    video = folder / video_name
+    settings = json.loads((folder / "post.json").read_text()) if (folder / "post.json").exists() else {}
+    video = folder / settings.get("video", video_name)
     if not video.is_file():
         return None
     caption_file = folder / "caption.txt"
     caption = caption_file.read_text().strip() if caption_file.exists() else account.caption
     check_caption(caption)
-    return Reel(folder=folder, video=video, caption=caption)
+    not_before = None
+    if settings.get("not_before"):
+        try:
+            not_before = datetime.fromisoformat(settings["not_before"]).replace(
+                tzinfo=ZoneInfo(account.schedule["timezone"]))
+        except ValueError:
+            raise AccountError(f"{folder.name}/post.json: not_before must look like 2026-12-08T15:00") from None
+    return Reel(folder=folder, video=video, caption=caption, not_before=not_before)

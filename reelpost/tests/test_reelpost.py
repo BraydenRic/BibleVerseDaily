@@ -257,3 +257,15 @@ def test_a_list_of_videos_rotates_across_the_reels(tmp_path):
     account = load_account("dreamy", tmp_path)
     picked = [load_reel(account, path).video.name for path in reel_folders(account)]
     assert picked == ["reel-main.mp4", "reel-heavens.mp4", "reel-main.mp4"]
+
+
+def test_a_held_reel_waits_and_later_reels_dont_jump_ahead(tmp_path):
+    folder = make_account(tmp_path)
+    held = add_reel(folder, "02")
+    add_reel(folder, "03")
+    (held / "post.json").write_text(json.dumps({"not_before": "2026-12-08T15:00"}))
+    account = load_account("dreamy", tmp_path)
+    reel, skipped = cli._next_reel(account, now=at(8, 14, 59))
+    assert reel is None and "held until" in skipped[-1]
+    reel, _ = cli._next_reel(account, now=at(8, 15, 0))
+    assert reel.name == "02"

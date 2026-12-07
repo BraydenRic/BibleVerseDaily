@@ -31,8 +31,12 @@ from . import tiktok_studio
 from .schedule import is_due, load_state, posted_folders, record_extra, record_post
 
 
-def _next_reel(account: Account):
-    """The first unposted folder that has its video, plus the folders skipped on the way."""
+def _next_reel(account: Account, now: datetime | None = None):
+    """The first unposted folder that has its video, plus the folders skipped on the way.
+
+    A Reel held by its post.json "not_before" stops the queue (None): later
+    Reels never jump ahead of it.
+    """
     done = posted_folders(load_state(account.state_path))
     skipped = []
     for folder in reel_folders(account):
@@ -42,6 +46,9 @@ def _next_reel(account: Account):
         if reel is None:
             skipped.append(folder.name)
             continue
+        if reel.not_before and (now or datetime.now(reel.not_before.tzinfo)) < reel.not_before:
+            skipped.append(f"{folder.name} (held until {reel.not_before:%b %d %H:%M})")
+            return None, skipped
         return reel, skipped
     return None, skipped
 
@@ -66,6 +73,10 @@ def _due(args: argparse.Namespace) -> int:
             is_due(load_state(account.state_path), account.schedule)
         reel, _ = _next_reel(account)
         if due and reel is None:
+            held = [entry for entry in _ if "held until" in entry]
+            if held:
+                print(f"{name}: waiting: {held[0]}")
+                continue
             # Say it every run: an empty queue is the one thing that needs a person.
             print(f"{name}: a slot is open but nothing is ready to post; add Reels to {account.reels_folder.name}/")
             continue
@@ -93,7 +104,8 @@ def _queue(account: Account, args: argparse.Namespace) -> int:
             print(f"  making  {folder.name}  (no {default_video_name(account, folder)} yet)")
         else:
             ready += 1
-            print(f"  ready   {folder.name}  ({reel.video.name})")
+            hold = f", not before {reel.not_before:%b %d %H:%M}" if reel.not_before else ""
+            print(f"  ready   {folder.name}  ({reel.video.name}{hold})")
     print(f"{ready} ready to post")
     return 0
 
@@ -146,7 +158,10 @@ def _next(account: Account, args: argparse.Namespace) -> int:
             return 0
     reel, skipped = _next_reel(account)
     for name in skipped:
-        print(f"skipping {name}: no {default_video_name(account, account.reels_folder / name)} yet")
+        if "held until" in name:
+            print(f"waiting: {name}")
+        else:
+            print(f"skipping {name}: no {default_video_name(account, account.reels_folder / name)} yet")
     if reel is None:
         # Not a failure: the queue ran dry. Say so plainly.
         print(f"nothing ready to post: add Reels to {account.reels_folder}")

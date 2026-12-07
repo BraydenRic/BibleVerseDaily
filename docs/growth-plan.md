@@ -53,6 +53,9 @@ for recommendation problems.
    how many Reels use it, and whether it's a library track (risky to build
    into the file) or an "Original audio" re-upload (the method that works).
 
+5. **Another style reference (user, 2026-12-07): Instagram @ai.shione_art.**
+   Not researched yet.
+
 ## How songs get onto our Reels (checked 2026-12-07)
 
 - Method (Soft Spots, The Endless Place): find the song's Instagram audio

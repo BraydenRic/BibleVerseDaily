@@ -30,6 +30,43 @@ As of **2026-12-07 evening**:
   `*_1080p.mp4`), never "newest file in Downloads" (it once grabbed one of
   the user's own photos).
 
+## Making several Reels at once (Reels 04-08, 2026-12-07)
+
+Images and videos both render in parallel in Flow, so batch everything:
+1. **Masters:** type each world's prompt and press Enter without waiting;
+   five x4 prompts render together in about a minute. Review all at 2K
+   (sheet + crops around the wanderer), fix with free edits, then save each
+   to `reels/NN/angle1-master.jpg`.
+2. **Angles:** fire all 15 angle prompts back to back (text only, each one
+   re-describing its world in full; references keep copying the master).
+   Grid order is newest first, but Flow **virtualizes the grid**: tile
+   indexes only hold when scrolled to the top. Pick by index from the top,
+   `scrollIntoView` before clicking.
+3. **Download picks** one by one at 2K and move each by its Flow name
+   pattern (`ls -tr *_2K.jpg`) right after a batch of 3.
+4. **Videos:** set Video · Frames · x1 · 4 s (check "12 credits"), then per
+   clip: Start → `upload getByRole('button', { name: 'Upload media' }) <file>`
+   (the file input only exists after that button is clicked; targeting
+   `input[type=file]` fails) → click the asset **twice** → guard (one start
+   frame, bar says "Video · 720p · 4s", x1) → type prompt → Enter. The
+   start slot empties itself after Enter, so the next clip can follow at
+   once. 20 clips queued in about 15 minutes and rendered alongside.
+   Upload copies with unique names (`r04-a1.jpg`), since every Reel has an
+   `angle1-master.jpg`.
+5. Prompts used are saved per Reel in `reels/NN/prompts.json`.
+
+What went wrong / what to watch:
+- "Flow is experiencing high demand" can fail a whole x4 image prompt (no
+  charge). The tile's Retry button reran it as **one** image.
+- A first prompt can silently not start; check a new tile appears.
+- Close-up checks found: a visible face in profile (fix: edit "pull the hood
+  forward so the face is completely hidden"), a too-big wanderer (edit: "a
+  third of their current size"), a tree that read as normal-size (reprompt:
+  "trunk fills the entire width of the frame like a wall of bark miles wide;
+  a normal-size pine forest around its base looks like moss").
+- Editing a finished **video** in Flow costs credits like a new clip
+  (12 for 4 s, checked 2026-12-07). Free fixes: ffmpeg (trim, zoom, speed).
+
 ## Reel 02 (2026-12-07): winter "inside a cylinder" world
 
 User: "really sick". Files in `reels/02/` (angle1-master, angle2-ledge,

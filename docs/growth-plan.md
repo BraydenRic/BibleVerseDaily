@@ -68,6 +68,17 @@ for recommendation problems.
    song's beats, which needs only images (free in Flow) and no video
    credits, like Soft Spots' cuts. Find the song's audio page first.
 
+9. **@lawsonthing: insanely large, eerie cities** (user, 2026-12-07). Use it,
+   with @dreamcode_films, as the reference for Endless Place Reels 09-10:
+   a distant, extremely detailed city at impossible scale.
+10. **@predmet_ai** (user, 2026-12-07): another reference, not researched.
+11. **Idea for an account or series (user, 2026-12-07):** a character walks
+    left to right while the **background behind them switches on every
+    beat** of a song like @endervibe.3567's shader-switch songs. We already
+    make a "walking in profile" shot for every Endless Place world, so a
+    first version could reuse those, or keep one walking clip and swap
+    backgrounds per beat.
+
 ## How songs get onto our Reels (checked 2026-12-07)
 
 - Method (Soft Spots, The Endless Place): find the song's Instagram audio

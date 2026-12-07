@@ -58,6 +58,39 @@ Each is distinct from The Endless Place (no megastructures, no red raincoat).
 285 credits are left: **the multi-theme account needs the bigger Google plan**
 the user mentioned ($99.99, 10,000 a month) before it posts daily.
 
+**First samples, 2026-12-07** (Flow collection never.places; images only):
+the user loves **S1 Sideways** but every frame must truly be sideways, and
+each video starts with a "for the best experience, turn your phone
+sideways" card (like the reference account). **S3 Impossible object, S4 One
+color and S2 Rain POV**: liked. **S6 Look up: dropped** (the user didn't get
+it). **S5 Walker**: only with the background switching, see below.
+
+### S5 Walker / "choose your character" (user's idea, 2026-12-07)
+
+The same man walks left→right in side profile while **his outfit and the
+whole world switch on every beat** of @endervibe.3567's shader-showcase
+song, opened with a "choose your character"-style line.
+- Song: `neverplaces/sounds/shader.m4a` (Instagram audio 28730792313196495,
+  "Original audio" by endervibe.3567, 27.42 s). `endlessplace/beats.py`:
+  intro until the first big hit at **4.69 s**, then a hit every **1.335 s**
+  (cuts at 4.69, 6.025, 7.36 … 26.05: 17 cuts).
+- Consistency method that worked first try: make one master image (prompt:
+  "a young man with short dark hair walks from left to right in perfect side
+  profile, mid-stride, full body, centered, middle third of the frame
+  height, waist-height level camera, like a character select screen"),
+  rename it `walker-ref` in Flow, then for every world: tile menu **More
+  options → Add to prompt** (exact; the ingredient picker's list reorders)
+  and "Use the reference image for the exact framing: the same man, same
+  walking pose …, same position, same size, same level camera. Change only
+  his outfit and the world. He now wears … Background: …". The reference
+  clears after each prompt, so add it again every time.
+- Worlds made: knight/snowy castle (ref), astronaut/Mars, techwear/cyberpunk
+  street, nomad/dunes, wizard/glowing-mushroom forest, viking/aurora fjord,
+  1920s suit/Paris. Same face, stride and spot in all of them.
+- Preview 1 (static images, 0 credits): hard cut + small zoom kick on each
+  beat, slow push-in on the intro with "choose your character". Walking
+  motion would need a clip per world (Omni, credits).
+
 Open for the user: which 3–4 styles to start with, rotation order, the song
 for each style (build it into the file, per the 2026-12-07 decision), and the
 account name (shortlist in `docs/growth-plan.md`).

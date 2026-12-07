@@ -14,6 +14,14 @@ As of **2026-12-07 late night**:
   TikTok scheduled in TikTok Studio. Sounds alternate (odd main, even heavens).
   09-10 are the @lawsonthing-style eerie megacities (wall city, mirror city).
 - **Next empty slot: Dec 17 15:00.**
+- **To do: tidy Flow** (user, 2026-12-07): one collection per *account*, kept
+  clean. Keep the image items listed in `endlessplace/flow-keepers.json` and
+  all videos; trash the rest. Plan: favorite the keepers (open each by its
+  edit URL → Favorite), filter Images + not favorite, trash. Flow has no
+  checkbox multi-select on tiles (only Favorite / Reuse prompt / More
+  options); check the view settings' "Batch" mode for bulk actions first.
+- TikTok AI label: user chose (a), Reels 02-10 stay scheduled unlabelled;
+  label on from Reel 11.
 - Flow credits about 285 (Reels 09-10 used 96).
 - TikTok: the music check switch came up **off** on one of five uploads;
   a real click on `[data-e2e=copyright_container] .Switch__thumb` turns it

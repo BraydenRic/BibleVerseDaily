@@ -1,0 +1,12 @@
+{
+  "_about": "Flow project 'Content Studio' (78ab8750-7753-484e-8293-fd36499876c7), collection 'The Endless Place'. Image items used in Reels 02-10 (open as /project/<project>/edit/<id>). All videos in the collection were used. Everything else there (rejected tries, failed 'high demand' tiles) can go to Flow's trash. User's call 2026-12-07: one Flow folder (collection) per ACCOUNT, kept tidy; not one per Reel. Cleanup not done yet.",
+  "02": {"master": "a720915a-6de1-450c-a48f-f634d7f29051", "ledge": "b9eb8952-1d7e-4b86-98e0-0e0b257161af", "up": "d4f1ccf2-2311-42a6-ac06-c58b6c5c4088", "walk": "a27c321d-3265-4541-8c50-2ecf95818600"},
+  "03": {"master": "b1a51f80-fa7a-4b05-a8a9-f8f701486bac", "cliff": "5dbd4768-68b4-4bf1-9c01-5f8c92ae89b9", "up": "366b3dd9-c0f5-440d-9f93-9a4433f72464", "walk": "035c233e-d694-4a60-9d9a-d4954b5a7a41"},
+  "04": {"master": "1d775c42-56a2-4bc5-8769-91d28a2bb878", "aerial": "a01349a1-0981-44ee-82fa-8f66382fdb63", "up": "259d58f6-3c8e-49f6-88f4-48c27827cb7f", "walk": "aac6b332-80bc-4cda-8d66-f45dc5a95461"},
+  "05": {"master": "fbd2971b-fd90-4b29-92d2-39eb38b22ca3", "vertigo": "4ac715d3-fb8e-4a7b-a9ef-98f188e6241e", "up": "de9e34d8-3b1a-419e-a8c5-ae65fece44c8", "walk": "f63a4719-2e45-4456-9117-35ce28f569b7"},
+  "06": {"master": "b061087a-baa2-4c78-8de2-6c4dfa94a505", "high": "025ad12a-53d2-401a-ba08-2dc30b004d9c", "up": "b4298682-e3c3-4642-8c08-1e1cdb41b822", "walk": "421a0771-e33c-4631-bc71-d1b7d20b9f17"},
+  "07": {"master": "6ef47de3-3c10-4b54-99c2-f86df5db3b9b", "aerial": "dc2e4ab2-789e-45f2-8eb5-e5b0a27cc7dc", "up": "63a20a3a-ec15-4760-b24f-7f32f8bf14ab", "walk": "42fd1c37-714c-4dbb-805f-60d1e4468d72"},
+  "08": {"master": "54d722a9-ed02-43d1-b576-d9a6e958b385", "reveal": "4e52f388-9d25-45a2-aee7-ecd70776760b", "up": "6285ecfe-3809-43d0-ba3b-6ebc3926a6e2", "walk": "566f608c-8823-499c-9700-0b233836ea7e"},
+  "09": {"master": "b2413605-c324-41c2-b2e5-d0e2e72583bf", "aerial": "4508e33f-8ec0-4829-bddd-ebe20fd917b5", "up": "9364ec05-d81c-4442-83bc-1d7c98d2e5e7", "walk": "7e4ba005-8cfe-4f16-8db5-1ac84676ef2a"},
+  "10": {"master": "84285164-d21b-4cae-ad31-c3e3245ce23f", "vertigo": "7d274582-ac0c-4637-a974-0e2617cfb840", "up": "7c227d3c-9c15-4a8c-a12b-6f15fa4ca274", "walk": "e8429fa1-72c7-4a54-8794-138c4a5b70e7"}
+}

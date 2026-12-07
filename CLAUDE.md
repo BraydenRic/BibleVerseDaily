@@ -10,7 +10,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | Scripture accounts (christianity, islam, hinduism) | `README.md`, `SPEC.md` |
 | Soft Spots (@softspots3, Facebook Page, TikTok @soft.spots5) | `softspots/README.md`, `softspots/PLAYBOOK.md` |
 | Google Flow (images free, video credits, 2K/1080p downloads) | `docs/google-flow.md` |
-| Planned dreamcore ("mindcore") account | `docs/dreamcore-account.md` |
+| The Endless Place (@the.endless.place, dreamcore; Facebook Page + TikTok) | `endlessplace/PLAYBOOK.md`, `docs/dreamcore-account.md` |
 | Planned "turn your phone sideways / wear headphones" account | local branch `dreamy-style-wip` (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:

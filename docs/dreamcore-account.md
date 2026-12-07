@@ -1,4 +1,6 @@
-# Planned account: dreamcore ("mindcore")
+# The Endless Place (@the.endless.place): dreamcore account
+
+How to make a Reel (the approved method and pitfalls): **`endlessplace/PLAYBOOK.md`**.
 
 A fifth account the user is exploring (2026-12-06). Nothing is built yet.
 Name, handle, song and text are still open. **Update this file as decisions
@@ -214,7 +216,7 @@ angle3-up, angle4-walk .jpg; clip1–4.mp4; reel-main/sped-up/heavens.mp4).
    - clip4 (walk): "slow sideways tracking shot … keeping pace with the
      wanderer". Works; a bush passes in front ~2.4 s and the walker leaves
      frame in the last second (only the 5 s sped-up version shows that).
-   Total 60 credits (777 → 717).
+   Total 60 credits (777 → 717). Later clips use **4 s = 12 credits** (Omni costs 3 credits per second; sections are under 4 s).
 4. **Assemble**: `python -m endlessplace.build endlessplace/out/reel01
    --sound all` cuts each clip to one beat section (cuts within 1 frame of the
    hits), 30 fps, 1080×1920, sound evened to -16.5 LUFS (`gain_db` in

@@ -1,6 +1,6 @@
 """Put a The Endless Place Reel together: 4 clips cut on a sound's beats.
 
-    python -m endlessplace.build <folder> [--sound main|sped-up|heavens|all]
+    python -m endlessplace.build <folder> [--sound main|heavens|all]
 
 <folder> holds clip1.mp4 … clip4.mp4 (Flow downloads, 1080p upscaled). Each
 clip plays from its start for exactly one beat section of the chosen sound
@@ -22,7 +22,6 @@ FPS = 30
 WIDTH, HEIGHT = 1080, 1920
 SOUND_FILES = {
     "main": "sound1-anotherworldcore.m4a",
-    "sped-up": "sound2-allcore.m4a",
     "heavens": "sound3-heavens.m4a",
 }
 

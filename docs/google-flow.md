@@ -24,8 +24,10 @@ changes.**
 - **Images:** Nano Banana 2.1 (default; Imagen is no longer offered). x1–x4
   images per prompt, all free.
 - **Video:**
-  - **Omni 1.2 Flash**: the user's pick for slow, calm motion. 9:16, 720p,
-    5 s, x4 clips = **60 credits** (about 15 a clip).
+  - **Omni 1.2 Flash**: the user's pick for slow, calm motion. **3 credits per
+    second** at 720p (4 s = 12, 5 s = 15, 10 s = 30), times the x1–x4 count.
+    Length is a slider in the settings menu (clicking it jumps to the spot
+    clicked; use the arrow keys).
   - Veo 3.1 Lite stays.
   - Omni 1.1 Flash, Veo 3.1 Fast and Veo 3.1 Quality were marked "Leaving
     Dec 7" (2026).

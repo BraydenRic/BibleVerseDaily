@@ -1,3 +1,6 @@
+> **Retired (2026-12-04).** This bright "calm futuristic" style was replaced by themed dark/cozy sets.
+> Prompts now live in `softspots/themes.json`; the process is in `softspots/PLAYBOOK.md`.
+
 # Gemini skill: Soft Spots Scenes
 
 Paste everything inside the box into a new Gem's **Instructions**

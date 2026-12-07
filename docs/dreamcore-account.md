@@ -1,0 +1,64 @@
+# Planned account: dreamcore ("mindcore")
+
+A fifth account the user is exploring (2026-12-06). Nothing is built yet.
+Name, handle, song and text are still open. **Update this file as decisions
+are made.**
+
+## The look the user wants
+
+- References on Instagram: **@dreamcode_films** ("gigantic, scary but calming")
+  and **@anotherworldcore** (dreamcore scenes with an ambient soundtrack).
+- **Impossible scale ("megalophobia"), with no open sky.** What made it click
+  in testing:
+  - **Enclosed megastructure:** colossal overgrown brutalist concrete pillars
+    and beams arching overhead like an endless hangar, clouds trapped inside,
+    hanging vines, a sunlit meadow floor. The user's favorite.
+  - **Inverted gravity:** the landscape curves up 180° into a wall and
+    ceiling, zero sky visible.
+  - A **tiny lone figure** (under ~2% of the frame) for scale.
+- Dreamy, but a "happy medium": not a raw phone photo, and not so smooth it
+  looks like green plastic.
+- Also tried: Minecraft End City over a suburb or highway, giant towers on
+  empty roads, a bus stop at twilight, and a green crater with a turquoise
+  lagoon, a ladder and a cottage.
+
+## Format being tested
+
+- **4 clips from the same "universe"**: one master image, then 3 more angles
+  of the same place made with the master as the reference image (top
+  walkway looking down, low angle looking up, across the pillars). Each clip
+  gets its own camera move: orbit/rotate, slow tilt, slow glide, not all
+  push-ins. The edit loops back to the opening shot (split clip 1 and put
+  its first half at the end).
+- **Motion rules that worked (Omni):** locked or very slow camera; **lead
+  the prompt with the foreground motion** ("a noticeable breeze sweeps the
+  tall grass in the bottom third…") or Omni animates only the clouds; keep
+  the architecture "completely rigid and locked in place"; "drift/glide"
+  wording causes sideways floating.
+
+## Prompt formula the user called perfect
+
+- **Mode A (closed loop / inverted gravity):** "Vertical 9:16 [wide-angle /
+  GoPro fisheye] shot from [POV]. Instead of a normal horizon, the landscape
+  curves upward in an impossible 180-degree loop so [terrain/architecture]
+  wraps into a vertical wall and overhead ceiling with zero open sky
+  visible. [environment, mist, light, grain]."
+- **Mode B (enclosed megastructure hall):** "Vertical 9:16 wide-angle
+  photograph from [quiet foreground with a tiny scale anchor]. An endless,
+  colossal [structure and material] arches completely overhead like an
+  infinite ceiling, enclosing the upper frame with [clouds/mist] trapped
+  beneath the beams and only small sky gaps far above. [light, textures,
+  subtle grain]."
+- Always: no text, no signs, no watermarks.
+
+## Budget
+
+At about 60 credits per 4-clip Reel (Omni 1.2 Flash, 720p, 5 s), 1,000
+monthly plus 50 daily credits make roughly 35–40 Reels a month. Images are
+free. See `docs/google-flow.md`.
+
+## Open questions for the user
+
+Name/handle, soundtrack (ambient or slowed track?), on-screen text or none,
+posting frequency, and whether it posts to Instagram, Facebook and TikTok
+like Soft Spots.

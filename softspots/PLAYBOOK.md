@@ -1,0 +1,112 @@
+# Soft Spots playbook
+
+How the work is actually done, what the user decided, and what went wrong
+before. **Update this file whenever something new is learned or decided**
+(the user asked for this explicitly, 2026-12-06), and keep "Status" current.
+
+## Status (update every session)
+
+As of **2026-12-06**:
+- Reels **01–37** exist in `scenes/`. Instagram/Facebook have posted 01–06.
+- TikTok has **03–37 scheduled** (01–02 already up), last one **Dec 22 12:00**.
+- **The queue runs out Dec 22 at 12:00 on every platform.** The first empty
+  slot is **Dec 22 19:00**, so new Reels must be imported, pushed and
+  TikTok-scheduled before then. Idea from 2026-12-06: a Christmas batch
+  (Christmas morning, wrapping presents, Christmas Eve, snowed in).
+- 08–13 are the older bright "calm futuristic" style; the user chose to keep
+  them (not everything has to match). 14+ are dark/cozy themed sets.
+
+## The user's decisions (with dates)
+
+- **Format:** only text is the question and a small number per scene. Font
+  Inter. Cuts on the song's hits. Push-in 4%. (2026-12-03/04)
+- **Song** "Let Go" by Ark Patrol, baked into the file, -1.1 dB. (12-04)
+- **Caption:** `comment your number 👇 #aesthetic #vibes #cozy`. (12-04)
+- **Two posts a day, 12:00 and 19:00 Pacific**, on Instagram, Facebook and
+  TikTok. (12-04)
+- **Every Reel a different theme.** It doesn't need one look across the
+  account, and a question can come back later with a new theme. Favorite
+  vibes: dark, cozy, warm, nostalgic; winter and Christmas; rain, fog, snow
+  (e.g. "which path are you walking down?" with foggy/rainy/snowy paths). (12-04)
+- **Verify every image before using it; regenerate weak ones.** (12-04)
+- **No outside timer** (cron-job.org was offered): posts going out late is
+  fine. Don't re-propose unless slots start getting skipped entirely. (12-05)
+- **Make images in Google Flow, not Gemini:** Flow images cost nothing and
+  come 4 per prompt; Gemini images use the user's chat usage. (12-06)
+- **Keep these docs updated often** so other sessions and PCs don't repeat
+  mistakes. (12-06)
+
+## Making a new set of Reels
+
+1. **Pick themes.** Add entries to `themes.json`: question, `thing`, `mood`
+   and 6 `scenes`. Rules: the theme must differ from every other Reel
+   (compare with existing ones, e.g. the rain Reel was changed to porches and
+   greenhouses because "rainy window" was too close to the snow-window Reel);
+   the 6 scenes of one Reel must look clearly different from each other.
+   Prompt = `prompt_template` with the scene, mood and thing filled in.
+2. **Generate in Google Flow** (see `docs/google-flow.md`): one prompt per
+   scene, Nano Banana 2.1, 9:16, x4, then pick the best of the 4. Download
+   the pick at **2K** (Download media → 2K Upscaled = 1536×2752, free; 1K is
+   the small original).
+3. **Review every image at about 600 px wide** (three side by side with
+   ffmpeg `hstack`), not on a tiny contact sheet. Reject and regenerate for:
+   - readable text: shop signs, book titles, labels (AI misspells them, e.g.
+     "CIDES"), billboards
+   - logos/brands: car steering wheels (Volvo twice), transit roundels
+   - people: hands on a wheel, blurry café customers, photos on a wall
+   - AI glitches: two moons, warped car interiors, impossible geometry
+   - dull or off-mood shots, or two scenes in one Reel that look alike
+   Fix the prompt for the flaw ("no shop signs or lettering on any
+   building", "empty, closed-for-the-night café", "plain steering wheel with
+   no logo, no hands", "screen shows only soft abstract light").
+4. **Import:** put the 6 picks in a folder as `0.jpg`…`5.jpg` with
+   modification times in that order (`touch -d @<n>`), then
+   `python -m softspots import "<question>" --downloads <folder> --pattern "[0-9].jpg"`.
+   Import orders by modification time, so set the times first.
+5. **Check one render:** `python -m softspots preview <folder>` and look at a
+   frame of the opening screen (long questions wrap) and a scene.
+6. **Commit and push.** Other bots push to main too, so
+   `git pull --rebase origin main` first. The new folders join the queue.
+7. **Schedule them on TikTok** (next section).
+
+## Scheduling TikTok
+
+1. `python -m softspots tiktok-files` makes copies with the song inside in
+   `Downloads/softspots-tiktok` (only Reels not exported yet).
+2. Start the server: `python -m softspots.serve` (port 8765). Browser MCP
+   can't upload files of 5 MB+, so the page fetches from this server.
+3. For each Reel, `python -m softspots.tiktok_studio <reel> <YYYY-MM-DDTHH>`
+   prints one Browser MCP batch: upload, caption, schedule date/time, music
+   check on, **a guard that stops before "Schedule" unless both checks say
+   "No issues found" and the slot and caption are right**, then Schedule.
+   Two Reels per call stays under Browser MCP's 5-minute limit.
+4. Slots: TikTok gets the same Reel in the same slot as Instagram. Reel n
+   posts one slot after Reel n-1 (12:00, 19:00, 12:00, …).
+5. Gotchas:
+   - **Content check limit:** about 17 checks a day ("You've reached your
+     check limit for today"). Stop and finish the next day; don't schedule
+     unchecked (the user agreed to wait, 2026-12-05).
+   - **Music copyright check switch** is sometimes off on a new upload.
+     The batch turns it on and waits for the result.
+   - Leaving an unfinished upload opens a "leave site?" dialog:
+     `dialog accept`.
+   - The content list can show a stale list; `reload` before checking.
+   - Scheduling works at least ~25 days ahead (an earlier claim of a 10-day
+     limit was wrong).
+   - Never click "Post now". If a "Continue to post?" dialog appears, Cancel.
+
+## Mistakes not to repeat
+
+- **Guessing UI click paths.** Check the live page (Browser MCP snapshot) or
+  official docs first, or ask for a screenshot. The user hates guessed steps.
+- **Stating limits without checking** (TikTok's "10-day" window was wrong).
+- **Small contact sheets** hid signs, logos and people; review at ~600 px.
+- **Themes that overlap** across Reels, or scenes that repeat within one.
+- **Wrong weekday names** in schedules: check with a calendar or Python.
+- **Gemini (old method) pitfalls**, if it's ever used again: one new chat
+  per image (in the same chat it edits the last image); at most 3 images per
+  Browser MCP call; downloads sometimes arrive late or not at all, so match
+  files by time and re-download from the chat by its URL; it can refuse
+  "real photograph" wording (use "photorealistic image, like a real photo").
+- **Bright "calm futuristic" prompts** (`GEM_INSTRUCTIONS.md`, `PROMPTS.md`)
+  are retired; the user found them too bright and samey.

@@ -1,120 +1,87 @@
 # Soft Spots (@softspots3)
 
-Makes "which one would you pick" Reels: an opening screen with a question
-("where are you sleeping the hardest?", "where are you shitting the hardest?",
-"which shower are you choosing?"), then a run of dreamy, impossible places,
-each with a small number so people can comment their pick.
+"Which one would you pick" Reels: an opening screen with a question ("which
+path are you walking down?", "where are you sleeping the hardest?"), then 6
+places, each with a small number so people comment their pick.
+
+- **Instagram:** @softspots3 (display name "soft spots ☁️", bio "pick one ☁️")
+- **Facebook Page:** Soft Spots (gets its own upload of every Reel)
+- **TikTok:** @soft.spots5 (scheduled by hand in TikTok Studio, see PLAYBOOK)
 
 It lives in the scripture repo but shares no code, settings, secrets or state
 with the scripture accounts: its own folder, its own workflow
-(`.github/workflows/softspots.yml`), and its own secrets
-(`SOFTSPOTS_IG_USER_ID`, `SOFTSPOTS_FB_PAGE_TOKEN`). Its tests only run when
-asked for by name (`python -m pytest softspots`), so they never affect the
-scripture Preview workflow. Run every command from the repo root.
+(`.github/workflows/softspots.yml`), its own secrets (`SOFTSPOTS_*`). Its tests
+only run when asked for by name (`python -m pytest softspots`). Run every
+command from the repo root.
+
+**Read [PLAYBOOK.md](PLAYBOOK.md) before making images, scheduling TikTok or
+changing how posting works.** It has the step-by-step procedures, the
+user's decisions, and the mistakes not to repeat.
 
 ## What a Reel looks like
 
-- **Opening screen:** the question, centered, over `cover.*` (or a blurred
-  scene 1 if there's no cover). This is the only text in the Reel, and its
-  first frame is saved as the thumbnail.
-- **Scenes:** one after another, cut exactly on the song's hits (once per bar,
-  every 3.067s from 3.585s, measured from the audio and kept in
-  `account.json`), each with a small, quiet number near the top. No other text.
-- **Font:** Inter SemiBold (SIL Open Font License, in `assets/fonts/`).
-- **Sound:** a silent track. The song ("Let Go" by Ark Patrol) is attached by
-  Instagram when posting, not baked into the file, so it can't be muted for
-  copyright.
+- **Opening screen:** the question, centered, over a blurred scene 1. The only
+  big text in the Reel; its first frame is the thumbnail.
+- **Scenes:** 6 pictures (or video clips), each with a slow 4% push-in and a
+  small number near the top. Cuts land on the song's drum hits and the start
+  of each bass slide (measured from the audio, in `account.json`). 6 scenes
+  run about 22 seconds.
+- **Font:** Inter SemiBold. No emoji in questions (the font can't draw them).
+- **Song:** "Let Go" by Ark Patrol, **baked into the video file** at -1.1 dB.
+  Instagram's API silently ignored attaching it as a sound, and TikTok's API
+  can't attach library sounds, so every platform gets the same file with the
+  song inside.
+- **Caption:** `comment your number 👇 #aesthetic #vibes #cozy` (a folder's
+  `caption.txt` overrides it).
+- **Style:** every Reel has its own theme, mostly dark, cozy, warm and
+  nostalgic (snow, rain, fog, Christmas, firelight). See `themes.json`.
 
-## Pictures or videos
-
-Each scene can be either, mixed freely in one Reel.
-
-- **Pictures** are cheap: Gemini makes images in seconds with high daily
-  limits. Each one gets a slow push-in, so the Reel still moves.
-- **Videos** look better (rain on the window, a flickering fire) but Veo's
-  daily limits are low.
-
-A good middle path: make every scene as a picture, then animate only the best
-one or two with Veo's image-to-video. You get motion where it counts without
-spending a day's video limit on one Reel.
-
-Generate everything **9:16 (vertical) at the largest size offered**. Square
-images get cropped hard, and small ones look soft (the tool warns you).
-
-## Making a Reel
+## Folders
 
 ```
-pip install -r requirements.txt        # also needs ffmpeg
-
-softspots/scenes/01-toilets-with-a-view/
-  question.txt   the question for this Reel (optional)
-  cover.jpg      optional opening screen
-  01.jpg         scene 1
-  02.mp4         scene 2
-  03.png         scene 3 ...
-
-python -m softspots build softspots/scenes/01-toilets-with-a-view
-# -> out/toilets-with-a-view.mp4 and out/toilets-with-a-view.jpg (thumbnail)
+softspots/scenes/19-which-path-are-you-walking-down/
+  question.txt   the question
+  01.jpg … 06.jpg  the scenes (or .mp4 clips), numbered in file-name order
+  caption.txt    optional
+softspots/themes.json   every Reel's theme, mood and 6 scene prompts (+ the prompt template)
+softspots/state.json    what has posted to Instagram/Facebook (the bot commits it)
+softspots/account.json  song timing and the posting schedule
 ```
 
-The question comes from `--question` if given, else the folder's
-`question.txt`, else "where are you sleeping the hardest?". Give each folder
-its own `question.txt` and a week of mixed topics is ready to build.
-
-**No emoji in the question.** The font can't draw them, so the build stops and
-says which ones. Put emoji in the caption instead (🚽 💤 🥇🥈🥉).
-
-By default the question holds through the song's quiet intro and every scene
-change lands on a hit: 6 scenes run 22 seconds. To experiment, `--intro-seconds`
-and `--seconds` give equal-length scenes instead.
-
-Scenes are numbered in file-name order (`2` before `10`). Files the tool can't
-use stop the build instead of being skipped, since a skipped file would shift
-every number after it.
-
-## What works (from the hits)
-
-- **Raise the stakes in the question:** "you haven't slept in 5 days… which bed
-  are you choosing?" beats the plain version.
-- **5 to 7 scenes.** Fewer feels thin; more loses people.
-- **Caption:** "choose your top 3 🥇🥈🥉" pulls longer comments.
-- **Topics with proof:** toilets with a view (the most comments by far),
-  beds, showers, houses, hot tubs. Worth trying: gaming setups, reading nooks,
-  study spots ("where are you locking in?"), baths, pools, apocalypse hideouts,
-  and seasonal ones like Christmas cabins.
-
-## Tests
+## Commands
 
 ```
-pip install -r requirements-dev.txt
-python -m pytest
+python -m softspots queue                 # every Reel and whether it has posted
+python -m softspots build   <folder>      # out/<name>.mp4 + thumbnail (silent)
+python -m softspots preview <folder>      # out/<name>.preview.mp4 with the song, to check
+python -m softspots import "<question>" --downloads <dir> --pattern "[0-9].jpg"
+                                          # move 6 images into the next numbered scene folder
+python -m softspots next                  # post the next Reel to Instagram + Facebook now
+python -m softspots next --daily          # same, but only if a slot is due (what the bot runs)
+python -m softspots tiktok-files          # TikTok copies (song inside) -> Downloads/softspots-tiktok
+python -m softspots.serve                 # local server TikTok Studio uploads fetch from
+python -m softspots.tiktok_studio <reel> <YYYY-MM-DDTHH>   # Browser MCP batch to schedule one TikTok
+python -m pytest -q softspots             # tests
 ```
 
-## Posting
+## How posting works
 
-One-time setup is done: `.env` holds the Meta app keys and a Page token that
-never expires (git ignores it), and `account.json` holds the song ("Let Go",
-Instagram original sound by @liverightproductions).
+- **Instagram + Facebook:** the GitHub workflow posts the next unposted folder
+  at **12:00 and 19:00 Pacific** (`account.json` → `schedule`). It uploads
+  the video with the song inside to Instagram (resumable upload), then to the
+  Facebook Page's Reels, and records both links in `state.json`.
+- **GitHub's schedule is unreliable on this repo:** the cron says every 30
+  minutes, but in practice it runs only every few hours. So posts can go out
+  hours late. `postqueue.is_due` handles that: each post fills the earliest
+  open slot of the last 24 hours, so a late post fills the slot it missed and
+  the next slot still posts. That keeps Instagram/Facebook on the same Reel
+  as TikTok. The user decided late is fine (no outside timer), 2026-12-05.
+- **Start a run by hand:** `gh workflow run softspots.yml` posts the next Reel
+  right away; `-f scheduled=true` only posts if a slot is due; `-f check=true`
+  tests without publishing.
+- **TikTok:** scheduled in TikTok Studio by Claude through the browser, one
+  Reel per slot, same 12:00/19:00 times. See PLAYBOOK.
 
-```
-python -m softspots queue                       # list Reels and which are posted
-python -m softspots preview scenes/01-toilets-with-a-view
-                                                 # out/<name>.preview.mp4 with the song mixed in, to check timing
-python -m softspots post scenes/01-toilets-with-a-view --check
-                                                 # Instagram processes it with the song, nothing is published
-python -m softspots post scenes/01-toilets-with-a-view
-                                                 # posts it for real
-python -m softspots next                        # posts the next Reel that hasn't gone up
-```
-
-The posted video has no sound of its own: Instagram attaches the song, so it
-can't be muted for copyright. Posts upload straight from this computer, so no
-public hosting is needed. `state.json` records each post, so the same folder
-never posts twice (`--again` overrides).
-
-Captions: a folder's `caption.txt` is used as written; otherwise it's the
-question, "comment your number 👇 or your top 3 🥇🥈🥉", and five hashtags.
-
-## Still to do
-
-- **Schedule:** post one Reel a day without running `next` by hand.
+Secrets: `.env` locally (git-ignored); on GitHub `SOFTSPOTS_IG_USER_ID`,
+`SOFTSPOTS_FB_PAGE_TOKEN` (a Page token that never expires, with
+pages_manage_posts) and `SOFTSPOTS_FB_PAGE_ID`.

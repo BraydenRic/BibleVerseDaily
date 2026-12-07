@@ -1,3 +1,6 @@
+> **Retired (2026-12-04).** This bright "calm futuristic" style was replaced by themed dark/cozy sets.
+> Prompts now live in `softspots/themes.json`; the process is in `softspots/PLAYBOOK.md`.
+
 # Image prompts for the Gemini Images tab
 
 Paste each prompt into Gemini's **Images** tab (left sidebar), one at a time,

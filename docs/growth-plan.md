@@ -41,6 +41,12 @@ for recommendation problems.
    copyright mute or block; the Instagram API can't attach library music
    (Soft Spots found it silently ignored). Decide how the song gets on.
 
+3. **Reference for a possible next account (user, 2026-12-07): Instagram
+   @agiaayush.arts.** The user likes how strong its intros are and its
+   vibrant colors, and thinks we can do some things better. Not researched
+   yet: do a sweep (top Reels, hooks in the first second, colors, lengths,
+   sounds, captions, posting rate) before designing that account.
+
 ## How songs get onto our Reels (checked 2026-12-07)
 
 - Method (Soft Spots, The Endless Place): find the song's Instagram audio

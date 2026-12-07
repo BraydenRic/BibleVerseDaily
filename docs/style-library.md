@@ -114,6 +114,20 @@ song, opened with a "choose your character"-style line.
 - Worlds made: knight/snowy castle (ref), astronaut/Mars, techwear/cyberpunk
   street, nomad/dunes, wizard/glowing-mushroom forest, viking/aurora fjord,
   1920s suit/Paris. Same face, stride and spot in all of them.
+- **User's verdict on version 1 (2026-12-07): "pretty shit"**: the shots
+  must all be framed and focused the same way and **the person must be tiny
+  against a huge world**. Version 2 (same day): master "walker-wide-ref"
+  ("extremely wide establishing shot with deep focus … a tiny lone young man
+  … walks left to right on a straight path in the lower third … about one
+  twelfth of the frame height, exactly in the horizontal center. Camera
+  locked off at standing eye level … The world dwarfs him: a colossal …"),
+  then each world with the ref attached and "Keep the reference image's
+  exact camera: same extremely wide framing, same locked eye-level camera,
+  same straight path in the lower third, the same tiny man at exactly the
+  same size and spot …". Result: path line and figure land in the same place
+  in all 6 worlds (Mars canyon with ringed planet, cyberpunk megacity,
+  desert with a colossal statue, giant glowing mushroom forest, aurora
+  fjord).
 - Preview 1 (static images, 0 credits): hard cut + small zoom kick on each
   beat, slow push-in on the intro with "choose your character". Walking
   motion would need a clip per world (Omni, credits).

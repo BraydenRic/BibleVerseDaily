@@ -95,6 +95,21 @@ As of **2026-12-06**:
      limit was wrong).
    - Never click "Post now". If a "Continue to post?" dialog appears, Cancel.
 
+## Posting limits and frequency (researched 2026-12-06)
+
+- **Instagram API:** 50 published posts per rolling 24 h per account (Meta's
+  Content Publishing guide; one Meta page says 100, older posts say 25).
+  `GET /<IG_ID>/content_publishing_limit` shows live usage.
+- **Facebook Reels API:** 30 Reels per Page per rolling 24 h.
+- **TikTok Studio:** no published posting cap found. The real limit is the
+  content check, about 17 a day.
+- **Frequency advice** (blogs, not official): new accounts do best at about
+  1 Reel a day. More than 2–3 a day early on tends to split reach between
+  posts or draw a review. Consistency beats volume.
+- Discussed 4 a day (2026-12-06). Recommendation: stay at 2 a day until the
+  account has a few weeks of data, and spend the free Flow images on quality
+  and a buffer instead.
+
 ## Mistakes not to repeat
 
 - **Guessing UI click paths.** Check the live page (Browser MCP snapshot) or

@@ -70,8 +70,6 @@ def commands(account: Account, reel_name: str, when: datetime | None) -> str:
     file_path = f"{reel_name}/{reel.video.name}"
     caption = tiktok_caption(reel.caption)
     caption_start = json.dumps(caption.split()[0])
-    music = ("const el=[...document.querySelectorAll('*')].find(e=>e.textContent.trim()==='Music copyright check');"
-             " const s=el.parentElement.querySelector('input[role=switch]');")
     # The fetch runs in the background on the page: a 27 MB Reel took over a
     # minute through WSL's localhost, past Browser MCP's 30 s limit for one step.
     upload = f"""goto {UPLOAD_URL}
@@ -86,12 +84,16 @@ press Backspace
 type {json.dumps(caption)}
 wait 1500
 press Escape"""
+    # The music check switch is sometimes off on a fresh upload; a script
+    # .click() doesn't flip it, a real click on its thumb does. The guard below
+    # stops the batch if it is still off; then run the click line by hand.
     checks = f"""wait 3000
-eval "() => {{ {music} if(!s.checked){{ s.parentElement.click(); return 'turned music check on'; }} return 'music check already on'; }}"
+eval "() => document.querySelector('[data-e2e=copyright_container] [role=switch]').checked ? 'music check on' : 'MUSIC CHECK OFF: click it'"
 wait --text "Content check lite"
 eval "async () => {{ for (let i=0;i<55;i++) {{ const t=document.body.innerText; if ((t.match(/No issues found/g)||[]).length>=2 || /limit for today|issues? found:|Violat/i.test(t)) return 'checks finished'; await new Promise(r=>setTimeout(r,500)); }} return 'still checking'; }}"
 wait 25000"""
-    guard_common = (f"{music} const t=el.parentElement.parentElement.innerText;"
+    guard_common = ("const s=document.querySelector('[data-e2e=copyright_container] [role=switch]');"
+                    " const all=document.body.innerText; const t=all.slice(all.indexOf('Checks'), all.indexOf('Checks')+320);"
                     " const cap=document.querySelector('div[contenteditable=true]').innerText.trim();"
                     " if(!s.checked || (t.match(/No issues found/g)||[]).length<2) throw new Error('checks not clear: '+t.slice(0,300));"
                     f" if(!cap.startsWith({caption_start})) throw new Error('caption: '+cap);")

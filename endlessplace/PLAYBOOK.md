@@ -7,28 +7,25 @@ this file whenever something is learned or decided** (the user asked for it,
 
 ## Status (update every session)
 
-As of **2026-12-07 evening**:
-- **01** posted Dec 7 on Instagram, Facebook and TikTok (main sound).
-- **02** (winter cylinder world, heavens sound) queued for **Dec 8 15:00**:
-  Instagram/Facebook by the workflow (`post.json` "not_before"), TikTok
-  scheduled in TikTok Studio for the same time.
-- **03** (golden rock vortex, main sound) queued for **Dec 9 15:00**, same way.
-- After 03 the queue is empty: Reel 04 must be in `reels/04/` (and on TikTok)
-  before Dec 10 15:00. Sounds alternate automatically (odd main, even heavens).
-- Flow: project "Content Studio" → collection "The Endless Place". Credits
-  about 621 after Reels 02–03 (48 each).
-- Chrome's TikTok login on the WSL PC: the.endless.place. This account has
-  "allow saving for scheduled posting" and automatic content checks on.
-- Caption still `lost somewhere vast #dreamcore #liminalspace #weirdcore
-  #surreal`; dreamcode_films uses short titles + 💭☁️ (see
-  docs/dreamcore-account.md research): a possible change to discuss.
-- Lesson (Reel 03): Omni barely rotates the camera on "looking up" shots
-  (Reels 02 and 03). For that shot, add the motion in ffmpeg instead
-  (slow zoom into the vortex with zoompan on a 4x upscale; keep the Flow
-  original as clipN-raw.mp4). Free and predictable.
-- Lesson: match Flow downloads by their exact name pattern (`*_2K.jpg`,
-  `*_1080p.mp4`), never "newest file in Downloads" (it once grabbed one of
-  the user's own photos).
+As of **2026-12-07 night**:
+- **01** posted Dec 7 (Instagram, Facebook, TikTok; TikTok had 52 views by evening).
+- **02-08** queued one a day at 15:00 Pacific, **Dec 8-14**, on all three:
+  Instagram/Facebook by the workflow (each folder's `post.json` "not_before"),
+  TikTok scheduled in TikTok Studio. Sounds alternate (odd main, even heavens).
+- **Next empty slot: Dec 15 15:00.** Reels 09-10 in progress (giant eerie
+  cities, @dreamcode_films + @lawsonthing look).
+- Flow credits about 381 (Reels 04-08 used 240).
+- TikTok: the music check switch came up **off** on one of five uploads;
+  a real click on `[data-e2e=copyright_container] .Switch__thumb` turns it
+  on (a script click doesn't). TikTok Studio also has an **"AI-generated
+  content" label switch** (`aigc_container`), currently left off: a decision
+  for the user.
+- Downloads: Chrome blocked Flow's downloads after many in a row until the
+  user allowed "download multiple files" for flow.google.com (once per PC).
+  Flow's 1080p upscale runs **one job at a time** ("Refrain from starting
+  multiple upscaling jobs"); leaving the page early drops queued ones. Stay
+  on the clip page ~65 s per clip and confirm the "Upscaling your video"
+  notice appeared.
 
 ## Making several Reels at once (Reels 04-08, 2026-12-07)
 

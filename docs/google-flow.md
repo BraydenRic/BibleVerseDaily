@@ -35,6 +35,56 @@ changes.**
     better.
   - Single generations are capped at 8 s.
 
+## Every control in the app (walked through 2026-12-07)
+
+- **Home** (flow.google.com): a list of projects with Open / Edit project
+  title / Delete project, plus **New project**. Only one project so far:
+  **"Testing"**, which holds Soft Spots tests and all of The Endless Place
+  reel 1 work (masters, angles, 4 clips, the canyon/lagoon tries and the 4
+  accidental 60-credit profile-picture videos).
+- **Project top bar:** title (click to rename), "More options for the
+  project" (Rename, View trash, Delete), Search, **Filtering and sorting**
+  (type, aspect ratio, generated/uploaded, favorites, duration 3–15 s,
+  resolution, newest/oldest), **Add media** (Upload, New collection, Create
+  character, New scene), **Settings** = view settings only (Grid/Batch view,
+  grid size, sound on hover, return silent videos, show tile details, clear
+  prompt on submit), and the account button, which shows the credit balance
+  and reset date (**717 credits, resets Jan 2** on 2026-12-07; the balance
+  hadn't grown overnight, so the "50 a day" above is unconfirmed).
+- **Left side:** All media, Images, Videos, Characters, Scenes, Uploads,
+  **Create collection** (folders inside a project), Create tool, Trash.
+- **Prompt bar settings ("Settings trigger")**:
+  - Image: aspect ratio (16:9, 3:2, 4:3, 5:4, 1:8, 1:4, **9:16**, 2:3, 3:4,
+    4:5, 1:1), model (**Nano Banana 2.1**, Nano Banana Pro, Nano Banana 2
+    Lite), **Thinking level** (Low / Medium / High / Extra thorough), x1–x4.
+    Always 0 credits.
+  - Video: **Frames** (start/end image) or **Ingredients** (reference
+    images), 16:9 or 9:16, model, **360p or 720p**, Length slider (up to 8 s),
+    x1–x4. Omni 1.2 Flash at 8 s x1: **720p = 24 credits, 360p = 8 credits**
+    (360p is 1 credit a second; too small for Reels, but fine for testing a
+    motion prompt cheaply).
+  - These settings are saved separately for Image and Video and stick. On
+    2026-12-07 Image was left at 16:9 x2, so set 9:16 before generating.
+- **Flow Agent** (button next to the prompt bar): turns the bar into
+  "Describe your goal"; an agent plans and makes the media. Agent settings:
+  "Confirm before generating" (**Always** is set; keep it, "Never" spends
+  credits on its own), and default image/video settings (both 16:9). Not
+  used yet.
+- **Characters**: a builder ("Build and reuse characters for consistent
+  videos") from a description, an upload, or **Add from project**. Could
+  hold the red-raincoat wanderer; untested.
+- **Tools**: build or browse custom tools (My Tools, Community, Templates).
+  Not used.
+- **Opening a video** (`/edit/<id>`): Favorite, Share, Download (270p GIF,
+  720p original, **1080p Upscaled**, 4K locked), Move to trash, a player
+  with Save frame, a timeline with **Add clip** (scene editing), and the
+  **History** panel. History shows the exact prompt (Expand prompt), the
+  start-frame **Ingredient**, and Reuse prompt / Download / Save to projects
+  / Flag output. **It does not show the model, length or credits used**, so
+  write those down when generating.
+- A video page has its own "Describe how to edit this video…" box with a
+  model picker; editing a video costs credits like a new one.
+
 ## Making several angles of one world (learned 2026-12-06, reel 1)
 
 - **Reference image ("ingredient")**: "Add ingredients to the prompt box" →

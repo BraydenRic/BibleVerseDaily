@@ -87,6 +87,44 @@ Lengths: @anotherworldcore (1M followers) mostly ~30 s (12–35 s);
 allcore.ai ~27 s. anotherworldcore credits Dreamina / Leonardo AI;
 dreamcode_films is a Higgsfield partner.
 
+## Research sweep: @dreamcode_films (2026-12-07)
+
+72.4K followers, 119 posts, "@higgsfield.ai Creative Partner", sells a Skool
+community. 32 Reels loaded, Aug 12 – Dec 3 2026: about 2/week, 3–4/week lately.
+Every Reel carries Instagram's **"AI content"** label.
+
+**Two lanes.** (1) Cinematic AI skits with real public figures / conspiracies
+(16.9M, 2.5M, 2.4M views) with "Comment 'REPTILE' and I'll send you how I
+made this" DM funnels: **not for us** (no real people, nothing to sell).
+(2) The dreamcore "💭☁️" series, which is our lane:
+
+| Reel | Views / likes | Length | Sound | Look |
+|---|---|---|---|---|
+| (untitled) Nov 24 | 7.6M / 863K | 15.8 s | anotherworldcore 25755317267452712 (**our main**) | red-autumn valley curving up into a giant terraced spiral overhead, cloud bank inside, tiny planet/moon, speck of a figure |
+| Infinite Dream | 2.6M / 285K | 14.5 s | our main | desert dunes + canyon curling into a colossal rock vortex, small hole of blue sky at its center, huge clouds |
+| Dreamscape | 2.3M / 255K | 14.5 s | our main | lush meadow, overgrown cliffs curving into a cavern ceiling, sky window, cloud bank |
+| Escape | 1.6M / 166K | 14.5 s | our main | climber on a vertical green wall of a colossal valley, beach and lagoon far below, clouds inside: vertigo |
+| Minecraft Jump | 500K / 36K | 17.5 s | allcore.ai sped-up | (Dec 3) |
+| Multiplayer dream | 55K | – | parallelcoreheaven re-upload of main | – |
+
+What the hits share:
+- **Clouds as the scale ruler**: giant cumulus banks *inside* the world,
+  so the figure reads microscopic. A small far-away **window of sky** at the
+  center of the vortex is fine (enclosure still reads).
+- **Warm, cinematic light**: golden hour, sunbeams, deep shadow; real
+  landscapes (autumn forest, desert, green meadow, lagoon) bent impossibly.
+- **Figure ~1% of the frame**, often a dark silhouette; one Reel uses a
+  climber on a vertical wall for vertigo.
+- **~14.5 s, our main sound** on most of the big ones.
+- **Captions**: a 1–2 word title + 💭☁️ ("Infinite Dream 💭☁️", "Escape 💭☁️"),
+  plus "Made with @higgsfield.ai"; no hashtags on the top ones.
+- Comments: "peaceful and scary at the same time", dream jokes ("my dreams
+  before the alarm").
+
+Takeaways for us (proposed 2026-12-07): bigger clouds and scale anchors,
+warmer light now and then, the wanderer even smaller, vertigo angles, and
+short titled captions. Keep the red raincoat: it's our signature.
+
 ## Prompt formula the user called perfect
 
 - **Mode A (closed loop / inverted gravity):** "Vertical 9:16 [wide-angle /

@@ -39,3 +39,21 @@ for recommendation problems.
    Open question: a major-label song built into the video file risks a
    copyright mute or block; the Instagram API can't attach library music
    (Soft Spots found it silently ignored). Decide how the song gets on.
+
+## How songs get onto our Reels (checked 2026-12-07)
+
+- Method (Soft Spots, The Endless Place): find the song's Instagram audio
+  page (instagram.com/reels/audio/<id>/), download the file from the Graph
+  API audio node's `download_url` (`softspots/publish.py` `song_preview`,
+  `softspots/meta.py` `search_audio`), cut to its beats, and build it into
+  the video file. Attaching it through the API's audio setting was silently
+  ignored (posted as silent "Original audio").
+- Result: Soft Spots' "Let Go" (Ark Patrol, taken from an "original sound"
+  re-upload) is **not muted**. Instagram labels it "Original audio ·
+  softspots3" and groups it with 97 other Reels using the same audio.
+  TikTok's music check says "No issues found" on every Soft Spots upload.
+- A major-label song like Aurora's "Runaway" is more likely to be
+  fingerprinted by the label, so it may be muted or blocked where "Let Go"
+  wasn't. Use the same method with a popular "Original audio" re-upload of
+  it, post one test Reel, and check it plays with sound (and has no
+  copyright notice) before building a queue.

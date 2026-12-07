@@ -19,6 +19,18 @@ changes.**
   - Videos: generate at **720p**, then download upscaled to **1080p** for
     free. 4K needs a higher plan.
 
+## Buying more credits (checked 2026-12-07, US prices)
+
+- **Plans** (one.google.com/about/google-ai-plans): AI Plus $4.99 (200 Flow
+  credits/mo), **AI Pro $19.99 (1,000/mo, the user's plan)**, **AI Ultra 5x
+  $99.99 (10,000/mo, plus 4K image/video upscaling)**, AI Ultra 20x $199.99
+  (25,000/mo). Plan credits reset monthly with no rollover. Ultra replaces
+  Pro, so Ultra 5x is about $80 more a month than now.
+- **AI credit packs** (one.google.com/ai/credits; Pro and Ultra only):
+  2,500 for $24.99, 5,000 for $49.99, 20,000 for $199.99. **Valid for 1
+  year**, used for Gemini, Flow and Antigravity once the plan's limit is hit.
+  Optional auto-reload. Balance and history: one.google.com/ai/activity.
+
 ## Models (checked 2026-12-06)
 
 - **Images:** Nano Banana 2.1 (default; Imagen is no longer offered). x1–x4

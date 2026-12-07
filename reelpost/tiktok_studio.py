@@ -1,0 +1,145 @@
+"""TikTok for the video accounts: Claude uploads in TikTok Studio through the user's Chrome.
+
+TikTok's API can't post publicly for an unreviewed app, so (as for Soft Spots,
+softspots/tiktok_studio.py) Claude drives TikTok Studio with Browser MCP. This
+prints one Browser MCP command batch per Reel:
+
+    python -m reelpost endlessplace tiktok-serve                 serve the account's reels/ on :8765
+    python -m reelpost endlessplace tiktok 02 2026-12-08T15      schedule Reel 02 for that hour
+    python -m reelpost endlessplace tiktok 01 now                post Reel 01 right away
+
+Chrome must be logged into the account's TikTok (the website holds one
+account at a time). Browser MCP can't hand files of 5 MB+ to a file input, so
+the page fetches the video from the local server.
+
+The guard step throws, and Browser MCP stops before the final click, unless
+the music copyright check is on and both checks say "No issues found", the
+caption is the account's, and (when scheduling) the date and time fields show
+the intended slot. "You've reached your check limit for today" means wait
+until tomorrow; never schedule or post unchecked. If the guard says the
+checks aren't clear yet, give them a minute and rerun only the guard line
+and the steps after it.
+
+First time on a PC (learned 2026-12-07): Chrome holds tiktok.com's requests to
+localhost until the user allows "local network access" for tiktok.com (a
+prompt by the address bar); a new account also shows a one-time "Turn on
+automatic content checks?" dialog (Turn on) and a "New editing features"
+tooltip (Got it), which the batch clears.
+"""
+
+from __future__ import annotations
+
+import http.server
+import json
+from datetime import datetime
+from functools import partial
+
+from .account import Account, AccountError, load_reel
+
+UPLOAD_URL = "https://www.tiktok.com/tiktokstudio/upload"
+PORT = 8765
+
+
+def _ordinal(day: int) -> str:
+    if 11 <= day % 100 <= 13:
+        return f"{day}th"
+    return f"{day}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(day % 10, 'th') }"
+
+
+def day_label(when: datetime) -> str:
+    """The date picker's button name, e.g. 'Monday, December 21st, 2026'."""
+    return f"{when:%A}, {when:%B} {_ordinal(when.day)}, {when.year}"
+
+
+def listed_time(when: datetime) -> str:
+    """How the content list shows the slot, e.g. 'Dec 21, 7:00 PM'."""
+    hour = when.hour % 12 or 12
+    return f"{when:%b} {when.day}, {hour}:{when.minute:02d} {'PM' if when.hour >= 12 else 'AM'}"
+
+
+def tiktok_caption(caption: str) -> str:
+    # A trailing space closes TikTok's hashtag suggestion list after the last tag.
+    return " ".join(caption.split()) + " "
+
+
+def commands(account: Account, reel_name: str, when: datetime | None) -> str:
+    """The Browser MCP batch for one Reel; when=None posts right away instead of scheduling."""
+    reel = load_reel(account, account.reels_folder / reel_name)
+    if reel is None:
+        raise AccountError(f"{reel_name} has no {account.video_name} yet")
+    file_path = f"{reel_name}/{reel.video.name}"
+    caption = tiktok_caption(reel.caption)
+    caption_start = json.dumps(caption.split()[0])
+    music = ("const el=[...document.querySelectorAll('*')].find(e=>e.textContent.trim()==='Music copyright check');"
+             " const s=el.parentElement.querySelector('input[role=switch]');")
+    # The fetch runs in the background on the page: a 27 MB Reel took over a
+    # minute through WSL's localhost, past Browser MCP's 30 s limit for one step.
+    upload = f"""goto {UPLOAD_URL}
+wait 6000
+eval "() => {{ window.__attach='fetching'; fetch('http://localhost:{PORT}/{file_path}').then(r=>r.blob()).then(b=>{{ const f=new File([b], '{reel.video.name}', {{type: 'video/mp4'}}); const dt=new DataTransfer(); dt.items.add(f); const i=document.querySelector('input[type=file]'); i.files=dt.files; i.dispatchEvent(new Event('change', {{bubbles: true}})); window.__attach='attached '+b.size; }}).catch(e=>{{ window.__attach='failed: '+e.message; }}); return 'fetch started'; }}"
+wait --text "Uploaded"
+eval "() => {{ for (const name of ['Turn on','Got it']) {{ const b=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()===name && x.offsetParent); if(b) b.click(); }} return 'first-time popups cleared'; }}"
+wait 1000
+click div[contenteditable='true']
+press Control+a
+press Backspace
+type {json.dumps(caption)}
+wait 1500
+press Escape"""
+    checks = f"""wait 3000
+eval "() => {{ {music} if(!s.checked){{ s.parentElement.click(); return 'turned music check on'; }} return 'music check already on'; }}"
+wait --text "Content check lite"
+eval "async () => {{ for (let i=0;i<55;i++) {{ const t=document.body.innerText; if ((t.match(/No issues found/g)||[]).length>=2 || /limit for today|issues? found:|Violat/i.test(t)) return 'checks finished'; await new Promise(r=>setTimeout(r,500)); }} return 'still checking'; }}"
+wait 25000"""
+    guard_common = (f"{music} const t=el.parentElement.parentElement.innerText;"
+                    " const cap=document.querySelector('div[contenteditable=true]').innerText.trim();"
+                    " if(!s.checked || (t.match(/No issues found/g)||[]).length<2) throw new Error('checks not clear: '+t.slice(0,300));"
+                    f" if(!cap.startsWith({caption_start})) throw new Error('caption: '+cap);")
+    if when is None:
+        return f"""{upload}
+{checks}
+eval "() => {{ {guard_common} return 'ok, posting now'; }}"
+click getByRole('button', {{ name: 'Post', exact: true }})
+wait 8000
+get url"""
+    field_date = f"{when:%b} {when.day}, {when.year}"
+    hour = f"{when.hour:02d}"
+    return f"""{upload}
+click getByRole('radio', {{ name: 'Schedule' }})
+wait 1500
+click getByRole('combobox', {{ name: 'Select date' }})
+wait 1200
+click getByRole('button', {{ name: '{day_label(when)}' }})
+wait 800
+click getByRole('combobox', {{ name: 'Select time' }})
+wait 1200
+scroll getByRole('option', {{ name: 'Hours {hour}' }})
+click getByRole('option', {{ name: 'Hours {hour}' }})
+wait 800
+scroll getByRole('option', {{ name: 'Minutes {when.minute:02d}' }})
+click getByRole('option', {{ name: 'Minutes {when.minute:02d}' }})
+wait 800
+press Escape
+{checks}
+eval "() => {{ {guard_common} const dt=[...document.querySelectorAll('[role=combobox]')].map(c=>c.innerText.trim()).join(' | '); if(!dt.includes('{field_date}') || !dt.includes('{hour}:{when.minute:02d}')) throw new Error('wrong time: '+dt); return 'ok ' + dt; }}"
+click getByRole('button', {{ name: 'Schedule', exact: true }})
+wait 8000
+find "{listed_time(when)}\""""
+
+
+class _CorsHandler(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # The page is on tiktok.com; it fetches the video from this server.
+        self.send_header("Access-Control-Allow-Origin", "https://www.tiktok.com")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
+        super().end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+def serve(account: Account) -> None:
+    folder = account.reels_folder
+    print(f"serving {folder} on http://localhost:{PORT}/ (Ctrl+C to stop)")
+    http.server.ThreadingHTTPServer(("0.0.0.0", PORT),
+                                    partial(_CorsHandler, directory=str(folder))).serve_forever()

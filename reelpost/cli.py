@@ -7,6 +7,8 @@
     python -m reelpost <account> facebook <folder>    post one Reel to the Facebook Page only (after a Facebook failure)
     python -m reelpost <account> connect              turn FB_USER_TOKEN in <account>/.env into the posting values
     python -m reelpost <account> push-secrets         copy the posting values from <account>/.env to GitHub secrets
+    python -m reelpost <account> tiktok-serve         serve reels/ to TikTok Studio uploads (port 8765)
+    python -m reelpost <account> tiktok <reel> <YYYY-MM-DDTHH|now>   print the Browser MCP batch for one Reel
 
 --check on next/post: Instagram uploads and processes the Reel, nothing is published.
 Everything here is standard library, so the workflow installs nothing.
@@ -18,11 +20,13 @@ import argparse
 import os
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from .account import (REPO_ROOT, SECRET_KEYS, Account, AccountError, discover_accounts, load_account, load_reel,
                       read_secrets, reel_folders, write_secrets)
 from .meta import MetaError, find_page_for, post_facebook_reel, post_instagram_reel, token_expiry
+from . import tiktok_studio
 from .schedule import is_due, load_state, posted_folders, record_extra, record_post
 
 
@@ -207,6 +211,10 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("facebook").add_argument("folder")
     commands.add_parser("connect")
     commands.add_parser("push-secrets")
+    commands.add_parser("tiktok-serve")
+    tiktok_parser = commands.add_parser("tiktok")
+    tiktok_parser.add_argument("reel", help="Reel folder name, e.g. 02")
+    tiktok_parser.add_argument("when", help="YYYY-MM-DDTHH in the account's time zone, or 'now'")
     args = parser.parse_args(argv)
 
     def run() -> int:
@@ -221,6 +229,13 @@ def main(argv: list[str] | None = None) -> int:
             return _facebook(account, Path(args.folder), args)
         if args.command == "connect":
             return _connect(account, args)
+        if args.command == "tiktok-serve":
+            tiktok_studio.serve(account)
+            return 0
+        if args.command == "tiktok":
+            when = None if args.when == "now" else datetime.strptime(args.when, "%Y-%m-%dT%H")
+            print(tiktok_studio.commands(account, args.reel, when))
+            return 0
         return _push_secrets(account, args)
 
     return _run(run)

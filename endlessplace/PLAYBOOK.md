@@ -15,7 +15,11 @@ Facebook https://www.facebook.com/reel/1186532523888955/), audio shows as
 `reel-main.mp4` (or a `post.json` naming the file) and posts at the next 15:00.
 Caption (approved 2026-12-07): `lost somewhere vast #dreamcore #liminalspace
 #weirdcore #surreal`; a folder's `caption.txt` overrides it. Posting how-to:
-`reelpost/README.md`. TikTok isn't automated yet.
+`reelpost/README.md`. TikTok: Reel 01 posted through TikTok Studio
+(https://www.tiktok.com/@the.endless.place/video/7716628680310541582), both
+checks "No issues found"; next Reels get scheduled there for the same 15:00
+slot (`python -m reelpost endlessplace tiktok <reel> <YYYY-MM-DDTHH>`).
+Chrome's TikTok login on the WSL PC is the.endless.place (2026-12-07).
 
 ## Approved (2026-12-06, test Reel 1)
 

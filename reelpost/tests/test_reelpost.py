@@ -222,3 +222,29 @@ def test_workflow_passes_every_accounts_secrets_by_name():
         for secret in load_account(name).secret_names():
             assert re.search(rf"{secret}: \$\{{\{{ secrets\.{secret} \}}\}}", workflow), \
                 f"add `{secret}: ${{{{ secrets.{secret} }}}}` to reels.yml for {name}"
+
+
+# ---- TikTok Studio batches -------------------------------------------------------
+
+def test_tiktok_schedule_batch_guards_before_scheduling(tmp_path):
+    from reelpost import tiktok_studio
+    folder = make_account(tmp_path)
+    add_reel(folder, "02")
+    batch = tiktok_studio.commands(load_account("dreamy", tmp_path), "02", datetime(2026, 12, 8, 15))
+    lines = batch.splitlines()
+    guard = next(i for i, line in enumerate(lines) if "checks not clear" in line)
+    schedule = next(i for i, line in enumerate(lines) if "name: 'Schedule', exact: true" in line)
+    assert guard < schedule
+    assert "Tuesday, December 8th, 2026" in batch
+    assert "Post', exact" not in batch          # scheduling never clicks Post
+    assert 'type "default caption #dreamy "' in batch
+
+
+def test_tiktok_post_now_batch_clicks_post_only_after_the_guard(tmp_path):
+    from reelpost import tiktok_studio
+    folder = make_account(tmp_path)
+    add_reel(folder, "01")
+    lines = tiktok_studio.commands(load_account("dreamy", tmp_path), "01", None).splitlines()
+    guard = next(i for i, line in enumerate(lines) if "checks not clear" in line)
+    post = next(i for i, line in enumerate(lines) if "name: 'Post', exact: true" in line)
+    assert guard < post

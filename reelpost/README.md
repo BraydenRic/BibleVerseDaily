@@ -23,6 +23,25 @@ python -m reelpost endlessplace push-secrets    copy IG_USER_ID, FB_PAGE_ID, FB_
 python -m pytest -q reelpost                    tests
 ```
 
+## TikTok (Claude, through the user's Chrome)
+
+TikTok's API can't post publicly for our unreviewed app, so TikTok gets each
+Reel through TikTok Studio, driven by Browser MCP (same method as Soft Spots):
+
+```
+python -m reelpost endlessplace tiktok-serve             # leave running: serves reels/ on :8765
+python -m reelpost endlessplace tiktok 02 2026-12-08T15  # prints the Browser MCP batch to schedule Reel 02
+python -m reelpost endlessplace tiktok 01 now            # same, but posts right away
+```
+
+Schedule each Reel for the same slot Instagram will post it (15:00 Pacific
+for The Endless Place: Reel n goes up on the n-th posting day). Chrome must be
+logged into that account's TikTok (one account at a time on the website).
+The batch stops before the final click unless both checks say "No issues
+found" and the caption and slot are right. Record the link in state.json
+(`"tiktok"`) after posting. First-time-on-a-PC notes are at the top of
+`reelpost/tiktok_studio.py`.
+
 On GitHub: `gh workflow run reels.yml` (posts if a slot is due),
 `-f mode=now -f account=endlessplace` (post now), `-f mode=check` (test only).
 

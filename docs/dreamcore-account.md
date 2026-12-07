@@ -57,6 +57,24 @@ At about 60 credits per 4-clip Reel (Omni 1.2 Flash, 720p, 5 s), 1,000
 monthly plus 50 daily credits make roughly 35–40 Reels a month. Images are
 free. See `docs/google-flow.md`.
 
+## Account setup (in progress, 2026-12-06)
+
+- Same as Soft Spots: Instagram (Creator account) + a Facebook Page linked to
+  it + TikTok, with a Gmail `+alias` of the user's Gmail as the email.
+- **Must not link to the personal Instagram (braydenstach1).** The user's
+  Chrome is logged into it, so the new account can't be created from that
+  session (Instagram would put it in the personal Accounts Center).
+- Names checked 2026-12-06 by opening the profile pages (a page that "isn't
+  available" can still be blocked at signup, so the signup form is the final
+  check):
+  - Free on both Instagram and TikTok: `nowhere.halls`, `the.endless.place`,
+    `somewhere.vast`, `liminal.giants`.
+  - Taken on TikTok: `endless.halls`, `vastcore`.
+  - Taken on Instagram: `vast.dreams`, `dreamscale`, `colossal.dreams`,
+    `sky.vaults`, `quiet.colossus`.
+- Browser automation can't call Instagram's internal profile API (blocked
+  as unauthorized access); open the profile pages instead.
+
 ## Open questions for the user
 
 Name/handle, soundtrack (ambient or slowed track?), on-screen text or none,

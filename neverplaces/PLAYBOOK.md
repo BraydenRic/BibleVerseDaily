@@ -32,13 +32,23 @@ As of **2026-12-07**:
   Digital creator, Page type Creator, bio "places that don't exist". Friend
   invites skipped; marketing emails and "Page notifications on your profile"
   off. Profile picture set; no cover photo yet.
-- **Instagram @never.places**: created by the user in the phone app
-  2026-12-07 and switched to Creator. It appears in the web account
-  switcher (same Accounts Center as our other accounts), but switching to it
-  on the website asks for its password once (the user types it).
-- Still to do: TikTok @never.places (the user, in the TikTok app: Add
-  account, Gmail +alias); Instagram profile (name, bio, picture); link the
-  Page to Instagram; Meta posting access (`reelpost/README.md`).
+- **Instagram @never.places** (Accounts Center id 17841454861140627):
+  created by the user in the phone app 2026-12-07, under the Meta account
+  with no email or password of its own, and switched to Creator. Name
+  "never places" and profile picture set by Claude from **Accounts Center on
+  the web** (accountscenter.facebook.com → the profile count → never.places
+  → Name / Profile picture), which edits any account in it without logging
+  in as it. Bio isn't there (phone app).
+  - The website can't log in as it: the account switcher and the Page's
+    "Connect Instagram" window both end at a username + password form.
+    That window's "Switch accounts" also **logged Chrome out of Instagram**
+    (2026-12-07). So Page ↔ Instagram linking and the bio are done in the
+    phone app.
+- **TikTok @never.places** ("never places"): created by the user in the app
+  2026-12-07. Chrome's TikTok is still the.endless.place; profile picture and
+  bio get set when Chrome is switched to never.places for its first upload.
+- Still to do: Instagram bio + link the Page (user, phone app); Meta posting
+  access (`reelpost/README.md`); TikTok picture and bio.
 - **Profile picture (user's pick, 2026-12-07):** the floating island with a
   glowing blossom tree in front of a crescent moon (Flow, collection
   never.places, "Floating island with glowing tree", 1:1, 2K).

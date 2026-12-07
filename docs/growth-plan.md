@@ -91,6 +91,13 @@ reference above done 2026-12-07). Remaining steps, in order:
    `otherworld.daily`, `the.wonder.reel`, `the.slow.wonder`,
    `the.calm.archive`, `seen.somewhere`, `worlds.for.you`, `tiny.infinite`,
    `lost.horizons.daily`, `the.vista.club`, `worlds.apart.daily`.
+   Second batch, also free: `dreamt.worlds`, `lucid.places`,
+   `the.lucid.place`, `never.places`, `neverplaces`, `nowhere.visions`,
+   `faraway.frames`, `the.farthest.place`, `vivid.elsewhere`,
+   `oneiric.worlds`, `halfdream.ai`, `wonder.ai.art`. The user finds
+   dreamt.places "decent but not the best". Advice given: leave "AI" out
+   of the name. Instagram's AI label already discloses it, and the biggest
+   references (rank.sss, voidseasonart, with_peace_46) don't use it.
    Taken: quiet.wonders, softer.worlds, slow.wonder, dream.atlas,
    elsewhere.daily, wonder.frames, daily.wonder, a.thousand.worlds and more.
 2. Pick the first 3–4 styles and a song per style.

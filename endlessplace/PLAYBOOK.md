@@ -63,6 +63,48 @@ perfectly timed", "the video itself … pretty damn good". So this is the method
    check the cuts with ffmpeg's scene detection (they should sit within a
    frame of the cut times) and the loudness (about -16.5 LUFS).
 
+## Reel 02 (2026-12-07): winter "inside a cylinder" world
+
+User: "really sick". Files in `reels/02/` (angle1-master, angle2-ledge,
+angle3-up, angle4-walk .jpg; clip1-4.mp4; reel-main.mp4, reel-heavens.mp4).
+Flow project **Content Studio**, collection **The Endless Place** (made
+2026-12-07; the old "Testing" project is scratch).
+- **Master:** "looking along the inside of an immense hollow cylinder world
+  … the frozen lake bends smoothly upward without any seam … keeps curving
+  overhead … One continuous landscape, not a mirror reflection." The first
+  wording ("curves upward in a 180-degree loop") gave flipped mirror copies.
+  The kept image had a cloud bank in the middle (reads as sky); a free edit
+  on its page ("keep everything exactly the same … only replace the clouds
+  with more distant upside-down landscape") fixed it.
+- **Ledge:** an edit on the master page kept the master's view (reject); the
+  master as an uploaded reference + "use the reference only for style … New
+  composition: steep high-angle view from the top of a snowy cliff …" worked.
+- **Looking up:** with the reference attached all 4 copied the master
+  (reject); **text only** with the world described worked.
+- **Walk:** text only. Then an edit made the wanderer a third the size and
+  hid the face under the hood (consistency with Reel 01: small, faceless).
+- **Up close every time:** the looking-up image's backpack had a round
+  Fjällräven-like logo; an edit made it a plain canvas backpack. Prompts
+  now say "plain brown canvas backpack, no logo".
+- **Upload approved images as start frames/references.** A Flow item shows
+  its newest edit, so picking it from the asset list can attach a rejected
+  version. Upload the exact approved file (`upload` on "Upload media").
+- **Video settings carry over from image mode:** the video menu showed x4
+  and 8 s = **96 credits** before generating; set Frames, x1, 4 s (Length
+  slider + arrow keys) until it says 12 credits.
+- Clips: push-in (clip 1) and orbit (clip 2, a pine sweeps across the
+  foreground for ~1 s) came out strong; the looking-up spin (clip 3) was
+  much subtler than asked (mostly falling snow); tracking walk (clip 4) good.
+  Cuts within 1 frame, -16.5 LUFS. Total 48 credits (717 -> 669).
+- ffmpeg on the WSL PC: `pip install imageio-ffmpeg` and symlink its binary
+  to `~/.local/bin/ffmpeg` (no sudo needed).
+
+## Next Reels: direction (user, 2026-12-07)
+
+Go **even larger**: worlds that make the viewer feel tiny, like
+@dreamcode_films ("gigantic, scary but calming"). Push the scale contrast:
+colossal structures or landscapes filling the frame, the wanderer a speck.
+
 ## Video prompts that worked (Omni 1.2 Flash, start frame)
 
 Always end with: "The concrete architecture stays completely rigid with no

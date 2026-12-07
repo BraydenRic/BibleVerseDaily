@@ -11,7 +11,8 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | Soft Spots (@softspots3, Facebook Page, TikTok @soft.spots5) | `softspots/README.md`, `softspots/PLAYBOOK.md` |
 | Google Flow (images free, video credits, 2K/1080p downloads) | `docs/google-flow.md` |
 | The Endless Place (@the.endless.place, dreamcore; Facebook Page + TikTok) | `endlessplace/PLAYBOOK.md`, `docs/dreamcore-account.md` |
-| Planned "turn your phone sideways / wear headphones" account | local branch `dreamy-style-wip` (slowed Snowman + Aurora "Runaway") |
+| Adding more video accounts (rules, ideas) | `docs/growth-plan.md` |
+| Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:
 - Don't guess UI click paths (Meta, TikTok, GitHub, Flow). Check the live

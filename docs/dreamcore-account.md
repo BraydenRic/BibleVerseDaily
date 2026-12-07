@@ -191,6 +191,35 @@ untested.
   Page) once the pipeline is built.
 - Facebook cover photo (optional).
 
+## Test Reel 1 (2026-12-06): how it was made
+
+Files (git-ignored): `endlessplace/out/reel01/` (angle1-master, angle2-ledge,
+angle3-up, angle4-walk .jpg; clip1–4.mp4; reel-main/sped-up/heavens.mp4).
+1. **Master** (Flow image, free): enclosed-megastructure prompt with the
+   wanderer: "Vertical 9:16 wide-angle cinematic photograph from the sunlit
+   grassy meadow floor inside an endless, colossal overgrown brutalist
+   megastructure … no open sky. A small lone wanderer in a faded red hooded
+   raincoat with a small brown backpack … seen from behind …"
+2. **Angles** (free): ledge looking down, worm's-eye looking up, walking in
+   profile. See docs/google-flow.md "Making several angles" for what worked.
+3. **Clips** (Omni 1.2 Flash, 9:16, 720p, 5 s, **x1 = 15 credits each**, start
+   frame = the angle image; then Download → **1080p Upscaled**, which takes
+   ~1 minute of "Upscaling" before the file arrives):
+   - clip1 (master): locked camera + foreground wind + walk. Omni still added
+     a slow smooth push-in (good); wanderer mostly sways in place.
+   - clip2 (ledge): "very slow, smooth camera orbit … arcs to the right …
+     pillars shift in parallax". Real orbit, no warping. Best clip.
+   - clip3 (up): "keeps looking up … gently rotates clockwise around its own
+     axis". Dizzying slow turn, no melting.
+   - clip4 (walk): "slow sideways tracking shot … keeping pace with the
+     wanderer". Works; a bush passes in front ~2.4 s and the walker leaves
+     frame in the last second (only the 5 s sped-up version shows that).
+   Total 60 credits (777 → 717).
+4. **Assemble**: `python -m endlessplace.build endlessplace/out/reel01
+   --sound all` cuts each clip to one beat section (cuts within 1 frame of the
+   hits), 30 fps, 1080×1920, sound evened to -16.5 LUFS (`gain_db` in
+   sounds.json).
+
 ## Open questions for the user
 
 Name/handle, soundtrack (ambient or slowed track?), on-screen text or none,

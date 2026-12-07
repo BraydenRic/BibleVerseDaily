@@ -1,5 +1,5 @@
 {
-  "_about": "Sounds for @the.endless.place, picked by the user 2026-12-06. audio_id = Instagram audio page id (instagram.com/reels/audio/<id>/); the file comes from the Graph API audio node's download_url (see softspots/publish.py song_preview). cut_seconds = where scenes change, measured from the audio (big drum/bass hits); a 4-scene Reel uses start..end with cuts at the inner points.",
+  "_about": "Sounds for @the.endless.place, picked by the user 2026-12-06. audio_id = Instagram audio page id (instagram.com/reels/audio/<id>/); the file comes from the Graph API audio node's download_url (see softspots/publish.py song_preview). cut_seconds = where scenes change, measured from the audio (big drum/bass hits); a 4-scene Reel uses start..end with cuts at the inner points. gain_db evens every sound out at about -16.5 LUFS (measured 2026-12-06: main -15.4 LUFS / -0.1 dBFS peak, sped-up -18.6 / -4.1, heavens -14.2 / -1.0).",
   "sounds": [
     {
       "name": "main",
@@ -8,9 +8,14 @@
       "duration_seconds": 14.513,
       "section_seconds": 3.622,
       "start_seconds": 0.012,
-      "cut_seconds": [3.622, 7.245, 10.879],
+      "cut_seconds": [
+        3.622,
+        7.245,
+        10.879
+      ],
       "end_seconds": 14.5,
-      "note": "6.9K reels; the user's favorite. 4 sections of 8 beats at 132.5 BPM; loops seamlessly."
+      "note": "6.9K reels; the user's favorite. 4 sections of 8 beats at 132.5 BPM; loops seamlessly.",
+      "gain_db": -1.1
     },
     {
       "name": "sped-up",
@@ -19,9 +24,14 @@
       "duration_seconds": 25.408,
       "section_seconds": 5.054,
       "start_seconds": 1.277,
-      "cut_seconds": [6.331, 11.385, 16.439],
+      "cut_seconds": [
+        6.331,
+        11.385,
+        16.439
+      ],
       "end_seconds": 21.493,
-      "note": "Same music as main, about 1.43x faster; hits every 2.527 s, every other hit used so scenes match 5 s Omni clips. Trim the audio to start..end."
+      "note": "Same music as main, about 1.43x faster; hits every 2.527 s, every other hit used so scenes match 5 s Omni clips. Trim the audio to start..end.",
+      "gain_db": 2.1
     },
     {
       "name": "heavens",
@@ -30,9 +40,14 @@
       "duration_seconds": 13.68,
       "section_seconds": 3.398,
       "start_seconds": 0.035,
-      "cut_seconds": [3.437, 6.827, 10.228],
+      "cut_seconds": [
+        3.437,
+        6.827,
+        10.228
+      ],
       "end_seconds": 13.63,
-      "note": "778 reels, top 1.4M views. Similar to main but a bit different; bass hits every 3.40 s (~140 BPM)."
+      "note": "778 reels, top 1.4M views. Similar to main but a bit different; bass hits every 3.40 s (~140 BPM).",
+      "gain_db": -2.3
     }
   ]
 }

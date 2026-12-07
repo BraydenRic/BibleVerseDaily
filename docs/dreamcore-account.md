@@ -113,10 +113,10 @@ free. See `docs/google-flow.md`.
 - Same as Soft Spots: Instagram (Creator account) + a Facebook Page linked to
   it + TikTok, with a Gmail `+alias` of the user's Gmail as the email.
 - **Name chosen: `the.endless.place`** (2026-12-06).
-- **Accounts Center:** the user's Meta account (Facebook "Brayden Stach",
-  braydenstach1, bibleatnoon, quranatnoon, gitaatnoon, softspots3 and the
-  Soft Spots Page) already holds every account, and the user asked to add
-  this one the same way (2026-12-06). That link is private, not public.
+- **Accounts Center:** the user's Meta account already holds their other
+  accounts, and the user asked to add this one the same way (2026-12-06).
+  That link is private, not public. (Personal and account names are kept
+  out of this public repo on purpose, 2026-12-07.)
 - **Instagram's website can't create an account while logged in:** "Create
   new account" in the Accounts Center add flow bounces back to login, and the
   web account switcher only offers "Log into an Existing Account". Create it
@@ -146,14 +146,14 @@ free. See `docs/google-flow.md`.
   Instagram → Connect account. Facebook then made a new business portfolio
   named "the.endless.place" (only the user has access).
   - Gotcha: the connect popup offers "Log in as <whoever is logged into
-    Instagram in Chrome>". It said braydenstach1 until the.endless.place was
+    Instagram in Chrome>". It named the personal account until the.endless.place was
     the active Instagram login. Never connect the personal account.
   - The popup window doesn't take Browser MCP clicks, and opening its URL in a
     normal tab doesn't finish the link; a JS `.click()` on the "Log in as …"
     button inside the popup worked.
 - **Cross-profile settings checked:** auto-sharing the.endless.place stories
   and posts to the personal Facebook is off; no profile-link banners on
-  the.endless.place, braydenstach1 or the personal Facebook; profile
+  the.endless.place, the personal Instagram or the personal Facebook; profile
   pictures not synced.
 
 - **Profile (2026-12-06):** display name `the endless place` (no emoji),

@@ -20,7 +20,7 @@ Standing rules from the user:
   regenerate weak ones.
 - The repo is public, and that's fine. Never commit `.env` or tokens.
 - Clean up after any test (test downloads, test images in Flow, test posts) without being asked (2026-12-06).
-- New accounts must not be linked to the user's personal Instagram (braydenstach1): don't create or add them while logged into it, and never add them to its Accounts Center (2026-12-06).
+- New accounts must not be linked to the user's personal Instagram: don't create or add them while logged into it, and never add them to its Accounts Center (2026-12-06).
 - Other bots push to `main` (post records), so `git pull --rebase` before pushing.
 
 ## Setting up another PC (written 2026-12-06)

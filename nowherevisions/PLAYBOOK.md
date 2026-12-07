@@ -19,6 +19,8 @@ decisions. **Update it whenever something is learned or decided.**
 
 As of **2026-12-07**:
 - Repo folder and `account.json` made (`"enabled": false`).
+- Flow collection **nowhere.visions** in project "Content Studio":
+  `flow.google.com/project/78ab8750-7753-484e-8293-fd36499876c7/collection/daf2bfd9-ded1-45ea-aa71-b73fb96a4364`.
 - Waiting on the user: create the Instagram account in the phone app (not
   while logged into their personal Instagram, never in its Accounts Center),
   then a Facebook Page and a TikTok, all named nowhere.visions.

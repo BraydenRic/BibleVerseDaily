@@ -65,6 +65,9 @@ changes.**
   hadn't grown overnight, so the "50 a day" above is unconfirmed).
 - **Left side:** All media, Images, Videos, Characters, Scenes, Uploads,
   **Create collection** (folders inside a project), Create tool, Trash.
+  Create collection makes "Untitled collection" with a "Rename item"
+  box already open; rename later through the collection page's title (an
+  "Editable text" box: fill, Enter). Checked 2026-12-07.
 - **Prompt bar settings ("Settings trigger")**:
   - Image: aspect ratio (16:9, 3:2, 4:3, 5:4, 1:8, 1:4, **9:16**, 2:3, 3:4,
     4:5, 1:1), model (**Nano Banana 2.1**, Nano Banana Pro, Nano Banana 2

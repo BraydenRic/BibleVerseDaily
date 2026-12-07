@@ -54,8 +54,18 @@ As of **2026-12-07**:
   log the.endless.place back in before scheduling its TikToks. Profile
   picture and bio "places that don't exist" set by Claude from the website
   (Edit profile → photo crop → Apply → Save; verified after reload).
-- Still to do: Instagram bio + link the Page (user, phone app); Meta posting
-  access (`reelpost/README.md`); TikTok picture and bio.
+- Bio "places that don't exist" and the Page link were done by the user in
+  the Instagram app (Edit profile → Profile information → Page → Connect or
+  create → Never Places), 2026-12-07.
+- **Posting access connected 2026-12-07:** Graph API Explorer → Generate
+  Access Token → Edit settings, Never Places + never.places added with every
+  other Page/Instagram account left ticked. Page 1458745063992390 →
+  @never.places 17841454861140627. `connect` made a Page token that never
+  expires; `push-secrets` set NEVERPLACES_IG_USER_ID / _FB_PAGE_ID /
+  _FB_PAGE_TOKEN. Soft Spots' check run passed afterwards (access intact),
+  and the.endless.place's token still reads its account.
+- **Next:** pick the first styles, make Reel 01, post it by hand, then
+  `"enabled": true`.
 - **Profile picture (user's pick, 2026-12-07):** the floating island with a
   glowing blossom tree in front of a crescent moon (Flow, collection
   never.places, "Floating island with glowing tree", 1:1, 2K).

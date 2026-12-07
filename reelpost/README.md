@@ -58,6 +58,14 @@ On GitHub: `gh workflow run reels.yml` (posts if a slot is due),
    (dropping one cuts off that account's posting). Extend the token in the
    Access Token Debugger, put it in `<name>/.env` as `FB_USER_TOKEN=…`, then
    `connect` and `push-secrets`.
+   **Shortcut (worked 2026-12-07 for never.places):** once the Edit settings
+   dialog includes the new Page, the long-lived `FB_USER_TOKEN` already in
+   another account's `.env` (e.g. `endlessplace/.env`) can read the new Page
+   too, so copy it into `<name>/.env` and run `connect`; no new token, no
+   Access Token Debugger, no password. The Page must already be linked to
+   the Instagram account: for a brand-new Instagram made in the phone app
+   that link is made **in the app** (Edit profile → Profile information →
+   Page); Instagram blocks the website login for a new account.
 3. Add its three secret lines to `.github/workflows/reels.yml` (a test fails
    until they're there).
 4. Put finished Reels in `<name>/reels/NN/`, run `next --check`, post the

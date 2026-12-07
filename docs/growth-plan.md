@@ -56,6 +56,18 @@ for recommendation problems.
 5. **Another style reference (user, 2026-12-07): Instagram @ai.shione_art.**
    Not researched yet.
 
+6. **More style references (user, 2026-12-07), not researched yet:**
+   @rank.sss, @voidseasonart, @sunt_mmr, @fatuiai, @lawsonthing,
+   @arcane.16bit.
+7. **@elite.scaleco: "insane" smooth transitions** the user would love in
+   our videos. Idea to test: Flow's video **Frames** mode takes a Start *and*
+   an End frame, so a clip from one world's last frame to the next world's
+   first frame could make a seamless morph transition (costs a clip's credits).
+8. **@endervibe.3567: the song in his shader-showcase Reels** (many images
+   switching on the beat). Idea: a format of rapid image changes cut on a
+   song's beats, which needs only images (free in Flow) and no video
+   credits, like Soft Spots' cuts. Find the song's audio page first.
+
 ## How songs get onto our Reels (checked 2026-12-07)
 
 - Method (Soft Spots, The Endless Place): find the song's Instagram audio

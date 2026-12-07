@@ -22,3 +22,33 @@ Standing rules from the user:
 - Clean up after any test (test downloads, test images in Flow, test posts) without being asked (2026-12-06).
 - New accounts must not be linked to the user's personal Instagram (braydenstach1): don't create or add them while logged into it, and never add them to its Accounts Center (2026-12-06).
 - Other bots push to `main` (post records), so `git pull --rebase` before pushing.
+
+## Setting up another PC (written 2026-12-06)
+
+Git has all the code, docs, Reel folders (`softspots/scenes/`,
+`endlessplace/reels/`) and sounds. What git does **not** carry:
+
+1. **Secrets**: `softspots/.env` (Meta app keys, the Soft Spots Page token
+   that never expires, TikTok keys). Copy it privately (USB stick, password
+   manager), never through git or chat. GitHub Actions has its own copies as
+   `SOFTSPOTS_*` secrets. The Endless Place has no posting setup yet.
+2. **Tools**: Python 3.12, `pip install -r requirements-dev.txt` and
+   `pip install -r softspots/requirements-dev.txt`, ffmpeg (plus libfribidi0
+   for the scripture text), `gh` logged in (`gh auth login`) for workflow
+   runs and secrets.
+3. **Browser control for Claude**: install the Browser MCP Chrome extension
+   and add the `browsermcp` MCP server to Claude Code (follow Browser MCP's
+   own install instructions; don't guess them). Claude uses it for Google
+   Flow, TikTok Studio scheduling, Instagram/Facebook settings and Gemini.
+4. **Logins in that Chrome**: Google (Flow, Gemini), Instagram
+   (the.endless.place, softspots3), Facebook (the Pages), TikTok
+   (soft.spots5 / the.endless.place; the website holds one account at a time),
+   GitHub.
+5. **Claude's memory notes** (`~/.claude/...`) stay on each PC. These repo
+   docs are the source of truth, so keep them updated.
+
+Posting status: Soft Spots posts by itself (GitHub Actions) and TikTok is
+scheduled through Dec 22. The Endless Place has a test Reel
+(`endlessplace/reels/01/reel-main.mp4`, `reel-heavens.mp4`) and no
+automatic posting yet; it needs Meta API access for its Page and Instagram
+account, and a workflow.

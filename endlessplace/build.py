@@ -2,10 +2,10 @@
 
     python -m endlessplace.build <folder> [--sound main|heavens|all]
 
-<folder> holds clip1.mp4 … clip4.mp4 (Flow downloads, 1080p upscaled). Each
-clip plays from its start for exactly one beat section of the chosen sound
-(endlessplace/sounds.json), so every cut lands on a hit. The sound's file
-comes from endlessplace/out/<sound file> (see SOUND_FILES); the result is
+<folder> (endlessplace/reels/NN/) holds clip1.mp4 … clip4.mp4 (Flow downloads,
+1080p upscaled). Each clip plays from its start for exactly one beat section
+of the chosen sound (endlessplace/sounds.json), so every cut lands on a hit.
+The sound files are in endlessplace/sounds/; the result is
 <folder>/reel-<sound>.mp4. No text on screen.
 """
 
@@ -21,8 +21,8 @@ HERE = Path(__file__).resolve().parent
 FPS = 30
 WIDTH, HEIGHT = 1080, 1920
 SOUND_FILES = {
-    "main": "sound1-anotherworldcore.m4a",
-    "heavens": "sound3-heavens.m4a",
+    "main": "main.m4a",
+    "heavens": "heavens.m4a",
 }
 
 
@@ -43,7 +43,7 @@ def section_frames(sound: dict, clip_count: int) -> list[int]:
 
 
 def build(folder: Path, sound_name: str, sounds: dict[str, dict] | None = None,
-          sound_dir: Path = HERE / "out") -> Path:
+          sound_dir: Path = HERE / "sounds") -> Path:
     sounds = sounds or load_sounds()
     sound = sounds[sound_name]
     clips = sorted(folder.glob("clip[0-9].mp4"))

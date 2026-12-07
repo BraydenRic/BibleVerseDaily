@@ -42,8 +42,8 @@ perfectly timed", "the video itself … pretty damn good". So this is the method
 5. **Check each clip**: frames at 0/1.2/2.4/3.6 s side by side, plus a crop on
    the wanderer. Look for warped or melting architecture, the wanderer
    vanishing, and motion that's too fast.
-6. Put the clips in `endlessplace/out/reelNN/clip1.mp4 … clip4.mp4` and run
-   `python -m endlessplace.build endlessplace/out/reelNN --sound all`. Then
+6. Put the clips in `endlessplace/reels/NN/clip1.mp4 … clip4.mp4` and run
+   `python -m endlessplace.build endlessplace/reels/NN --sound all`. Then
    check the cuts with ffmpeg's scene detection (they should sit within a
    frame of the cut times) and the loudness (about -16.5 LUFS).
 

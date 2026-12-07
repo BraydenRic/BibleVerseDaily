@@ -59,7 +59,7 @@ stats with anotherworldcore's original 1073217698326959, 13K reels, the
 2M-like "Liminal…" post from Aug 2025.)
 
 Measured (files from the Graph API audio node's `download_url`, same as
-Soft Spots' song; kept in the git-ignored `endlessplace/out/`):
+Soft Spots' song; now in `endlessplace/sounds/main.m4a` and `heavens.m4a`):
 - #1: 14.51 s, 132.5 BPM; big hits at 0.012, 3.622, 7.245, 10.879 s, so 4
   sections of 3.62 s (8 beats) that loop exactly.
 - #2: 25.41 s; hits every 2.527 s from 1.277 s (8 beats at ~190 BPM); #1
@@ -195,8 +195,8 @@ untested.
 
 ## Test Reel 1 (2026-12-06): how it was made
 
-Files (git-ignored): `endlessplace/out/reel01/` (angle1-master, angle2-ledge,
-angle3-up, angle4-walk .jpg; clip1–4.mp4; reel-main/sped-up/heavens.mp4).
+Files (in git): `endlessplace/reels/01/` (angle1-master, angle2-ledge,
+angle3-up, angle4-walk .jpg; clip1–4.mp4; reel-main.mp4, reel-heavens.mp4).
 1. **Master** (Flow image, free): enclosed-megastructure prompt with the
    wanderer: "Vertical 9:16 wide-angle cinematic photograph from the sunlit
    grassy meadow floor inside an endless, colossal overgrown brutalist
@@ -217,7 +217,7 @@ angle3-up, angle4-walk .jpg; clip1–4.mp4; reel-main/sped-up/heavens.mp4).
      wanderer". Works; a bush passes in front ~2.4 s and the walker leaves
      frame in the last second (only the 5 s sped-up version shows that).
    Total 60 credits (777 → 717). Later clips use **4 s = 12 credits** (Omni costs 3 credits per second; sections are under 4 s).
-4. **Assemble**: `python -m endlessplace.build endlessplace/out/reel01
+4. **Assemble**: `python -m endlessplace.build endlessplace/reels/01
    --sound all` cuts each clip to one beat section (cuts within 1 frame of the
    hits), 30 fps, 1080×1920, sound evened to -16.5 LUFS (`gain_db` in
    sounds.json).

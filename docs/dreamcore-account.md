@@ -83,6 +83,38 @@ free. See `docs/google-flow.md`.
 - Browser automation can't call Instagram's internal profile API (blocked
   as unauthorized access); open the profile pages instead.
 
+### Done (2026-12-06)
+
+- **Instagram @the.endless.place:** the user created it in the phone app (Add
+  Instagram account → Create new account, joined to the Meta account; no
+  separate email). Switched to Creator, Digital creator, on the phone.
+- **Facebook Page "The Endless Place":** Digital creator, profile id
+  61597475513370; created by Claude from the user's Facebook. WhatsApp and
+  friend invites skipped, marketing emails off.
+- **Page ↔ Instagram connected** from the Page: Settings → Linked accounts →
+  Instagram → Connect account. Facebook then made a new business portfolio
+  named "the.endless.place" (only the user has access).
+  - Gotcha: the connect popup offers "Log in as <whoever is logged into
+    Instagram in Chrome>". It said braydenstach1 until the.endless.place was
+    the active Instagram login. Never connect the personal account.
+  - The popup window doesn't take Browser MCP clicks, and opening its URL in a
+    normal tab doesn't finish the link; a JS `.click()` on the "Log in as …"
+    button inside the popup worked.
+- **Cross-profile settings checked:** auto-sharing the.endless.place stories
+  and posts to the personal Facebook is off; no profile-link banners on
+  the.endless.place, braydenstach1 or the personal Facebook; profile
+  pictures not synced.
+
+### Still to do
+
+- **TikTok @the.endless.place:** TikTok's website can't add a second account
+  (its More menu has only "Log out"), so the user creates it in the TikTok
+  app (Profile → tap your name → Add account). It needs an email or phone not
+  used by soft.spots5 (e.g. a Gmail `+alias`).
+- Posting access for the bot (Meta app permissions and a Page token for this
+  Page) once the pipeline is built.
+- Profile picture, bio and display name.
+
 ## Open questions for the user
 
 Name/handle, soundtrack (ambient or slowed track?), on-screen text or none,

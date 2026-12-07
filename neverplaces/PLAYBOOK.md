@@ -25,17 +25,20 @@ As of **2026-12-07**:
 - Repo folder and `account.json` made (`"enabled": false`).
 - Flow collection **never.places** (renamed from nowhere.visions) in project "Content Studio":
   `flow.google.com/project/78ab8750-7753-484e-8293-fd36499876c7/collection/daf2bfd9-ded1-45ea-aa71-b73fb96a4364`.
-- **Facebook Page** created by Claude 2026-12-07 from the user's Facebook as
-  "Nowhere Visions" (facebook.com/nowhere.visions); renaming to "Never
-  Places" / handle never.places (name changes go to Facebook for approval,
-  need the user's password, and lock the name for 60 days),
-  category Digital creator, Page type Creator, bio "places that don't exist".
-  Friend invites skipped; marketing emails and "Page notifications on your
-  profile" turned off. No cover photo yet.
-- Waiting on the user: create the Instagram account in the phone app (Add
-  Instagram account → Create new account, from the.endless.place or
-  softspots3, not the personal account) and the TikTok in the TikTok app
-  (Add account, Gmail +alias). Both named never.places.
+- **Facebook Page "Never Places"**, facebook.com/never.places: created by
+  Claude 2026-12-07 from the user's Facebook (first as "Nowhere Visions",
+  renamed the same night; the name change asked for the user's password and
+  was approved at once; the name is now locked for 60 days). Category
+  Digital creator, Page type Creator, bio "places that don't exist". Friend
+  invites skipped; marketing emails and "Page notifications on your profile"
+  off. Profile picture set; no cover photo yet.
+- **Instagram @never.places**: created by the user in the phone app
+  2026-12-07 and switched to Creator. It appears in the web account
+  switcher (same Accounts Center as our other accounts), but switching to it
+  on the website asks for its password once (the user types it).
+- Still to do: TikTok @never.places (the user, in the TikTok app: Add
+  account, Gmail +alias); Instagram profile (name, bio, picture); link the
+  Page to Instagram; Meta posting access (`reelpost/README.md`).
 - **Profile picture (user's pick, 2026-12-07):** the floating island with a
   glowing blossom tree in front of a crescent moon (Flow, collection
   never.places, "Floating island with glowing tree", 1:1, 2K).

@@ -73,8 +73,12 @@ changes.**
   - Video: **Frames** (start/end image) or **Ingredients** (reference
     images), 16:9 or 9:16, model, **360p or 720p**, Length slider (up to 8 s),
     x1–x4. Omni 1.2 Flash at 8 s x1: **720p = 24 credits, 360p = 8 credits**
-    (360p is 1 credit a second; too small for Reels, but fine for testing a
-    motion prompt cheaply).
+    (360p is 1 credit a second, a third of 720p). Reel 1 didn't use 360p:
+    every clip went straight to 720p and all four were usable. A 360p run is
+    a new generation, not a preview of the 720p clip (re-running at 720p
+    gives a different video), so it only tests whether a new kind of motion
+    prompt works at all. Use it only for untried motion; routine clips go
+    straight to 720p.
   - These settings are saved separately for Image and Video and stick. On
     2026-12-07 Image was left at 16:9 x2, so set 9:16 before generating.
 - **Flow Agent** (button next to the prompt bar): turns the bar into

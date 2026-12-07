@@ -11,8 +11,9 @@ Decisions and reasoning for adding accounts. **Update as things are decided.**
   like `endlessplace/`.
 - **Perfect the image before animating.** Flow images cost 0 credits, so
   iterate freely (x4, rewrite the prompt, regenerate) and animate only final
-  images. Test a motion prompt at 360p (1 credit a second) before paying for
-  720p (3 a second).
+  images. Routine clips go straight to 720p (3 credits a second); a 360p
+  run (1 a second) is only worth it to try an untested kind of motion,
+  since it's a separate generation, not a preview of the 720p clip.
 - **Posting rate:** about 1 Reel a day per new account (2–3 at most).
   Steady beats volume.
 - **Budget:** the user is willing to spend about $100 for one month on a

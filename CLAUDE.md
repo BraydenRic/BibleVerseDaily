@@ -46,7 +46,7 @@ Git has all the code, docs, Reel folders (`softspots/scenes/`,
    Flow, TikTok Studio scheduling, Instagram/Facebook settings and Gemini.
 4. **Logins in that Chrome**: Google (Flow, Gemini), Instagram
    (the.endless.place, softspots3), Facebook (the Pages), TikTok
-   (soft.spots5 / the.endless.place; the website holds one account at a time;
+   (soft.spots5 / the.endless.place / never.places; the website holds one account at a time;
    TikTok Studio uploads also need Chrome's "local network access" allowed for
    tiktok.com once per PC, so it can fetch videos from localhost),
    GitHub.

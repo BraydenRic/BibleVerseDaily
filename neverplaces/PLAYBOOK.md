@@ -39,14 +39,21 @@ As of **2026-12-07**:
   the web** (accountscenter.facebook.com → the profile count → never.places
   → Name / Profile picture), which edits any account in it without logging
   in as it. Bio isn't there (phone app).
-  - The website can't log in as it: the account switcher and the Page's
-    "Connect Instagram" window both end at a username + password form.
-    That window's "Switch accounts" also **logged Chrome out of Instagram**
-    (2026-12-07). So Page ↔ Instagram linking and the bio are done in the
-    phone app.
+  - Every website route to *log in as* it failed (2026-12-07): the account
+    switcher and the Page's "Connect Instagram" window end at a username +
+    password form (that window's "Switch accounts" also **logged Chrome out
+    of Instagram**); the logged-out login page lists all Meta-account
+    profiles and sends an "approve" notification to the iPhone, but
+    Instagram then said **"we prevented a login"** (new account, new
+    device). Meta Business Suite's "Add Instagram account" also asks for an
+    Instagram login (and would put it in another account's portfolio). Don't
+    retry web logins on a brand-new account; linking the Page and the bio
+    go through the phone app.
 - **TikTok @never.places** ("never places"): created by the user in the app
-  2026-12-07. Chrome's TikTok is still the.endless.place; profile picture and
-  bio get set when Chrome is switched to never.places for its first upload.
+  2026-12-07. **Chrome's TikTok is now never.places** (the user logged in);
+  log the.endless.place back in before scheduling its TikToks. Profile
+  picture and bio "places that don't exist" set by Claude from the website
+  (Edit profile → photo crop → Apply → Save; verified after reload).
 - Still to do: Instagram bio + link the Page (user, phone app); Meta posting
   access (`reelpost/README.md`); TikTok picture and bio.
 - **Profile picture (user's pick, 2026-12-07):** the floating island with a

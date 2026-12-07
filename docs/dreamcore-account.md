@@ -64,6 +64,12 @@ Soft Spots' song; kept in the git-ignored `endlessplace/out/`):
   is about 1.43× slower. Every other hit = 5.05 s sections, so 4 scenes run
   1.277 → 21.493 s, matching 5 s Omni clips.
 
+**Final set (2026-12-06):** main (#1), sped-up (#2) and heavens__artcore
+28921949324164369 ("the same but a bit different"); all three with their cut
+times in `endlessplace/sounds.json`. Rejected: emptiness "7 weeks & 3 days"
+(same track again) and anotherworldcore 27704057925933346 (user didn't
+like it).
+
 More candidates from the #dreamcore top posts (2026-12-06):
 - "7 weeks & 3 days (liminal)" by emptiness: a **music-library track**, 19K
   reels; top posts 1M and 902K likes. Licensed, so building it into the

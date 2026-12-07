@@ -35,7 +35,11 @@ Git has all the code, docs, Reel folders (`softspots/scenes/`,
 1. **Secrets**: `softspots/.env` (Meta app keys, the Soft Spots Page token
    that never expires, TikTok keys). Copy it privately (USB stick, password
    manager), never through git or chat. GitHub Actions has its own copies as
-   `SOFTSPOTS_*` secrets. The Endless Place has no posting setup yet.
+   `SOFTSPOTS_*` secrets. Same for `endlessplace/.env` and `neverplaces/.env`
+   (`FB_USER_TOKEN`, `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `IG_USER_ID`; GitHub has
+   `ENDLESSPLACE_*` / `NEVERPLACES_*`). Only local commands need them; the
+   page tokens never expire, and one `FB_USER_TOKEN` serves every account
+   (`reelpost/README.md`).
 2. **Tools**: Python 3.12, `pip install -r requirements-dev.txt` and
    `pip install -r softspots/requirements-dev.txt`, ffmpeg (plus libfribidi0
    for the scripture text), `gh` logged in (`gh auth login`) for workflow
@@ -53,9 +57,9 @@ Git has all the code, docs, Reel folders (`softspots/scenes/`,
 5. **Claude's memory notes** (`~/.claude/...`) stay on each PC. These repo
    docs are the source of truth, so keep them updated.
 
-Posting status: Soft Spots posts by itself (GitHub Actions) and TikTok is
-scheduled through Dec 22. The Endless Place has Reel 01
-(`endlessplace/reels/01/reel-main.mp4`) and an uploader + daily workflow
-(`reelpost/`, `.github/workflows/reels.yml`, built 2026-12-07); it's off
-(`"enabled": false`) until Meta access is connected and the first post is
-checked.
+Posting status (2026-12-07): Soft Spots posts by itself (GitHub Actions) and
+TikTok is scheduled through Dec 22. The Endless Place posts daily at 15:00
+Pacific through `reelpost` + `.github/workflows/reels.yml`; Reels 01–10 are
+posted or scheduled Dec 7–16 on all three platforms (next empty slot Dec 17).
+never.places (multi-theme) has accounts, posting access and secrets, but no
+Reels yet and `"enabled": false`; status in `neverplaces/PLAYBOOK.md`.

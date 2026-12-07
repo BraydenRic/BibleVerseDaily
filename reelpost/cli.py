@@ -1,0 +1,234 @@
+"""Command line.
+
+    python -m reelpost due                            which accounts have a Reel due now (the workflow's first step)
+    python -m reelpost <account> queue                list the Reels and which are posted
+    python -m reelpost <account> next [--daily]       post the next unposted Reel (--daily: only if a slot is due)
+    python -m reelpost <account> post <folder>        post one Reel folder
+    python -m reelpost <account> facebook <folder>    post one Reel to the Facebook Page only (after a Facebook failure)
+    python -m reelpost <account> connect              turn FB_USER_TOKEN in <account>/.env into the posting values
+    python -m reelpost <account> push-secrets         copy the posting values from <account>/.env to GitHub secrets
+
+--check on next/post: Instagram uploads and processes the Reel, nothing is published.
+Everything here is standard library, so the workflow installs nothing.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from .account import (REPO_ROOT, SECRET_KEYS, Account, AccountError, discover_accounts, load_account, load_reel,
+                      read_secrets, reel_folders, write_secrets)
+from .meta import MetaError, find_page_for, post_facebook_reel, post_instagram_reel, token_expiry
+from .schedule import is_due, load_state, posted_folders, record_extra, record_post
+
+
+def _next_reel(account: Account):
+    """The first unposted folder that has its video, plus the folders skipped on the way."""
+    done = posted_folders(load_state(account.state_path))
+    skipped = []
+    for folder in reel_folders(account):
+        if folder.name in done:
+            continue
+        reel = load_reel(account, folder)
+        if reel is None:
+            skipped.append(folder.name)
+            continue
+        return reel, skipped
+    return None, skipped
+
+
+def _require(values: dict[str, str], account: Account, *keys: str) -> list[str]:
+    missing = [key for key in keys if not values.get(key)]
+    if missing:
+        names = ", ".join(account.secret_prefix + key for key in missing)
+        raise AccountError(f"missing {', '.join(missing)}: set them in {account.env_path} or as secrets {names}")
+    return [values[key] for key in keys]
+
+
+def _due(args: argparse.Namespace) -> int:
+    names = [args.account] if args.account else discover_accounts()
+    due_accounts = []
+    for name in names:
+        account = load_account(name)
+        if not account.enabled and not args.account:
+            print(f"{name}: off (\"enabled\" is not true)")
+            continue
+        due, reason = (True, "asked for by name") if args.force else \
+            is_due(load_state(account.state_path), account.schedule)
+        reel, _ = _next_reel(account)
+        if due and reel is None:
+            # Say it every run: an empty queue is the one thing that needs a person.
+            print(f"{name}: a slot is open but nothing is ready to post; add Reels to {account.reels_folder.name}/")
+            continue
+        print(f"{name}: {'due' if due else 'not due'} ({reason})")
+        if due:
+            due_accounts.append(name)
+    output = os.environ.get("GITHUB_OUTPUT")
+    if output:
+        with open(output, "a") as handle:
+            handle.write(f"accounts={' '.join(due_accounts)}\n")
+    return 0
+
+
+def _queue(account: Account, args: argparse.Namespace) -> int:
+    state = load_state(account.state_path)
+    links = {entry["folder"]: entry.get("permalink") or entry.get("media_id") for entry in state.get("posted", [])}
+    print(f"@{account.instagram_username}: {'on' if account.enabled else 'off'}, posts at "
+          f"{', '.join(account.schedule['post_times'])} ({account.schedule['timezone']})")
+    ready = 0
+    for folder in reel_folders(account):
+        if folder.name in links:
+            print(f"  posted  {folder.name}  {links[folder.name]}")
+        elif load_reel(account, folder) is None:
+            print(f"  making  {folder.name}  (no {account.video_name} yet)")
+        else:
+            ready += 1
+            print(f"  ready   {folder.name}")
+    print(f"{ready} ready to post")
+    return 0
+
+
+def _post(account: Account, folder: Path, args: argparse.Namespace) -> int:
+    if folder.name in posted_folders(load_state(account.state_path)) and not args.again:
+        print(f"error: {folder.name} was already posted (see {account.state_path.name}); use --again to repeat it",
+              file=sys.stderr)
+        return 1
+    reel = load_reel(account, folder)
+    if reel is None:
+        print(f"error: {folder} has no {account.video_name}", file=sys.stderr)
+        return 1
+    secrets = read_secrets(account)
+    ig_user_id, token = _require(secrets, account, "IG_USER_ID", "FB_PAGE_TOKEN")
+    print(f"@{account.instagram_username}: {reel.name} ({reel.video.name})")
+    print("caption:\n  " + reel.caption.replace("\n", "\n  "))
+    result = post_instagram_reel(ig_user_id, token, reel.video, reel.caption, publish=not args.check)
+    if args.check:
+        return 0
+    # Instagram is recorded before Facebook is tried, so a Facebook problem can
+    # never cause a second Instagram post; it still fails the run so GitHub emails.
+    record_post(account.state_path, reel.name, result.media_id, result.permalink)
+    print(f"instagram: {result.permalink or result.media_id}")
+    if not account.facebook:
+        return 0
+    return _post_to_facebook(account, reel, secrets)
+
+
+def _post_to_facebook(account: Account, reel, secrets: dict[str, str]) -> int:
+    try:
+        page_id, token = _require(secrets, account, "FB_PAGE_ID", "FB_PAGE_TOKEN")
+        link = post_facebook_reel(page_id, token, reel.video, reel.caption)
+    except (MetaError, AccountError) as error:
+        print(f"error: Instagram is posted, but Facebook failed: {error}", file=sys.stderr)
+        return 1
+    record_extra(account.state_path, reel.name, "facebook", link)
+    print(f"facebook: {link}")
+    return 0
+
+
+def _next(account: Account, args: argparse.Namespace) -> int:
+    if args.daily:
+        if not account.enabled:
+            print(f"{account.name} is off (\"enabled\" is not true in account.json)")
+            return 0
+        due, reason = is_due(load_state(account.state_path), account.schedule)
+        if not due:
+            print(f"not due: {reason}")
+            return 0
+    reel, skipped = _next_reel(account)
+    for name in skipped:
+        print(f"skipping {name}: no {account.video_name} yet")
+    if reel is None:
+        # Not a failure: the queue ran dry. Say so plainly.
+        print(f"nothing ready to post: add Reels to {account.reels_folder}")
+        return 0
+    return _post(account, reel.folder, args)
+
+
+def _facebook(account: Account, folder: Path, args: argparse.Namespace) -> int:
+    reel = load_reel(account, folder)
+    if reel is None:
+        print(f"error: {folder} has no {account.video_name}", file=sys.stderr)
+        return 1
+    return _post_to_facebook(account, reel, read_secrets(account))
+
+
+def _connect(account: Account, args: argparse.Namespace) -> int:
+    """FB_USER_TOKEN (long-lived, from Meta's Access Token Debugger) -> the Page's posting values."""
+    # FB_USER_TOKEN is only ever local: GitHub never needs it.
+    (user_token,) = _require(read_secrets(account, environ={}), account, "FB_USER_TOKEN")
+    page = find_page_for(account.instagram_username, user_token)
+    page_token = page["access_token"]
+    write_secrets(account, {"FB_PAGE_ID": page["id"], "FB_PAGE_TOKEN": page_token,
+                            "IG_USER_ID": page["instagram_business_account"]["id"]})
+    print(f"Page: {page['name']} ({page['id']})")
+    print(f"Instagram: @{page['instagram_business_account']['username']} ({page['instagram_business_account']['id']})")
+    print(f"Page token expires: {token_expiry(page_token, user_token)}")
+    print(f"saved to {account.env_path} (git-ignored); next: python -m reelpost {account.name} push-secrets")
+    return 0
+
+
+def _push_secrets(account: Account, args: argparse.Namespace) -> int:
+    values = read_secrets(account, environ={})
+    keys = [name.removeprefix(account.secret_prefix) for name in account.secret_names()]
+    _require(values, account, *keys)
+    for key in keys:
+        # The value goes through stdin, never the command line or the log.
+        subprocess.run(["gh", "secret", "set", account.secret_prefix + key], input=values[key].encode(),
+                       check=True, cwd=REPO_ROOT, stdout=subprocess.DEVNULL)
+        print(f"set {account.secret_prefix + key}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["due"]:
+        parser = argparse.ArgumentParser(prog="python -m reelpost due")
+        parser.add_argument("--account", help="only this account (also when it's off)")
+        parser.add_argument("--force", action="store_true", help="treat it as due now")
+        return _run(lambda: _due(parser.parse_args(argv[1:])))
+
+    parser = argparse.ArgumentParser(prog="python -m reelpost", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("account", help=f"account folder ({', '.join(discover_accounts()) or 'none yet'})")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("queue")
+    for name in ("next", "post"):
+        command = commands.add_parser(name)
+        if name == "post":
+            command.add_argument("folder")
+        else:
+            command.add_argument("--daily", action="store_true", help="only post if a slot is due")
+        command.add_argument("--check", action="store_true", help="upload and process, but don't publish")
+        command.add_argument("--again", action="store_true", help="post even if this folder already went up")
+    commands.add_parser("facebook").add_argument("folder")
+    commands.add_parser("connect")
+    commands.add_parser("push-secrets")
+    args = parser.parse_args(argv)
+
+    def run() -> int:
+        account = load_account(args.account)
+        if args.command == "queue":
+            return _queue(account, args)
+        if args.command == "next":
+            return _next(account, args)
+        if args.command == "post":
+            return _post(account, Path(args.folder), args)
+        if args.command == "facebook":
+            return _facebook(account, Path(args.folder), args)
+        if args.command == "connect":
+            return _connect(account, args)
+        return _push_secrets(account, args)
+
+    return _run(run)
+
+
+def _run(action) -> int:
+    try:
+        return action()
+    except (AccountError, MetaError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1

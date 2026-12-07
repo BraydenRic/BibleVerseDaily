@@ -11,6 +11,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | Soft Spots (@softspots3, Facebook Page, TikTok @soft.spots5) | `softspots/README.md`, `softspots/PLAYBOOK.md` |
 | Google Flow (images free, video credits, 2K/1080p downloads) | `docs/google-flow.md` |
 | The Endless Place (@the.endless.place, dreamcore; Facebook Page + TikTok) | `endlessplace/PLAYBOOK.md`, `docs/dreamcore-account.md` |
+| Posting for the video accounts (Endless Place and later ones) | `reelpost/README.md` |
 | Adding more video accounts (rules, ideas) | `docs/growth-plan.md` |
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
@@ -49,7 +50,8 @@ Git has all the code, docs, Reel folders (`softspots/scenes/`,
    docs are the source of truth, so keep them updated.
 
 Posting status: Soft Spots posts by itself (GitHub Actions) and TikTok is
-scheduled through Dec 22. The Endless Place has a test Reel
-(`endlessplace/reels/01/reel-main.mp4`, `reel-heavens.mp4`) and no
-automatic posting yet; it needs Meta API access for its Page and Instagram
-account, and a workflow.
+scheduled through Dec 22. The Endless Place has Reel 01
+(`endlessplace/reels/01/reel-main.mp4`) and an uploader + daily workflow
+(`reelpost/`, `.github/workflows/reels.yml`, built 2026-12-07); it's off
+(`"enabled": false`) until Meta access is connected and the first post is
+checked.

@@ -1,0 +1,18 @@
+{
+  "_about": "Posting settings for @the.endless.place, read by reelpost (python -m reelpost endlessplace …). Reels are endlessplace/reels/NN/ folders, posted in name order; each posts its reel-main.mp4 unless a post.json there names another file, with the caption below unless the folder has a caption.txt. Secrets: ENDLESSPLACE_IG_USER_ID, ENDLESSPLACE_FB_PAGE_ID, ENDLESSPLACE_FB_PAGE_TOKEN (locally endlessplace/.env).",
+  "posting": {
+    "instagram_username": "the.endless.place",
+    "secret_prefix": "ENDLESSPLACE_",
+    "reels_folder": "reels",
+    "video": "reel-main.mp4",
+    "caption": "lost somewhere vast #dreamcore #liminalspace #weirdcore #surreal",
+    "facebook": true,
+    "enabled": false,
+    "schedule": {
+      "timezone": "America/Los_Angeles",
+      "post_times": ["15:00"],
+      "min_hours_between_posts": 3,
+      "note": "Proposed 2026-12-07: one Reel a day at 3 pm Pacific (6 pm Eastern), clear of Soft Spots' 12:00 and 19:00."
+    }
+  }
+}

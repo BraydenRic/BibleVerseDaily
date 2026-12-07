@@ -1,0 +1,193 @@
+"""One video account: its settings, secrets, queue of Reels and posting record.
+
+An account is a top-level folder of the repo (endlessplace/, …) whose
+account.json has a "posting" section:
+
+    "posting": {
+      "instagram_username": "the.endless.place",
+      "secret_prefix": "ENDLESSPLACE_",       GitHub secrets: <prefix>IG_USER_ID, …
+      "reels_folder": "reels",               one sub-folder per Reel, posted in name order
+      "video": "reel-main.mp4",              the file to post from each Reel folder
+      "caption": "…",                        default caption (a folder's caption.txt wins)
+      "facebook": true,                      also post to the linked Facebook Page
+      "enabled": false,                      the schedule posts only when true
+      "schedule": {"timezone": "America/Los_Angeles", "post_times": ["15:00"],
+                   "min_hours_between_posts": 3}
+    }
+
+A Reel folder can override the video with a post.json ({"video": "reel-heavens.mp4"})
+and the caption with caption.txt. A folder without its video file is still being
+made and is skipped.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SECRET_KEYS = ("IG_USER_ID", "FB_PAGE_ID", "FB_PAGE_TOKEN")
+
+# Instagram's hard limits (Meta's media reference).
+MAX_CAPTION_CHARACTERS = 2200
+MAX_HASHTAGS = 30
+
+
+class AccountError(RuntimeError):
+    """The account's settings or a Reel folder are wrong or incomplete."""
+
+
+@dataclass(frozen=True)
+class Reel:
+    folder: Path
+    video: Path
+    caption: str
+
+    @property
+    def name(self) -> str:
+        return self.folder.name
+
+
+@dataclass(frozen=True)
+class Account:
+    name: str
+    folder: Path
+    instagram_username: str
+    secret_prefix: str
+    reels_folder: Path
+    video_name: str
+    caption: str
+    facebook: bool
+    enabled: bool = False
+    schedule: dict = field(default_factory=dict)
+
+    @property
+    def state_path(self) -> Path:
+        return self.folder / "state.json"
+
+    @property
+    def env_path(self) -> Path:
+        return self.folder / ".env"
+
+    def secret_names(self) -> list[str]:
+        """The GitHub secret names the workflow must pass for this account."""
+        keys = SECRET_KEYS if self.facebook else ("IG_USER_ID", "FB_PAGE_TOKEN")
+        return [self.secret_prefix + key for key in keys]
+
+
+def load_account(name: str, root: Path = REPO_ROOT) -> Account:
+    folder = root / name
+    path = folder / "account.json"
+    if not path.exists():
+        raise AccountError(f"no account called {name!r}: {path} is missing")
+    posting = json.loads(path.read_text()).get("posting")
+    if not posting:
+        raise AccountError(f"{path} has no \"posting\" section, so reelpost doesn't handle it")
+    missing = [key for key in ("instagram_username", "secret_prefix", "video", "caption") if not posting.get(key)]
+    if missing:
+        raise AccountError(f"{path} \"posting\" is missing: {', '.join(missing)}")
+    schedule = posting.get("schedule", {})
+    account = Account(
+        name=name,
+        folder=folder,
+        instagram_username=posting["instagram_username"],
+        secret_prefix=posting["secret_prefix"],
+        reels_folder=folder / posting.get("reels_folder", "reels"),
+        video_name=posting["video"],
+        caption=posting["caption"],
+        facebook=bool(posting.get("facebook", True)),
+        # Off unless switched on, so a new account never starts posting by surprise.
+        enabled=posting.get("enabled") is True,
+        schedule={"timezone": schedule.get("timezone", "America/Los_Angeles"),
+                  "post_times": schedule.get("post_times", ["12:00"]),
+                  "min_hours_between_posts": schedule.get("min_hours_between_posts", 3)},
+    )
+    check_caption(account.caption)
+    return account
+
+
+def discover_accounts(root: Path = REPO_ROOT) -> list[str]:
+    """Every top-level folder whose account.json has a "posting" section."""
+    names = []
+    for path in sorted(root.glob("*/account.json")):
+        try:
+            if json.loads(path.read_text()).get("posting"):
+                names.append(path.parent.name)
+        except ValueError:
+            continue
+    return names
+
+
+def check_caption(caption: str) -> None:
+    if not caption.strip():
+        raise AccountError("the caption is empty")
+    if len(caption) > MAX_CAPTION_CHARACTERS:
+        raise AccountError(f"the caption is {len(caption)} characters; Instagram allows {MAX_CAPTION_CHARACTERS}")
+    hashtags = re.findall(r"(?<!\w)#\w+", caption)
+    if len(hashtags) > MAX_HASHTAGS:
+        raise AccountError(f"the caption has {len(hashtags)} hashtags; Instagram allows {MAX_HASHTAGS}")
+
+
+def read_secrets(account: Account, environ: dict[str, str] | None = None) -> dict[str, str]:
+    """The account's posting values: its .env file locally, GitHub secrets in Actions.
+
+    Secrets (<prefix><KEY>) win over the .env file, so a stale local file can't
+    shadow what GitHub has.
+    """
+    environ = os.environ if environ is None else environ
+    values: dict[str, str] = {}
+    if account.env_path.exists():
+        for line in account.env_path.read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            # Tolerate pasted quotes and stray spaces, the most common paste slips.
+            values[key.strip()] = value.strip().strip("'\"")
+    for key in SECRET_KEYS:
+        if environ.get(account.secret_prefix + key):
+            values[key] = environ[account.secret_prefix + key]
+    return values
+
+
+def write_secrets(account: Account, updates: dict[str, str]) -> None:
+    """Set keys in the account's .env (git-ignored), keeping every other line."""
+    path = account.env_path
+    lines = path.read_text().splitlines() if path.exists() else []
+    remaining = dict(updates)
+    for index, line in enumerate(lines):
+        key = line.split("=", 1)[0].strip() if "=" in line and not line.lstrip().startswith("#") else None
+        if key in remaining:
+            lines[index] = f"{key}={remaining.pop(key)}"
+    lines.extend(f"{key}={value}" for key, value in remaining.items())
+    path.write_text("\n".join(lines) + "\n")
+    path.chmod(0o600)
+
+
+def _natural_key(path: Path) -> list:
+    return [int(part) if part.isdigit() else part.lower() for part in re.split(r"(\d+)", path.name)]
+
+
+def reel_folders(account: Account) -> list[Path]:
+    if not account.reels_folder.is_dir():
+        return []
+    return sorted((path for path in account.reels_folder.iterdir()
+                   if path.is_dir() and not path.name.startswith(".")), key=_natural_key)
+
+
+def load_reel(account: Account, folder: Path) -> Reel | None:
+    """The Reel in a folder, or None while its video hasn't been built yet."""
+    video_name = account.video_name
+    override = folder / "post.json"
+    if override.exists():
+        video_name = json.loads(override.read_text()).get("video", video_name)
+    video = folder / video_name
+    if not video.is_file():
+        return None
+    caption_file = folder / "caption.txt"
+    caption = caption_file.read_text().strip() if caption_file.exists() else account.caption
+    check_caption(caption)
+    return Reel(folder=folder, video=video, caption=caption)

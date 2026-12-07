@@ -85,6 +85,14 @@ it). **S5 Walker**: only with the background switching, see below.
   written sideways. Content starts ~7 s in (theirs: 6.5–8 s). Lengths are
   arguments so the cards end on the song's first big hit. The user rejected
   a blurred-frame card and wanted it longer (2026-12-07).
+- Card v3 feedback: "not horrible but some of the lines and checkmark are
+  just not clean … make it perfect". **v4 (`neverplaces/intro.py`, end of
+  2026-12-07)**: all shapes drawn as geometry at 4x and scaled down
+  (anti-aliased), the phone drawn already rotated (no bitmap rotation),
+  round caps/joins, filled arrowheads along the curve, cubic easing, 4
+  sub-frame motion blur during movement, CRF 14. Smoke-tested (frames look
+  clean) but **not yet rendered in full or shown to the user**: render it
+  (`python neverplaces/intro.py out.mp4`, ~1–3 min) and get a yes.
 - Preview 1: card + 5 worlds (autumn lantern valley, Milky Way over red
   arches and flowers, floating cherry-blossom islands) cut on the shader
   song's beats; the real song for this style is still open.
@@ -128,6 +136,21 @@ song, opened with a "choose your character"-style line.
   in all 6 worlds (Mars canyon with ringed planet, cyberpunk megacity,
   desert with a colossal statue, giant glowing mushroom forest, aurora
   fjord).
+- **User on v2 (2026-12-07): "a lot better, this aspect ratio is very very
+  good"; every place he travels through must be extremely unique** (no two
+  worlds alike: vary biome, era, color, scale object, weather). Next worlds
+  should push that (e.g. underwater city, giant clockwork, cloud kingdom,
+  crystal caves, a colossal library, a world of floating islands, lava).
+- **Open: how to animate it cleanly** (the user's worry, 2026-12-07). Plan to
+  test, cheapest first: (1) Omni Frames with each world as the start frame,
+  "camera completely locked and still; the tiny man walks steadily left to
+  right along the path; nothing else moves except [snow/dust/neon rain]",
+  4 s at **360p first (4 credits)** for two worlds, to check the walk and
+  that the camera holds; (2) hard cuts on the beat (that is the shader-song
+  look, and a locked camera hides small differences); (3) keep him in the
+  same screen spot across cuts: either cut each clip at the moment he
+  passes the center, or generate the worlds wider (1:1) and pan a 9:16
+  window that follows him; (4) only then 720p (12 credits a world).
 - Preview 1 (static images, 0 credits): hard cut + small zoom kick on each
   beat, slow push-in on the intro with "choose your character". Walking
   motion would need a clip per world (Omni, credits).

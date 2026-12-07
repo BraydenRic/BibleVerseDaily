@@ -64,8 +64,29 @@ As of **2026-12-07**:
   expires; `push-secrets` set NEVERPLACES_IG_USER_ID / _FB_PAGE_ID /
   _FB_PAGE_TOKEN. Soft Spots' check run passed afterwards (access intact),
   and the.endless.place's token still reads its account.
-- **Next:** pick the first styles, make Reel 01, post it by hand, then
-  `"enabled": true`.
+
+### Where we stopped (2026-12-07, late; the user continues on the other PC)
+
+- Styles: the user likes **S1 Sideways, S2 Rain POV, S3 Impossible object,
+  S4 One color**, and the **S5 walker** in its wide version; **S6 dropped**.
+  Details, prompts and feedback per style: `docs/style-library.md`.
+- Sideways intro card: `neverplaces/intro.py` v4 (smooth rewrite) needs a full
+  render and the user's OK. Sideways scenes rotate **clockwise**
+  (`transpose=1`) to match the counterclockwise phone turn.
+- Walker: v2 wide worlds approved in principle; make every world extremely
+  unique; decide how to animate (test plan in the style library).
+- Song: `neverplaces/sounds/shader.m4a` (walker). Sideways and the others
+  still need songs (build into the file, per the 2026-12-07 decision).
+- Flow collection never.places holds every sample (style samples S1–S6,
+  walker v1 "walker-ref", walker v2 "walker-wide-ref" + 5 worlds × 4,
+  sideways 16:9 landscapes). Previews were local only; rebuild with
+  `neverplaces/tools/` after downloading images.
+- Chrome state left behind: **TikTok = never.places** (log the.endless.place
+  back in for its Dec 17 scheduling), **Instagram web logged out**,
+  Facebook on the personal profile (not a Page).
+- Credits: about 285; nothing animated for never.places yet.
+- **Next:** finish the intro and the first style, make Reel 01, post it by
+  hand, then `"enabled": true`.
 - **Profile picture (user's pick, 2026-12-07):** the floating island with a
   glowing blossom tree in front of a crescent moon (Flow, collection
   never.places, "Floating island with glowing tree", 1:1, 2K).

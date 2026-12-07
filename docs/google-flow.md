@@ -33,6 +33,26 @@ changes.**
     better.
   - Single generations are capped at 8 s.
 
+## Making several angles of one world (learned 2026-12-06, reel 1)
+
+- **Reference image ("ingredient")**: "Add ingredients to the prompt box" →
+  "Upload media" (or pick an asset). In the asset list the **first click only
+  highlights; click the asset a second time to attach it**. Check one
+  thumbnail is in the prompt bar. Escape removes it.
+- A reference **pulls the composition** strongly: "new camera position"
+  prompts mostly kept the master's view down the hall. What worked:
+  - **High angle**: the edit box on the master's own page ("What do you
+    want to change?", 0 credits) with "Create a new photograph of this exact
+    same place … from a completely different camera position: high up on a
+    ledge …". Edits add a version to that item's history strip; select the
+    new thumbnail before downloading or you get the original.
+  - **Looking up**: reference + "Use the reference image only for the
+    place's style, materials, light and the wanderer's look. New
+    composition: an extreme low worm's-eye … converging upward …".
+  - **Walking in profile**: text only, describing the hall in detail; the
+    result matched closely enough.
+  - Edits on an *uploaded* asset produced nothing (twice).
+
 ## Mistake to avoid: the mode sticks
 
 The Image/Video mode in the settings menu **stays as you left it**.

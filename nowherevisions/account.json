@@ -1,0 +1,20 @@
+{
+  "_about": "Posting settings for @nowhere.visions (name chosen by the user 2026-12-07), the multi-theme account: it rotates through the styles in docs/style-library.md. Read by reelpost (python -m reelpost nowherevisions …). Reels are nowherevisions/reels/NN/ folders, posted in name order. Secrets: NOWHEREVISIONS_IG_USER_ID, NOWHEREVISIONS_FB_PAGE_ID, NOWHEREVISIONS_FB_PAGE_TOKEN (locally nowherevisions/.env). Off until the accounts exist and the first post is checked.",
+  "posting": {
+    "instagram_username": "nowhere.visions",
+    "secret_prefix": "NOWHEREVISIONS_",
+    "reels_folder": "reels",
+    "video": "reel.mp4",
+    "caption": "nowhere visions 💭",
+    "facebook": true,
+    "enabled": false,
+    "schedule": {
+      "timezone": "America/Los_Angeles",
+      "post_times": [
+        "17:00"
+      ],
+      "min_hours_between_posts": 3,
+      "note": "Proposed 2026-12-07, not yet approved by the user: 5 pm Pacific (8 pm Eastern), clear of Soft Spots' 12:00/19:00 and The Endless Place's 15:00. The caption is a placeholder: each Reel gets its own caption.txt (title + emoji, the style research's pattern)."
+    }
+  }
+}

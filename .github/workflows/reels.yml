@@ -80,9 +80,9 @@ jobs:
           ENDLESSPLACE_IG_USER_ID: ${{ secrets.ENDLESSPLACE_IG_USER_ID }}
           ENDLESSPLACE_FB_PAGE_ID: ${{ secrets.ENDLESSPLACE_FB_PAGE_ID }}
           ENDLESSPLACE_FB_PAGE_TOKEN: ${{ secrets.ENDLESSPLACE_FB_PAGE_TOKEN }}
-          DREAMTPLACES_IG_USER_ID: ${{ secrets.DREAMTPLACES_IG_USER_ID }}
-          DREAMTPLACES_FB_PAGE_ID: ${{ secrets.DREAMTPLACES_FB_PAGE_ID }}
-          DREAMTPLACES_FB_PAGE_TOKEN: ${{ secrets.DREAMTPLACES_FB_PAGE_TOKEN }}
+          NOWHEREVISIONS_IG_USER_ID: ${{ secrets.NOWHEREVISIONS_IG_USER_ID }}
+          NOWHEREVISIONS_FB_PAGE_ID: ${{ secrets.NOWHEREVISIONS_FB_PAGE_ID }}
+          NOWHEREVISIONS_FB_PAGE_TOKEN: ${{ secrets.NOWHEREVISIONS_FB_PAGE_TOKEN }}
           ACCOUNTS: ${{ steps.due.outputs.accounts }}
           MODE: ${{ inputs.mode || 'scheduled' }}
         run: |

@@ -110,6 +110,11 @@ free. See `docs/google-flow.md`.
   Profile picture = the recurring character (below), set on all three; the
   file is `endlessplace/brand/profile.jpg` (2K source `profile-2k.jpg`).
   Facebook cover photo not set yet.
+  First version looked "low quality" to the user: the image was sharp, but
+  the wanderer was only a few pixels at icon size. Fixed by cropping the 2K
+  original to its center (1100 px around the figure), scaling to 1080 and
+  a slight contrast/saturation lift. **Profile pictures: make the subject
+  big; check at ~150 px before uploading.**
 - **TikTok @the.endless.place:** the user made it in the app with "Continue
   with Google" on their personal Gmail. The email isn't public. Google
   sign-in made the profile photo the Google one, so it was replaced right

@@ -1,0 +1,86 @@
+# Style library: video formats we can make on demand
+
+Started 2026-12-07 for the next account (see "Account 4: multi-theme" below):
+**one account that rotates through several distinct styles** instead of one
+world like The Endless Place. Each style gets perfected once (prompt formula,
+motion, sound, cut timings), written down here, and then becomes routine:
+generate images, animate, drop on the song.
+
+**Update this file** every time a style is tried: what worked, what didn't,
+the prompt that won. A style is "locked" only after the user approves a
+finished Reel in it.
+
+## Research sweep of the user's references (2026-12-07)
+
+Grid view counts read from each account's Reels tab; top Reels opened for
+caption, length and sound. Thumbnails sheets were built locally (method at the
+bottom).
+
+| Account | Followers | Top Reels (views) | What it is |
+|---|---|---|---|
+| @predmet_ai | 617K | 72.9M, 26.4M, 24.4M, 3.6M | **One surreal idea, clean and minimal**: the solar system on a dark plain like objects on a table, a transparent airplane full of passengers above clouds, a white modern house alone on a vast green slope. 10.8–14.4 s, one shot. Captions: "Solar System 🪐", "Transparent airplane above the clouds. ☁️🛩" |
+| @rank.sss | 537K | 53.2M, 11.3M, 10.3M, 7.6M | **Immersive lush worlds, slow camera**: jungle canopy looking up, a giant moon through vines, an observatory-library full of brass instruments, clockwork gears. ~13 s. "Just relax ✨🌿" |
+| @agiaayush.arts | 355K | 2.7M, 1.2M, 487K, 325K | **Sideways, hyper-vibrant fantasy landscapes** (the video is rotated 90°: you turn the phone). Orange/blue/purple glowing trees, lantern villages, moons. ~17 s, several scenes. Caption: short title + "created using @openart_ai" + a keyword list ("breathtaking fantasy landscapes, glowing valleys…") + 5 hashtags |
+| @voidseasonart | 78.8K | **17.2M**, 2.7M, 1.5M, 728K | **Sideways Milky Way over flower fields / deserts**, saturated reds, magentas, blues. 23–24 s, 1080x1920 file with the landscape rotated inside. Caption hook + keyword list: "Look up. You're standing inside a galaxy. ✨" |
+| @with_peace_46 | 58K, only 30 posts | **16.8M**, 9M, 6.2M, 1.5M | **Moody first-person nature**: wet night road under trees, under a pier in dark water with your feet, lying in wind-blown grass, storm over a field, foggy forest path. Dark, desaturated, rain. 16–20 s. Song: "welcome home" (Deepanwita Astutiernasri, audio 1275156880948765) on the top two. Caption: "Peaceful 🕊️🏔️" + 5 tags |
+| @ai.shione_art | 32.7K | 5.4M, 3M, 2.3M, 780K | **Lone samurai silhouette, one color per Reel**: purple flowers + full moon, red spider lilies + red sun, blue forest. Wind in the cloak, petals. ~12 s. "A warrior born under the moon 🌙" |
+| @arcane.16bit | 103K | 1.6M, then 61K | 16-bit pixel art with a **question overlay** ("One protects you. The rest hunt you.", "Which legendary helm would you carry into battle?"). Comment bait. Uses text, so different from our no-text rule |
+| @fatuiai | 24K | 95K, 85K | Knight in a red cape, romance scenes. Small; skip |
+| @elite.scaleco | 2K | 1.1M (one) | Real-life **1:24 model car in a hand → full-size car on a snowy plain** transition. The trick is the scale switch, not AI |
+| @endervibe.3567 | 5K | ≤4K | Minecraft shader comparisons switching on the beat. Only the song matters (audio 28730792313196495) |
+| @sunt_mmr | – | – | "Page isn't available" on Instagram (2026-12-07). Ask the user where they saw it (TikTok?) |
+
+What the biggest ones share:
+- **One clear idea per Reel**, readable in the first frame (a galaxy, a
+  glass plane, a moonlit samurai). No setup.
+- **Strong single palette**: either very vibrant (agiaayush, voidseason,
+  shione) or very moody (with_peace). Never muddy middle.
+- **Short captions**: a 1–6 word title + emoji, or a hook line; some add a
+  keyword list (SEO) and 5 hashtags.
+- **Calm, emotional songs**, 10–24 s Reels.
+- Everyone with tens of millions of views posts **AI content openly** (most
+  are Higgsfield / OpenArt partners).
+
+## Styles for the multi-theme account (proposed 2026-12-07)
+
+Each is distinct from The Endless Place (no megastructures, no red raincoat).
+
+| # | Style | From | Shape | Credits a Reel* |
+|---|---|---|---|---|
+| S1 | **Sideways worlds**: vibrant landscapes rotated 90°, "turn your phone" | agiaayush, voidseason, the user's "turn your phone sideways" idea | 4 scenes × 4 s, landscape images rotated into a 9:16 file | ~48 |
+| S2 | **Rain POV**: first-person, moody, raining, feet / hands in frame | with_peace_46 | 2–4 slow clips, 16–20 s | 24–48 |
+| S3 | **Impossible object**: one surreal thing, minimal and clean (glass whale over a city, a staircase into the sea, a moon in a field) | predmet_ai | one 8 s shot, slow push-in | ~24 |
+| S4 | **Lone figure, one color**: a silhouetted wanderer (our own character, not a samurai copy) in a scene of a single color, wind and petals | ai.shione_art | 2–3 clips, ~12 s | 24–36 |
+| S5 | **Beat switch**: the same walking figure (or the same view), the world behind changing on every beat | the user's walker idea, endervibe's song | 1 walking clip + many free images | ~12 |
+| S6 | **Look up / immersive canopy**: slow camera inside lush, detailed worlds (jungle, library-observatory, clockwork) | rank.sss | 2–3 slow clips | 24–36 |
+
+*720p Omni 1.2 Flash at 3 credits a second (`docs/google-flow.md`). About
+285 credits are left: **the multi-theme account needs the bigger Google plan**
+the user mentioned ($99.99, 10,000 a month) before it posts daily.
+
+Open for the user: which 3–4 styles to start with, rotation order, the song
+for each style (build it into the file, per the 2026-12-07 decision), and the
+account name (shortlist in `docs/growth-plan.md`).
+
+## How the research was done (so it can be repeated)
+
+- Instagram, in the user's Chrome (Browser MCP), logged into one of our
+  accounts (never the user's personal one).
+- Reels tab (`instagram.com/<user>/reels/`): each `a[href*="/reel/"]`
+  holds the view count as its text and the thumbnail as a background image.
+  Several accounts were read in one batch by saving results to
+  `localStorage` between pages.
+- Getting thumbnails out without pasting long URLs through chat: copy the
+  list in the page (`document.execCommand('copy')` on a temporary textarea),
+  read it in WSL with
+  `powershell.exe -NoProfile -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Clipboard -Raw'`,
+  download with Python (the full signed CDN URL; trimmed ones return 403),
+  and tile them with ffmpeg `xstack`.
+- Browser MCP screenshots time out while Chrome isn't the visible window;
+  the steps above don't need screenshots.
+- A Reel page's `og:description` meta gives likes, comments, date and
+  caption; the first `a[href*="/audio/"]` is its sound.
+- A handle is free when `instagram.com/<handle>/` says "Sorry, this page
+  isn't available" (a fetch of that page doesn't contain
+  `"username":"<handle>"`). A removed account's name can still be
+  blocked, so the sign-up screen is the final word.

@@ -43,9 +43,8 @@ for recommendation problems.
 
 3. **Reference for a possible next account (user, 2026-12-07): Instagram
    @agiaayush.arts.** The user likes how strong its intros are and its
-   vibrant colors, and thinks we can do some things better. Not researched
-   yet: do a sweep (top Reels, hooks in the first second, colors, lengths,
-   sounds, captions, posting rate) before designing that account.
+   vibrant colors, and thinks we can do some things better. Researched
+   2026-12-07 with items 4–10: see `docs/style-library.md`.
 
 4. **Another reference (user, 2026-12-07): Instagram @with_peace_46**:
    nostalgic content, using a popular song the user may want for one of our
@@ -78,6 +77,28 @@ for recommendation problems.
     make a "walking in profile" shot for every Endless Place world, so a
     first version could reuse those, or keep one walking clip and swap
     backgrounds per beat.
+
+## Account 4: multi-theme (started 2026-12-07, name not chosen yet)
+
+The user's call (2026-12-07): the next account covers **a number of
+different themes**, not one specific world like The Endless Place. It rotates
+through documented styles (`docs/style-library.md`, research sweep of every
+reference above done 2026-12-07). Remaining steps, in order:
+
+1. **Name** (the user chooses). Handles that showed no Instagram profile on
+   2026-12-07 (the sign-up screen has the final word):
+   `dreamt.places`, `places.you.dream`, `seen.in.dreams`, `the.dreaming.eye`,
+   `otherworld.daily`, `the.wonder.reel`, `the.slow.wonder`,
+   `the.calm.archive`, `seen.somewhere`, `worlds.for.you`, `tiny.infinite`,
+   `lost.horizons.daily`, `the.vista.club`, `worlds.apart.daily`.
+   Taken: quiet.wonders, softer.worlds, slow.wonder, dream.atlas,
+   elsewhere.daily, wonder.frames, daily.wonder, a.thousand.worlds and more.
+2. Pick the first 3–4 styles and a song per style.
+3. The user creates the Instagram account in the phone app (not linked to
+   their personal Instagram), then a Facebook Page and a TikTok.
+4. `<name>/account.json` + `reelpost` setup (`reelpost/README.md`, "Adding
+   the next account"), Flow collection for it in "Content Studio".
+5. Google plan upgrade for credits before daily posting.
 
 ## How songs get onto our Reels (checked 2026-12-07)
 

@@ -105,6 +105,28 @@ free. See `docs/google-flow.md`.
   the.endless.place, braydenstach1 or the personal Facebook; profile
   pictures not synced.
 
+- **Profile (2026-12-06):** display name `the endless place` (no emoji),
+  bio `lost somewhere vast` on Instagram, the Facebook Page and TikTok.
+  Profile picture = the recurring character (below), set on all three; the
+  file is `endlessplace/brand/profile.jpg` (2K source `profile-2k.jpg`).
+  Facebook cover photo not set yet.
+- **TikTok @the.endless.place:** the user made it in the app with "Continue
+  with Google" on their personal Gmail. The email isn't public. Google
+  sign-in made the profile photo the Google one, so it was replaced right
+  away. Nickname can change again after Dec 13, 2026.
+- **Chrome's TikTok login is now the.endless.place**, not soft.spots5 (the
+  website holds one account at a time). Log soft.spots5 back in before
+  scheduling Soft Spots on TikTok.
+
+### The recurring character (user's idea, 2026-12-06)
+
+One lone wanderer in a **faded red hooded raincoat**, usually seen from
+behind and small in frame, lost in each gigantic endless world. The red coat
+stands out against pale concrete and green and reads even as a tiny icon.
+Prompt phrase: "a small lone wanderer in a faded red hooded raincoat, seen
+from behind". Flow's "Characters" feature may help keep them consistent;
+untested.
+
 ### Still to do
 
 - **TikTok @the.endless.place:** TikTok's website can't add a second account
@@ -113,7 +135,7 @@ free. See `docs/google-flow.md`.
   used by soft.spots5 (e.g. a Gmail `+alias`).
 - Posting access for the bot (Meta app permissions and a Page token for this
   Page) once the pipeline is built.
-- Profile picture, bio and display name.
+- Facebook cover photo (optional).
 
 ## Open questions for the user
 

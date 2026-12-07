@@ -33,6 +33,15 @@ changes.**
     better.
   - Single generations are capped at 8 s.
 
+## Mistake to avoid: the mode sticks
+
+The Image/Video mode in the settings menu **stays as you left it**.
+On 2026-12-06 a profile-picture prompt went out while the mode was still
+Video (left there after checking video prices), so it made 4 Omni videos and
+**cost 60 credits** (837 → 777). **Before every Enter, check the prompt bar
+says "Nano Banana" (or open settings and see "Generating will use 0
+credits").** Square images: aspect menu → "1:1 Profile".
+
 ## Using it through Browser MCP
 
 - The prompt box is a rich-text field: `textbox "What do you want to create?"`.
@@ -46,3 +55,11 @@ changes.**
   offers 1K / 2K / 4K. Files land in Downloads named like
   `Cabin_in_snowy_pine_forest_de888ff5_2K.jpg`.
 - The user's test project is "Testing".
+- Tile order in the grid shifts while things load. Pick tiles by their
+  `[role=group]` aria-label and tag the `img` before clicking. Downloads can
+  silently not arrive, and re-clicking can download the same file twice
+  ("(1)" copies); check Downloads and delete duplicates.
+- The download menu tells images from videos: images offer 1K/2K/4K, videos
+  270p GIF/720p/1080p/4K.
+- Image prompts can't be undone for free, but they cost nothing; video
+  prompts cost credits immediately.

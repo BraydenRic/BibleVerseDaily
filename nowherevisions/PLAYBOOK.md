@@ -25,15 +25,19 @@ As of **2026-12-07**:
   user's Facebook: facebook.com/nowhere.visions (handle nowhere.visions),
   category Digital creator, Page type Creator, bio "places that don't exist".
   Friend invites skipped; marketing emails and "Page notifications on your
-  profile" turned off. No profile picture or cover yet.
+  profile" turned off. No cover photo yet.
 - Waiting on the user: create the Instagram account in the phone app (Add
   Instagram account → Create new account, from the.endless.place or
   softspots3, not the personal account) and the TikTok in the TikTok app
   (Add account, Gmail +alias). Both named nowhere.visions.
-- Profile picture candidates made in Flow (collection nowhere.visions, 1:1):
-  an open wooden door in a violet flower field with a galaxy through it, and
-  a floating island with a glowing blossom tree before a crescent moon.
-  Waiting on the user's pick.
+- **Profile picture (user's pick, 2026-12-07):** the floating island with a
+  glowing blossom tree in front of a crescent moon (Flow, collection
+  nowhere.visions, "Floating island with glowing tree", 1:1, 2K).
+  `nowherevisions/brand/profile.jpg` (1080) from `profile-2k.jpg`. Chosen over
+  the galaxy door because it reads better at icon size (circle previews at
+  150/77/32 px). Set on the Facebook Page 2026-12-07; Instagram and TikTok
+  once they exist. The door image may become the Facebook cover (needs a
+  wide version).
 - To decide: which 3–4 styles to start with (`docs/style-library.md`, S1–S6),
   the song per style, the post time (17:00 Pacific proposed).
 - Credits: about 285 Flow credits left; daily posting here needs the

@@ -81,6 +81,12 @@ for recommendation problems.
 
 ## How songs get onto our Reels (checked 2026-12-07)
 
+**User's decision (2026-12-07):** for future songs (e.g. the Hans Zimmer
+pieces @lawsonthing attaches from Instagram's library), build the song into
+the video file when the API can't attach it natively. Risk to check on the
+first post with each new song: a label-fingerprinted track can be muted.
+
+
 - Method (Soft Spots, The Endless Place): find the song's Instagram audio
   page (instagram.com/reels/audio/<id>/), download the file from the Graph
   API audio node's `download_url` (`softspots/publish.py` `song_preview`,

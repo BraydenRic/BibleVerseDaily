@@ -84,3 +84,8 @@ account name (shortlist in `docs/growth-plan.md`).
   isn't available" (a fetch of that page doesn't contain
   `"username":"<handle>"`). A removed account's name can still be
   blocked, so the sign-up screen is the final word.
+- **Also check the twin without dots/underscores** (2026-12-07):
+  `nowhere.visions` showed no profile but Instagram's sign-up said "not
+  available"; `nowherevisions` is a live account. A name whose undotted
+  twin exists is likely blocked. TikTok: `tiktok.com/@<name>` page title
+  "Couldn't find this account" means free.

@@ -17,6 +17,11 @@ decisions. **Update it whenever something is learned or decided.**
 
 ## Status
 
+- 2026-12-07: Instagram sign-up refused **nowhere.visions** (not available;
+  `nowherevisions` exists). Free on Instagram and TikTok the same night:
+  `the.nowhere.visions`, `never.places`, `the.farthest.place`. Waiting on the
+  user's pick.
+
 As of **2026-12-07**:
 - Repo folder and `account.json` made (`"enabled": false`).
 - Flow collection **nowhere.visions** in project "Content Studio":

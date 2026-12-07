@@ -47,6 +47,12 @@ for recommendation problems.
    yet: do a sweep (top Reels, hooks in the first second, colors, lengths,
    sounds, captions, posting rate) before designing that account.
 
+4. **Another reference (user, 2026-12-07): Instagram @with_peace_46**:
+   nostalgic content, using a popular song the user may want for one of our
+   accounts later. Not researched yet: find the song's Instagram audio page,
+   how many Reels use it, and whether it's a library track (risky to build
+   into the file) or an "Original audio" re-upload (the method that works).
+
 ## How songs get onto our Reels (checked 2026-12-07)
 
 - Method (Soft Spots, The Endless Place): find the song's Instagram audio

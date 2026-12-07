@@ -189,8 +189,17 @@ untested.
   (its More menu has only "Log out"), so the user creates it in the TikTok
   app (Profile → tap your name → Add account). It needs an email or phone not
   used by soft.spots5 (e.g. a Gmail `+alias`).
-- Posting access for the bot (Meta app permissions and a Page token for this
-  Page) once the pipeline is built.
+- ~~Posting access for the bot~~ **Done 2026-12-07:** the Soft Spots Poser
+  app (Graph API Explorer → Generate Access Token → Edit settings) now has
+  both Pages (Soft Spots + The Endless Place) and both Instagram accounts
+  (softspots3 + the.endless.place); keep all of them ticked whenever that
+  dialog is redone. Token extended in the Access Token Debugger (asks for
+  the Facebook password; the user types it), then `python -m reelpost
+  endlessplace connect` made a Page token that never expires and
+  `push-secrets` saved ENDLESSPLACE_IG_USER_ID / _FB_PAGE_ID / _FB_PAGE_TOKEN.
+  Test upload of Reel 01 passed; Soft Spots' check run passed afterwards.
+  Browser MCP can click inside the Facebook login popup with a JS-dispatched
+  pointer/mouse event sequence (plain clicks time out there).
 - Facebook cover photo (optional).
 
 ## Test Reel 1 (2026-12-06): how it was made

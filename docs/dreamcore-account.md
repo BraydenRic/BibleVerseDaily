@@ -50,6 +50,30 @@ audio pages. Candidates (reel counts and top views as shown then):
 | anotherworldcore, "Not earth" | instagram.com/reels/audio/41112271228371334/ | 169 reels, 2M; 12 s Reel with 161K likes |
 | dreamcode_films, "REPTILE" | instagram.com/reels/audio/28611481101806768/ | 15 reels; the post had 693K likes / 16.9M views |
 
+**User's picks (2026-12-06):** #1 anotherworldcore 25755317267452712 is the
+main track; #2 allcore.ai 26004664909121439 is the same music sped up, used
+for variety. (Instagram groups re-uploads: allcore.ai's sound shares its
+stats with anotherworldcore's original 1073217698326959, 13K reels, the
+2M-like "Liminal…" post from Aug 2025.)
+
+Measured (files from the Graph API audio node's `download_url`, same as
+Soft Spots' song; kept in the git-ignored `endlessplace/out/`):
+- #1: 14.51 s, 132.5 BPM; big hits at 0.012, 3.622, 7.245, 10.879 s, so 4
+  sections of 3.62 s (8 beats) that loop exactly.
+- #2: 25.41 s; hits every 2.527 s from 1.277 s (8 beats at ~190 BPM); #1
+  is about 1.43× slower. Every other hit = 5.05 s sections, so 4 scenes run
+  1.277 → 21.493 s, matching 5 s Omni clips.
+
+More candidates from the #dreamcore top posts (2026-12-06):
+- "7 weeks & 3 days (liminal)" by emptiness: a **music-library track**, 19K
+  reels; top posts 1M and 902K likes. Licensed, so building it into the
+  file risks a copyright mute.
+- anotherworldcore original 27704057925933346: 1.4K reels, top 8.1M views
+  (993K-like post, Jul 2026).
+- heavens__artcore original 28921949324164369: 778 reels, top 1.4M.
+- "New Look Wii U Mii Maker Lofi Mix (Nostalgia Mix)" by Lordict: library
+  track, more nostalgic than mind-bending (glassmeadow_world uses it).
+
 Lengths: @anotherworldcore (1M followers) mostly ~30 s (12–35 s);
 @dreamcode_films (72K) 10–17.5 s; parallelcoreheaven 14.6 or 35.7 s;
 allcore.ai ~27 s. anotherworldcore credits Dreamina / Leonardo AI;

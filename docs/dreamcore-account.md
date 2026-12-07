@@ -36,6 +36,25 @@ are made.**
   the architecture "completely rigid and locked in place"; "drift/glide"
   wording causes sideways floating.
 
+## Sounds and lengths (researched 2026-12-06)
+
+The reference accounts use "Original audio" (sounds uploaded inside the
+video). Several are reused widely, so they can be picked from Instagram's
+audio pages. Candidates (reel counts and top views as shown then):
+
+| Sound | Audio page | Use |
+|---|---|---|
+| anotherworldcore "Original audio" (same track as parallelcoreheaven's re-upload) | instagram.com/reels/audio/25755317267452712/ (+ /27780126624953189/) | 6.9K reels, top 20M views; dreamcode_films' go-to (incl. "Escape", 165K likes) |
+| allcore.ai "Original audio" | instagram.com/reels/audio/26004664909121439/ | 13K reels, top 3M |
+| anotherworldcore, "The christmas visitors" | instagram.com/reels/audio/29590335847267136/ | 38 reels; the post had 540K likes / 8.6M views |
+| anotherworldcore, "Not earth" | instagram.com/reels/audio/41112271228371334/ | 169 reels, 2M; 12 s Reel with 161K likes |
+| dreamcode_films, "REPTILE" | instagram.com/reels/audio/28611481101806768/ | 15 reels; the post had 693K likes / 16.9M views |
+
+Lengths: @anotherworldcore (1M followers) mostly ~30 s (12–35 s);
+@dreamcode_films (72K) 10–17.5 s; parallelcoreheaven 14.6 or 35.7 s;
+allcore.ai ~27 s. anotherworldcore credits Dreamina / Leonardo AI;
+dreamcode_films is a Higgsfield partner.
+
 ## Prompt formula the user called perfect
 
 - **Mode A (closed loop / inverted gravity):** "Vertical 9:16 [wide-angle /

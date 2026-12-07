@@ -150,6 +150,11 @@ credits").** Square images: aspect menu → "1:1 Profile".
   `[role=group]` aria-label and tag the `img` before clicking. Downloads can
   silently not arrive, and re-clicking can download the same file twice
   ("(1)" copies); check Downloads and delete duplicates.
+- **Quick preview of many tiles without downloading each (2026-12-07):** in
+  the page, `fetch(img.src, {credentials:'include'})` each tile's image,
+  draw them on a canvas with numbers, `toBlob`, and click a temporary
+  `<a download>`: one numbered contact sheet lands in Downloads (move it out
+  afterwards). Works while Browser MCP screenshots time out.
 - The download menu tells images from videos: images offer 1K/2K/4K, videos
   270p GIF/720p/1080p/4K.
 - Image prompts can't be undone for free, but they cost nothing; video

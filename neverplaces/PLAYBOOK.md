@@ -149,6 +149,23 @@ decisions. **Update it whenever something is learned or decided.**
 
 ## Status
 
+- **Reel 01 POSTED 2026-12-07 ~21:35 Pacific** (Sleeping city Aura version):
+  Instagram https://www.instagram.com/reel/DgrRG6DBh3U/ , Facebook
+  https://www.facebook.com/reel/1886347745744048/ . Caption (`reels/01/caption.txt`):
+  "Which world would you stay in? 🌌" + #fantasyworld #dreamcore #surreal
+  #fantasyart #aiart. Not on TikTok yet. `"enabled"` still false (no
+  schedule yet).
+  - How it was posted (repeat for the first post of any account):
+    `gh workflow run reels.yml -f mode=check -f account=neverplaces` first
+    (uploads + processes, publishes nothing: "Instagram accepted the video",
+    37.2 MB 1440x2560), then `-f mode=now`. Posting by name works while the
+    account is off. The bot commits `state.json`.
+  - **Resolution right after posting:** Instagram first serves only quick
+    H.264 "baseline" encodes (720x1280 in the browser, ~1.3 Mbps); the
+    VP9 1080p/1440p versions other accounts get appear later. Re-check the
+    Reel page's performance entries (vencode tags) after some hours and
+    write down what it settles at.
+
 - 2026-12-07: Instagram sign-up refused **nowhere.visions** (`nowherevisions`
   exists); the user picked **never.places** (free on Instagram and TikTok).
 

@@ -101,3 +101,8 @@ Faults:
 - **Not a rotate-your-phone Reel: make it vertical 9:16** with a different,
   creative intro for the song's slow build (Flow-generated or otherwise).
   So: walker plates/clips and worlds in 9:16; no rotate card.
+- Decided (user, 2026-12-08): **intro = "traveller at a portal"** (she
+  faces the camera in front of a glowing doorway with a passport/ticket,
+  then turns and steps through it on the drop; a Flow video), and
+  **background motion = free 3D depth parallax** (depth map per world, the
+  camera dollies forward through it, near things pass faster than far).

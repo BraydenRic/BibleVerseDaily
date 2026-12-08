@@ -10,7 +10,7 @@ in `neverplaces/WALKER.md`.
 | # | File | Song | Instagram audio | Length | Notes |
 |---|---|---|---|---|---|
 | 01 | predmet-peace.m4a | Original audio @predmet_ai ("Peace") | 29575166765455068 (465 Reels) | 11 s | predmet's 24.6M Reel |
-| 02 | ranksss-art-break.m4a | Original audio @rank.sss | 30412664744990701 (623 Reels) | 12 s | rank.sss 7.6M |
+| 02 | ranksss-art-break.m4a | **the Christmas bells song** (user, 2026-12-07: "the one with bells"), original audio @rank.sss; song name unknown (not credited anywhere; other Reels on it are all Christmas: Regent Street, decor) | 30412664744990701 (623 Reels) | 11.8 s (fades out at 11.3 s) | rank.sss 7.6M; candidate for Reel 02's Christmas worlds. `ranksss-art-break-loop.m4a` = test loop to 31.5 s (0–11.09 s, then 0.85–11.09 s twice, 30 ms crossfades on bar lines, 187.5 BPM, bar 1.28 s), waiting for the user's ear |
 | 03 | runaway-agiaayush.m4a | **AURORA "Runaway"**, agiaayush's re-upload (original audio @agiaayush.arts, used on "Village Edition") | 40589343460681478 (1.5K Reels) | 17 s | agiaayush 1.2M + 488K; this is our Runaway (the user, 2026-12-07) |
 | 04 | 7-weeks-3-days.m4a | "7 Weeks & 3 Days" (Instagram: Yungatita; elsewhere schwinn.) | 329230544626765 (11K Reels) | 30 s | the user's Spotify find, "locked in" |
 | 05 | airplane-mode-slowed-crypt1c.m4a | "Airplane Mode", Limbo, slowed + reverb (full song) | 1006546111601184 (2 Reels) | 3:22 | cut the best part when used |

@@ -120,6 +120,16 @@ decisions. **Update it whenever something is learned or decided.**
   small speed change instead). The user also noticed the diver walks a
   "tiny tiny" bit slower than the astronaut: even it out with setpts in the
   final cut (free).
+- **Reel 01 assembled (2026-12-07):** clips 04–07 made at 3 s (9 credits
+  each; ~225 credits left). Build: `python -m neverplaces.build_walker
+  neverplaces/reels/01` reads `reels/01/edit.json` (song, cut times,
+  per-section clip/start/speed), renders the intro to end exactly on the
+  first cut, scales each clip to 2560x1440, turns it clockwise and writes
+  `reels/01/reel.mp4` (1440x2560, 22.47 s, 674 frames). Walking pace was
+  evened out from a leg-motion stride measurement (period in frames at
+  24 fps: mars 15, underwater 18, desert ~18, cyberpunk 16, crystal 17,
+  cloud 15) with speed 0.91–1.06. Sent to the user as
+  `Downloads/never-places-reel-01.mp4`, waiting for their verdict.
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost
   hangs (local network access not granted). Showing a canvas overlay in the

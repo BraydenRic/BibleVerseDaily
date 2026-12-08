@@ -1,0 +1,14 @@
+{
+  "_about": "Reel 01 edit (2026-12-07). Cuts = Sleeping city (Aura) deep-bass onsets; speeds even out walking pace (stride period measured from leg motion: mars 15, underwater 18, desert ~18, cyberpunk 16, crystal 17, cloud 15 frames at 24 fps; target ~16.5, kept within 0.9-1.06 because the 3 s clips have no spare seconds). Mars start chosen so its legs pass each other at the cut into underwater (clip 3.44 s).",
+  "song": "sleeping-city-aura.m4a",
+  "cuts": [5.215, 8.12, 11.0, 13.875, 16.755, 19.61, 22.465],
+  "intro": true,
+  "sections": [
+    {"clip": "clips/02-mars.mp4", "start": 0.77, "speed": 0.91},
+    {"clip": "clips/03-underwater.mp4", "start": 0.27, "speed": 1.06},
+    {"clip": "clips/04-desert-statue.mp4", "start": 0.0, "speed": 1.0},
+    {"clip": "clips/05-cyberpunk.mp4", "start": 0.0, "speed": 0.97},
+    {"clip": "clips/06-crystal-cave.mp4", "start": 0.0, "speed": 1.0},
+    {"clip": "clips/07-cloud-palace.mp4", "start": 0.0, "speed": 0.91}
+  ]
+}

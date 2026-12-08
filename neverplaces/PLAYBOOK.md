@@ -102,8 +102,18 @@ As of **2026-12-07**:
   4444426962478085, Slowed 1540214323837006 (3.2K Reels), Speed Up
   4475267399361341 (199 Reels). Re-uploads of the Aura: 27700107993005979,
   28397414509887202; of Speed Up: 29591257440476933, 29537719552550876.
-  Sent to the user to compare: `Downloads/sleeping-city/` (Windows), waiting
-  for their pick.
+- **Kept by the user (2026-12-07), in `neverplaces/sounds/`** (each the
+  ~30 s Instagram clip; the piano one is 40 s):
+  `sleeping-city-aura.m4a` (favorite; better than endervibe's re-upload),
+  `sleeping-city-speedup.m4a` ("a bit different", keep),
+  `sleeping-city-slowed.m4a` ("a bit slower", keep),
+  `sleeping-city-piano.m4a` (piano cover by @pianokiwis_tutorial, audio
+  29406512398968220: "very unique, could have potential, rarely").
+  Rejected: r9.piano's cover, yeongpin's "shader song", a 85 s edit.
+- First beat read (`python -m endlessplace.beats`, not yet confirmed by ear):
+  Aura ≈ 167 BPM; bass hits 5.19, 8.08, 10.95, 13.83, 16.70, 19.55 (every
+  ~2.87 s), then double time 20.97, 22.38, 23.80, 25.21 (~1.42 s), 27.33,
+  28.78. Speed Up ≈ 191 BPM, Slowed ≈ 75 BPM (bass 5.83, 9.07, 12.30 …).
 - Flow collection never.places holds every sample (style samples S1–S6,
   walker v1 "walker-ref", walker v2 "walker-wide-ref" + 5 worlds × 4,
   sideways 16:9 landscapes). Previews were local only; rebuild with

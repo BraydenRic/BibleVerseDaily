@@ -80,3 +80,13 @@ day.) Song: a bouncy edit, 12 or 13, not the slowed one.
   bows, garlands, brass bells). Trade-off seen: realism pulls the
   impossible scale down (snow globe and carousel read near normal size);
   push scale words harder if the user wants it bigger. Waiting for picks.
+- **Self-critique of round 3** (asked "is this the best we can do?"): no:
+  Christmas-card look (hook gone with the scale), every image centered
+  front-on, flat (no foreground), even lighting, no story. **Round 4**
+  (prompts below in `../reels/02/prompts.json` "round4") fixes all five:
+  storyline arrival train → giant carousel market → chandelier avenue →
+  mountain snowman → skyscraper tree → reveal: a mountain-sized snow globe
+  holding the whole town; low angles, near-foreground branch/lantern/
+  garland, leading lines, toy-sized real objects for scale, blue hour
+  warm-vs-cold with rays and mist. The brief-first checklist now lives in
+  `README.md`.

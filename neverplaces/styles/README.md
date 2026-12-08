@@ -13,5 +13,27 @@ works, gets approved or fails** (standing rule in the root CLAUDE.md).
 | Walker beat switch (sideways, tiny man, worlds switch on the beat) | `../WALKER.md` | 01 | approved, posted 2026-12-07 |
 | Winter worlds (dark cozy winter places, slow camera, Snowman edit) | `winter-worlds.md` | 02 | in progress |
 
+## Before generating any images: write the brief, critique it, then prompt
+
+(User, 2026-12-07, after Reel 02 took 3 rounds to reach this: "don't know
+why it took 3 tries".) Every new Reel starts with a short brief in its
+style file, then a self-critique against this checklist, then prompts:
+
+1. **References:** what do the song's / format's top Reels actually look
+   like (palette, subjects, light)? Open them; don't guess.
+2. **Hook:** what makes it never.places, i.e. impossible, not just pretty?
+   Realism kills scale unless you add small real objects for size (toy-
+   sized cars, sleighs, church spires at the subject's knee).
+3. **Story:** an order that goes somewhere (arrival → journey → reveal),
+   not unrelated postcards.
+4. **Composition** (16:9 sideways or 9:16): vary it per scene; low angles,
+   a near-foreground element (branch, lantern, garland), leading lines,
+   subject off-center, foreground/mid/background depth.
+5. **Light:** contrast (warm vs cold), rays, mist; not flat even light.
+6. **Color:** the palette the references use, pushed; finish with one color
+   grade over all clips in the edit so they match.
+7. **Model:** Nano Banana Pro for realism (0 credits like 2.1); queue at
+   most 6 prompts at once.
+
 Per-Reel facts (exact prompts, picks, edit file) live in `../reels/NN/`
 (`prompts.json`, `edit*.json`, `caption.txt`, `cover.jpg`).

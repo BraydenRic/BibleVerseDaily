@@ -151,9 +151,11 @@ decisions. **Update it whenever something is learned or decided.**
 
 - **Reel 03 = infinite zoom loop, approved 2026-12-08** (upright, no intro
   card, Polar Express main title, beat-synced; recipe
-  `styles/infinite-zoom.md`). **Scheduled for Tue Dec 9, 17:00 Pacific on
+  `styles/infinite-zoom.md`). **Scheduled for Wed Dec 9, 17:00 Pacific on
   all three** (user, 2026-12-08): video committed, `reels/03/post.json`
-  holds it until then; TikTok scheduled in Studio. To do after Reel 02
+  holds it until then; TikTok scheduled in Studio (Dec 9 5:00 PM, AI label
+  on, cover uploaded, music copyright check "No issues found" even with the
+  Polar Express theme; sound shows as "Original sound - never places"). To do after Reel 02
   posts on Dec 8: `gh workflow run reels.yml -f mode=check -f
   account=neverplaces` (03 is then the next Reel) to confirm Instagram
   accepts it.

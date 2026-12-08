@@ -45,6 +45,18 @@
       "pick": "3 of 4",
       "prompt": "<prefix> The center picture is part of one carriage of an old luxury train flying sideways through outer space, close to the camera. Continue the SAME carriage to the left and right at the SAME size and height: its roof line, gold trim, rivets and wheels continue straight across in one line; to the left, the next carriage coupled to it, same size; at the right edge, the front of a big ornate black and gold steam locomotive, same scale, with a glowing headlamp and huge clouds of golden glittering steam rising and trailing back over the roofs. Below the wheels, a faint ribbon of starlight like rails. Above the train: ONE enormous spiral galaxy with a bright golden core; below the train: swirling purple and blue nebula and thousands of stars. Same straight-on side view as the center picture. Warm golden train light against deep blue and violet space. Photoreal, cinematic, magical. No text, no people.",
       "note": "Pro's first try (without 'SAME size') made the inner carriage much bigger than the outpainted ones and drew two galaxies; the retry on Pro hit 'You've reached your usage limit', so this one is Nano Banana 2.1, which kept the scale right"
+    },
+    "w6-window.jpg (v3)": {
+      "canvas": "w1-study.jpg (centered crop)",
+      "model": "Nano Banana 2.1 (Pro rate-limited)",
+      "pick": "3 of 4",
+      "prompt": "same as w6 v1"
+    },
+    "w5-canal.jpg (v3)": {
+      "canvas": "w6 v3",
+      "model": "Nano Banana 2.1",
+      "pick": "3 of 4",
+      "prompt": "same as w5 v1, plus: 'keep its roofline and the starry sky above it exactly as in the center picture' (fixed the facade-vs-sky mismatch of v1)"
     }
   }
 }

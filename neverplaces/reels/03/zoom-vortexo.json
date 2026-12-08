@@ -6,7 +6,8 @@
       "child": {
         "portal": "green",
         "center": false,
-        "note": "w1-study.jpg is already cropped so the ball is dead center (center_on_portal); w6 and w5 were repainted around it"
+        "note": "w1-study.jpg is already cropped so the ball is dead center (center_on_portal); w6 and w5 were repainted around it",
+        "cover": 1.1813
       }
     },
     {
@@ -52,9 +53,10 @@
   "fps": 30,
   "feather": 0.025,
   "out": "reel-vortexo.mp4",
-  "seconds": 13.25,
+  "seconds": 14.4776,
   "song": "19-vortexo-infinite-zoom.m4a",
-  "song_start": 3.95,
+  "song_start": 0.0697,
   "gain_db": -9.1,
-  "song_note": "vortexo original audio; 3.95 s + 13.25 s loops back with similarity 0.952 (random 0.880). -7.4 LUFS -> -9.1 dB."
+  "loop_crossfade": 0.25,
+  "song_note": "beat-synced with tools/loopfit.py: 4 beats per level (2.51 s), study 2; loop 22 beats; 0.917 vs 0.881"
 }

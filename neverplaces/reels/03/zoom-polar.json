@@ -1,0 +1,62 @@
+{
+  "_about": "Reel 03, infinite zoom loop (study -> crystal ball -> galaxy train -> train window -> compartment -> canal town -> townhouse window -> study). Levels in zoom-in order; each one's child is the next, the last one's child is the first.",
+  "levels": [
+    {
+      "image": "levels/w1-study.jpg",
+      "child": {
+        "portal": "green",
+        "center": false,
+        "note": "w1-study.jpg is already cropped so the ball is dead center (center_on_portal); w6 and w5 were repainted around it",
+        "cover": 1.3184
+      }
+    },
+    {
+      "image": "levels/w2-galaxy.jpg",
+      "child": {
+        "scale": 3,
+        "feather": 0.12
+      },
+      "image_note": "Nano Banana 2.1 outpaint (Pro hit its usage limit; Pro's try made the center carriage too big next to the others)"
+    },
+    {
+      "image": "levels/w3-train.jpg",
+      "child": {
+        "scale": 3
+      }
+    },
+    {
+      "image": "levels/w4-compartment.jpg",
+      "child": {
+        "scale": 3,
+        "match_band": 0.05,
+        "note": "w5 was regenerated after w4 (2026-12-08): only the window frame border may cover it"
+      }
+    },
+    {
+      "image": "levels/w5-canal.jpg",
+      "child": {
+        "scale": 3,
+        "feather": 0.12
+      }
+    },
+    {
+      "image": "levels/w6-window.jpg",
+      "child": {
+        "scale": 3
+      }
+    }
+  ],
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "feather": 0.025,
+  "out": "reel-polar.mp4",
+  "seconds": 12.7478,
+  "song": "21-polar-express-main-title.m4a",
+  "song_start": 6.2926,
+  "gain_db": -2.0,
+  "loop_crossfade": 0.25,
+  "song_note": "beat-synced with tools/loopfit.py: 5 beats per level (2.32 s), study 2 beats; loop 27 beats; similarity 0.899 vs 0.856"
+}

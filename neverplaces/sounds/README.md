@@ -19,6 +19,9 @@ in `neverplaces/WALKER.md`.
 | 15 | snowman-slowed-lecus.m4a | Snowman (Sia), slowed, @lecus_edits | 29331780309779404 (1.8K Reels) | 24 s | |
 | 19 | 19-vortexo-infinite-zoom.m4a | Original audio @vortexo.art, **the infinite-zoom trend sound** (on vortexo's 2M-like Lion King zoom) | 1234570264584724 (20K Reels, top 27.5M plays) | 26.5 s | Reel 03 candidate; loops at 3.95 s + 13.25 s (similarity 0.952 vs 0.880 random). Even texture, less distinct loop points |
 | 20 | 20-lagoon-hotel-pools.m4a | "Lagoon", Hotel Pools & Lucy In Disguise (library track; dreamy synthwave) | 691887896581591 (3.9K Reels) | 30 s clip | jesse_martin_'s 6M-like mega zoom. Repeats every 1.5 s phrase: clean loops at 9.0 / 10.5 / 12.0 / 13.5 s; Reel 03 uses 2.4 s + 12.0 s (0.948 vs 0.828 random). Claude's pick |
+| 21 | 21-polar-express-main-title.m4a | "The Polar Express (Main Title)", Alan Silvestri, original audio @vienna_visitas | 578230241569160 | 22 s | Reel 03 candidate (magic train), 120 BPM; -14.5 LUFS |
+| 22 | 22-hedwigs-theme.m4a | "Hedwig's Theme", London Studio Orchestra, original audio @castlesofscotland | 117280157868091 | 26 s | Reel 03 candidate, 123 BPM; -14.7 LUFS |
+| 23 | 23-experience-einaudi.m4a | "Experience", Ludovico Einaudi, original audio @samyula | 138419082610069 | 27.6 s | Reel 03 candidate, 161.5 BPM; -15.4 LUFS |
 | 18 | patrick-jane.m4a | "the Patrick Jane viral one", original audio @lucasf1lmsss | 27266544026288480 (57 Reels) | 22 s | song name unknown; check for dialogue |
 
 Plus the Sleeping city versions (Reel 01, approved) and shader.m4a below.
@@ -28,8 +31,12 @@ Plus the Sleeping city versions (Reel 01, approved) and shader.m4a below.
 and start s, the mean cosine similarity of 2 s of frames after s and after
 s + L. Compare with random pairs from the same song; a clear margin (Lagoon
 0.95 vs 0.83) means the end runs into the start without an audible seam.
-Make the video exactly that long (`"seconds"` in zoom.json; seconds × 30 must
-be a whole number of frames).
+Make the video exactly that long (`"seconds"` in zoom.json). For zoom loops,
+`neverplaces/tools/loopfit.py` does this on the beat grid (librosa) and the
+renderer stretches the music by the frame-rounding difference.
+Song search that works: `softspots.meta.search_audio(query, "original_sound")`
+returns `audio_id`, `title`, `ig_username`, `duration_in_ms` and a direct
+`download_url` (2026-12-08).
 Numbers match the user's listening folder `Downloads/never-places-songs/`.
 Everything further down is the history of how these were found.
 

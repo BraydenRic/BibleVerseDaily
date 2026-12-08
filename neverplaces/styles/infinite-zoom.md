@@ -157,4 +157,35 @@ Song (2026-12-08): both built, waiting for the user's ear.
 - The loop point: see `../sounds/README.md` → "Finding a loop point".
   4 ms fades at the ends only remove a click.
 
-Still to do: the user's song verdict, cover, caption.
+User (2026-12-08): vortexo fits the theme better than Lagoon, but "the
+song doesn't really fit and the timing is a tiny bit off".
+
+**Beat sync (the fix for "timing a tiny bit off"):**
+`python neverplaces/tools/loopfit.py <song>` (needs librosa, see its
+docstring). The zoom keeps ONE speed; every outpainted level gets the same
+k beats; the study gets j beats (j/k between 0.4 and log 2.046 / log 3)
+and its zoom is shrunk to exactly 3^(j/k) with the portal's `"cover"`
+factor, so every level change is on a beat. It tries every beat as the
+loop start and picks the one where the music after the loop's end sounds
+most like the start. Put its `cover` (on level 0's child), `seconds`,
+`song_start` into a zoom-*.json. Fault: a 1-beat study (j/k = 1/6) flashed
+the opening frame past in 0.36 s, hence the 0.4 minimum.
+
+**Seamless audio:** the first 0.25 s of the loop crossfades (equal power)
+with the music that follows the loop's end, done in numpy. Fault: the
+ffmpeg asplit/amix version stalled and wrote 0.048 s of audio; always
+check the audio stream's duration (ffprobe) and loudness after a render.
+
+Round 2 sent to the user (2026-12-08), all beat-synced, `reel-<name>.mp4`
+from `zoom-<name>.json`:
+| | Song (sounds/) | beats/level | loop | loop match vs random |
+|---|---|---|---|---|
+| S1 | 21 Polar Express main title (Alan Silvestri; magic train at night) | 5 (2.32 s), study 2 | 12.75 s | 0.899 / 0.856 |
+| S2 | 22 Hedwig's Theme (London Studio Orchestra; magic study) | 4 (1.95 s), study 2 | 10.63 s | 0.904 / 0.878 |
+| S3 | 23 Experience (Einaudi; wonder, steady build) | 6 (2.16 s), study 3 | 12.03 s | 0.908 / 0.871 |
+| S4 | 19 vortexo, now beat-synced | 4 (2.51 s), study 2 | 14.47 s | 0.917 / 0.881 |
+Also tried (cands, not sent): Merry-Go-Round of Life (3 uploads), Once Upon
+a December (poor loop match 0.68–0.78), Cornfield Chase. Lagoon stays in
+`zoom.json` (not beat-synced yet).
+
+Still to do: the user's pick, cover, caption.

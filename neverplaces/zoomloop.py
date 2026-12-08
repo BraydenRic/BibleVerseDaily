@@ -25,8 +25,11 @@ Reads <folder>/zoom.json:
              tunes it, "match_band" (fraction of the width) limits it to a
              thin border: use that when the inner level was regenerated
              AFTER the outer one, or old repaint ghosts show through.
-  "song", "song_start", "gain_db"  optional audio (neverplaces/sounds/), cut
-             to the video length with a short crossfade-free loop point
+  "song", "song_start", "gain_db"  optional audio (neverplaces/sounds/ or an
+             absolute path). With "seconds" from tools/loopfit.py every level
+             change lands on a beat; "loop_crossfade" (0.25 s) blends the music
+             after the loop's end into its start so the restart is seamless.
+             --remux redoes only the audio of an already rendered file.
   "out"      output file (default reel.mp4)
 
 Why it loops: the camera moves at a constant rate in log-zoom. Within level
@@ -278,6 +281,8 @@ def main() -> None:
     ap.add_argument("spec", nargs="?", default="zoom.json")
     ap.add_argument("--frames", help="only save these frame numbers as PNGs (comma list) for checking")
     ap.add_argument("--preview", action="store_true", help="half size, fast")
+    ap.add_argument("--remux", action="store_true",
+                    help="keep the already rendered video of the output file, only redo the audio")
     args = ap.parse_args()
     folder = Path(args.folder)
     spec = json.loads((folder / args.spec).read_text())
@@ -304,6 +309,15 @@ def main() -> None:
 
     out = folder / spec.get("out", "reel.mp4")
     video_only = out.with_suffix(".video.mp4")
+    if args.remux:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-an", "-c:v", "copy", str(video_only)],
+                       check=True)
+    else:
+        render_video(levels, frames, rate, fps, out_w, out_h, video_only)
+    finish_audio(spec, out, video_only, seconds, frames, fps)
+
+
+def render_video(levels, frames, rate, fps, out_w, out_h, video_only):
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                             "-s", f"{out_w}x{out_h}", "-r", str(fps), "-i", "-",
                             "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-maxrate", "22M",
@@ -315,21 +329,47 @@ def main() -> None:
             print(f"  frame {n}/{frames}", flush=True)
     enc.stdin.close()
     enc.wait()
+
+
+def finish_audio(spec, out, video_only, seconds, frames, fps):
     if "song" not in spec:
         video_only.replace(out)
         print(out)
         return
-    song = HERE / "sounds" / spec["song"]
+    song = Path(spec["song"]) if Path(spec["song"]).is_absolute() else HERE / "sounds" / spec["song"]
     start = float(spec.get("song_start", 0.0))
     dur = frames / fps
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video_only), "-ss", f"{start:.4f}", "-t", f"{dur:.4f}",
-                    "-i", str(song), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    # 4 ms fades only remove a click at the cut; the loop itself is
-                    # chosen where the music repeats (the Reel's end runs into its start)
-                    "-af", f"volume={float(spec.get('gain_db', 0.0)):.2f}dB,alimiter=limit=0.891:level=false,"
-                           f"afade=t=in:d=0.004,afade=t=out:st={dur - 0.004:.4f}:d=0.004",
-                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart",
+    # The music loop is `seconds` long (a whole number of beats from tools/loopfit.py);
+    # the video is a whole number of frames, so stretch the music by that tiny
+    # difference (< 0.2%) to keep every beat on its level change.
+    ratio = seconds / dur
+    xf = float(spec.get("loop_crossfade", 0.25))
+    # Seamless audio loop: the first `xf` seconds fade in over the music that
+    # follows the loop's end, so when the Reel restarts, the sound carries on
+    # from where it ended instead of jumping back.
+    # (Done in numpy: an ffmpeg asplit/amix graph for this stalled and wrote
+    # 0.048 s of audio, because the tail branch only starts 12 s in.)
+    sr = 48000
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start:.4f}", "-t", f"{seconds + xf + 0.1:.4f}",
+                          "-i", str(song), "-af", f"atempo={ratio:.6f}", "-ac", "2", "-ar", str(sr),
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    music = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+    n_main, n_xf = round(dur * sr), round(xf * sr)
+    if len(music) < n_main + n_xf:
+        raise SystemExit(f"song too short: needs {(n_main + n_xf) / sr:.2f} s after song_start")
+    loop = music[:n_main].copy()
+    if n_xf:
+        ramp = np.sin(np.linspace(0, np.pi / 2, n_xf))[:, None]      # equal-power crossfade
+        loop[:n_xf] = loop[:n_xf] * ramp + music[n_main:n_main + n_xf] * np.cos(np.linspace(0, np.pi / 2, n_xf))[:, None]
+    wav = out.with_suffix(".loop.f32")
+    wav.write_bytes(loop.astype(np.float32).tobytes())
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video_only),
+                    "-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", str(wav),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-af", f"volume={float(spec.get('gain_db', 0.0)):.2f}dB,alimiter=limit=0.891:level=false",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", str(sr), "-t", f"{dur:.4f}", "-movflags", "+faststart",
                     str(out)], check=True)
+    wav.unlink()
     video_only.unlink()
     print(out)
 

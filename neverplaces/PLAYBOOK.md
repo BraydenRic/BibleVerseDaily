@@ -151,10 +151,12 @@ decisions. **Update it whenever something is learned or decided.**
 
 - **Reel 03 = infinite zoom loop, approved 2026-12-08** (upright, no intro
   card, Polar Express main title, beat-synced; recipe
-  `styles/infinite-zoom.md`). Cover + caption ready, waiting for the user's
-  OK on them and the posting day. **Posting is on, so `reels/03/reel.mp4`
-  is not committed until then**: the bot posts the next folder that has its
-  video at the next 17:00 slot (Reel 02 has Dec 8, so 03 would take Dec 9).
+  `styles/infinite-zoom.md`). **Scheduled for Tue Dec 9, 17:00 Pacific on
+  all three** (user, 2026-12-08): video committed, `reels/03/post.json`
+  holds it until then; TikTok scheduled in Studio. To do after Reel 02
+  posts on Dec 8: `gh workflow run reels.yml -f mode=check -f
+  account=neverplaces` (03 is then the next Reel) to confirm Instagram
+  accepts it.
 
 - **Reel 02 SCHEDULED for Tue Dec 8, 17:00 Pacific** (user approved
   2026-12-07 late; music swell from −32 dB). TikTok: scheduled in TikTok

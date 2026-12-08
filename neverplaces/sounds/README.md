@@ -11,16 +11,13 @@ in `neverplaces/WALKER.md`.
 |---|---|---|---|---|---|
 | 01 | predmet-peace.m4a | Original audio @predmet_ai ("Peace") | 29575166765455068 (465 Reels) | 11 s | predmet's 24.6M Reel |
 | 02 | ranksss-art-break.m4a | Original audio @rank.sss | 30412664744990701 (623 Reels) | 12 s | rank.sss 7.6M |
-| 03 | agiaayush-village.m4a | Original audio @agiaayush.arts ("Village") | 40589343460681478 (1.5K Reels) | 17 s | agiaayush 1.2M + 488K |
+| 03 | runaway-agiaayush.m4a | **AURORA "Runaway"**, agiaayush's re-upload (original audio @agiaayush.arts, used on "Village Edition") | 40589343460681478 (1.5K Reels) | 17 s | agiaayush 1.2M + 488K; this is our Runaway (the user, 2026-12-07) |
 | 04 | 7-weeks-3-days.m4a | "7 Weeks & 3 Days" (Instagram: Yungatita; elsewhere schwinn.) | 329230544626765 (11K Reels) | 30 s | the user's Spotify find, "locked in" |
 | 05 | airplane-mode-slowed-crypt1c.m4a | "Airplane Mode", Limbo, slowed + reverb (full song) | 1006546111601184 (2 Reels) | 3:22 | cut the best part when used |
 | 12 | snowman-edit-earphones.m4a | Snowman (Sia), "Audio Edited By Me", earphones | 568598552763601 | 18 s | |
 | 13 | snowman-edit-meh.m4a | Snowman (Sia), "audio fvcked by meh" | 863527224864029 | 21 s | |
 | 15 | snowman-slowed-lecus.m4a | Snowman (Sia), slowed, @lecus_edits | 29331780309779404 (1.8K Reels) | 24 s | |
 | 18 | patrick-jane.m4a | "the Patrick Jane viral one", original audio @lucasf1lmsss | 27266544026288480 (57 Reels) | 22 s | song name unknown; check for dialogue |
-
-| 19 | runaway-aurora.m4a | AURORA, "Runaway" (library) | 2094289147512017 (**1.5M Reels**) | 30 s | the "other Christmas song": planned for the rotate-phone Christmas account (docs/growth-plan.md item 2); candidate for Reel 02's Christmas worlds (2026-12-07); major label: mute risk |
-| 20 | runaway-slowed.m4a | "Runaway (Slowed)" (good.vibez.song) | 1246499382968620 (16 Reels) | 56 s | slowed alternative |
 
 Plus the Sleeping city versions (Reel 01, approved) and shader.m4a below.
 Numbers match the user's listening folder `Downloads/never-places-songs/`.
@@ -44,7 +41,7 @@ From the audio sweep (`docs/style-library.md`, "Audio + format sweep"):
 |---|---|---|---|---|
 | predmet-peace.m4a | Original audio, @predmet_ai ("Peace") | 29575166765455068 (465 Reels) | 11.1 s | predmet_ai "Peace" 24.6M views |
 | ranksss-art-break.m4a | Original audio, @rank.sss | 30412664744990701 (623 Reels) | 11.7 s | rank.sss "A little art break" 7.6M |
-| agiaayush-village.m4a | Original audio, @agiaayush.arts | 40589343460681478 (1.5K Reels) | 17.3 s | agiaayush "Village Edition" 1.2M + "Peace" 488K |
+| runaway-agiaayush.m4a (was agiaayush-village.m4a) | AURORA "Runaway", original audio @agiaayush.arts | 40589343460681478 (1.5K Reels) | 17.3 s | agiaayush "Village Edition" 1.2M + "Peace" 488K |
 | snowman-sia.m4a | Sia, "Snowman" (library) | 1784395118303524 (**1.5M Reels**) | 30 s | the user's pick; December |
 | snowman-slowed-lecus.m4a | slowed Snowman, original audio @lecus_edits | 29331780309779404 (1.8K Reels) | 24 s | alternative to the library version |
 | 7-weeks-3-days.m4a | "7 Weeks & 3 Days" (Instagram credits Yungatita; elsewhere schwinn.) | 329230544626765 (11K Reels) | 30 s | the user's pick from Spotify |

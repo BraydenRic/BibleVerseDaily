@@ -79,11 +79,22 @@ Steps that worked, in order:
    at scale 1.000, offset 0 px every time (correlation 0.74–0.99).
 4. Render: `python -m neverplaces.zoomloop neverplaces/reels/03`
    (`--frames 0,60,120 --preview` for quick stills). 1080x1920, 30 fps,
-   2 s per 3x zoom → 6 levels, 574x total, 347 frames = 11.57 s; ~2 min.
+   2 s per 3x zoom → 6 levels, 497x total, 339 frames = 11.30 s; ~2 min.
 5. **Verify the loop numerically:** mean frame-to-frame change (median
-   14.6) vs last→first (13.2): no jump. No spikes at level switches.
+   14.7) vs last→first (13.6): no jump. No spikes at level switches.
+   **Verify no drift:** predict each frame as the previous one zoomed about
+   the center, search a vertical shift (-3..3 px, 0.1 steps): v2 max 0.1 px.
 
 Renderer rules that made it seamless (all in `zoomloop.py`):
+- **Every level's child must sit at the exact center** (user, 2026-12-08:
+  "I don't like how the camera moves up/down a tiny bit"). The crystal ball
+  was at 57% of the height, so the camera drifted toward it in that level
+  and changed direction at the level switches (measured up to 2.2 px per
+  frame at 540x960). The renderer now crops a portal level to the largest
+  9:16 frame centered on the portal (`center_on_portal`, on by default;
+  W1 becomes 1330x2382). After: max 0.1 px, i.e. none. Outpaint canvases
+  already put the child dead center. Next time, also ask for the portal in
+  the exact center and check it before outpainting from it.
 - Constant log-zoom speed; inside each level the camera follows the exact
   map from the level's frame to its child's rectangle, so frame N = frame 0.
 - **Draw from two levels further out**, otherwise the outer image vanishes

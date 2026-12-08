@@ -93,6 +93,24 @@ def green_mask(im: Image.Image) -> np.ndarray:
     return np.clip(soft * 255, 0, 255).astype(np.uint8)
 
 
+def center_on_portal(im: Image.Image) -> Image.Image:
+    """Crop to the largest same-shape frame centered on the green portal.
+
+    Every outpainted level has its child exactly in the middle, so the zoom
+    heads straight for the screen center. A portal that sits off-center (the
+    crystal ball was at 57% of the height) makes the camera drift toward it
+    during that level and change direction at the level switches: the
+    up/down wobble the user saw in v1 (2026-12-08). Centering it removes it.
+    """
+    w, h = im.size
+    ys, xs = np.nonzero(green_mask(im) > 127)
+    cx, cy = (xs.min() + xs.max() + 1) / 2, (ys.min() + ys.max() + 1) / 2
+    half_h = min(cy, h - cy, min(cx, w - cx) * h / w)
+    half_w = half_h * w / h
+    box = (round(cx - half_w), round(cy - half_h), round(cx + half_w), round(cy + half_h))
+    return im.crop(box)
+
+
 def rect_mask(size: tuple[int, int], rect: tuple[float, float, float, float], feather: float) -> np.ndarray:
     w, h = size
     x, y, rw, rh = rect
@@ -134,6 +152,9 @@ def load_levels(folder: Path, spec: dict) -> list[Level]:
     feather = float(spec.get("feather", 0.025))
     entries = spec["levels"]
     images = [Image.open(folder / e["image"]).convert("RGB") for e in entries]
+    for idx, entry in enumerate(entries):
+        if "portal" in entry["child"] and entry["child"].get("center", True):
+            images[idx] = center_on_portal(images[idx])
     levels = []
     for idx, entry in enumerate(entries):
         im = images[idx]
@@ -143,6 +164,8 @@ def load_levels(folder: Path, spec: dict) -> list[Level]:
             mask = green_mask(im)
             ys, xs = np.nonzero(mask > 127)
             cx, cy = (xs.min() + xs.max() + 1) / 2, (ys.min() + ys.max() + 1) / 2
+            if child.get("center", True):
+                cx, cy = w / 2, h / 2                            # centered by center_on_portal (within 0.5 px)
             bw, bh = xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
             rw = max(bw, bh * w / h) * float(child.get("cover", 1.0))   # 9:16 box that covers the portal
             rh = rw * h / w

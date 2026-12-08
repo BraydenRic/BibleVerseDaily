@@ -19,6 +19,9 @@ in `neverplaces/WALKER.md`.
 | 15 | snowman-slowed-lecus.m4a | Snowman (Sia), slowed, @lecus_edits | 29331780309779404 (1.8K Reels) | 24 s | |
 | 18 | patrick-jane.m4a | "the Patrick Jane viral one", original audio @lucasf1lmsss | 27266544026288480 (57 Reels) | 22 s | song name unknown; check for dialogue |
 
+| 19 | runaway-aurora.m4a | AURORA, "Runaway" (library) | 2094289147512017 (**1.5M Reels**) | 30 s | the "other Christmas song": planned for the rotate-phone Christmas account (docs/growth-plan.md item 2); candidate for Reel 02's Christmas worlds (2026-12-07); major label: mute risk |
+| 20 | runaway-slowed.m4a | "Runaway (Slowed)" (good.vibez.song) | 1246499382968620 (16 Reels) | 56 s | slowed alternative |
+
 Plus the Sleeping city versions (Reel 01, approved) and shader.m4a below.
 Numbers match the user's listening folder `Downloads/never-places-songs/`.
 Everything further down is the history of how these were found.

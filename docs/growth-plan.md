@@ -78,6 +78,16 @@ for recommendation problems.
     first version could reuse those, or keep one walking clip and swap
     backgrounds per beat.
 
+12. **Idea for a future account (user, 2026-12-07): "crazy" design
+    showcases**: AI-generated extreme architecture (impossible buildings,
+    mega-mansions, cliff and treehouse homes), crazy cars (concept cars,
+    hypercars, impossible vehicles) and crazy interiors (dream bedrooms,
+    indoor waterfalls, aquarium living rooms). Not started; when it is:
+    research the big accounts in each niche first (what their top Reels
+    look like and which audio they use), pick one lane or a rotation, and
+    give it its own folder + recipe like the others. Images are free in
+    Flow, so a still-image or light-motion format would be cheap.
+
 ## Account 4: multi-theme, **never.places** (started 2026-12-07)
 
 Name chosen by the user 2026-12-07: **never.places** (dreamt.places, then

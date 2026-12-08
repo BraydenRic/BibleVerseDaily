@@ -172,9 +172,9 @@ decisions. **Update it whenever something is learned or decided.**
     to "replaced", push, `gh workflow run reels.yml -f mode=now -f
     account=neverplaces`. Old Facebook Reel deleted from Facebook web (the
     Reel's More options → Delete works from the user's profile, which
-    admins the Page). Old Instagram Reel DgrRG6DBh3U: delete in the app
-    (Chrome's Instagram is the.endless.place; web logins to never.places
-    are blocked).
+    admins the Page). Old Instagram Reel DgrRG6DBh3U deleted by the user in
+    the app (Chrome's Instagram is the.endless.place; web logins to
+    never.places are blocked, so Instagram deletions are the user's job).
   - How it was posted (repeat for the first post of any account):
     `gh workflow run reels.yml -f mode=check -f account=neverplaces` first
     (uploads + processes, publishes nothing: "Instagram accepted the video",

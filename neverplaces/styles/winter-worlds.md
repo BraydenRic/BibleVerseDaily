@@ -49,3 +49,11 @@ day.) Song: a bouncy edit, 12 or 13, not the slowed one.
 
 - 2026-12-07: user OK'd the style ("fine with the snowman one") and asked
   that every style's image/video method be recorded for reuse → this file.
+- 2026-12-07: first batch, 8 places × 4 (prompts in `../reels/02/prompts.json`):
+  glass dome, train viaduct, floating market, giant snowman, ornament
+  forest, ice palace, galaxy lake, gingerbread town. Vibrant and on-brief.
+  Faults: 2 of 8 prompts silently didn't start in a batch of 8 (re-queued;
+  check every tile appears); the shared look line puts a pink/cyan aurora in
+  almost every sky, so the set looks samey: vary the sky per world (galaxy,
+  moon, star, sunset clouds) next time. Shown to the user as a numbered
+  sheet in the Flow tab; waiting for picks.

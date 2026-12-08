@@ -1,0 +1,15 @@
+{
+ "_about": "Reel 02 (vibrant sideways winter worlds, Snowman edit). Flow project Content Studio, collection never.places, Image · Nano Banana 2.1 · 16:9 · x4, no reference image. prompt = start + world + look_end (see notes in brackets).",
+ "start": "Wide 16:9 cinematic fantasy landscape photograph, horizon level, hyper-vibrant saturated colors, a joyful magical winter wonderland at ",
+ "look_end": "Glowing warm golden and candy-colored lights, deep sapphire and violet sky, pink and cyan aurora, sparkling fresh snow catching rainbow reflections, gently falling snowflakes. Epic sense of scale, crisp detail, photoreal, cinematic lighting. No people, no text, no watermark.",
+ "worlds": {
+  "glass-dome": "blue hour. A gigantic transparent glass dome, like a snow globe the size of a mountain, sits on a frozen lake and holds a candy-colored Christmas village glowing inside, snow swirling within the glass.",
+  "train-viaduct": "night. A bright red vintage steam train with glowing golden windows crosses a towering frozen stone viaduct high above a valley of snowy pine trees glowing pink, gold and turquoise, steam billowing into the sky.",
+  "floating-market": "dusk. A floating island in the sky carries a Christmas market of colorful lantern-lit wooden stalls and one enormous glowing Christmas tree, snowy waterfalls spilling off its edges into a sea of pink and gold clouds below.",
+  "giant-snowman": "night. A colossal friendly snowman made of glittering snow, as tall as a mountain, with a scarf of glowing lights, stands over a tiny cozy village of candy-colored cottages with warm windows.",
+  "ornament-forest": "night. A snowy forest of tall pines decorated with giant glowing ornaments in red, gold, magenta and turquoise, a cozy log cabin with glowing windows in a clearing, an enormous swirling green, pink and purple aurora filling the sky. (look line without the sky/aurora part)",
+  "ice-palace": "twilight. A colossal frozen waterfall of glowing turquoise and violet ice pours down a mountain, and a sparkling crystal ice palace with candy-colored lit windows rises beside it, a full moon and bright colorful sky above. (look line without the sky part)",
+  "galaxy-lake": "night. A giant swirling pink and blue galaxy and a huge pastel moon hang low over a frozen lake that mirrors every color, ringed by snowy hills covered in glowing Christmas trees in gold, pink and teal, tiny lantern-lit cottages along the shore. (re-queued: the first try silently didn't start; look line without sky/aurora)",
+  "gingerbread-town": "blue hour. A whimsical snowy town of gigantic gingerbread-style houses with candy-cane pillars and glowing frosted windows lines a winding street of sparkling snow, strings of colorful lights crossing overhead, a huge glowing golden star in the sky. (re-queued; look line without aurora)"
+ }
+}

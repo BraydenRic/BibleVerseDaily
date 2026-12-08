@@ -52,7 +52,10 @@ Images and videos both render in parallel in Flow, so batch everything:
    `scrollIntoView` before clicking.
 3. **Download picks** one by one at 2K and move each by its Flow name
    pattern (`ls -tr *_2K.jpg`) right after a batch of 3.
-4. **Videos:** set Video · Frames · x1 · 4 s (check "12 credits"), then per
+4. **Videos:** set Video · Frames · x1 · 4 s (check "12 credits"; 4 s because
+   this account's sections are 3.4–3.6 s long; Flow goes down to 3 s, so
+   always pick the shortest length that covers the section, see
+   `docs/google-flow.md`), then per
    clip: Start → `upload getByRole('button', { name: 'Upload media' }) <file>`
    (the file input only exists after that button is clicked; targeting
    `input[type=file]` fails) → click the asset **twice** → guard (one start

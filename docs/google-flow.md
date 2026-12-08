@@ -39,13 +39,23 @@ changes.**
   - **Omni 1.2 Flash**: the user's pick for slow, calm motion. **3 credits per
     second** at 720p (4 s = 12, 5 s = 15, 10 s = 30), times the x1–x4 count.
     Length is a slider in the settings menu (clicking it jumps to the spot
-    clicked; use the arrow keys).
+    clicked; use the arrow keys, Home/End for the ends).
+  - **Length range: 3 s to 15 s** (slider positions 0–12; checked
+    2026-12-07: 3 s = 9 credits, 4 s = 12, 5 s = 15, 15 s = 60). A "4 Sec"
+    clip comes out 3.92 s long (24 fps), so "N Sec" is about N − 0.08 s.
+  - **Don't waste seconds (user, 2026-12-07):** pick the *shortest* length
+    that covers the part of the clip the edit will use. For never.places'
+    ~2.9 s beat sections that is **3 s**, not 4 s (Reel 01's first two
+    clips were made at 4 s by mistake, ~3 credits each thrown away, because
+    this file said 4 s was the minimum). Only pay for extra seconds when the
+    edit really needs the slack.
   - Veo 3.1 Lite stays.
   - Omni 1.1 Flash, Veo 3.1 Fast and Veo 3.1 Quality were marked "Leaving
     Dec 7" (2026).
   - Veo moved clouds too fast in the user's tests; Omni read "slow/subtle"
     better.
-  - Single generations are capped at 8 s.
+  - Single generations go up to 15 s (the slider's max, 2026-12-07; the
+    earlier note "capped at 8 s" was wrong).
 
 ## Every control in the app (walked through 2026-12-07)
 
@@ -74,7 +84,7 @@ changes.**
     Lite), **Thinking level** (Low / Medium / High / Extra thorough), x1–x4.
     Always 0 credits.
   - Video: **Frames** (start/end image) or **Ingredients** (reference
-    images), 16:9 or 9:16, model, **360p or 720p**, Length slider (up to 8 s),
+    images), 16:9 or 9:16, model, **360p or 720p**, Length slider (**3–15 s**),
     x1–x4. Omni 1.2 Flash at 8 s x1: **720p = 24 credits, 360p = 8 credits**
     (360p is 1 credit a second, a third of 720p). Reel 1 didn't use 360p:
     every clip went straight to 720p and all four were usable. A 360p run is

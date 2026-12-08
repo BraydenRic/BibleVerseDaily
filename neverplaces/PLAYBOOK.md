@@ -112,6 +112,14 @@ decisions. **Update it whenever something is learned or decided.**
   Assembly: each clip trim → fps=30 → frame count → scale 2560x1440
   lanczos → transpose=1, concat after the intro, audio 0–end, CRF 14.
   Test file sent to the user: `Downloads/never-places-test-stitch.mp4`.
+- **Clip length (user, 2026-12-07: "are we wasting seconds?"):** Flow's
+  Length goes down to **3 s (9 credits)**; Mars and underwater were made at
+  4 s (12) and only ~2.9 s of each is used. The remaining sections are
+  2.86–2.88 s, so the rest are made at **3 s** (~2.92 s long). Trade-off: no
+  room to slide the clip for a stride match (match pace/position with a
+  small speed change instead). The user also noticed the diver walks a
+  "tiny tiny" bit slower than the astronaut: even it out with setpts in the
+  final cut (free).
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost
   hangs (local network access not granted). Showing a canvas overlay in the

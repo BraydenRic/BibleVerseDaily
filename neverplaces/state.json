@@ -1,12 +1,17 @@
 {
-  "posted": [
+  "posted": [],
+  "replaced": [
     {
       "folder": "01",
       "media_id": "18070540691529726",
       "permalink": "https://www.instagram.com/reel/DgrRG6DBh3U/",
       "posted_at": "2026-12-08T05:36:38+00:00",
       "facebook": "https://www.facebook.com/reel/1886347745744048/",
-      "tiktok": "https://www.tiktok.com/@never.places/video/7716804492427054367"
+      "tiktok": "https://www.tiktok.com/@never.places/video/7716804492427054367",
+      "replaced": "2026-12-07: reposted to Instagram + Facebook with cover.jpg (this one had the black first-frame cover); TikTok link stays valid"
     }
-  ]
+  ],
+  "tiktok_kept": {
+    "01": "https://www.tiktok.com/@never.places/video/7716804492427054367"
+  }
 }

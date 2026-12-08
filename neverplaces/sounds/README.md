@@ -52,3 +52,24 @@ Our 8D recipe (rebuild with a different song the same way):
     # slowed: put asetrate=44100*0.88,aresample=48000, first; hz=0.1; echoes 90|180|270:0.35|0.25|0.18
 
 Still Sia's recording underneath: the mute risk stays (test on the first post).
+
+## "Otherworldly" Snowman + Airplane Mode (2026-12-07)
+
+User: "an 8D or reverb one, something that just sounds otherworldly", and
+"Airplane Mode slowed and reverb" as another candidate.
+
+| File | What |
+|---|---|
+| snowman-otherworld-cathedral.m4a | Snowman slowed 0.85x, **convolution reverb** with a 5 s cathedral-like tail (`cathedral-ir.wav`, wet 0.75 + dry 0.45), slow 8D pan 0.08 Hz, wider stereo, loudnorm −16 LUFS |
+| snowman-otherworld-distant.m4a | slowed 0.8x, lowpass 2.2 kHz (heard "from far away"), more reverb (wet 0.9, dry 0.35), pan 0.06 Hz |
+| airplane-mode-slowed-crypt1c.m4a | "Airplane Mode" by Limbo, slowed + reverb, **full song** (3:22), original audio @crypt1c_z0diac (1006546111601184, 2 Reels: uncrowded) |
+| airplane-mode-slowed-apologise.m4a | same song slowed, 15 s clip, @apologise (228794682335556, 1 Reel) |
+
+`cathedral-ir.wav` is generated (stereo decorrelated noise, darkening as it
+decays, RT60 ~4.2 s, 48 kHz). Recipe:
+
+    ffmpeg -i in.m4a -i cathedral-ir.wav -filter_complex "[0:a]asetrate=44100*0.85,aresample=48000,asplit[d][w];[w][1:a]afir=dry=0:wet=1:irgain=1[r];[d][r]amix=inputs=2:weights='0.45 0.75':normalize=0,apulsator=mode=sine:hz=0.08:amount=0.75:width=1,extrastereo=m=1.4,highpass=f=35,loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -c:a aac -b:a 192k out.m4a
+    # "distant": asetrate 0.8, add lowpass=f=2200 before asplit, weights '0.35 0.9', hz=0.06
+
+Airplane Mode is Limbo's recording (label unknown): mute risk unknown, test
+on the first post.

@@ -18,6 +18,11 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:
+- **Write it down without being asked** (user, 2026-12-07, repeated): as
+  soon as something works or gets approved, record the exact repeatable
+  method (settings, prompts, timings, commands, file names) and every fault
+  hit on the way, in the part's doc, and push. Same for anything that
+  failed. The goal: once a thing is tuned, any session can repeat it.
 - Don't guess UI click paths (Meta, TikTok, GitHub, Flow). Check the live
   page or official docs first, or ask for a screenshot.
 - Never post or schedule anything unchecked. Verify images before use and

@@ -140,6 +140,7 @@ decisions. **Update it whenever something is learned or decided.**
 - Slowed's second grid was "still way off" (user; one last chance before
   dropping it): ~0.2 s late because the bass swells. Third grid copied from
   a real edit on the Slowed audio page (Df-FeSqM9AJ), within 10 ms of it.
+  **User: "3 is good now" (2026-12-07): all four versions approved.**
   Details in WALKER.md.
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost

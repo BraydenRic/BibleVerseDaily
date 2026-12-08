@@ -109,10 +109,10 @@ Slowed (user: "3 is completely off"). How to get the phase right:
   hit" (wrong for Slowed) nor the tool's strongest-phase pick (wrong for
   Speed Up) was right every time.
 
-Aura, Speed Up and Piano **approved by the user (2026-12-07)**: "perfect"
-on the first try. Slowed: two grids rejected ("completely off", then "still
-way off"); the third, copied from a real edit, is waiting for the user's
-check (see "Slowed" below).
+**All four approved by the user (2026-12-07).** Aura, Speed Up and Piano
+"perfect" on the first try; Slowed "good now" on the third timing, copied
+from a real edit after two detector grids were rejected (see "Slowed"
+below).
 
 | Version (`neverplaces/sounds/`) | BPM | Scene length | Cuts (song s): intro ends on the first | song_start | pace | gain |
 |---|---|---|---|---|---|---|

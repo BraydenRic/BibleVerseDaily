@@ -28,6 +28,22 @@ decisions. **Update it whenever something is learned or decided.**
   decision) showed: the path line drifts in height between worlds (must be
   locked), "jungle temple" came out as a gothic castle (too close to the
   knight world), one clockwork image put him on an upper platform.
+- **Sideways (16:9) walker worlds, 2026-12-07:** master made text-only (first
+  try came out with him ~1/5 of the frame height despite "one tenth"; a free
+  edit "only make the knight much smaller: one third of his current size"
+  fixed it), renamed `walker-169-ref` in Flow, then 11 worlds × 4 with the ref
+  attached. Result: path surface at ~70% height and the man centered at the
+  same size in nearly every image (checked with crops around the center
+  line). Fails: the log path in the mushroom world sat higher (fix: "flat
+  stone bridge … exactly the same height as the reference's path … never
+  higher"), the wizard came out as an old bearded Gandalf look (fix: "the same
+  young man as in the reference, clean-shaven, no beard", hooded cloak
+  instead of a pointed hat), and 2 of 44 had him off to the right. Prompts:
+  `reels/01/prompts.json`; master 2K copy: `reels/01/worlds/01-knight-castle.jpg`.
+- Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
+  download never arrived) and a fetch from flow.google.com to localhost
+  hangs (local network access not granted). Showing a canvas overlay in the
+  Flow tab works for review (the user sees it too).
 
 ## Status
 

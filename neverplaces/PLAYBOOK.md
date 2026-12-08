@@ -149,6 +149,11 @@ decisions. **Update it whenever something is learned or decided.**
 
 ## Status
 
+- **Song focus set for Reel 02+ (user, 2026-12-07):** from the audio sweep the
+  user picked B2 (predmet_ai "Peace" original audio), B3 (rank.sss original
+  audio), B5 (agiaayush "Village" original audio), plus Sia's "Snowman" and
+  "7 Weeks & 3 Days" (from Spotify). Files and IDs: `sounds/README.md`.
+
 - **Reel 01 POSTED 2026-12-07 ~21:35 Pacific** (Sleeping city Aura version):
   Instagram https://www.instagram.com/reel/DgrRG6DBh3U/ , Facebook
   https://www.facebook.com/reel/1886347745744048/ . Caption (`reels/01/caption.txt`):

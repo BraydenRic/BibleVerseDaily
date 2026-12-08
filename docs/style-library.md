@@ -75,24 +75,28 @@ it). **S5 Walker**: only with the background switching, see below.
   the scene's length, then **`transpose=1` (90° clockwise)**, so it's
   upright when the viewer turns the phone **counterclockwise** (the user
   chose that direction, 2026-12-07; the first preview used the opposite).
-- Opening cards (`neverplaces/intro.py <out.mp4> [card1 s] [card2 s]`),
-  copied from how @agiaayush.arts and @voidseasonart open (checked frame by
-  frame 2026-12-07): **black background**; card 1 ~4.5 s, a thin phone
-  outline turns 90° counterclockwise between two curved gold arrows, then a
-  gold **checkmark draws itself** on its screen (user's idea), gold "Rotate
-  Your Phone" above and "For Better Experience" below; card 2 ~2.5 s, small
-  white "USE HEADPHONES FOR THE BEST EXPERIENCE" with a headphone icon,
-  written sideways. Content starts ~7 s in (theirs: 6.5–8 s). Lengths are
-  arguments so the cards end on the song's first big hit. The user rejected
-  a blurred-frame card and wanted it longer (2026-12-07).
-- Card v3 feedback: "not horrible but some of the lines and checkmark are
-  just not clean … make it perfect". **v4 (`neverplaces/intro.py`, end of
-  2026-12-07)**: all shapes drawn as geometry at 4x and scaled down
-  (anti-aliased), the phone drawn already rotated (no bitmap rotation),
-  round caps/joins, filled arrowheads along the curve, cubic easing, 4
-  sub-frame motion blur during movement, CRF 14. Smoke-tested (frames look
-  clean) but **not yet rendered in full or shown to the user**: render it
-  (`python neverplaces/intro.py out.mp4`, ~1–3 min) and get a yes.
+- **Opening cards: APPROVED 2026-12-07** (user: "extremely clean good
+  job"). `python neverplaces/intro.py <out.mp4> [total_seconds]` (default
+  5.06 s = Sleeping city's first hit; ~30 s to render). Approved render:
+  `neverplaces/brand/intro-approved-5.06s.mp4`. Design (v8, built after
+  studying @agiaayush.arts' 2.7M Reel frame by frame):
+  - File **1440x2560** (that account's size), black background, CRF 12.
+  - Card 1 **upright** (reads on a phone held normally): bold gold
+    "Rotate Your Phone" / "For Better Experience" (Orbitron Bold, gold
+    gradient, thin dark edge, faint glow; both lines one size, the longer
+    80% of the width), a glossy phone with a gradient gold rim and soft gold
+    glow, two curved gold arrows; the phone turns a quarter
+    **counterclockwise** (0.7–1.35 s, motion-blurred); after a short beat a
+    **green ring draws itself** (1.45–1.95 s), a **green checkmark** draws
+    inside (1.95–2.3 s), then a springy pop, glow pulse and faint green wash
+    on the screen; a light glint sweeps the screen (2.5–3.1 s); fade by 3.3 s.
+  - Card 2 **sideways** (like the scenes, rotated clockwise): solid white
+    headphones icon over "USE HEADPHONES FOR THE BEST EXPERIENCE" (Lato
+    Bold), 3.4 s to the end; the first world hard-cuts in on the hit.
+  - Fonts: `neverplaces/fonts/` (SIL OFL). History of rejected versions:
+    v1–v4 thin/small 1080p cards ("looks like 360p"), v5 all-sideways,
+    v6 green refresh-style arrow ("that's like a reverse sign"), v7 check
+    too fast.
 - Preview 1: card + 5 worlds (autumn lantern valley, Milky Way over red
   arches and flowers, floating cherry-blossom islands) cut on the shader
   song's beats; the real song for this style is still open.

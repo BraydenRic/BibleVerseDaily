@@ -93,8 +93,9 @@ decisions. **Update it whenever something is learned or decided.**
   before the glint. User: "not bad at all" but came in too fast → now
   unhurried: phone turns 0.7–1.35 s, ring draws 1.45–1.95 s, check
   1.95–2.3 s, springy pop + glow pulse + faint green wash on the screen,
-  glint 2.5–3.1 s, card 1 ends 3.3 s, headphones 3.4–5.06 s. Waiting for
-  the user's OK.
+  glint 2.5–3.1 s, card 1 ends 3.3 s, headphones 3.4–5.06 s.
+  **APPROVED (user, 2026-12-07): "extremely clean good job".** Render:
+  `brand/intro-approved-5.06s.mp4`; design details in `docs/style-library.md`.
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost
   hangs (local network access not granted). Showing a canvas overlay in the

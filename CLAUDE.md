@@ -62,4 +62,6 @@ TikTok is scheduled through Dec 22. The Endless Place posts daily at 15:00
 Pacific through `reelpost` + `.github/workflows/reels.yml`; Reels 01–10 are
 posted or scheduled Dec 7–16 on all three platforms (next empty slot Dec 17).
 never.places (multi-theme) has accounts, posting access and secrets, but no
-Reels yet and `"enabled": false`; status in `neverplaces/PLAYBOOK.md`.
+Reels yet and `"enabled": false`. Reel 01 (sideways walker beat switch on
+"Sleeping city") is in progress: intro approved, Mars clip done, 5 worlds
+to animate; status in `neverplaces/PLAYBOOK.md`.

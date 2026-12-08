@@ -101,3 +101,42 @@ day.) Song: a bouncy edit, 12 or 13, not the slowed one.
   Recurring red-bow foreground in 4 of 6 (a deliberate thread; swap one if
   it feels repetitive). Waiting for the user's OK, then song version +
   timing, then video.
+
+## Song + timing decided (2026-12-07)
+
+- User: the six worlds fit "our other Christmas song" better than Snowman:
+  it is **02, the Christmas bells sound** (rank.sss original audio
+  30412664744990701, 11.8 s). Snowman gets its own bouncier set later.
+- **Cuts copied from rank.sss's own 7.6M Reel on this audio** (DfHoldgoC1i;
+  audio match 0.93, same start): a cut every ~1.03 s: 0.63, 1.63, 2.63,
+  3.67, 4.70, 5.73, 6.73, 7.77, 8.80, 9.80, 10.80 (12 scenes, also
+  sideways, subtle motion per scene). The user had guessed "fairly fast".
+- **Our Reel 02 fits the original 11.8 s, no loop:** intro until the cut
+  at 4.70, then the six worlds at 4.70 / 5.73 / 6.73 / 7.77 / 8.80 / 9.80,
+  end 10.80 (≈11 s Reel). The 31 s loop (`../sounds/ranksss-art-break-loop.m4a`)
+  stays as an option for a longer cut.
+
+## Animation plan (written before generating, 2026-12-07)
+
+Each scene is on screen ~1.03 s, so the motion must read in one second:
+one strong, real-world motion per scene + falling snow + the same slow
+push-in on every clip so the cuts feel like one journey. Shortest clip that
+covers a section = **3 s (9 credits)**; use its liveliest 1.03 s (skip the
+first ~0.4 s, which often still matches the start frame). 6 × 9 = 54
+credits. Start frames: the 2K downloads of the six final picks, uploaded.
+
+Shared ending for every motion prompt: "Slow, smooth cinematic push-in
+toward the [subject]. Snowflakes fall steadily close to the camera. Every
+building, track, glass and structure stays completely rigid: no bending,
+warping or morphing. Photoreal, magical, joyful. No text, no watermarks."
+
+| Scene | The one motion that must read in 1 s |
+|---|---|
+| 1 arrival train | thick white steam billows up from the chimney, the train rolls slowly toward the camera, lantern flames flicker |
+| 2 carousel | the carousel turns, horses rising and falling, its bulbs twinkling |
+| 3 chandelier avenue | the chandeliers sway gently on their chains, crystals glittering, the light rays shimmering in the snow |
+| 4 giant snowman | clouds drift across his chest, his scarf ripples in the wind, the lantern flame flickers |
+| 5 giant tree | its lights twinkle and sparkle in a spiral, light beams sweep slowly, clouds drift past |
+| 6 snow globe | snow swirls inside the glass, the tiny train circles the base, clouds drift around it |
+
+Test scene 1 first, check it frame by frame, then the other five.

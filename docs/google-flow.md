@@ -117,7 +117,10 @@ changes.**
 ## Making several angles of one world (learned 2026-12-06, reel 1)
 
 - **Reference image ("ingredient")**: "Add ingredients to the prompt box" →
-  "Upload media" (or pick an asset). In the asset list the **first click only
+  "Upload media" (or pick an asset). Through Browser MCP:
+  `upload getByRole('button', { name: 'Upload media' }) /home/lm1/.../file.jpg`
+  takes the WSL path (not a C:\ path); the file shows as "Uploading …" for
+  ~10 s, then as an option named after the file. In the asset list the **first click only
   highlights; click the asset a second time to attach it**. Check one
   thumbnail is in the prompt bar. Escape removes it.
 - A reference **pulls the composition** strongly: "new camera position"

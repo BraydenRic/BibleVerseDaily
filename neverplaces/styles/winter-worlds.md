@@ -125,10 +125,17 @@ covers a section = **3 s (9 credits)**; use its liveliest 1.03 s (skip the
 first ~0.4 s, which often still matches the start frame). 6 × 9 = 54
 credits. Start frames: the 2K downloads of the six final picks, uploaded.
 
-Shared ending for every motion prompt: "Slow, smooth cinematic push-in
-toward the [subject]. Snowflakes fall steadily close to the camera. Every
-building, track, glass and structure stays completely rigid: no bending,
-warping or morphing. Photoreal, magical, joyful. No text, no watermarks."
+Prompt shape actually used (exact six in `../reels/02/prompts.json` →
+"video"): **the world's own motion first** (Endless Place lesson: otherwise
+Omni only moves clouds) → "The camera pushes in steadily and smoothly
+toward the [subject], a clearly visible forward move, and [the foreground
+bow branch / lamp / lantern] slides gently out past the left edge of the
+frame." → "Snowflakes fall steadily close to the camera. The [named solid
+things] stay completely rigid in shape: no bending, warping or morphing. No
+cuts. Photoreal, magical, joyful. No text, no watermarks." Why "clearly
+visible" instead of "slow": rank.sss's own shots move the camera a lot
+within each 1 s shot (checked with start/end frame pairs); a slow push-in
+would look like a still at this cut speed.
 
 | Scene | The one motion that must read in 1 s |
 |---|---|
@@ -140,3 +147,39 @@ warping or morphing. Photoreal, magical, joyful. No text, no watermarks."
 | 6 snow globe | snow swirls inside the glass, the tiny train circles the base, clouds drift around it |
 
 Test scene 1 first, check it frame by frame, then the other five.
+
+## Clips + assembly: what worked (2026-12-07, waiting for the user's OK)
+
+- **All six clips came out usable on the first try** (54 credits, no
+  rerolls). Checked with 8-frame sheets plus full-res crops of the risky
+  parts: locomotive, chandeliers, snowman scarf, globe glass. Nothing
+  warped; the scarf flutters (it gets shorter after ~2 s, outside the used
+  window); the tiny train on the globe's base circles with steam by itself.
+- What each clip does: train rolls forward with billowing steam while the
+  bow tree slides out (~1.6 s); carousel turns, branch slides out; avenue
+  is more a sideways glide past the bow lamp than a forward move (still
+  reads); snowman push-in past the lantern; tree push-in past the bow
+  branch; globe push-in from the ridge.
+- **Window used: 0.4 s → 1.43 s of every clip at 1x** (`edit.json`). At
+  1x the motion already reads in 1 s, so no speed-up (snow would look
+  sped up).
+- Song 02 is mastered loud (−9.6 LUFS), hence `gain_db −6.9` → −16.6.
+- Built with `python -m neverplaces.build_walker neverplaces/reels/02`
+  (the walker builder works for any sideways cut list): 10.8 s,
+  1440x2560, ~11 Mbps.
+- **Cover:** center crops miss off-center subjects, so `covers.py` now
+  takes an x (0–1): `python neverplaces/tools/covers.py neverplaces/reels/02 5-tree 0.66`
+  (the tree over the cathedral; the globe crop lost its sense of scale).
+- Caption draft (`caption.txt`): "Which Christmas world would you visit? 🎄"
+  + #christmas #winterwonderland #christmasvibes #fantasyworld #aiart.
+
+Faults on the way:
+- After going back to the grid, Flow's tile `img` srcs change (new signed
+  `/asb/` URLs), so a saved src no longer finds the tile. Re-list the
+  tiles, and when labels repeat (9 "Giant Christmas tree in town"), draw
+  the candidates numbered on a canvas and `screenshot` just that canvas
+  element (a full-page screenshot timed out; the element one didn't).
+  Then compare with the approved sheet.
+- Video tiles can get the same name as an image ("Snow globe in snowy
+  valley"): the download menu tells them apart (1080p vs 2K).
+

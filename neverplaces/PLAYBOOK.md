@@ -149,6 +149,15 @@ decisions. **Update it whenever something is learned or decided.**
 
 ## Status
 
+- **Reel 02 BUILT 2026-12-07, waiting for the user's OK** (not posted):
+  six hyperreal Christmas worlds (train → carousel → chandelier avenue →
+  giant snowman → giant tree → snow-globe reveal) on song 02, the
+  Christmas bells sound, cut every ~1.03 s (copied from rank.sss).
+  `reels/02/reel.mp4` (10.8 s, 1440x2560), cover = the tree
+  (`reels/02/cover.jpg`), caption draft in `reels/02/caption.txt`. 54
+  credits, all six clips first try. Full recipe + faults:
+  `styles/winter-worlds.md`.
+
 - **Proposed Reel plan (2026-12-07, waiting for the user):** one new style
   per Reel, each on a song from the set (`sounds/README.md`):
   02 Snowman (12/13/15) × dark cozy winter worlds, slow camera, cut on the

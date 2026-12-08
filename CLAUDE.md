@@ -14,7 +14,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | Posting for the video accounts (Endless Place and later ones) | `reelpost/README.md` |
 | Adding more video accounts (rules, ideas) | `docs/growth-plan.md` |
 | Style library (formats for the multi-theme account, reference research) | `docs/style-library.md` |
-| never.places (@never.places, multi-theme; Reel 01 built, not posted yet) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`**; every style's recipe: **`neverplaces/styles/`** |
+| never.places (@never.places, multi-theme; Reel 01 posted, Reel 02 built) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`**; every style's recipe: **`neverplaces/styles/`** |
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:
@@ -66,7 +66,7 @@ Posting status (2026-12-07): Soft Spots posts by itself (GitHub Actions) and
 TikTok is scheduled through Dec 22. The Endless Place posts daily at 15:00
 Pacific through `reelpost` + `.github/workflows/reels.yml`; Reels 01–10 are
 posted or scheduled Dec 7–16 on all three platforms (next empty slot Dec 17).
-never.places (multi-theme) has accounts, posting access and secrets, but no
-Reels yet and `"enabled": false`. Reel 01 (sideways walker beat switch on
-"Sleeping city") is built and approved (`neverplaces/reels/01/reel.mp4`), not
-posted yet; status in `neverplaces/PLAYBOOK.md`.
+never.places (multi-theme, `"enabled": false`): Reel 01 (sideways walker
+beat switch on "Sleeping city") is posted on all three platforms; Reel 02
+(Christmas worlds on the bells sound) is built and waiting for the user's
+OK. Status in `neverplaces/PLAYBOOK.md`.

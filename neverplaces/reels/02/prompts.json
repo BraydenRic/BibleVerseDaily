@@ -1,60 +1,69 @@
 {
- "_about": "Reel 02 (vibrant sideways winter worlds, Snowman edit). Flow project Content Studio, collection never.places, Image · Nano Banana 2.1 · 16:9 · x4, no reference image. prompt = start + world + look_end (see notes in brackets).",
- "start": "Wide 16:9 cinematic fantasy landscape photograph, horizon level, hyper-vibrant saturated colors, a joyful magical winter wonderland at ",
- "look_end": "Glowing warm golden and candy-colored lights, deep sapphire and violet sky, pink and cyan aurora, sparkling fresh snow catching rainbow reflections, gently falling snowflakes. Epic sense of scale, crisp detail, photoreal, cinematic lighting. No people, no text, no watermark.",
- "worlds": {
-  "glass-dome": "blue hour. A gigantic transparent glass dome, like a snow globe the size of a mountain, sits on a frozen lake and holds a candy-colored Christmas village glowing inside, snow swirling within the glass.",
-  "train-viaduct": "night. A bright red vintage steam train with glowing golden windows crosses a towering frozen stone viaduct high above a valley of snowy pine trees glowing pink, gold and turquoise, steam billowing into the sky.",
-  "floating-market": "dusk. A floating island in the sky carries a Christmas market of colorful lantern-lit wooden stalls and one enormous glowing Christmas tree, snowy waterfalls spilling off its edges into a sea of pink and gold clouds below.",
-  "giant-snowman": "night. A colossal friendly snowman made of glittering snow, as tall as a mountain, with a scarf of glowing lights, stands over a tiny cozy village of candy-colored cottages with warm windows.",
-  "ornament-forest": "night. A snowy forest of tall pines decorated with giant glowing ornaments in red, gold, magenta and turquoise, a cozy log cabin with glowing windows in a clearing, an enormous swirling green, pink and purple aurora filling the sky. (look line without the sky/aurora part)",
-  "ice-palace": "twilight. A colossal frozen waterfall of glowing turquoise and violet ice pours down a mountain, and a sparkling crystal ice palace with candy-colored lit windows rises beside it, a full moon and bright colorful sky above. (look line without the sky part)",
-  "galaxy-lake": "night. A giant swirling pink and blue galaxy and a huge pastel moon hang low over a frozen lake that mirrors every color, ringed by snowy hills covered in glowing Christmas trees in gold, pink and teal, tiny lantern-lit cottages along the shore. (re-queued: the first try silently didn't start; look line without sky/aurora)",
-  "gingerbread-town": "blue hour. A whimsical snowy town of gigantic gingerbread-style houses with candy-cane pillars and glowing frosted windows lines a winding street of sparkling snow, strings of colorful lights crossing overhead, a huge glowing golden star in the sky. (re-queued; look line without aurora)"
- },
- "round1_rejected": "user 2026-12-07: 'these aren't bad but they don't really scream Sia … color scheme messed up, more Christmas themed' (neon pink/cyan aurora fantasy palette)",
- "round2_look_end": "Rich vibrant Christmas colors: deep crimson red, emerald and pine green, warm glowing gold and amber lights, pure white snow, dark navy night sky. Heavy fluffy snowflakes falling close to the camera. Nostalgic, magical Christmas-card feeling, cozy and joyful. Photoreal, cinematic lighting, soft glow around every light. No people, no text, no watermark.",
- "round2_start": "Wide 16:9 cinematic photograph, horizon level. ",
- "round2_worlds": {
-  "giant-carousel": "A vintage carousel as tall as a cathedral, glowing warm gold with red-and-white painted horses and thousands of tiny lights, turns in the middle of a snowy old-town Christmas market square full of wooden stalls strung with warm lights, a giant decorated Christmas tree beside it.",
-  "skyscraper-tree": "A Christmas tree as tall as a skyscraper stands in a snowy old European town square at night, covered in glowing gold and red ornaments the size of cars and ropes of warm lights, tiny snow-covered houses with glowing windows all around its base.",
-  "forest-train": "A vintage black steam train with warm golden glowing windows winds through an endless forest of enormous snow-laden pine trees, every tree strung with red and gold lights, steam rising into the falling snow, a huge full moon above.",
-  "chandelier-avenue": "Giant sparkling crystal chandeliers, each as big as a house, hang from the night sky over a grand snowy avenue lined with elegant old buildings, Christmas garlands and red bows, their warm golden light filling the falling snow.",
-  "red-cabin-fjord": "(bright winter afternoon; palette ends 'warm gold, brilliant white snow, icy blue water') A small bright red wooden cabin with a glowing window sits on the snowy shore of a still dark-blue fjord, gigantic snow-laden pine trees and towering white mountains around it, a huge decorated Christmas tree with red and gold baubles standing in the snow beside the cabin.",
-  "giant-snow-globe": "A gigantic snow globe the size of a mountain stands on a snowy hill, its glass holding a whole Victorian Christmas town glowing warm gold and red inside, a colossal red satin ribbon tied around its wooden base, snow swirling inside and outside the glass.",
-  "reindeer-lake": "A herd of reindeer with red ribbons and tiny golden bells walks across a frozen snowy lake toward a cozy village of glowing wooden houses, a giant full moon rising behind a snow-covered clock tower, warm lantern light everywhere.",
-  "giant-snowman": "A colossal snowman as tall as a mountain, with a long red knitted scarf, a black top hat dusted with snow and coal buttons the size of houses, stands at the edge of a cozy snowy village whose warm windows glow gold, a long red ribbon of lights winding up the hill to him."
- },
- "round3": {
-  "_about": "user 2026-12-07: round 2 'a step in the right direction', try hyperrealistic + more vibrant Christmasy (keep round 2 as fallback). Model **Nano Banana Pro** (0 credits, same as 2.1), 16:9, x4; 6 prompts at once all started.",
-  "start": "Hyperrealistic photograph, wide 16:9, shot at night on a full-frame camera with a 24mm lens, true-to-life materials and textures, real snow, natural light falloff, soft real lens bokeh around the lights, crisp fine detail, not CGI, not an illustration. ",
-  "look_end": "Bursting with Christmas color: saturated crimson red, deep emerald green, thousands of warm golden fairy lights, gold ornaments, fresh white snow, deep blue night sky. Heavy snowflakes falling close to the camera. Joyful, magical, nostalgic Christmas. No people, no text, no watermark.",
-  "worlds": [
-   "chandelier-avenue (gold chains, red velvet bows)",
-   "giant-snow-globe (dusk, carved wooden base, crimson ribbon)",
-   "giant-carousel (antique, gilded)",
-   "giant-snowman (packed snow, knitted crimson scarf, alpine village, red and gold light road)",
-   "forest-train (35mm, black locomotive, golden cars, red/gold lit pines, full moon)",
-   "reindeer-lake (blue hour, crimson ribbons, brass bells, Nordic village, clock tower, moon)"
-  ]
- },
- "round4_to_6": {
-  "_about": "Brief-first rounds (2026-12-07), Nano Banana Pro, 16:9, x4. Each prompt: 'Scene N, <beat>. <camera: low angle / street level / hilltop, full-frame, 16-35mm>. <near-foreground element softly out of focus>. <subject with toy-sized real objects for scale>. <blue hour/night, cold blue snow vs warm gold, rays + mist>. True-to-life materials, real snow, real lens bokeh, cinematic color grade, deep layered composition. Bursting with Christmas color: crimson red, emerald green, warm gold, white snow. Heavy snowflakes close to the camera. No people, no text, no watermark.'",
-  "scale_fixes_that_worked": {
-   "carousel": "seen from a snowy hillside above the town; 'taller than the cathedral spire beside it… its horses each larger than the four-storey houses, which reach only to the horses' hooves; the whole market fits between two of its poles'",
-   "snow_globe": "from a high mountain ridge; 'low clouds drift around the middle of its glass, a whole pine forest and a frozen river with a stone bridge look tiny at its base, a steam train circling its base looks like a toy'",
-   "snowman": "'directly BEHIND the village, rising far above it and filling the sky… the snowy peaks beside him reach only his shoulders, the whole village is a tiny strip of lights at his foot, low clouds drift across his chest'",
-   "tree": "from a hilltop far outside the town; 'many times taller than the cathedral… the whole old town is a small cluster of lights around its base, low clouds wrap around its middle, its star glows above the clouds'"
+  "_about": "Reel 02 (vibrant sideways winter worlds, Snowman edit). Flow project Content Studio, collection never.places, Image · Nano Banana 2.1 · 16:9 · x4, no reference image. prompt = start + world + look_end (see notes in brackets).",
+  "start": "Wide 16:9 cinematic fantasy landscape photograph, horizon level, hyper-vibrant saturated colors, a joyful magical winter wonderland at ",
+  "look_end": "Glowing warm golden and candy-colored lights, deep sapphire and violet sky, pink and cyan aurora, sparkling fresh snow catching rainbow reflections, gently falling snowflakes. Epic sense of scale, crisp detail, photoreal, cinematic lighting. No people, no text, no watermark.",
+  "worlds": {
+    "glass-dome": "blue hour. A gigantic transparent glass dome, like a snow globe the size of a mountain, sits on a frozen lake and holds a candy-colored Christmas village glowing inside, snow swirling within the glass.",
+    "train-viaduct": "night. A bright red vintage steam train with glowing golden windows crosses a towering frozen stone viaduct high above a valley of snowy pine trees glowing pink, gold and turquoise, steam billowing into the sky.",
+    "floating-market": "dusk. A floating island in the sky carries a Christmas market of colorful lantern-lit wooden stalls and one enormous glowing Christmas tree, snowy waterfalls spilling off its edges into a sea of pink and gold clouds below.",
+    "giant-snowman": "night. A colossal friendly snowman made of glittering snow, as tall as a mountain, with a scarf of glowing lights, stands over a tiny cozy village of candy-colored cottages with warm windows.",
+    "ornament-forest": "night. A snowy forest of tall pines decorated with giant glowing ornaments in red, gold, magenta and turquoise, a cozy log cabin with glowing windows in a clearing, an enormous swirling green, pink and purple aurora filling the sky. (look line without the sky/aurora part)",
+    "ice-palace": "twilight. A colossal frozen waterfall of glowing turquoise and violet ice pours down a mountain, and a sparkling crystal ice palace with candy-colored lit windows rises beside it, a full moon and bright colorful sky above. (look line without the sky part)",
+    "galaxy-lake": "night. A giant swirling pink and blue galaxy and a huge pastel moon hang low over a frozen lake that mirrors every color, ringed by snowy hills covered in glowing Christmas trees in gold, pink and teal, tiny lantern-lit cottages along the shore. (re-queued: the first try silently didn't start; look line without sky/aurora)",
+    "gingerbread-town": "blue hour. A whimsical snowy town of gigantic gingerbread-style houses with candy-cane pillars and glowing frosted windows lines a winding street of sparkling snow, strings of colorful lights crossing overhead, a huge glowing golden star in the sky. (re-queued; look line without aurora)"
   },
-  "what_failed": "without explicit size anchors, realism shrinks the giant objects to normal size (round 3 and the first round-4 carousel/globe/snowman/tree)"
- },
- "final_picks": {
-  "_about": "Chosen by Claude after full-size checks (2026-12-07), waiting for the user's OK. Flow tile labels (collection never.places).",
-  "1 arrival": "Steam locomotive arriving in snow (round 4)",
-  "2 the market": "Giant carousel at snowy market (scale re-prompt, 'carousel-a')",
-  "3 the avenue": "Snowy avenue with chandeliers (round 4)",
-  "4 the giant": "Giant snowman looms over village (scale re-prompt)",
-  "5 the tree": "Giant Christmas tree in town (scale re-prompt)",
-  "6 the reveal": "Snow globe in snowy valley (scale re-prompt, aerial from a ridge)"
- }
+  "round1_rejected": "user 2026-12-07: 'these aren't bad but they don't really scream Sia … color scheme messed up, more Christmas themed' (neon pink/cyan aurora fantasy palette)",
+  "round2_look_end": "Rich vibrant Christmas colors: deep crimson red, emerald and pine green, warm glowing gold and amber lights, pure white snow, dark navy night sky. Heavy fluffy snowflakes falling close to the camera. Nostalgic, magical Christmas-card feeling, cozy and joyful. Photoreal, cinematic lighting, soft glow around every light. No people, no text, no watermark.",
+  "round2_start": "Wide 16:9 cinematic photograph, horizon level. ",
+  "round2_worlds": {
+    "giant-carousel": "A vintage carousel as tall as a cathedral, glowing warm gold with red-and-white painted horses and thousands of tiny lights, turns in the middle of a snowy old-town Christmas market square full of wooden stalls strung with warm lights, a giant decorated Christmas tree beside it.",
+    "skyscraper-tree": "A Christmas tree as tall as a skyscraper stands in a snowy old European town square at night, covered in glowing gold and red ornaments the size of cars and ropes of warm lights, tiny snow-covered houses with glowing windows all around its base.",
+    "forest-train": "A vintage black steam train with warm golden glowing windows winds through an endless forest of enormous snow-laden pine trees, every tree strung with red and gold lights, steam rising into the falling snow, a huge full moon above.",
+    "chandelier-avenue": "Giant sparkling crystal chandeliers, each as big as a house, hang from the night sky over a grand snowy avenue lined with elegant old buildings, Christmas garlands and red bows, their warm golden light filling the falling snow.",
+    "red-cabin-fjord": "(bright winter afternoon; palette ends 'warm gold, brilliant white snow, icy blue water') A small bright red wooden cabin with a glowing window sits on the snowy shore of a still dark-blue fjord, gigantic snow-laden pine trees and towering white mountains around it, a huge decorated Christmas tree with red and gold baubles standing in the snow beside the cabin.",
+    "giant-snow-globe": "A gigantic snow globe the size of a mountain stands on a snowy hill, its glass holding a whole Victorian Christmas town glowing warm gold and red inside, a colossal red satin ribbon tied around its wooden base, snow swirling inside and outside the glass.",
+    "reindeer-lake": "A herd of reindeer with red ribbons and tiny golden bells walks across a frozen snowy lake toward a cozy village of glowing wooden houses, a giant full moon rising behind a snow-covered clock tower, warm lantern light everywhere.",
+    "giant-snowman": "A colossal snowman as tall as a mountain, with a long red knitted scarf, a black top hat dusted with snow and coal buttons the size of houses, stands at the edge of a cozy snowy village whose warm windows glow gold, a long red ribbon of lights winding up the hill to him."
+  },
+  "round3": {
+    "_about": "user 2026-12-07: round 2 'a step in the right direction', try hyperrealistic + more vibrant Christmasy (keep round 2 as fallback). Model **Nano Banana Pro** (0 credits, same as 2.1), 16:9, x4; 6 prompts at once all started.",
+    "start": "Hyperrealistic photograph, wide 16:9, shot at night on a full-frame camera with a 24mm lens, true-to-life materials and textures, real snow, natural light falloff, soft real lens bokeh around the lights, crisp fine detail, not CGI, not an illustration. ",
+    "look_end": "Bursting with Christmas color: saturated crimson red, deep emerald green, thousands of warm golden fairy lights, gold ornaments, fresh white snow, deep blue night sky. Heavy snowflakes falling close to the camera. Joyful, magical, nostalgic Christmas. No people, no text, no watermark.",
+    "worlds": [
+      "chandelier-avenue (gold chains, red velvet bows)",
+      "giant-snow-globe (dusk, carved wooden base, crimson ribbon)",
+      "giant-carousel (antique, gilded)",
+      "giant-snowman (packed snow, knitted crimson scarf, alpine village, red and gold light road)",
+      "forest-train (35mm, black locomotive, golden cars, red/gold lit pines, full moon)",
+      "reindeer-lake (blue hour, crimson ribbons, brass bells, Nordic village, clock tower, moon)"
+    ]
+  },
+  "round4_to_6": {
+    "_about": "Brief-first rounds (2026-12-07), Nano Banana Pro, 16:9, x4. Each prompt: 'Scene N, <beat>. <camera: low angle / street level / hilltop, full-frame, 16-35mm>. <near-foreground element softly out of focus>. <subject with toy-sized real objects for scale>. <blue hour/night, cold blue snow vs warm gold, rays + mist>. True-to-life materials, real snow, real lens bokeh, cinematic color grade, deep layered composition. Bursting with Christmas color: crimson red, emerald green, warm gold, white snow. Heavy snowflakes close to the camera. No people, no text, no watermark.'",
+    "scale_fixes_that_worked": {
+      "carousel": "seen from a snowy hillside above the town; 'taller than the cathedral spire beside it… its horses each larger than the four-storey houses, which reach only to the horses' hooves; the whole market fits between two of its poles'",
+      "snow_globe": "from a high mountain ridge; 'low clouds drift around the middle of its glass, a whole pine forest and a frozen river with a stone bridge look tiny at its base, a steam train circling its base looks like a toy'",
+      "snowman": "'directly BEHIND the village, rising far above it and filling the sky… the snowy peaks beside him reach only his shoulders, the whole village is a tiny strip of lights at his foot, low clouds drift across his chest'",
+      "tree": "from a hilltop far outside the town; 'many times taller than the cathedral… the whole old town is a small cluster of lights around its base, low clouds wrap around its middle, its star glows above the clouds'"
+    },
+    "what_failed": "without explicit size anchors, realism shrinks the giant objects to normal size (round 3 and the first round-4 carousel/globe/snowman/tree)"
+  },
+  "final_picks": {
+    "_about": "Chosen by Claude after full-size checks (2026-12-07), waiting for the user's OK. Flow tile labels (collection never.places).",
+    "1 arrival": "Steam locomotive arriving in snow (round 4)",
+    "2 the market": "Giant carousel at snowy market (scale re-prompt, 'carousel-a')",
+    "3 the avenue": "Snowy avenue with chandeliers (round 4)",
+    "4 the giant": "Giant snowman looms over village (scale re-prompt)",
+    "5 the tree": "Giant Christmas tree in town (scale re-prompt)",
+    "6 the reveal": "Snow globe in snowy valley (scale re-prompt, aerial from a ridge)"
+  },
+  "video": {
+    "_about": "Motion prompts (Omni 1.2 Flash, Frames, 16:9, 720p, 3 s, x1 = 9 credits). Start frame = worlds/<file> uploaded. Motion written FIRST (Endless Place lesson), then one steady push-in (rank.sss moves the camera visibly within each 1 s shot), then the rigid/no-morph ending.",
+    "1-arrival.jpg": "The steam locomotive rolls steadily forward along the curving track toward the lower right of the frame, its wheels and connecting rods turning, thick white steam billowing up from its chimney and trailing back over the golden carriages, its headlamp glowing warm. The lanterns beside the track flicker softly. The camera pushes in steadily and smoothly toward the locomotive, a clearly visible forward move, and the snowy Christmas tree with the red bow on the left slides gently out past the left edge of the frame. Snowflakes fall steadily close to the camera. The train, track, carriages and trees stay completely rigid in shape: no bending, warping or morphing. No cuts. Photoreal, magical, joyful. No text, no watermarks.",
+    "2-market.jpg": "The giant golden carousel turns steadily, its carved horses rising and falling on their golden poles as they sweep around, hundreds of warm bulbs twinkling on its canopy. The camera pushes in steadily and smoothly toward the carousel over the snowy rooftops, a clearly visible forward move, and the frosted Christmas branch with the red bow slides gently out past the left edge of the frame. Snowflakes fall steadily close to the camera. The carousel, cathedral and buildings stay completely rigid in shape: no bending, warping or morphing. No cuts. Photoreal, magical, joyful. No text, no watermarks.",
+    "3-avenue.jpg": "The camera moves steadily forward down the middle of the snowy avenue, a clearly visible forward move between the grand stone buildings toward the glowing chandeliers, and the street lamp with the red bow on the left passes by in the foreground. The huge crystal chandeliers sway very gently on their chains, their crystals glittering, golden light rays shimmering through the falling snow. Snowflakes fall steadily close to the camera. The buildings, chandeliers, street lamp and car stay completely rigid in shape: no bending, warping or morphing. No cuts. Photoreal, magical, joyful. No text, no watermarks.",
+    "4-giant.jpg": "Soft clouds drift slowly across the colossal snowman's chest while his long red scarf ripples and flutters in the wind, and the red lantern's flame flickers in the foreground. The snowman itself stays perfectly still, as solid as a mountain. The camera pushes in steadily and smoothly across the frozen lake toward the glowing village and the colossal snowman, a clearly visible forward move, and the lantern slides gently out past the lower left edge of the frame. Snowflakes fall steadily close to the camera. The snowman, mountains, church and houses stay completely rigid in shape: no bending, warping or morphing. No cuts. Photoreal, magical, joyful. No text, no watermarks.",
+    "5-tree.jpg": "Thousands of golden lights twinkle and sparkle along the spiral garland of the colossal Christmas tree, its star shimmering, and the beams of light around its base sweep slowly through the snowy air while low clouds drift past. The camera pushes in steadily and smoothly toward the tree over the glowing old town, a clearly visible forward move, and the frosted pine branch with the red bow slides gently out past the left edge of the frame. Snowflakes fall steadily close to the camera. The tree, cathedral and houses stay completely rigid in shape: no bending, warping or morphing. No cuts. Photoreal, magical, joyful. No text, no watermarks.",
+    "6-reveal.jpg": "Snow swirls gently inside the enormous glass snow globe around the tiny glowing Christmas village, its little carousel turning, while soft clouds drift around the globe in the valley. The camera pushes in steadily and smoothly toward the globe from the snowy ridge, a clearly visible forward move, and the frosted pine branch in the foreground slides gently out past the left edge of the frame. The glass dome stays perfectly round and clear. Snowflakes fall steadily close to the camera. The globe, base, bridge and mountains stay completely rigid in shape: no bending, warping or morphing. No cuts. Photoreal, magical, joyful. No text, no watermarks."
+  }
 }

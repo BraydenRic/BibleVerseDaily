@@ -1,0 +1,17 @@
+{
+  "_about": "Reel 02 (six Christmas worlds) on song 02, the Christmas bells sound. Cuts copied from rank.sss's Reel DfHoldgoC1i on the same audio (same start, so song_start 0): intro until 4.70, then a world every ~1.03 s, end 10.80. Each 3 s Omni clip at 1x from 0.4 s (its first 0.4 s still matches the start frame). Song is mastered at -9.6 LUFS, so -6.9 dB lands near -16.5.",
+  "song": "ranksss-art-break.m4a",
+  "song_start": 0.0,
+  "pace": 1.0,
+  "gain_db": -6.9,
+  "out": "reel.mp4",
+  "cuts": [4.70, 5.73, 6.73, 7.77, 8.80, 9.80, 10.80],
+  "sections": [
+    {"clip": "clips/01-arrival.mp4", "start": 0.4, "speed": 1.0},
+    {"clip": "clips/02-market.mp4", "start": 0.4, "speed": 1.0},
+    {"clip": "clips/03-avenue.mp4", "start": 0.4, "speed": 1.0},
+    {"clip": "clips/04-giant.mp4", "start": 0.4, "speed": 1.0},
+    {"clip": "clips/05-tree.mp4", "start": 0.4, "speed": 1.0},
+    {"clip": "clips/06-reveal.mp4", "start": 0.4, "speed": 1.0}
+  ]
+}

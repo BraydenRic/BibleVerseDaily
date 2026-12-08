@@ -5,6 +5,24 @@ on the Instagram audio page; "Original audio": the Graph API audio node's
 `download_url`, see `docs/growth-plan.md`). Timings for the walker format are
 in `neverplaces/WALKER.md`.
 
+## CURRENT SONG SET (user's final picks, 2026-12-07) — start here
+
+| # | File | Song | Instagram audio | Length | Notes |
+|---|---|---|---|---|---|
+| 01 | predmet-peace.m4a | Original audio @predmet_ai ("Peace") | 29575166765455068 (465 Reels) | 11 s | predmet's 24.6M Reel |
+| 02 | ranksss-art-break.m4a | Original audio @rank.sss | 30412664744990701 (623 Reels) | 12 s | rank.sss 7.6M |
+| 03 | agiaayush-village.m4a | Original audio @agiaayush.arts ("Village") | 40589343460681478 (1.5K Reels) | 17 s | agiaayush 1.2M + 488K |
+| 04 | 7-weeks-3-days.m4a | "7 Weeks & 3 Days" (Instagram: Yungatita; elsewhere schwinn.) | 329230544626765 (11K Reels) | 30 s | the user's Spotify find, "locked in" |
+| 05 | airplane-mode-slowed-crypt1c.m4a | "Airplane Mode", Limbo, slowed + reverb (full song) | 1006546111601184 (2 Reels) | 3:22 | cut the best part when used |
+| 12 | snowman-edit-earphones.m4a | Snowman (Sia), "Audio Edited By Me", earphones | 568598552763601 | 18 s | |
+| 13 | snowman-edit-meh.m4a | Snowman (Sia), "audio fvcked by meh" | 863527224864029 | 21 s | |
+| 15 | snowman-slowed-lecus.m4a | Snowman (Sia), slowed, @lecus_edits | 29331780309779404 (1.8K Reels) | 24 s | |
+| 18 | patrick-jane.m4a | "the Patrick Jane viral one", original audio @lucasf1lmsss | 27266544026288480 (57 Reels) | 22 s | song name unknown; check for dialogue |
+
+Plus the Sleeping city versions (Reel 01, approved) and shader.m4a below.
+Numbers match the user's listening folder `Downloads/never-places-songs/`.
+Everything further down is the history of how these were found.
+
 ## Approved and used
 
 | File | Song | Instagram audio | Notes |

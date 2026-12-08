@@ -149,6 +149,17 @@ decisions. **Update it whenever something is learned or decided.**
 
 ## Status
 
+- **Proposed Reel plan (2026-12-07, waiting for the user):** one new style
+  per Reel, each on a song from the set (`sounds/README.md`):
+  02 Snowman (12/13/15) × dark cozy winter worlds, slow camera, cut on the
+  beats (December now); 03 7 Weeks & 3 Days × walker beat switch #2 (the 6
+  saved worlds); 04 predmet "Peace" (11 s) × one impossible object, single
+  shot; 05 rank.sss (12 s) × immersive lush world, slow look-around; 06
+  Airplane Mode × sky/flight worlds (sideways); 07 agiaayush "Village" ×
+  sideways vibrant villages. Patrick Jane: hold until the song is
+  identified. Credits: ~225 left vs ~250 for all six → the bigger Google
+  plan is needed soon.
+
 - **Song focus set for Reel 02+ (user, 2026-12-07):** from the audio sweep the
   user picked B2 (predmet_ai "Peace" original audio), B3 (rank.sss original
   audio), B5 (agiaayush "Village" original audio), plus Sia's "Snowman" and

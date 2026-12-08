@@ -13,3 +13,4 @@ __pycache__/
 # never.places: alternate song versions of a Reel are rebuilt from their edit-*.json (python -m neverplaces.build_walker), not committed (each is ~50 MB)
 neverplaces/reels/*/reel-*.mp4
 neverplaces/reels/*/covers/
+neverplaces/reels/*/canvas/

@@ -170,5 +170,14 @@ credits").** Square images: aspect menu → "1:1 Profile".
   afterwards). Works while Browser MCP screenshots time out.
 - The download menu tells images from videos: images offer 1K/2K/4K, videos
   270p GIF/720p/1080p/4K.
+- **Usage limit (2026-12-08):** after ~15 Nano Banana Pro x4 prompts in a
+  few hours, Pro answered "You've reached your usage limit. Please try again
+  later" (not charged; delete the failed tiles: each tile's Delete button).
+  Nano Banana 2.1 kept working. Spread big image sessions out.
+- **Outpainting works** (zoom out): upload a canvas with the picture shrunk
+  into the middle of flat gray, attach it as the only ingredient, and say
+  "keep that center picture exactly as it is … replace the gray area". The
+  center stayed pixel-aligned every time. Recipe:
+  `neverplaces/styles/infinite-zoom.md`.
 - Image prompts can't be undone for free, but they cost nothing; video
   prompts cost credits immediately.

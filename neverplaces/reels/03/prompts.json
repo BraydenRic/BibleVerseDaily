@@ -1,0 +1,50 @@
+{
+  "_about": "never.places Reel 03, infinite zoom loop (2026-12-08). Flow project Content Studio, collection never.places. Image settings: Image, 9:16, x4, 0 credits. Each outpaint = canvas from neverplaces/tools/zoomcanvas.py (inner level shrunk 3x into the center of a gray 1536x2752 canvas) uploaded as the ONLY ingredient, then the prompt. 2K downloads -> levels/.",
+  "outpaint_prefix": "Zoom out. The attached image is the small center of a much larger vertical photograph: keep that center picture exactly as it is, at the same size and position, and replace all of the flat gray area around it with the rest of the scene.",
+  "levels_in_generation_order": {
+    "w1-study.jpg": {
+      "model": "Nano Banana Pro",
+      "pick": "2 of 4",
+      "prompt": "Vertical photograph. A cozy old astronomer's study at night, seen straight on from desk height. In the exact center of the frame, on a dark wooden desk, sits a large perfectly round clear glass crystal ball on a small brass stand; the ball is about one third of the image width and its center is exactly in the middle of the image. The entire inside of the glass ball is filled with flat, uniform, pure bright green (#00FF00) like a chroma-key green screen: no reflections, no highlights, no texture, a perfectly clean sharp circular edge. Around the ball: a brass telescope, open star charts, stacks of leather books, a brass orrery, a lit candle and a warm green-shaded desk lamp; behind, a tall arched window with a deep blue starry night sky and bookshelves. Warm amber lamplight against deep blue shadows, soft haze. Photoreal, cinematic, rich detail, the background softly out of focus. No text, no people.",
+      "note": "green portal worked on all 4; the green lamp shade is harmless (the renderer takes only the largest green region). Don't ask for green objects next time."
+    },
+    "w6-window.jpg": {
+      "canvas": "w1",
+      "model": "Nano Banana Pro",
+      "pick": "3 of 4",
+      "prompt": "<prefix> The center picture is what you see through one big lit window of an old stone townhouse at night: the window's dark wooden frame runs exactly along the edges of the center picture, with no bars or glass reflections crossing it. Around the window: the weathered stone facade, a narrow wrought-iron balcony with flower boxes under the window, darker neighboring windows, climbing ivy, an old street lamp, a deep blue night sky with stars at the top. Warm amber light spills from the window onto the stone. Photoreal, cinematic, warm amber against deep blue. No text, no people."
+    },
+    "w5-canal.jpg": {
+      "canvas": "w6",
+      "model": "Nano Banana Pro",
+      "pick": "0 of 4",
+      "prompt": "<prefix> The center picture is the front of one old stone townhouse, seen straight on from across a quiet canal at night. Continue it into a whole row of tall, narrow, crooked old canal houses on both sides with lit and dark windows, gabled roofs and chimneys against a deep blue starry sky with a big full moon high in the top corner; below, the dark canal water reflects the warm windows and street lamps in long rippling streaks, with a small wooden boat tied at the quay. Same straight-on viewpoint and perspective as the center picture. Warm amber window light against deep blue night. Photoreal, cinematic. No text, no people.",
+      "note": "it repainted the top of the inner townhouse as more facade while w6 has sky there; fixed in the renderer with match_range [12, 30] on this link"
+    },
+    "REJECTED aerial city": {
+      "canvas": "w5",
+      "prompt": "<prefix> ... one small canal street inside a huge old European city at night, seen from very high up on a hill ...",
+      "why": "the street-level inner view can't sit inside an aerial view: all 4 came back with the inner picture as a hard pasted rectangle. Lesson: change viewpoint only through a frame (window)."
+    },
+    "w4-compartment.jpg": {
+      "canvas": "w5",
+      "model": "Nano Banana Pro",
+      "pick": "2 of 4",
+      "prompt": "<prefix> The center picture is exactly what you see through the big window of a cozy, old-fashioned wood-paneled train compartment at night: the polished wooden window frame and brass trim run exactly along the edges of the center picture, with no bars or reflections crossing it. Around it, inside the compartment: red velvet seats on both sides, brass luggage racks with old leather suitcases above, a small table under the window with a steaming cup of tea and an open book, warm brass wall lamps, lace curtains tied back at the sides of the window. Seen straight on from the middle of the compartment. Warm amber lamplight against the deep blue night outside. Photoreal, cinematic. No text, no people."
+    },
+    "w3-train.jpg": {
+      "canvas": "w4",
+      "model": "Nano Banana Pro",
+      "pick": "2 of 4 (second try)",
+      "prompt": "<prefix> The center picture is exactly what you see when looking in through one tall lit window of an old luxury train carriage that is flying sideways through outer space: the carriage's polished brass window frame runs exactly along the edges of the center picture, with no bars or reflections crossing it. The carriage runs HORIZONTALLY across the middle of the frame from left to right: deep green and gold lacquered panels with rivets and ornate gold trim, the curved roof just above the window and the wheels and undercarriage just below it, parts of the neighboring glowing windows at the left and right edges. Above and below the carriage: deep space, a vast purple and blue nebula, thousands of bright stars, glittering stardust streaming past. Seen straight on from outside, close to the window. Warm amber window light against deep blue space. Photoreal, cinematic, magical. No text, no people.",
+      "note": "first try said 'two smaller glowing windows above and below' and got a VERTICAL carriage (reads as a tower); saying HORIZONTALLY fixed it"
+    },
+    "w2-galaxy.jpg": {
+      "canvas": "w3",
+      "model": "Nano Banana 2.1",
+      "pick": "3 of 4",
+      "prompt": "<prefix> The center picture is part of one carriage of an old luxury train flying sideways through outer space, close to the camera. Continue the SAME carriage to the left and right at the SAME size and height: its roof line, gold trim, rivets and wheels continue straight across in one line; to the left, the next carriage coupled to it, same size; at the right edge, the front of a big ornate black and gold steam locomotive, same scale, with a glowing headlamp and huge clouds of golden glittering steam rising and trailing back over the roofs. Below the wheels, a faint ribbon of starlight like rails. Above the train: ONE enormous spiral galaxy with a bright golden core; below the train: swirling purple and blue nebula and thousands of stars. Same straight-on side view as the center picture. Warm golden train light against deep blue and violet space. Photoreal, cinematic, magical. No text, no people.",
+      "note": "Pro's first try (without 'SAME size') made the inner carriage much bigger than the outpainted ones and drew two galaxies; the retry on Pro hit 'You've reached your usage limit', so this one is Nano Banana 2.1, which kept the scale right"
+    }
+  }
+}

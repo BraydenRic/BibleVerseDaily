@@ -1,0 +1,55 @@
+{
+  "_about": "Reel 03, infinite zoom loop (study -> crystal ball -> galaxy train -> train window -> compartment -> canal town -> townhouse window -> study). Levels in zoom-in order; each one's child is the next, the last one's child is the first.",
+  "levels": [
+    {
+      "image": "levels/w1-study.jpg",
+      "child": {
+        "portal": "green"
+      }
+    },
+    {
+      "image": "levels/w2-galaxy.jpg",
+      "child": {
+        "scale": 3,
+        "feather": 0.12
+      },
+      "image_note": "Nano Banana 2.1 outpaint (Pro hit its usage limit; Pro's try made the center carriage too big next to the others)"
+    },
+    {
+      "image": "levels/w3-train.jpg",
+      "child": {
+        "scale": 3
+      }
+    },
+    {
+      "image": "levels/w4-compartment.jpg",
+      "child": {
+        "scale": 3
+      }
+    },
+    {
+      "image": "levels/w5-canal.jpg",
+      "child": {
+        "scale": 3,
+        "match_range": [
+          12,
+          30
+        ]
+      }
+    },
+    {
+      "image": "levels/w6-window.jpg",
+      "child": {
+        "scale": 3
+      }
+    }
+  ],
+  "seconds_per_3x": 2.0,
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "feather": 0.025,
+  "out": "reel.mp4"
+}

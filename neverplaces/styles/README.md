@@ -11,7 +11,8 @@ works, gets approved or fails** (standing rule in the root CLAUDE.md).
 | Style | Recipe | Reels | Status |
 |---|---|---|---|
 | Walker beat switch (sideways, tiny man, worlds switch on the beat) | `../WALKER.md` | 01 | approved, posted 2026-12-07 |
-| Winter worlds (dark cozy winter places, slow camera, Snowman edit) | `winter-worlds.md` | 02 | in progress |
+| Winter worlds (hyperreal Christmas worlds, push-ins, bells sound) | `winter-worlds.md` | 02 | scheduled Dec 8 |
+| Infinite zoom (upright perfect loop, worlds inside worlds) | `infinite-zoom.md` | 03 | v1 built, waiting for the user |
 
 ## Before generating any images: write the brief, critique it, then prompt
 

@@ -175,10 +175,18 @@ never.places?"**, a lone traveller seen from behind, walking into a new
 impossible world on each beat (the account's worlds: walker Reel 01,
 winter worlds, the zoom loop's train/canal/study).
 - Upright 9:16, no rotate intro (the hook text is the intro).
-- Before the drop (~0–8.8 s): one calm establishing world, the hook text,
-  the traveller starts walking. From the drop: a new world every beat
-  (0.57 s) or every 2 beats; copy a real trend Reel's cut times with
-  `neverplaces/tools/refcuts.py` before guessing.
+- **Measured the 6.2M original (2026-12-08):** prashansaxadu "Well, China
+  was bomb" (DaF0EWYTcjo, 531K likes), 1440x2560, 17.47 s, and it is
+  **sideways** (landscape footage turned so the scene's up is on the right,
+  the same orientation as our walker Reels). Reel time 0 = song 4.65 s
+  (refcuts score 0.73). 0–4.10 s: the hook shot (her in a misty village with
+  a phone and a straw hat, turning away). **First cut on the drop (song
+  8.75 s), then one location every ~0.64 s**: reel cuts 4.10 4.73 5.37 6.03
+  6.70 7.33 8.00 (8.37 8.60 = quick flashes) 9.20 9.90 10.50 11.07 11.70
+  12.33 12.97 13.63 14.30 14.93 15.53 16.17 16.83 → song +4.65 s. ~20
+  locations; in every one she is centered, seen from behind, walking away
+  down a path/corridor/bridge toward the vanishing point; her outfit
+  changes between places.
 - Cheapest clean build: ONE Flow clip of the traveller walking away from
   the camera in front of a flat green screen (~10 s, ~30 credits), keyed
   out and laid over many free Nano Banana world images, each with a slow

@@ -126,3 +126,30 @@ Faults:
 - How many worlds: the 6.2M original has ~19 shots because it runs 17.5 s;
   the user doesn't want 20. Plan ~10 worlds at the original's 0.64 s pace
   (Reel ≈ 5 s portal intro + ~6.5 s), or fewer at 1.28 s each.
+
+## Full plan (user, 2026-12-08: "go ahead … change the outfit on every beat")
+
+Vertical 9:16. Portal intro (5.06 s, song 24 from 3.69 s) → on the drop
+(song 8.75 s) 10 worlds, one every ~0.64 s (copy the original's cuts: song
+8.75, 9.38, 10.02, 10.68, 11.35, 11.98, 12.65, 13.25, 13.85, 14.55, end
+15.15), a new outfit in every world. Reel ≈ 11.5 s.
+Credits: 10 walk clips × 9 + portal ~15 ≈ 105 (≈ 160 left before).
+
+| # | World (9:16, path to the centre, lit from ahead) | Outfit (never green) | Light |
+|---|---|---|---|
+| 1 | stone bridge between floating islands, sunrise | white linen sundress, wide straw hat | warm gold |
+| 2 | path through a colossal ice-crystal cavern | long cream wool coat | cold white-blue |
+| 3 | rain-soaked alley in a vertical neon megacity | black leather jacket, dark hoodie | magenta + cyan |
+| 4 | road between colossal ancient desert statues, sunset | sand linen wrap dress, silk headscarf | orange sunset |
+| 5 | glass tunnel on the sea floor, giant whales overhead | light blue linen shirt dress | deep blue |
+| 6 | cherry-blossom path to a mountain-sized pagoda | pink silk kimono-style jacket | soft pink |
+| 7 | endless library corridor, shelves to the sky | camel trench coat | warm lamplight |
+| 8 | frozen lake path under huge northern lights | red wool coat, white scarf | violet aurora |
+| 9 | forest of giant glowing autumn trees | burnt-orange knit sweater | amber |
+| 10 | walkway on a moon, a giant ringed planet ahead | silver metallic jacket | cool white |
+
+Portal intro image: the same woman FACING the camera in the white linen
+dress and straw hat (= world 1's outfit), holding a passport and a boarding
+ticket, in front of a tall glowing doorway standing alone on a misty cliff
+at dusk; inside the doorway a glimpse of golden floating islands. Video
+(5 s): she smiles, turns around and walks through the doorway.

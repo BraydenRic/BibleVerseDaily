@@ -153,3 +153,23 @@ dress and straw hat (= world 1's outfit), holding a passport and a boarding
 ticket, in front of a tall glowing doorway standing alone on a misty cliff
 at dusk; inside the doorway a glimpse of golden floating islands. Video
 (5 s): she smiles, turns around and walks through the doorway.
+
+## Image set built (2026-12-08), waiting for the user's OK before clips
+
+`../reels/04/worlds/01..10`, `walkers/01..10`, `portal.jpg` (all 9:16 2K,
+Nano Banana 2.1, x2), still composites in `comps/` (+ sheet sent).
+Picks per batch noted in the session; prompts = the templates above with
+the table's world/outfit/light. Downloading 21 picks: one helper that
+finds a tile by its img src, then Download → 2K, `back` (srcs stayed valid
+this time); files arrive in click order, so rename by `ls -tr`.
+
+Faults fixed in `tools/walkercomp.py`:
+- **Green spill inside the hair and white cloth** (dark-green backdrops):
+  brown hair came out olive, a white scarf mint. Fix: "average despill"
+  (green ≤ mean of red and blue everywhere; no outfit is green) and the
+  world colour match may never raise green above red/blue.
+- **Size jumps** from different framings (knees-up vs hips-up): size her by
+  her visible area instead (`area=0.31`: √area = 0.31 × frame height),
+  bottom-anchored, centered.
+- Autumn forest: asked twice for skyscraper-sized trunks, still normal big
+  trees (used as is: the calm world in the set).

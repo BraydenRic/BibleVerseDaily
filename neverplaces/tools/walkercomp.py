@@ -54,6 +54,11 @@ def key(walker: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     # is left alone.
     warm = fg[..., 0] >= fg[..., 2]
     fg[..., 1] = np.where(warm, np.minimum(fg[..., 1], fg[..., 0] * 0.96), fg[..., 1])
+    # Green bounce from the screen soaks into the hair and white cloth, not
+    # just the edges (brown hair came out olive, a white scarf mint, Reel 04
+    # set 2026-12-08). No outfit is green, so cap green at the average of red
+    # and blue everywhere ("average despill").
+    fg[..., 1] = np.minimum(fg[..., 1], (fg[..., 0] + fg[..., 2]) / 2 + 6)
     # thin, see-through edge pixels: half their saturation (the over-bright
     # unmixed colour of a stray hair otherwise reads as a coloured fringe)
     edge = np.clip(1 - alpha, 0, 1)[..., None] * (alpha > 0)[..., None]
@@ -64,8 +69,10 @@ def key(walker: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 def composite(walker_img: Image.Image, world_img: Image.Image, size=(1920, 1080),
               head: float = 0.42, grade: float = 0.5, wrap: float = 0.6, fit: dict | None = None,
-              world: np.ndarray | None = None):
-    """Composite one walker image. Returns the image; with `fit` given (from the
+              world: np.ndarray | None = None, area: float | None = None):
+    """Composite one walker image. `area` (e.g. 0.30): scale her so the square
+    root of her visible area is that share of the frame height, instead of
+    placing her head at `head`. Returns the image; with `fit` given (from the
     first video frame) the walker keeps that exact scale, position and colour
     grade, so only her own movement shows. Pass `world` (float array at `size`)
     to use an already zoomed world frame."""
@@ -76,7 +83,13 @@ def composite(walker_img: Image.Image, world_img: Image.Image, size=(1920, 1080)
     if fit is None:
         ys, xs = np.nonzero(alpha > 0.5)
         top, bottom = ys.min(), alpha.shape[0]
-        fit = {"cx": (xs.min() + xs.max()) / 2, "scale": out_h * (1 - head) / (bottom - top)}
+        if area is not None:
+            # same on-screen body size in every world, whatever the framing of
+            # the walker image (knees-up vs hips-up made her smaller or bigger)
+            scale = area * out_h / np.sqrt((alpha > 0.5).sum())
+        else:
+            scale = out_h * (1 - head) / (bottom - top)
+        fit = {"cx": (xs.min() + xs.max()) / 2, "scale": scale}
     cx, scale = fit["cx"], fit["scale"]
     new_w, new_h = round(alpha.shape[1] * scale), round(alpha.shape[0] * scale)
     rgb_s = np.asarray(Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).resize((new_w, new_h), Image.LANCZOS),
@@ -100,6 +113,7 @@ def composite(walker_img: Image.Image, world_img: Image.Image, size=(1920, 1080)
         region = world[int(out_h * 0.45):, int(out_w * 0.3):int(out_w * 0.7)].reshape(-1, 3).mean(axis=0)
         her = layer[mask > 0.5].mean(axis=0)
         gain = (region / np.maximum(her, 1)) ** grade
+        gain[1] = min(gain[1], (gain[0] + gain[2]) / 2)   # the world's light may never turn her green
         fit["gain"] = gain / gain.mean() * (region.mean() / max(her.mean(), 1)) ** (grade * 0.5)  # hue + exposure
     layer = np.clip(layer * fit["gain"], 0, 255)
 

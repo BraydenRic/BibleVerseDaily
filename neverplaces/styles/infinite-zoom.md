@@ -143,6 +143,18 @@ Faults hit (don't repeat):
 - The steam kept from W2 is magnified 3x at the end of the train level:
   soft, reads as steam, watch it.
 
-Still to do: song pick (Z1 vortexo original audio vs Z2 "Lagoon"), then
-set the loop length to whole bars (`"seconds"` in zoom.json) and cut the
-audio at a bar line so the sound loops too; cover; caption.
+Song (2026-12-08): both built, waiting for the user's ear.
+- `zoom.json` = **Lagoon**, `"seconds": 12.0`, `song_start` 2.4, gain −7.7 dB
+  → `reel.mp4` (−16.7 LUFS). Claude's pick.
+- `zoom-vortexo.json` = vortexo audio, 13.25 s (398 frames = 13.27 s),
+  start 3.95, gain −9.1 dB → `reel-vortexo.mp4` (−16.4 LUFS).
+- Why Lagoon: its 1.5 s phrase repeats exactly, so the music loop is as
+  seamless as the picture; dreamy synthwave matches the cozy night/space
+  palette; proven on the 6M-like zoom. vortexo's draw is being THE trend
+  sound, but our audio is built into the file (the API can't attach
+  Instagram audio), so the Reel shows as our own "Original audio" and
+  doesn't join that sound's page anyway.
+- The loop point: see `../sounds/README.md` → "Finding a loop point".
+  4 ms fades at the ends only remove a click.
+
+Still to do: the user's song verdict, cover, caption.

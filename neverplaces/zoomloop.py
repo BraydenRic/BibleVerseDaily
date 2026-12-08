@@ -324,7 +324,10 @@ def main() -> None:
     dur = frames / fps
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video_only), "-ss", f"{start:.4f}", "-t", f"{dur:.4f}",
                     "-i", str(song), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-af", f"volume={float(spec.get('gain_db', 0.0)):.2f}dB,alimiter=limit=0.891:level=false",
+                    # 4 ms fades only remove a click at the cut; the loop itself is
+                    # chosen where the music repeats (the Reel's end runs into its start)
+                    "-af", f"volume={float(spec.get('gain_db', 0.0)):.2f}dB,alimiter=limit=0.891:level=false,"
+                           f"afade=t=in:d=0.004,afade=t=out:st={dur - 0.004:.4f}:d=0.004",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart",
                     str(out)], check=True)
     video_only.unlink()

@@ -1,5 +1,5 @@
 {
-  "_about": "Reel 04 v3 (user: v2 timing 'completely off'; 'the beats are extremely noticeable'). Cuts on song 24's BIG hits, read off the waveform: a steady beat every 0.57 s from the drop (9.11), plus the one doubled hit at 13.40 (the quick part); every beat gets a new world, end one beat after the 10th. Intro: portal + continuation both at 1.1x, the continuation keeps the first clip's push-in (1.0075 per 6 frames, measured) so the camera doesn't stop at the join.",
+  "_about": "Reel 04 v3 (user: v2 timing 'completely off'; 'the beats are extremely noticeable'). Cuts on song 24's BIG hits, read off the waveform: a steady beat every 0.57 s from the drop (9.11), plus the one doubled hit at 13.40 (the quick part); every beat gets a new world, end one beat after the 10th. Intro: portal + continuation both at 1.1x, the continuation keeps the first clip's push-in (1.0075 per 6 frames, measured) so the camera doesn't stop at the join. v4 (user: ending cut off abruptly; portal 2 looked 'a tiny bit different'): 11th world (glass bridge to a floating castle, lavender dress) on the beat after the moon, one beat (14.25-14.81, so no big hit goes uncut), the song ending on the next beat with a 0.45 s fade; portal2 softened (blur 0.65) and contrast 0.97 to match portal 1's end.",
   "song": "24-mama-ma-instrumental-slowed.m4a",
   "song_start": 2.237,
   "gain_db": -8.3,
@@ -15,7 +15,9 @@
       "start": 0.0,
       "end": 2.6,
       "speed": 1.1,
-      "zoom_per_s": 1.0303
+      "zoom_per_s": 1.0303,
+      "blur": 0.65,
+      "contrast": 0.97
     }
   ],
   "cuts": [
@@ -29,7 +31,8 @@
     13.11,
     13.4,
     13.68,
-    14.25
+    14.25,
+    14.81
   ],
   "shots": [
     {
@@ -81,6 +84,11 @@
       "walk": "clips/10.mp4",
       "world": "worlds/10-moon.jpg",
       "start": 0.4
+    },
+    {
+      "walk": "clips/11.mp4",
+      "world": "worlds/11-castle.jpg",
+      "start": 0.4
     }
   ],
   "area": 0.31,
@@ -91,6 +99,7 @@
     1920
   ],
   "fps": 30,
-  "out": "preview-v3.mp4",
-  "dolly_seconds": 1.0
+  "out": "preview-v4.mp4",
+  "dolly_seconds": 1.0,
+  "fade_out": 0.45
 }

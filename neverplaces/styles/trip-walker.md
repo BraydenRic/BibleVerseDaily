@@ -254,3 +254,24 @@ doesn't swap scenes on every beat like it should", "the beats change midway
 - User asked whether more clips are needed for more beats: with every beat
   cut, 10 worlds cover the drop to 14.25; more worlds = 9 credits each
   (~40 credits left).
+
+## v4 (2026-12-08): user "clean clean" on v3, plus two notes
+
+1. "It cuts off a bit abrupt … add one more clip at the end and extend the
+   song that last beat": 11th world = glass bridge with golden edges over a
+   sea of sunset clouds toward a colossal floating castle (`worlds/11-castle`,
+   pick 3 of 2×2) + lavender silk slip dress (`walkers/11-lavender`, pick 1),
+   walk clip `clips/11.mp4` (9 credits). Cuts … 13.68, **14.25 (castle),
+   end 14.81**, `fade_out` 0.45 s. Tried holding the castle two beats to
+   15.38 first: the big hit at 14.81 then went uncut (visible on the
+   cut-vs-waveform chart), against "a new world on every beat", so one beat
+   it is, ending as the next beat lands.
+2. "The second walking intro clip seems a tiny bit different": measured the
+   join: portal2 (generated from a still frame) was **twice as sharp** as
+   portal's end (Laplacian 17.9 vs 9.1) and a bit more contrasty (std 67 vs
+   63). `build_trip.py` intro segments take `blur` / `contrast`: portal2
+   `blur 0.65, contrast 0.97` → sharpness 9.0 → 9.9 across the join (was 9 →
+   18). Lesson: a continuation clip made from a frame always comes out
+   crisper; match it.
+- v4: 12.57 s, −16.2 LUFS, `reels/04/preview-v4.mp4`; chart: every cut on a
+  big hit. Credits on Reel 04: 9 + 105 + 9 + 9 = 132.

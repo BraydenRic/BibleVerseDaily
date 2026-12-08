@@ -5,7 +5,8 @@
 Reads <folder>/trip.json:
   "song", "song_start", "gain_db"   the music (neverplaces/sounds/)
   "intro": [{"clip": "clips/portal.mp4", "start": s, "end": s, "speed": x,
-             "zoom_per_s": z}, …]   (zoom_per_s: digital push-in per clip-second)
+             "zoom_per_s": z, "blur": r, "contrast": c}, …]   (zoom_per_s: digital
+            push-in per clip-second; blur/contrast: match a clip's look to the one before)
             segments played back to back from Reel time 0; the last one is
             cut/extended so the intro ends exactly on the first cut (the drop)
   "cuts"    SONG times of the cuts: the first is the drop (end of the
@@ -31,7 +32,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "tools"))
@@ -77,9 +78,10 @@ def build(folder: Path, spec_name: str = "trip.json") -> Path:
             start = float(part.get("start", 0.0))
             end = float(part.get("end", len(frames) / clip_fps))
             segs.append((frames, clip_fps, start, end, float(part.get("speed", 1.0)),
-                         float(part.get("zoom_per_s", 1.0))))
+                         float(part.get("zoom_per_s", 1.0)), float(part.get("blur", 0.0)),
+                         float(part.get("contrast", 1.0))))
         n = 0
-        for k, (frames, clip_fps, start, end, speed, zoom) in enumerate(segs):
+        for k, (frames, clip_fps, start, end, speed, zoom, blur, contrast) in enumerate(segs):
             own = round((end - start) / speed * fps)
             if k == len(segs) - 1:
                 own = frame_at[0] - n
@@ -92,7 +94,17 @@ def build(folder: Path, spec_name: str = "trip.json") -> Path:
                     z = zoom ** (t - start)
                     w, h = f.size
                     f = f.crop(((w - w / z) / 2, (h - h / z) / 2, (w + w / z) / 2, (h + h / z) / 2))
-                write(np.asarray(f.resize(size, Image.LANCZOS)))
+                f = f.resize(size, Image.LANCZOS)
+                if blur:
+                    # a clip generated from a still starts much crisper than the
+                    # clip before it ended (portal2: sharpness 17.9 vs 9.1), which
+                    # reads as a jump at the join; soften it to match
+                    f = f.filter(ImageFilter.GaussianBlur(blur))
+                if contrast != 1.0:
+                    a = np.asarray(f, np.float32)
+                    a = a.mean() + (a - a.mean()) * contrast
+                    f = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+                write(np.asarray(f))
             n += own
         print(f"intro: {n} frames")
 
@@ -122,7 +134,8 @@ def build(folder: Path, spec_name: str = "trip.json") -> Path:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-ss", f"{song_start:.4f}",
                         "-t", f"{total:.4f}", "-i", str(song), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                         "-af", f"volume={float(spec.get('gain_db', 0.0)):.2f}dB,alimiter=limit=0.891:level=false,"
-                               f"afade=t=out:st={total - 0.3:.4f}:d=0.3",
+                               f"afade=t=out:st={total - float(spec.get('fade_out', 0.3)):.4f}:"
+                               f"d={float(spec.get('fade_out', 0.3))}",
                         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out)],
                        check=True)
     return out

@@ -14,7 +14,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | Posting for the video accounts (Endless Place and later ones) | `reelpost/README.md` |
 | Adding more video accounts (rules, ideas) | `docs/growth-plan.md` |
 | Style library (formats for the multi-theme account, reference research) | `docs/style-library.md` |
-| never.places (@never.places, multi-theme; Reel 01 built, not posted yet) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`** (exact recipe + song timings) |
+| never.places (@never.places, multi-theme; Reel 01 built, not posted yet) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`**; every style's recipe: **`neverplaces/styles/`** |
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:

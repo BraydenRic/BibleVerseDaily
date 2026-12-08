@@ -22,6 +22,8 @@ in `neverplaces/WALKER.md`.
 | 21 | 21-polar-express-main-title.m4a | "The Polar Express (Main Title)", Alan Silvestri, original audio @vienna_visitas | 578230241569160 | 22 s | Reel 03 candidate (magic train), 120 BPM; -14.5 LUFS |
 | 22 | 22-hedwigs-theme.m4a | "Hedwig's Theme", London Studio Orchestra, original audio @castlesofscotland | 117280157868091 | 26 s | Reel 03 candidate, 123 BPM; -14.7 LUFS |
 | 23 | 23-experience-einaudi.m4a | "Experience", Ludovico Einaudi, original audio @samyula | 138419082610069 | 27.6 s | Reel 03 candidate, 161.5 BPM; -15.4 LUFS |
+| 24 | 24-mama-ma-instrumental-slowed.m4a | **"MAMA MA (INSTRUMENTAL Slowed)", SXLLX: the "how was your trip?" beat-drop song** (user, 2026-12-08: "H1 is it") | 1337424611509263 (16K Reels, top 6.2M) | 30 s clip (full song 89 s) | quiet build, **drop at ~8.8 s** (+26 dB in ~1 s), then ~105 BPM (beat 0.57 s: 8.57, 9.13, 9.71, 10.26 …). For the "trip walker" Reel (see docs/style-library.md) |
+| 25 | 25-two-different-worlds.m4a | "Two Different Worlds", KoruSe & mzmff (user: "potential future song") | 1168642204301389 (19K Reels, top 2.9M) | 30 s clip (full 141 s) | slow swell from silence to full by ~15 s, ~129 BPM; good for a reveal/build Reel |
 | 18 | patrick-jane.m4a | "the Patrick Jane viral one", original audio @lucasf1lmsss | 27266544026288480 (57 Reels) | 22 s | song name unknown; check for dialogue |
 
 **Song hunt for a later Reel (user, 2026-12-08):** "a song with large beat
@@ -41,7 +43,7 @@ changes on the beat. Round 2 from Instagram search "how was your trip"
 "#howwasyourtrip" Reel), H2 original audio @cipstemplate "how was your
 trip? | travel trend template" (29342771285329264, 4.9K Reels), H3 "Two
 Different Worlds" KoruSe, mzmff (1168642204301389, 19K Reels, top 2.9M).
-Sent; waiting for the user's ear. Note: on a Reel page the
+**User: "H1 is it"** (saved as 24); also keep H3 (saved as 25). Note: on a Reel page the
 first `/reels/audio/` link is the Reel's own audio, but the NAME text next
 to it can belong to a feed Reel; read the name on the audio page itself.
 

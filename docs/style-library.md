@@ -166,6 +166,31 @@ Open for the user: which 3–4 styles to start with, rotation order, the song
 for each style (build it into the file, per the 2026-12-07 decision), and the
 account name (shortlist in `docs/growth-plan.md`).
 
+## Idea: "How was your trip?" walker (never.places, song 24, 2026-12-08)
+
+The trend: text "how was your trip?", then the person stands in the center
+of the frame and walks away from the camera while the background swaps on
+every beat after the drop. never.places version: **"how was your trip to
+never.places?"**, a lone traveller seen from behind, walking into a new
+impossible world on each beat (the account's worlds: walker Reel 01,
+winter worlds, the zoom loop's train/canal/study).
+- Upright 9:16, no rotate intro (the hook text is the intro).
+- Before the drop (~0–8.8 s): one calm establishing world, the hook text,
+  the traveller starts walking. From the drop: a new world every beat
+  (0.57 s) or every 2 beats; copy a real trend Reel's cut times with
+  `neverplaces/tools/refcuts.py` before guessing.
+- Cheapest clean build: ONE Flow clip of the traveller walking away from
+  the camera in front of a flat green screen (~10 s, ~30 credits), keyed
+  out and laid over many free Nano Banana world images, each with a slow
+  push-in so the ground seems to move. The walker stays perfectly
+  continuous while only the worlds cut (the trend's look), instead of one
+  paid clip per world.
+- Needs: a back-view traveller design (silhouette that reads small and
+  centered), 12–20 world images in one light direction (back-lit, the
+  traveller walks toward the light), the green-screen walk clip.
+- Song 25 "Two Different Worlds" (slow swell → full by ~15 s) suits a
+  slower reveal version of the same idea.
+
 ## Perfect-loop Reels (user's idea for never.places Reel 03, 2026-12-07)
 
 The user: "a reel that perfectly loops back onto itself". Reels replay

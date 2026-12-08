@@ -166,6 +166,39 @@ Open for the user: which 3–4 styles to start with, rotation order, the song
 for each style (build it into the file, per the 2026-12-07 decision), and the
 account name (shortlist in `docs/growth-plan.md`).
 
+## Perfect-loop Reels (user's idea for never.places Reel 03, 2026-12-07)
+
+The user: "a reel that perfectly loops back onto itself". Reels replay
+automatically, so a clip whose last frame flows into its first gets
+rewatched without people noticing the restart.
+
+How loops are made with AI video (web research 2026-12-07):
+- **Same image as start AND end frame** (Flow: Video → Frames → Start and
+  End slots). The clip begins and ends on the identical frame, so the
+  restart has no jump. Pick motion that is naturally cyclic (turning,
+  circling, flowing); motion that "goes somewhere" (a cup breaking, someone
+  leaving) fights it. The camera may still drift mid-clip.
+- **A ring of frames:** clip 1 = world A → world B, clip 2 = B → C, …, last
+  = D → A. The cuts vanish (each clip ends on the next one's start frame)
+  and the Reel ends where it began: an endless journey.
+- **Trim to the best match:** find the frame in a raw clip that best
+  matches its first frame and cut there (measure with frame differences).
+- **Infinite zoom (Droste):** each image is the previous one shrunk into
+  the center with new surroundings painted around it (image edits, free in
+  Flow); an ffmpeg zoom through the stack is the video (0 video credits).
+  Closing the loop needs the outermost image to sit inside the innermost
+  one (a painting, window or snow globe that shows the first scene).
+- **Audio must loop too:** cut the sound at a bar line so the end runs into
+  the start (the method behind `neverplaces/sounds/ranksss-art-break-loop.m4a`).
+- **The rotate-phone intro breaks a loop** (it plays once, then the loop
+  would restart on it). Loop Reels need no intro card: upright 9:16, or
+  sideways with no card.
+
+Sources: magichour.ai/blog/how-to-make-seamless-ai-video-loops,
+artlist.io/blog/ai-video-transitions-study-case,
+contra.com/p/YgLoLZMR-making-ai-nature-videos-loop-forever,
+veo3ai.io/blog/veo-3-seamless-looping-video-guide-2026.
+
 ## How the research was done (so it can be repeated)
 
 - Instagram, in the user's Chrome (Browser MCP), logged into one of our

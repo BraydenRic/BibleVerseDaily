@@ -125,6 +125,16 @@ first post with each new song: a label-fingerprinted track can be muted.
   `softspots/meta.py` `search_audio`), cut to its beats, and build it into
   the video file. Attaching it through the API's audio setting was silently
   ignored (posted as silent "Original audio").
+- **Library tracks (2026-12-07):** the Graph API audio node refuses them
+  ("does not exist … missing permissions") and `ig_audio` search only covers
+  Meta's API catalog. The Instagram web audio page
+  (instagram.com/reels/audio/<id>/) holds an `<audio>`/`<video>` element whose
+  `src` is a plain progressive AAC file on cdninstagram.com: read it with
+  Browser MCP (`document.querySelectorAll('audio,video')` → `.src`) and curl
+  it. It's the track's ~30 s Reels clip, not the whole song. Original-audio
+  re-uploads still come through the Graph API with `download_url`.
+- To tell whether two uploads are the same song: compare log spectrograms
+  with a lag search (re-uploads score ~0.7+, other songs ~0.2–0.4).
 - Result: Soft Spots' "Let Go" (Ark Patrol, taken from an "original sound"
   re-upload) is **not muted**. Instagram labels it "Original audio ·
   softspots3" and groups it with 97 other Reels using the same audio.

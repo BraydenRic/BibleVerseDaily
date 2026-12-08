@@ -77,6 +77,33 @@ As of **2026-12-07**:
   unique; decide how to animate (test plan in the style library).
 - Song: `neverplaces/sounds/shader.m4a` (walker). Sideways and the others
   still need songs (build into the file, per the 2026-12-07 decision).
+- 2026-12-07 (this PC): the user heard `shader.m4a`: **"fire", keep it in
+  mind**, but it is *not* the Minecraft-shader song they want for Reel 01.
+  @endervibe.3567 uses a different audio on almost every Reel. His last 15
+  Reels hold 6 distinct "Original audio" songs (duplicates found by comparing
+  spectra) plus 3 library tracks the Graph API won't serve (The Irrepressibles
+  "In This Shirt" 285673875484676, EZ TUNZ "Sleeping city (Slowed)"
+  1540214323837006, Kailash Kher "Ek Ram Chaayiye" 1643652499073758). Most
+  used: 29005890309030852 (5 Reels; same song as 29754613037474753,
+  29431240396469827, 28545958578432563, 29309321862007067); then
+  29071600285803629 (2 Reels, = 28999051116392270); and 28043334115341885,
+  29078671345099290, 28815397641402812, 39241548625460457 (collabs with
+  @umesh__vlog07). Some of his Reel links redirect to @umesh__vlog07.
+- **The user's pick (2026-12-07): his song #1 = EZ TUNZ "Sleeping city (Aura
+  Version)"** ("so fire", the Minecraft-shader song they meant; for Reel 01).
+  The original shader Reels are @pazgtmc's (a comment says endervibe steals
+  them); nearly all use the library track **4444426962478085** (654 Reels).
+  endervibe's re-upload 29005890309030852 matches it (spectral score 0.69–0.77;
+  re-uploads of one song score ~0.7–0.97, different songs ~0.2–0.4). His #2
+  (29071600285803629) is The Endless Place's "main" sound.
+- Versions (Audiomack, album "Sleeping City", TTN Records, 2026): normal,
+  Slowed, Speed Up, Super Slowed, Ultra Slowed, Aura Version, Aura Version
+  Speed Up / Super Speed Up / Ultra Speed Up. On Instagram: Aura
+  4444426962478085, Slowed 1540214323837006 (3.2K Reels), Speed Up
+  4475267399361341 (199 Reels). Re-uploads of the Aura: 27700107993005979,
+  28397414509887202; of Speed Up: 29591257440476933, 29537719552550876.
+  Sent to the user to compare: `Downloads/sleeping-city/` (Windows), waiting
+  for their pick.
 - Flow collection never.places holds every sample (style samples S1–S6,
   walker v1 "walker-ref", walker v2 "walker-wide-ref" + 5 worlds × 4,
   sideways 16:9 landscapes). Previews were local only; rebuild with

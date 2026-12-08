@@ -32,7 +32,16 @@ week's top Reels: T1 "Think I'm going dumb" (ACE aqugounk, 1597159422207527,
 196K Reels), T2 "No Church In The Wild" (JAY-Z & Kanye West,
 1266344670180120, 106K Reels), T3 original audio @vivelavi_
 (40195636550081211, 6.7K). Clips sent to the user (Downloads/"song-hunt
-(trip to China)"), waiting for "that's the one". Note: on a Reel page the
+(trip to China)"). **User: none of those.** More detail (2026-12-08): a
+viral beat-only song, starts slow then fast beats; on "how was the trip"
+videos the person is in the center walking away while the background
+changes on the beat. Round 2 from Instagram search "how was your trip"
+(#howwasyourtrip trend): H1 "MAMA MA (INSTRUMENTAL Slowed)" SXLLX
+(1337424611509263, 16K Reels, top 6.2M; on vantravels_'s 100K Egypt
+"#howwasyourtrip" Reel), H2 original audio @cipstemplate "how was your
+trip? | travel trend template" (29342771285329264, 4.9K Reels), H3 "Two
+Different Worlds" KoruSe, mzmff (1168642204301389, 19K Reels, top 2.9M).
+Sent; waiting for the user's ear. Note: on a Reel page the
 first `/reels/audio/` link is the Reel's own audio, but the NAME text next
 to it can belong to a feed Reel; read the name on the audio page itself.
 

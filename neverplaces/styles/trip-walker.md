@@ -199,3 +199,31 @@ Faults fixed in `tools/walkercomp.py`:
 - Loudness: song 24 is hotter after the drop: −7.6 dB gave −14.9 LUFS;
   **−9.2 dB → −16.5**.
 - Output is `reels/04/preview-v1.mp4` (not reel.mp4: posting is on).
+
+## v2 (2026-12-08): user feedback on v1
+
+User: "the woman should go farther into the door before we start", "it
+doesn't swap scenes on every beat like it should", "the beats change midway
+… there's a section that goes faster".
+- **The reference's cut times were wrong for our song.** Copying the 6.2M
+  Reel's cuts (aligned at score 0.73) put the first cut 0.36 s before the
+  real drop and drifted off (their spacing 0.64 s vs this song's beat 0.57 s,
+  105.5 BPM). Measure the song itself (librosa onsets, full band + <150 Hz):
+  **the drop is song 9.11 s** (biggest bass hit). Lesson: a reference's
+  cuts are only usable when the audio alignment is good (Reel 02's was 0.93).
+- **Song 24's bar (2.28 s) has 6 hits:** 0, 0.43, 0.86, 1.15, 1.43, 1.72 s
+  (two slower, then a quick run 0.28 s apart = "the faster part"), the
+  next bar at 2.28. Cut on every hit: 9.11 9.54 9.97 10.26 10.54 10.83
+  11.39 11.82 12.24 12.53, last world (moon) held to the next bar, 13.66.
+  Verified in the render: every cut within 1 frame of its hit.
+- **Portal continuation:** last frame of `clips/portal.mp4` → new 3 s clip
+  (9 credits): "She keeps walking forward through the glowing doorway into
+  the bright golden light and disappears completely into it; the light
+  flares brighter and fills the whole doorway with sparkles …" → she
+  dissolves at ~2 s, sparkle burst at 2.5 s. Intro = portal at 1.15x
+  (4.31 s) + continuation 0–2.5 s = 6.81 s, so song_start 2.30. Join is
+  smooth (frame step 2.6 vs median 1.6).
+- `build_trip.py`: intro is now a list of segments; dolly speed is
+  constant in seconds (`dolly_seconds` 1.0) so 0.28 s shots don't lurch.
+- Loudness with the longer quiet intro: −8.3 dB → −16.5 LUFS.
+- Credits used on Reel 04 so far: 9 (test) + 105 + 9 = 123.

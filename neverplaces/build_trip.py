@@ -4,8 +4,9 @@
 
 Reads <folder>/trip.json:
   "song", "song_start", "gain_db"   the music (neverplaces/sounds/)
-  "intro": {"clip": "clips/portal.mp4", "start": s, "speed": x}
-            plays from Reel time 0 to the first cut (the drop)
+  "intro": [{"clip": "clips/portal.mp4", "start": s, "end": s, "speed": x}, …]
+            segments played back to back from Reel time 0; the last one is
+            cut/extended so the intro ends exactly on the first cut (the drop)
   "cuts"    SONG times of the cuts: the first is the drop (end of the
             intro), the last is the end of the Reel
   "shots"   one per gap between cuts: {"walk": "clips/01.mp4",
@@ -65,15 +66,27 @@ def build(folder: Path, spec_name: str = "trip.json") -> Path:
         def write(img: np.ndarray) -> None:
             enc.stdin.write(np.ascontiguousarray(img.astype(np.uint8)).tobytes())
 
-        # intro: the portal clip, cropped/scaled to fill the frame, up to the drop
-        intro = spec["intro"]
-        frames, clip_fps = read_frames(folder / intro["clip"])
-        speed, start = float(intro.get("speed", 1.0)), float(intro.get("start", 0.0))
-        for n in range(frame_at[0]):
-            t = start + n / fps * speed
-            f = frames[min(int(round(t * clip_fps)), len(frames) - 1)]
-            write(np.asarray(Image.fromarray(f).resize(size, Image.LANCZOS)))
-        print(f"intro: {frame_at[0]} frames")
+        # intro: one or more clip segments played back to back up to the drop
+        # (each {"clip", "start", "end", "speed"}); the last one is stretched
+        # or cut so the intro ends exactly on the first cut
+        parts = spec["intro"] if isinstance(spec["intro"], list) else [spec["intro"]]
+        segs = []
+        for part in parts:
+            frames, clip_fps = read_frames(folder / part["clip"])
+            start = float(part.get("start", 0.0))
+            end = float(part.get("end", len(frames) / clip_fps))
+            segs.append((frames, clip_fps, start, end, float(part.get("speed", 1.0))))
+        n = 0
+        for k, (frames, clip_fps, start, end, speed) in enumerate(segs):
+            own = round((end - start) / speed * fps)
+            if k == len(segs) - 1:
+                own = frame_at[0] - n
+            for m in range(own):
+                t = start + m / fps * speed
+                f = frames[min(int(round(t * clip_fps)), len(frames) - 1)]
+                write(np.asarray(Image.fromarray(f).resize(size, Image.LANCZOS)))
+            n += own
+        print(f"intro: {n} frames")
 
         for i, shot in enumerate(spec["shots"]):
             count = frame_at[i + 1] - frame_at[i]
@@ -85,7 +98,9 @@ def build(folder: Path, spec_name: str = "trip.json") -> Path:
             for n in range(count):
                 t = start + n / fps
                 f = frames[min(int(round(t * clip_fps)), len(frames) - 1)]
-                world = dolly.frame(n / max(count - 1, 1))
+                # constant camera speed in seconds (dolly_seconds = the time of one
+                # full near/far move), so 0.28 s shots don't lurch and long ones keep going
+                world = dolly.frame(n / fps / float(spec.get("dolly_seconds", 1.0)))
                 img = composite(Image.fromarray(f), None, size=size, fit=fit, world=world,
                                 area=float(spec.get("area", 0.31)))
                 fit = composite.last_fit

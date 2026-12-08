@@ -227,3 +227,30 @@ doesn't swap scenes on every beat like it should", "the beats change midway
   constant in seconds (`dolly_seconds` 1.0) so 0.28 s shots don't lurch.
 - Loudness with the longer quiet intro: −8.3 dB → −16.5 LUFS.
 - Credits used on Reel 04 so far: 9 (test) + 105 + 9 = 123.
+
+## v3 (2026-12-08): user "the timing is completely off … the beats are extremely noticeable"
+
+- **v2's onset-detector cuts were wrong:** librosa onset peaks mix the big
+  808/kick hits with hats and snares; v2 cut on the small in-between sounds
+  (9.54, 9.97 …). And v2's "verification" compared the render to the same
+  numbers: circular. **Method that works: draw the waveform envelope (and a
+  spectrogram) and read the big hits off it.** Song 24: one big hit every
+  0.57 s from the drop (9.11, 9.69, 10.26, 10.83, 11.40, 11.97, 12.54,
+  13.11), one doubled hit at 13.40 (the "faster" bit; the 6.2M original puts
+  quick flash cuts there too), 13.68, 14.25 … steady to ~27 s.
+- Cuts v3: 9.11 9.69 10.26 10.83 11.40 11.97 12.54 13.11 13.40 13.68,
+  end 14.25 (every beat a new world, the 10th lasts one beat).
+- **Verification that is not circular:** from the rendered file, detect the
+  video cuts (frame differences) and draw them as red lines over the same
+  file's audio envelope (`/tmp/.../v3check.png` method): every line must sit
+  at the start of a big spike. v3 passed. Do this for every beat-cut Reel.
+- **Portal join "camera goes from slowly following her to stopped":**
+  measured the first clip's push-in (1.0075 per 6 frames at 24 fps from
+  ~2 s on); the continuation was locked off. `build_trip.py` intro segments
+  take `zoom_per_s` (digital push-in): 1.0303/s on the continuation, both
+  clips at 1.1x → the rendered push-in is 1.007 per 6 frames before AND
+  after the join. Intro 6.87 s, song_start 2.237.
+- Reel v3: 12.0 s, −16.3 LUFS (gain −8.3 dB), `reels/04/preview-v3.mp4`.
+- User asked whether more clips are needed for more beats: with every beat
+  cut, 10 worlds cover the drop to 14.25; more worlds = 9 credits each
+  (~40 credits left).

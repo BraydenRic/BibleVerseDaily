@@ -4,7 +4,8 @@
 
 Reads <folder>/trip.json:
   "song", "song_start", "gain_db"   the music (neverplaces/sounds/)
-  "intro": [{"clip": "clips/portal.mp4", "start": s, "end": s, "speed": x}, …]
+  "intro": [{"clip": "clips/portal.mp4", "start": s, "end": s, "speed": x,
+             "zoom_per_s": z}, …]   (zoom_per_s: digital push-in per clip-second)
             segments played back to back from Reel time 0; the last one is
             cut/extended so the intro ends exactly on the first cut (the drop)
   "cuts"    SONG times of the cuts: the first is the drop (end of the
@@ -75,16 +76,23 @@ def build(folder: Path, spec_name: str = "trip.json") -> Path:
             frames, clip_fps = read_frames(folder / part["clip"])
             start = float(part.get("start", 0.0))
             end = float(part.get("end", len(frames) / clip_fps))
-            segs.append((frames, clip_fps, start, end, float(part.get("speed", 1.0))))
+            segs.append((frames, clip_fps, start, end, float(part.get("speed", 1.0)),
+                         float(part.get("zoom_per_s", 1.0))))
         n = 0
-        for k, (frames, clip_fps, start, end, speed) in enumerate(segs):
+        for k, (frames, clip_fps, start, end, speed, zoom) in enumerate(segs):
             own = round((end - start) / speed * fps)
             if k == len(segs) - 1:
                 own = frame_at[0] - n
             for m in range(own):
                 t = start + m / fps * speed
-                f = frames[min(int(round(t * clip_fps)), len(frames) - 1)]
-                write(np.asarray(Image.fromarray(f).resize(size, Image.LANCZOS)))
+                f = Image.fromarray(frames[min(int(round(t * clip_fps)), len(frames) - 1)])
+                if zoom != 1.0:
+                    # digital push-in (per clip-second) so a locked-off clip keeps the
+                    # previous clip's camera move going (the camera "stopped" at the join)
+                    z = zoom ** (t - start)
+                    w, h = f.size
+                    f = f.crop(((w - w / z) / 2, (h - h / z) / 2, (w + w / z) / 2, (h + h / z) / 2))
+                write(np.asarray(f.resize(size, Image.LANCZOS)))
             n += own
         print(f"intro: {n} frames")
 

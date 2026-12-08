@@ -1,34 +1,35 @@
 {
-  "_about": "Reel 04, 'how was your trip?' walker on song 24. v2 (user: she should go farther into the door; cuts must hit every beat incl. the faster part): intro = portal clip at 1.15x + the continuation clip until the doorway bursts into sparkles, ending on THE drop (song 9.11 s, biggest bass hit). Cuts on every hit of song 24's bar pattern (0, 0.43, 0.86, 1.15, 1.43, 1.72 s, bar 2.28 s), measured with librosa onsets; the moon holds to the next bar (13.66).",
+  "_about": "Reel 04 v3 (user: v2 timing 'completely off'; 'the beats are extremely noticeable'). Cuts on song 24's BIG hits, read off the waveform: a steady beat every 0.57 s from the drop (9.11), plus the one doubled hit at 13.40 (the quick part); every beat gets a new world, end one beat after the 10th. Intro: portal + continuation both at 1.1x, the continuation keeps the first clip's push-in (1.0075 per 6 frames, measured) so the camera doesn't stop at the join.",
   "song": "24-mama-ma-instrumental-slowed.m4a",
-  "song_start": 2.3,
+  "song_start": 2.237,
   "gain_db": -8.3,
   "intro": [
     {
       "clip": "clips/portal.mp4",
       "start": 0.0,
       "end": 4.96,
-      "speed": 1.15
+      "speed": 1.1
     },
     {
       "clip": "clips/portal2.mp4",
       "start": 0.0,
-      "end": 2.5,
-      "speed": 1.0
+      "end": 2.6,
+      "speed": 1.1,
+      "zoom_per_s": 1.0303
     }
   ],
   "cuts": [
     9.11,
-    9.54,
-    9.97,
+    9.69,
     10.26,
-    10.54,
     10.83,
-    11.39,
-    11.82,
-    12.24,
-    12.53,
-    13.66
+    11.4,
+    11.97,
+    12.54,
+    13.11,
+    13.4,
+    13.68,
+    14.25
   ],
   "shots": [
     {
@@ -90,6 +91,6 @@
     1920
   ],
   "fps": 30,
-  "out": "preview-v2.mp4",
+  "out": "preview-v3.mp4",
   "dolly_seconds": 1.0
 }

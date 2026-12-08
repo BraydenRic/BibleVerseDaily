@@ -71,6 +71,13 @@ On GitHub: `gh workflow run reels.yml` (posts if a slot is due),
 4. Put finished Reels in `<name>/reels/NN/`, run `next --check`, post the
    first one by hand (`next`), check it on the phone, then set `"enabled": true`.
 
+## Video quality
+
+The upload sends the Reel file byte for byte (no re-encode here), so make
+the file right: up to 1440x2560 (Instagram keeps 1440p), H.264, **under
+25 Mbps at every moment** (cap with `-maxrate 22M -bufsize 11M`), AAC 48 kHz,
+under 300 MB. `neverplaces/build_walker.py` does this (2026-12-07).
+
 ## Files per account
 
 ```

@@ -92,20 +92,36 @@ song's double-time part. Get a version's cuts with:
     python -m neverplaces.beatgrid neverplaces/sounds/<file>.m4a [--every 4]
 
 It finds the tempo, lays an 8-beat grid on the strongest bass rises and
-snaps each cut to the steepest bass rise within 80 ms. If the 8-beat phase
-is ambiguous (Speed Up, Slowed), print `--every 4` and start the grid at the
-**first big hit after the quiet intro** (that is where Aura's approved grid
-starts). The intro always lasts **5.2 s**, so `song_start = first_cut - 5.2`
-(negative = silence before the song).
+snaps each cut to the steepest bass rise within 80 ms. The intro always
+lasts **5.2 s**, so `song_start = first_cut - 5.2` (negative = silence
+before the song).
+
+**The 8-beat phase is the trap.** With `--every 4` every hit looks equally
+strong, and a grid that is half a bar off still lands "on a hit" (every cut
+within a frame of a bass rise) but feels completely wrong. That happened to
+Slowed (user: "3 is completely off"). How to get the phase right:
+- If the version is the **same recording at another speed** as an approved
+  one (Slowed = Speed Up x0.795; check with an onset cross-correlation over
+  a range of speed ratios), **map the approved cuts across** (`t_new =
+  t_approved / ratio + offset`) and refine to the nearest bass hit. That is
+  how Slowed was fixed.
+- Otherwise build both phases and let the user listen. Neither "first big
+  hit" (wrong for Slowed) nor the tool's strongest-phase pick (wrong for
+  Speed Up) was right every time.
+
+All four **approved by the user (2026-12-07)**: Aura, Speed Up and Piano
+"perfect" on the first try, Slowed after the phase fix.
 
 | Version (`neverplaces/sounds/`) | BPM | Scene length | Cuts (song s): intro ends on the first | song_start | pace | gain |
 |---|---|---|---|---|---|---|
 | Aura `sleeping-city-aura.m4a` (main) | 166.7 | 2.88 s | 5.215, 8.12, 11.0, 13.875, 16.755, 19.61, 22.465 | 0 | 1.0 | +4.6 dB |
 | Speed Up `sleeping-city-speedup.m4a` | 187.5 | 2.56 s | 4.655, 7.235, 9.8, 12.36, 14.925, 17.47, 20.01 | −0.545 | 1.125 | +4.5 dB |
-| Slowed `sleeping-city-slowed.m4a` | 150 | 3.2 s | 10.73, 13.965, 17.19, 20.41, 23.615, 26.815, 30.0 | 5.53 | 0.9 | +4.7 dB |
+| Slowed `sleeping-city-slowed.m4a` | 150 | 3.2 s | 9.145, 12.35, 15.575, 18.8, 22.015, 25.215, 28.41 | 3.945 | 0.9 | +4.7 dB |
 | Piano `sleeping-city-piano.m4a` (niche) | 166.7 | 2.87 s | 3.255, 6.12, 8.975, 11.845, 14.71, 17.58, 20.575 | −1.945 | 1.0 | −4.3 dB |
 
-Reel lengths: Aura 22.5 s, Speed Up 20.6 s, Slowed 24.5 s, Piano 22.6 s.
+Rejected Slowed grid (half a bar off): 10.73, 13.965, 17.19, 20.41, 23.615,
+26.815, 30.0. Reel lengths: Aura 22.5 s, Speed Up 20.6 s, Slowed 24.5 s,
+Piano 22.6 s.
 Checked on the rendered files: every cut lands within 25 ms of its bass hit
 (under one frame); loudness −16 to −17 LUFS. The three Instagram clips are
 mastered at −21 LUFS and the piano cover at −12, hence the gains (a limiter
@@ -121,7 +137,8 @@ cuts, song_start, pace, gain and one section per world (clip, start or end,
 speed). The script renders the intro to end exactly on the first cut, snaps
 every cut to a 30 fps frame, trims/speeds each clip, scales it to 2560x1440
 (lanczos), turns it clockwise (`transpose=1`), adds the song and writes a
-**1440x2560** file (CRF 14, ~50 MB). Only the version that gets posted is
+**1440x2560** file (H.264 High, CRF 14 capped at 22 Mbps with an 11 Mbit
+buffer, AAC 192k 48 kHz, ~37 MB). Only the version that gets posted is
 committed; the others are rebuilt from their edit files (`.gitignore`).
 
 - **Stride match:** clips are longer than their section only by a little,
@@ -136,6 +153,20 @@ committed; the others are rebuilt from their edit files (`.gitignore`).
   unevened diver as "a tiny bit slower".
 - "pace" scales the whole walk with the song (faster for Speed Up, slower
   for Slowed); the script refuses a section that needs more clip than exists.
+
+## Export quality (checked 2026-12-07)
+
+- **Resolution 1440x2560.** Meta's docs only recommend 1080x1920 (min
+  540x960, max 300 MB); third-party upload specs give 1920 px wide max and
+  **25 Mbps max**. Instagram does keep and serve 1440x2560 (@agiaayush.arts'
+  Reels come down as 1440x2560 VP9).
+- **Bitrate:** plain CRF 14 peaked at 34.5 Mbps in one-second windows, over
+  25. The cap brings the peak to 21–23 Mbps (mean ~13), still far above what
+  Instagram streams (~5 Mbps), so no visible loss.
+- **Upload path:** `reelpost` sends the file byte for byte (resumable upload
+  to rupload.facebook.com for Instagram and the Page); nothing re-encodes it
+  on our side, so the master is what Meta receives. Check one posted Reel's
+  served size to confirm.
 
 ## 5. Intro
 

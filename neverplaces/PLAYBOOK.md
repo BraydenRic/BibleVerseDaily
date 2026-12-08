@@ -133,6 +133,10 @@ decisions. **Update it whenever something is learned or decided.**
   (2026-12-07).** Then timed on all 4 kept song versions (Aura, Speed Up,
   Slowed, piano) with `beatgrid.py` + `edit-*.json`; every cut within 25 ms
   of its bass hit. **The full recipe, timings and pitfalls: `WALKER.md`.**
+- User on the 4 versions (2026-12-07): Aura, Speed Up, Piano "perfect";
+  Slowed "completely off" → its grid was half a bar off; fixed by mapping
+  the approved Speed Up cuts across (same recording x0.795). Exports now
+  capped at 22 Mbps for Instagram's 25 Mbps limit (were peaking at 34.5).
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost
   hangs (local network access not granted). Showing a canvas overlay in the

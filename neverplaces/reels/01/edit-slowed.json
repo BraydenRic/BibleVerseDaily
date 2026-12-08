@@ -1,18 +1,18 @@
 {
-  "_about": "Reel 01 on Sleeping city (Slowed): 150 BPM, 8 beats = 3.2 s; quiet until the first big hit at 10.73 s, so the Reel starts at song 5.53 s. Walk 0.9x (slower song); the last cut is 30.0 s, the end of the Instagram clip.",
+  "_about": "Reel 01 on Sleeping city (Slowed): 150 BPM, 8 beats = 3.2 s. FIRST TRY WAS 'completely off' (user, 2026-12-07): cuts at 10.73, 13.965 ... were half a bar off. Fixed by mapping the approved Speed Up cuts onto this file (same recording: Slowed = Speed Up x0.795, offset 3.24 s, from onset cross-correlation): 9.095, 12.341, 15.567, 18.787, 22.014, 25.215, 28.41, refined to the bass hits below. Walk 0.9x.",
   "song": "sleeping-city-slowed.m4a",
-  "song_start": 5.53,
+  "song_start": 3.945,
   "pace": 0.9,
   "gain_db": 4.7,
   "out": "reel-slowed.mp4",
   "cuts": [
-    10.73,
-    13.965,
-    17.19,
-    20.41,
-    23.615,
-    26.815,
-    30.0
+    9.145,
+    12.35,
+    15.575,
+    18.8,
+    22.015,
+    25.215,
+    28.41
   ],
   "intro": true,
   "sections": [
@@ -46,5 +46,6 @@
       "start": 0.0,
       "speed": 0.91
     }
-  ]
+  ],
+  "approved": "user 2026-12-07 (after the phase fix)"
 }

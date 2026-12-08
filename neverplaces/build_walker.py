@@ -92,7 +92,10 @@ def build(folder: Path, edit_name: str = "edit.json") -> Path:
                     f"afade=t=out:st={total - fade:.4f}:d={fade}[a]",
         ])
         subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
-                        "-r", str(FPS), "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-c:a", "aac", "-b:a", "192k",
+                        "-r", str(FPS), "-c:v", "libx264", "-preset", "slow", "-crf", "14",
+                        # Instagram's upload limit is 25 Mbps (third-party specs; Meta only says
+                        # "1080x1920 recommended, 300 MB max"); CRF 14 alone peaked at 34.5 Mbps.
+                        "-maxrate", "22M", "-bufsize", "11M", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                         "-movflags", "+faststart", str(out)], check=True)
     return out
 

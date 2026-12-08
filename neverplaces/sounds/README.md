@@ -32,3 +32,23 @@ Mute risk: Snowman is a major-label song (Sia): building it into the file
 may get it muted; the first post with it is the test (or add the sound in
 the app by hand). The three "Original audio" re-uploads are the kind that has
 worked (Soft Spots' "Let Go"). Short clips (11 s) suit one-shot Reels.
+
+## Snowman, 8D / headphone versions (2026-12-07)
+
+The user found the plain and slowed Snowman "mid" and asked for "an 8D crazy
+one". Instagram's catalog has no 8D Snowman (only sped-up/remix uploads), so:
+
+| File | What | Source |
+|---|---|---|
+| snowman-8d-jeevanraj.m4a | "8d sound track", original audio @jeevanraj___ (matches Snowman 0.62) | 29200113686352111 |
+| snowman-edit-earphones.m4a | "Snowman (Audio Edited By Me)", "Earphones recommended", @yourbunnyguy | 568598552763601 |
+| snowman-edit-meh.m4a | "audio fvcked by meh :)", @excruciatingnights | 863527224864029 |
+| snowman-8d-ours.m4a | **our own 8D**: library Snowman + slow auto-pan circling the head (apulsator 0.125 Hz, depth 0.9), triple echo reverb, wider stereo, limiter | made with ffmpeg |
+| snowman-8d-slowed-ours.m4a | our 8D, slowed to 0.88x (pitch down), longer reverb (0.1 Hz pan) | made with ffmpeg |
+
+Our 8D recipe (rebuild with a different song the same way):
+
+    ffmpeg -i in.m4a -af "apulsator=mode=sine:hz=0.125:amount=0.9:width=1,aecho=0.8:0.6:70|140|210:0.30|0.22|0.15,extrastereo=m=1.6,highpass=f=40,alimiter=limit=0.89" -ar 48000 -c:a aac -b:a 192k out-8d.m4a
+    # slowed: put asetrate=44100*0.88,aresample=48000, first; hz=0.1; echoes 90|180|270:0.35|0.25|0.18
+
+Still Sia's recording underneath: the mute risk stays (test on the first post).

@@ -18,7 +18,8 @@ account.json has a "posting" section:
     }
 
 A Reel folder can override the video with a post.json ({"video": "reel-heavens.mp4"})
-and the caption with caption.txt. A folder without its video file is still being
+and the caption with caption.txt; a cover.jpg there becomes the Instagram cover
+(9:16 JPEG, under 8 MB, pushed to GitHub before the post). A folder without its video file is still being
 made and is skipped.
 """
 
@@ -33,6 +34,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+# Where Instagram can fetch a Reel's cover.jpg (this repo is public).
+PUBLIC_FILES = "https://raw.githubusercontent.com/BraydenRic/BibleVerseDaily/main/"
 SECRET_KEYS = ("IG_USER_ID", "FB_PAGE_ID", "FB_PAGE_TOKEN")
 
 # Instagram's hard limits (Meta's media reference).
@@ -52,6 +55,10 @@ class Reel:
     # From post.json "not_before" (account time zone): the Reel and everything
     # after it waits until then, e.g. to keep one Reel a day after an off-slot post.
     not_before: datetime | None = None
+    # A folder's cover.jpg, as the public GitHub URL Instagram fetches it from
+    # (Instagram's cover_url must be a public link; the repo is public). The
+    # file has to be pushed before the post runs.
+    cover_url: str | None = None
 
     @property
     def name(self) -> str:
@@ -213,4 +220,9 @@ def load_reel(account: Account, folder: Path) -> Reel | None:
                 tzinfo=ZoneInfo(account.schedule["timezone"]))
         except ValueError:
             raise AccountError(f"{folder.name}/post.json: not_before must look like 2026-12-08T15:00") from None
-    return Reel(folder=folder, video=video, caption=caption, not_before=not_before)
+    cover = folder / "cover.jpg"
+    cover_url = None
+    if cover.is_file():
+        relative = f"{account.folder.name}/{folder.relative_to(account.folder).as_posix()}/cover.jpg"
+        cover_url = PUBLIC_FILES + relative
+    return Reel(folder=folder, video=video, caption=caption, not_before=not_before, cover_url=cover_url)

@@ -95,7 +95,7 @@ def _poll(fetch, is_done, describe_failure, label: str, sleep=time.sleep, clock=
 
 # ---- Instagram ----------------------------------------------------------------
 
-def post_instagram_reel(ig_user_id: str, token: str, video: Path, caption: str, *,
+def post_instagram_reel(ig_user_id: str, token: str, video: Path, caption: str, *, cover_url: str | None = None,
                         publish: bool = True, progress=print, sleep=time.sleep) -> PostResult:
     """Create a Reel container, upload the file, wait for processing, publish.
 
@@ -104,9 +104,11 @@ def post_instagram_reel(ig_user_id: str, token: str, video: Path, caption: str, 
     themselves after 24 hours).
     """
     progress("creating the Instagram Reel")
+    # cover_url (a public JPEG) beats thumb_offset; without one the cover is the
+    # first frame, which is black for videos that open on a black card.
+    cover = {"cover_url": cover_url} if cover_url else {"thumb_offset": "0"}
     container_id = graph_post(f"{ig_user_id}/media", media_type="REELS", upload_type="resumable",
-                              caption=caption, thumb_offset="0", share_to_feed="true",
-                              access_token=token)["id"]
+                              caption=caption, share_to_feed="true", access_token=token, **cover)["id"]
     progress(f"uploading {video.name} ({video.stat().st_size / 1_000_000:.1f} MB)")
     _upload_file(f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}/{container_id}",
                  token, video, "Instagram upload")

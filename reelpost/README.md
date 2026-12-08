@@ -83,6 +83,7 @@ under 300 MB. `neverplaces/build_walker.py` does this (2026-12-07).
 ```
 <name>/account.json     "posting": username, secret prefix, video file name, caption, schedule, enabled
 <name>/reels/NN/        one Reel; posts "video" (a list rotates per Reel, e.g. alternating sounds; post.json can name another file), caption.txt overrides the caption
+<name>/reels/NN/cover.jpg  optional: Instagram cover (cover_url, public GitHub link) and TikTok cover; push it before posting
 <name>/reels/NN/post.json  optional: {"video": "…"} to pick the file, {"not_before": "2026-12-08T15:00"} to hold it
                         (account time zone; later Reels wait behind it)
 <name>/state.json       what has posted (committed by the bot); never edit by hand while it's running

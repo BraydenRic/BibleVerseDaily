@@ -153,8 +153,19 @@ decisions. **Update it whenever something is learned or decided.**
   Instagram https://www.instagram.com/reel/DgrRG6DBh3U/ , Facebook
   https://www.facebook.com/reel/1886347745744048/ . Caption (`reels/01/caption.txt`):
   "Which world would you stay in? 🌌" + #fantasyworld #dreamcore #surreal
-  #fantasyart #aiart. Not on TikTok yet. `"enabled"` still false (no
-  schedule yet).
+  #fantasyart #aiart. `"enabled"` still false (no schedule yet).
+  - **TikTok** (same night, ~21:50): https://www.tiktok.com/@never.places/video/7716804492427054367
+    with the AI-generated label on and a custom cover (`reels/01/cover.jpg`,
+    underwater world); "Content under review" right after posting (normal
+    for a new account). Studio showed the upload as **1440P** and "High-quality
+    uploads: HD by default". Learned: the AI label switch is hidden under
+    Settings → **Show more**, and turning it on opens a "Labeling
+    AI-generated content" dialog that needs **Turn on**; the music copyright
+    switch was **off** again (real click on its thumb). All now in the batch
+    from `python -m reelpost neverplaces tiktok NN now`.
+  - Instagram and Facebook got the default black first frame as cover (the
+    user noticed). Fixed for future posts: `cover.jpg` → Instagram
+    `cover_url` (see WALKER.md "Cover").
   - How it was posted (repeat for the first post of any account):
     `gh workflow run reels.yml -f mode=check -f account=neverplaces` first
     (uploads + processes, publishes nothing: "Instagram accepted the video",

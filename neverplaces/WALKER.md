@@ -175,6 +175,27 @@ committed; the others are rebuilt from their edit files (`.gitignore`).
 - "pace" scales the whole walk with the song (faster for Speed Up, slower
   for Slowed); the script refuses a section that needs more clip than exists.
 
+## Cover (user, 2026-12-07: "should the thumbnail be something different than black?")
+
+The Reel opens on the black intro card, so every platform's default cover
+(the first frame) is black: an empty tile in the profile grid and search.
+Each Reel gets **`reels/NN/cover.jpg`**: an **upright 9:16 crop of its most
+striking world** (center 864x1536 of the 2752x1536 2K image, lanczos to
+1080x1920, JPEG q95), with the walker centered. TikTok's profile grid crops
+it to 3:4 from the middle, which keeps the walker. Reel 01 uses the
+underwater whale world. Make all six crops and pick:
+
+    python3 - (see the snippet in this section's history: crop x0=(w-h*9/16)/2)
+
+- **Instagram:** `reelpost` sends a folder's `cover.jpg` as `cover_url`
+  (public raw GitHub link; the file must be pushed before the post).
+  Reel 01 went out before this existed and has the black cover: change it
+  in the Instagram app (Edit → Edit cover → add from camera roll) or leave
+  it.
+- **TikTok:** the batch from `python -m reelpost <account> tiktok NN …`
+  uploads `cover.jpg` (Edit cover → Upload cover → Save).
+- **Facebook Page:** still the first frame (not handled yet).
+
 ## Export quality (checked 2026-12-07)
 
 - **Resolution 1440x2560.** Meta's docs only recommend 1080x1920 (min

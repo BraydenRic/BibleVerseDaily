@@ -269,3 +269,18 @@ def test_a_held_reel_waits_and_later_reels_dont_jump_ahead(tmp_path):
     assert reel is None and "held until" in skipped[-1]
     reel, _ = cli._next_reel(account, now=at(8, 15, 0))
     assert reel.name == "02"
+
+
+def test_a_cover_jpg_becomes_the_instagram_cover_url(fake_meta, account_on_disk):
+    (account_on_disk / "reels" / "01" / "cover.jpg").write_bytes(b"jpeg")
+    assert cli.main(["dreamy", "next", "--check"]) == 0
+    create = next(call for call in fake_meta if call[0] == "post" and call[1].endswith("/media"))
+    assert create[2]["cover_url"] == (
+        "https://raw.githubusercontent.com/BraydenRic/BibleVerseDaily/main/dreamy/reels/01/cover.jpg")
+    assert "thumb_offset" not in create[2]
+
+
+def test_without_a_cover_the_first_frame_is_used(fake_meta, account_on_disk):
+    assert cli.main(["dreamy", "next", "--check"]) == 0
+    create = next(call for call in fake_meta if call[0] == "post" and call[1].endswith("/media"))
+    assert create[2]["thumb_offset"] == "0" and "cover_url" not in create[2]

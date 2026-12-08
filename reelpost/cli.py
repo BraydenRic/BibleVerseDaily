@@ -123,7 +123,9 @@ def _post(account: Account, folder: Path, args: argparse.Namespace) -> int:
     ig_user_id, token = _require(secrets, account, "IG_USER_ID", "FB_PAGE_TOKEN")
     print(f"@{account.instagram_username}: {reel.name} ({reel.video.name})")
     print("caption:\n  " + reel.caption.replace("\n", "\n  "))
-    result = post_instagram_reel(ig_user_id, token, reel.video, reel.caption, publish=not args.check)
+    print(f"cover: {reel.cover_url or 'first frame (no cover.jpg)'}")
+    result = post_instagram_reel(ig_user_id, token, reel.video, reel.caption, cover_url=reel.cover_url,
+                                 publish=not args.check)
     if args.check:
         return 0
     # Instagram is recorded before Facebook is tried, so a Facebook problem can

@@ -70,6 +70,16 @@ def commands(account: Account, reel_name: str, when: datetime | None) -> str:
     file_path = f"{reel_name}/{reel.video.name}"
     caption = tiktok_caption(reel.caption)
     caption_start = json.dumps(caption.split()[0])
+    # A folder's cover.jpg replaces TikTok's default cover (the first frame,
+    # black for Reels that open on a black card). Learned 2026-12-07.
+    cover = reel.folder / "cover.jpg"
+    cover_steps = (f"""click getByText('Edit cover')
+wait 2500
+upload getByText('Upload cover') {cover}
+wait 4000
+click getByRole('button', {{ name: 'Save' }})
+wait 2500
+""" if cover.is_file() else "")
     # The fetch runs in the background on the page: a 27 MB Reel took over a
     # minute through WSL's localhost, past Browser MCP's 30 s limit for one step.
     upload = f"""goto {UPLOAD_URL}
@@ -77,9 +87,13 @@ wait 6000
 eval "() => {{ window.__attach='fetching'; fetch('http://localhost:{PORT}/{file_path}').then(r=>r.blob()).then(b=>{{ const f=new File([b], '{reel.video.name}', {{type: 'video/mp4'}}); const dt=new DataTransfer(); dt.items.add(f); const i=document.querySelector('input[type=file]'); i.files=dt.files; i.dispatchEvent(new Event('change', {{bubbles: true}})); window.__attach='attached '+b.size; }}).catch(e=>{{ window.__attach='failed: '+e.message; }}); return 'fetch started'; }}"
 wait --text "Uploaded"
 eval "() => {{ for (const name of ['Turn on','Got it']) {{ const b=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()===name && x.offsetParent); if(b) b.click(); }} return 'first-time popups cleared'; }}"
-eval "() => {{ const s=document.querySelector('[data-e2e=aigc_container] [role=switch]'); return s ? (s.checked ? 'AI label already on' : 'AI label off: turning on') : 'no AI label switch found'; }}"
+{cover_steps}eval "() => {{ const m=[...document.querySelectorAll('span')].find(e=>e.innerText.trim()==='Show more' && e.offsetParent); if(m) m.click(); const c=document.querySelector('[data-e2e=aigc_container]'); if(c) c.scrollIntoView({{block:'center'}}); const s=c && c.querySelector('[role=switch]'); return s ? (s.checked ? 'AI label already on' : 'AI label off: turning on') : 'no AI label switch found'; }}"
+wait 800
+eval "() => {{ const s=document.querySelector('[data-e2e=aigc_container] [role=switch]'); return s && s.checked ? 'already on' : 'needs the click'; }}"
 click "[data-e2e=aigc_container] .Switch__thumb"
 wait 1500
+eval "() => {{ const d=[...document.querySelectorAll('[role=dialog]')].filter(e=>e.offsetParent)[0]; const b=d && [...d.querySelectorAll('button')].find(x=>x.innerText.trim()==='Turn on'); if(b) b.click(); return b ? 'confirmed the AI label dialog' : 'no dialog'; }}"
+wait 1200
 eval "() => {{ const d=[...document.querySelectorAll('[role=dialog]')].filter(e=>e.offsetParent).map(e=>e.innerText.slice(0,200)); const s=document.querySelector('[data-e2e=aigc_container] [role=switch]'); if(!s || !s.checked) throw new Error('AI label not on; dialogs: '+d.join(' / ')); return 'AI label on'; }}"
 wait 1000
 click div[contenteditable='true']

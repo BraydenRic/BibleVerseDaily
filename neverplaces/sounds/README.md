@@ -24,6 +24,18 @@ in `neverplaces/WALKER.md`.
 | 23 | 23-experience-einaudi.m4a | "Experience", Ludovico Einaudi, original audio @samyula | 138419082610069 | 27.6 s | Reel 03 candidate, 161.5 BPM; -15.4 LUFS |
 | 18 | patrick-jane.m4a | "the Patrick Jane viral one", original audio @lucasf1lmsss | 27266544026288480 (57 Reels) | 22 s | song name unknown; check for dialogue |
 
+**Song hunt for a later Reel (user, 2026-12-08):** "a song with large beat
+drops … on people's 'how was your trip to China?' videos, then them walking
+away from the camera and the scene changing". Web search found nothing.
+Instagram keyword search "how was your trip to china" → audio of this
+week's top Reels: T1 "Think I'm going dumb" (ACE aqugounk, 1597159422207527,
+196K Reels), T2 "No Church In The Wild" (JAY-Z & Kanye West,
+1266344670180120, 106K Reels), T3 original audio @vivelavi_
+(40195636550081211, 6.7K). Clips sent to the user (Downloads/"song-hunt
+(trip to China)"), waiting for "that's the one". Note: on a Reel page the
+first `/reels/audio/` link is the Reel's own audio, but the NAME text next
+to it can belong to a feed Reel; read the name on the audio page itself.
+
 Plus the Sleeping city versions (Reel 01, approved) and shader.m4a below.
 
 **Finding a loop point (2026-12-08, for loop Reels):** log spectrogram

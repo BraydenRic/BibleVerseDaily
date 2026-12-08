@@ -63,7 +63,6 @@ User: "an 8D or reverb one, something that just sounds otherworldly", and
 | snowman-otherworld-cathedral.m4a | Snowman slowed 0.85x, **convolution reverb** with a 5 s cathedral-like tail (`cathedral-ir.wav`, wet 0.75 + dry 0.45), slow 8D pan 0.08 Hz, wider stereo, loudnorm −16 LUFS |
 | snowman-otherworld-distant.m4a | slowed 0.8x, lowpass 2.2 kHz (heard "from far away"), more reverb (wet 0.9, dry 0.35), pan 0.06 Hz |
 | airplane-mode-slowed-crypt1c.m4a | "Airplane Mode" by Limbo, slowed + reverb, **full song** (3:22), original audio @crypt1c_z0diac (1006546111601184, 2 Reels: uncrowded) |
-| airplane-mode-slowed-apologise.m4a | same song slowed, 15 s clip, @apologise (228794682335556, 1 Reel) |
 
 `cathedral-ir.wav` is generated (stereo decorrelated noise, darkening as it
 decays, RT60 ~4.2 s, 48 kHz). Recipe:
@@ -72,7 +71,8 @@ decays, RT60 ~4.2 s, 48 kHz). Recipe:
     # "distant": asetrate 0.8, add lowpass=f=2200 before asplit, weights '0.35 0.9', hz=0.06
 
 Airplane Mode is Limbo's recording (label unknown): mute risk unknown, test
-on the first post.
+on the first post. The user dropped the 15 s clip (2026-12-07): if we use the
+song, cut the best part from the full slowed version.
 
 ## "The Patrick Jane viral one" (user, 2026-12-07, name unknown)
 

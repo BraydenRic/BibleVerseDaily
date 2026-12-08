@@ -48,6 +48,31 @@ decisions. **Update it whenever something is learned or decided.**
   19.53, 22.33, 25.13, end ~27.4 → **8 scenes after the intro**. So Reel 01
   needs 8 worlds (8 clips × 12 credits ≈ 96), not 11. User (2026-12-07):
   "it doesn't need to be every single hit".
+- **Reel 01 plan (user, 2026-12-07): intro cards + 6 worlds ≈ 22.3 s**
+  (cuts at song 5.1, 8.0, 10.9, 13.8, 16.6, 19.5, end 22.3; ~72 credits):
+  Mars, underwater, desert statue, cyberpunk, crystal cave, cloud palace.
+  Knight castle, jungle pyramid, clockwork, viking aurora, cherry torii,
+  mushroom forest are kept for Reel 02 "if it works good". Length reasoning:
+  reference top Reels run 11–24 s; voidseasonart's 17.2M sideways Reel is
+  23–24 s.
+- Video test (2026-12-07): Mars as the start frame (uploaded 2K file),
+  Video · Frames · Omni 1.2 Flash · 16:9 · 720p · 4 s · x1 = 12 credits
+  (Flow had carried over Ingredients and x4 = 48 credits; fixed before
+  Enter). Motion prompt: sideways tracking shot keeping him centered.
+  **Result: it works.** Measured on the 1080p upscale (24 fps, 3.92 s): the
+  walker stays at 49–53% of the frame width the whole clip, the legs cycle
+  naturally, and the scene slides left with parallax (ledge ~8 px, middle
+  ~2 px, far cliffs ~1 px per 0.25 s at 480 px wide), i.e. a real tracking
+  shot, not a moonwalk. Prompt: "Smooth sideways tracking shot: the camera
+  glides steadily to the right at exactly walking pace, keeping the tiny
+  astronaut in the exact horizontal center of the frame the whole time as he
+  walks left to right along the flat rock ledge with a steady, natural,
+  unhurried stride. [world details slide past with gentle parallax] The
+  camera's height and level stay fixed: no zoom, no tilt, no shake, no cuts.
+  The rock stays completely rigid with no bending or warping. Epic, calm,
+  dreamlike. No text, no watermarks." Clip: `reels/01/clips/02-mars.mp4`.
+  Check tool: scratch `motion.py` idea = horizontal cross-correlation per
+  band + bright-blob x of the walker.
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost
   hangs (local network access not granted). Showing a canvas overlay in the

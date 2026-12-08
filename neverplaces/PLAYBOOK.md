@@ -96,6 +96,22 @@ decisions. **Update it whenever something is learned or decided.**
   glint 2.5–3.1 s, card 1 ends 3.3 s, headphones 3.4–5.06 s.
   **APPROVED (user, 2026-12-07): "extremely clean good job".** Render:
   `brand/intro-approved-5.06s.mp4`; design details in `docs/style-library.md`.
+- **Stitch test (2026-12-07):** Mars + underwater (`clips/03-underwater.mp4`,
+  start frame = Flow tile "Man in diving suit walking" without the air
+  hose, `worlds/03-underwater.jpg`; same tracking prompt with the world's
+  details; 12 credits, ~261 left after both). **Cut times = the song's deep
+  bass onsets** (steepest rise of the <150 Hz envelope in
+  `sleeping-city-aura.m4a`): 5.215, 8.12, 11.00, 13.875, 16.755, 19.61,
+  22.465 s (pazgtmc's cuts sit ~0.1 s earlier; we follow the Endless Place
+  rule that was approved as "perfectly timed"). Snapped to 30 fps frames:
+  intro 156 frames (render `intro.py out 5.2`), Mars 88, underwater 86.
+  **Stride match:** each 3.92 s clip is longer than its 2.9 s section, so
+  pick where it starts: leg close-ups (crop 120x80 at x 900, y 705 of the
+  1080p clip, every frame) → cut where the legs pass each other in both
+  clips: Mars ends at clip 3.44 s (starts 0.507), underwater starts 0.27 s.
+  Assembly: each clip trim → fps=30 → frame count → scale 2560x1440
+  lanczos → transpose=1, concat after the intro, audio 0–end, CRF 14.
+  Test file sent to the user: `Downloads/never-places-test-stitch.mp4`.
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost
   hangs (local network access not granted). Showing a canvas overlay in the

@@ -15,6 +15,19 @@ decisions. **Update it whenever something is learned or decided.**
 - TikTok AI-content label on for every upload (the user's rule since
   2026-12-07 for The Endless Place, applied here from the start).
 - Songs get built into the video file when the API can't attach them.
+- 2026-12-07 (later): **the whole account goes Sideways** (user): every Reel
+  is made 16:9 and rotated into the 1080x1920 file, opened by the intro card
+  (`neverplaces/intro.py`). A Flow 1080p upscale of a 16:9 clip is exactly
+  1920x1080, so it fills the rotated frame at full quality.
+- **Reel 01 = the walker beat switch on Sleeping city (Aura Version)**, his
+  outfit changing with every world (user, 2026-12-07). Images first and
+  perfect; then video tests straight at **720p** (user: no 360p tests, so a
+  test that works is usable). The intro cards should end on the song's first
+  bass hit (~5.2 s).
+- First walker batch for Reel 01 (6 new worlds, 9:16, before the sideways
+  decision) showed: the path line drifts in height between worlds (must be
+  locked), "jungle temple" came out as a gothic castle (too close to the
+  knight world), one clockwork image put him on an upper platform.
 
 ## Status
 

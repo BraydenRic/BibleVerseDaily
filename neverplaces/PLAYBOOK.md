@@ -164,8 +164,17 @@ decisions. **Update it whenever something is learned or decided.**
     switch was **off** again (real click on its thumb). All now in the batch
     from `python -m reelpost neverplaces tiktok NN now`.
   - Instagram and Facebook got the default black first frame as cover (the
-    user noticed). Fixed for future posts: `cover.jpg` → Instagram
-    `cover_url` (see WALKER.md "Cover").
+    user noticed). **Reposted the same night with the cover** (user: "maybe
+    just reupload then"): Instagram https://www.instagram.com/reel/DgrSbvVstW5/
+    (grid shows the underwater cover, served 1080x1920), Facebook
+    https://www.facebook.com/reel/1146376074681138/ (Facebook still uses the
+    first frame). How: move the folder's entry in `state.json` from "posted"
+    to "replaced", push, `gh workflow run reels.yml -f mode=now -f
+    account=neverplaces`. Old Facebook Reel deleted from Facebook web (the
+    Reel's More options → Delete works from the user's profile, which
+    admins the Page). Old Instagram Reel DgrRG6DBh3U: delete in the app
+    (Chrome's Instagram is the.endless.place; web logins to never.places
+    are blocked).
   - How it was posted (repeat for the first post of any account):
     `gh workflow run reels.yml -f mode=check -f account=neverplaces` first
     (uploads + processes, publishes nothing: "Instagram accepted the video",

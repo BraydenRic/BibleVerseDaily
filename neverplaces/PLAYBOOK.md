@@ -73,6 +73,19 @@ decisions. **Update it whenever something is learned or decided.**
   dreamlike. No text, no watermarks." Clip: `reels/01/clips/02-mars.mp4`.
   Check tool: scratch `motion.py` idea = horizontal cross-correlation per
   band + bright-blob x of the walker.
+- **Intro v5 (2026-12-07):** the user found v4 "looks like 360p" and asked
+  for the clean look of the account "with AI in its name" (@agiaayush.arts).
+  Measured its 2.7M-view Reel DgEVYjcv8WQ: the file is **1440x2560**; the
+  whole intro is drawn sideways (reads on a turned phone): bold extended gold
+  "Rotate Your Phone" / "For Better Experience", a glossy phone with a gold
+  rim and a light glint sweeping its screen, curved gold arrows, then a white
+  "USE HEADPHONES FOR THE BEST EXPERIENCE" card with a solid headphones
+  icon, crossfading into the first scene (~7.5 s; ours fits 5.06 s, ending
+  on Sleeping city's first hit). `neverplaces/intro.py` v5 rebuilds that
+  look in our own drawing: Orbitron Bold + Lato Bold (OFL, in
+  `neverplaces/fonts/`), 2560x1440 layout rotated clockwise into 1440x2560,
+  CRF 12. Reels are now assembled at **1440x2560** (Flow 1080p clips scaled
+  to 2560x1440 with lanczos, then rotated). Waiting for the user's OK.
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost
   hangs (local network access not granted). Showing a canvas overlay in the

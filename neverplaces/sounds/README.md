@@ -88,3 +88,14 @@ upload, ~0.5 = same song, ~0.2 = different).
 
 Waiting for the user to confirm which one they meant (sent as J and K).
 May contain show dialogue: check before using under visuals.
+
+## Snowman: the user's keepers (2026-12-07)
+
+Kept: **snowman-edit-earphones.m4a** ("Snowman (Audio Edited By Me)",
+earphones recommended), **snowman-edit-meh.m4a** ("audio fvcked by meh"),
+**snowman-slowed-lecus.m4a** (slowed, @lecus_edits). Dropped and deleted: the
+library original, the 8D upload from @jeevanraj___, and all four of our own
+mixes (8D, 8D slowed, otherworldly cathedral, otherworldly distant): the
+user preferred the found edits. The recipes above stay (and
+`cathedral-ir.wav`) in case another song needs the treatment; the rows above
+that name deleted files are history.

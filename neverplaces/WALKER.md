@@ -110,18 +110,38 @@ Slowed (user: "3 is completely off"). How to get the phase right:
   Speed Up) was right every time.
 
 Aura, Speed Up and Piano **approved by the user (2026-12-07)**: "perfect"
-on the first try. Slowed: first grid rejected ("completely off"); the fixed
-grid below is waiting for the user's check.
+on the first try. Slowed: two grids rejected ("completely off", then "still
+way off"); the third, copied from a real edit, is waiting for the user's
+check (see "Slowed" below).
 
 | Version (`neverplaces/sounds/`) | BPM | Scene length | Cuts (song s): intro ends on the first | song_start | pace | gain |
 |---|---|---|---|---|---|---|
 | Aura `sleeping-city-aura.m4a` (main) | 166.7 | 2.88 s | 5.215, 8.12, 11.0, 13.875, 16.755, 19.61, 22.465 | 0 | 1.0 | +4.6 dB |
 | Speed Up `sleeping-city-speedup.m4a` | 187.5 | 2.56 s | 4.655, 7.235, 9.8, 12.36, 14.925, 17.47, 20.01 | −0.545 | 1.125 | +4.5 dB |
-| Slowed `sleeping-city-slowed.m4a` | 150 | 3.2 s | 9.145, 12.35, 15.575, 18.8, 22.015, 25.215, 28.41 | 3.945 | 0.9 | +4.7 dB |
+| Slowed `sleeping-city-slowed.m4a` | 150 | 3.21 s | 5.71, 8.96, 12.17, 15.34, 18.55, 21.76, 24.97 | 0.51 | 0.9 | +4.7 dB |
 | Piano `sleeping-city-piano.m4a` (niche) | 166.7 | 2.87 s | 3.255, 6.12, 8.975, 11.845, 14.71, 17.58, 20.575 | −1.945 | 1.0 | −4.3 dB |
 
-Rejected Slowed grid (half a bar off): 10.73, 13.965, 17.19, 20.41, 23.615,
-26.815, 30.0. Reel lengths: Aura 22.5 s, Speed Up 20.6 s, Slowed 24.5 s,
+**Slowed, what went wrong twice (2026-12-07):**
+1. 10.73, 13.965, 17.19 … (first big hit + 8 beats): half a bar off.
+2. 9.145, 12.35, 15.575 … (mapped from approved Speed Up, then snapped to
+   the steepest bass rise): right phase but ~0.2 s late. In the slowed,
+   reverb-heavy mix the bass swells slowly, so the steepest rise of the
+   bass comes after the hit you hear. Every cut was "on a bass rise" by the
+   numbers and it still sounded "way off".
+3. **Fix: copy a human edit.** Open the version's Instagram audio page,
+   open Reels that use it, keep one whose audio matches ours (onset
+   cross-correlation score ~0.9) and that has real cuts (Df-FeSqM9AJ: cuts
+   every 3.2 s), map its cuts into song time and continue the grid. Our
+   rebuilt cuts then sit within 10 ms of that editor's.
+
+Rule for a new song or version: find a real edit on its audio page first
+and measure its cuts (`refcuts.py` idea: align audio, detect frame jumps);
+use `beatgrid.py` only to extend or check. Detector-only timing is safe only
+for punchy, dry mixes (it matched Aura, Speed Up and Piano).
+Many Reels on an audio page are single shots with no cuts (3 of 4 checked);
+Instagram CDN hosts like `instagram.fcps4-2.fna.fbcdn.net` don't connect
+from WSL, so rewrite the host to `scontent-sea5-1.cdninstagram.com` (same
+path and query) to download. Reel lengths: Aura 22.5 s, Speed Up 20.6 s, Slowed 24.5 s,
 Piano 22.6 s.
 Checked on the rendered files: every cut lands within 25 ms of its bass hit
 (under one frame); loudness −16 to −17 LUFS. The three Instagram clips are

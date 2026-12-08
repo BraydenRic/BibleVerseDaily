@@ -137,6 +137,10 @@ decisions. **Update it whenever something is learned or decided.**
   Slowed "completely off" → its grid was half a bar off; fixed by mapping
   the approved Speed Up cuts across (same recording x0.795). Exports now
   capped at 22 Mbps for Instagram's 25 Mbps limit (were peaking at 34.5).
+- Slowed's second grid was "still way off" (user; one last chance before
+  dropping it): ~0.2 s late because the bass swells. Third grid copied from
+  a real edit on the Slowed audio page (Df-FeSqM9AJ), within 10 ms of it.
+  Details in WALKER.md.
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost
   hangs (local network access not granted). Showing a canvas overlay in the

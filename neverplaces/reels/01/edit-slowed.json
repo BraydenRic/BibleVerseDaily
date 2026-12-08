@@ -1,18 +1,18 @@
 {
-  "_about": "Reel 01 on Sleeping city (Slowed): 150 BPM, 8 beats = 3.2 s. FIRST TRY WAS 'completely off' (user, 2026-12-07): cuts at 10.73, 13.965 ... were half a bar off. Fixed by mapping the approved Speed Up cuts onto this file (same recording: Slowed = Speed Up x0.795, offset 3.24 s, from onset cross-correlation): 9.095, 12.341, 15.567, 18.787, 22.014, 25.215, 28.41, refined to the bass hits below. Walk 0.9x.",
+  "_about": "Reel 01 on Sleeping city (Slowed), THIRD timing (2026-12-07). Two earlier grids were rejected by the user: 10.73, 13.965 ... (half a bar off) and 9.145, 12.35, 15.575 ... (right phase but ~0.2 s late: in this slowed, reverb-heavy mix the bass swells slowly, so the steepest bass rise comes after the hit you hear). These cuts are copied from a real edit that uses the same Instagram audio (Reel DgaixudT_qc's neighbour Df-FeSqM9AJ: its audio matches ours at score 0.89, cuts at song 5.71, 8.96, 12.17, 15.34), continued every 3.21 s. Walk 0.9x.",
   "song": "sleeping-city-slowed.m4a",
-  "song_start": 3.945,
+  "song_start": 0.51,
   "pace": 0.9,
   "gain_db": 4.7,
   "out": "reel-slowed.mp4",
   "cuts": [
-    9.145,
-    12.35,
-    15.575,
-    18.8,
-    22.015,
-    25.215,
-    28.41
+    5.71,
+    8.96,
+    12.17,
+    15.34,
+    18.55,
+    21.76,
+    24.97
   ],
   "intro": true,
   "sections": [
@@ -47,5 +47,5 @@
       "speed": 0.91
     }
   ],
-  "approved": "not yet: first grid rejected 2026-12-07, fixed grid waiting for the user's check"
+  "approved": "not yet: third try, waiting for the user's check"
 }

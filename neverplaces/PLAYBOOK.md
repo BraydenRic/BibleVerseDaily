@@ -129,7 +129,10 @@ decisions. **Update it whenever something is learned or decided.**
   evened out from a leg-motion stride measurement (period in frames at
   24 fps: mars 15, underwater 18, desert ~18, cyberpunk 16, crystal 17,
   cloud 15) with speed 0.91–1.06. Sent to the user as
-  `Downloads/never-places-reel-01.mp4`, waiting for their verdict.
+  `Downloads/never-places-reel-01.mp4`. **User: "Extremely clean good job"
+  (2026-12-07).** Then timed on all 4 kept song versions (Aura, Speed Up,
+  Slowed, piano) with `beatgrid.py` + `edit-*.json`; every cut within 25 ms
+  of its bass hit. **The full recipe, timings and pitfalls: `WALKER.md`.**
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost
   hangs (local network access not granted). Showing a canvas overlay in the

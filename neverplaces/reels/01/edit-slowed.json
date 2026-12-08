@@ -1,0 +1,50 @@
+{
+  "_about": "Reel 01 on Sleeping city (Slowed): 150 BPM, 8 beats = 3.2 s; quiet until the first big hit at 10.73 s, so the Reel starts at song 5.53 s. Walk 0.9x (slower song); the last cut is 30.0 s, the end of the Instagram clip.",
+  "song": "sleeping-city-slowed.m4a",
+  "song_start": 5.53,
+  "pace": 0.9,
+  "gain_db": 4.7,
+  "out": "reel-slowed.mp4",
+  "cuts": [
+    10.73,
+    13.965,
+    17.19,
+    20.41,
+    23.615,
+    26.815,
+    30.0
+  ],
+  "intro": true,
+  "sections": [
+    {
+      "clip": "clips/02-mars.mp4",
+      "end": 3.44,
+      "speed": 0.91
+    },
+    {
+      "clip": "clips/03-underwater.mp4",
+      "start": 0.27,
+      "speed": 1.06
+    },
+    {
+      "clip": "clips/04-desert-statue.mp4",
+      "start": 0.0,
+      "speed": 1.0
+    },
+    {
+      "clip": "clips/05-cyberpunk.mp4",
+      "start": 0.0,
+      "speed": 0.97
+    },
+    {
+      "clip": "clips/06-crystal-cave.mp4",
+      "start": 0.0,
+      "speed": 1.0
+    },
+    {
+      "clip": "clips/07-cloud-palace.mp4",
+      "start": 0.0,
+      "speed": 0.91
+    }
+  ]
+}

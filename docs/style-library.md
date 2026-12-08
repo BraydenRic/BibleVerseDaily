@@ -106,6 +106,9 @@ it). **S5 Walker**: only with the background switching, see below.
 
 ### S5 Walker / "choose your character" (user's idea, 2026-12-07)
 
+**Approved and documented step by step in `neverplaces/WALKER.md`** (Reel 01,
+sideways 16:9, Sleeping city). The notes below are the early history.
+
 The same man walks left→right in side profile while **his outfit and the
 whole world switch on every beat** of @endervibe.3567's shader-showcase
 song, opened with a "choose your character"-style line.

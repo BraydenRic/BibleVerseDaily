@@ -1,0 +1,50 @@
+{
+  "_about": "Reel 01 on Sleeping city (Speed Up): 187.5 BPM, 8 beats = 2.56 s; first big hit 4.655 s, so the song starts 0.545 s after the Reel (silence under the first card). Walk 1.125x faster (tempo ratio vs Aura).",
+  "song": "sleeping-city-speedup.m4a",
+  "song_start": -0.545,
+  "pace": 1.125,
+  "gain_db": 4.5,
+  "out": "reel-speedup.mp4",
+  "cuts": [
+    4.655,
+    7.235,
+    9.8,
+    12.36,
+    14.925,
+    17.47,
+    20.01
+  ],
+  "intro": true,
+  "sections": [
+    {
+      "clip": "clips/02-mars.mp4",
+      "end": 3.44,
+      "speed": 0.91
+    },
+    {
+      "clip": "clips/03-underwater.mp4",
+      "start": 0.27,
+      "speed": 1.06
+    },
+    {
+      "clip": "clips/04-desert-statue.mp4",
+      "start": 0.0,
+      "speed": 1.0
+    },
+    {
+      "clip": "clips/05-cyberpunk.mp4",
+      "start": 0.0,
+      "speed": 0.97
+    },
+    {
+      "clip": "clips/06-crystal-cave.mp4",
+      "start": 0.0,
+      "speed": 1.0
+    },
+    {
+      "clip": "clips/07-cloud-palace.mp4",
+      "start": 0.0,
+      "speed": 0.91
+    }
+  ]
+}

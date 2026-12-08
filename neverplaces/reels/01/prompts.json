@@ -19,17 +19,28 @@
   "12": "Sideways walker world 12. Keep the reference image's exact camera and layout: same extremely wide 16:9 framing, same locked level eye-level camera, a straight flat path running horizontally across the entire frame with its walking surface at exactly the same height as in the reference, the same tiny man at exactly the same small size and the same spot in the horizontal center, walking left to right in side profile mid-stride, deep focus with everything sharp. Change only his outfit and the world. He now wears flowing white and gold robes. World: a flat white marble walkway across a sea of clouds at sunset, a colossal floating golden palace with many towers hovering in the sky above him, golden sunbeams through the clouds, soft pink and gold sky. The world dwarfs him. Photoreal, epic sense of scale. No text, no watermark."
  },
  "reel_order": [
-  "01 knight castle (master)",
   "02 mars",
   "03 underwater",
   "04 desert statue",
   "05 cyberpunk",
-  "06 cherry torii",
-  "07 crystal cave",
-  "08 jungle pyramid",
-  "09 clockwork",
-  "10 viking aurora",
-  "11 mushroom forest",
-  "12 cloud palace"
+  "06 crystal cave",
+  "07 cloud palace"
+ ],
+ "video": {
+  "_settings": "Video · Frames · Omni 1.2 Flash · 16:9 · 720p · x1; start frame = the 2K world image uploaded; 02-03 made at 4 s (12 credits, mistake), 04-07 at 3 s (9 credits)",
+  "02-mars": "Smooth sideways tracking shot: the camera glides steadily to the right at exactly walking pace, keeping the tiny astronaut in the exact horizontal center of the frame the whole time as he walks left to right along the flat rock ledge with a steady, natural, unhurried stride. The canyon walls and cliffs slide slowly past behind him with gentle parallax; the giant ringed planet stays still far away in the sky; fine dust drifts in the warm haze. The camera's height and level stay fixed: no zoom, no tilt, no shake, no cuts. The rock stays completely rigid with no bending or warping. Epic, calm, dreamlike. No text, no watermarks.",
+  "03-underwater": "Smooth sideways tracking shot: the camera glides steadily to the right at exactly walking pace, keeping the tiny diver in the exact horizontal center of the frame the whole time as he walks left to right along the flat stone bridge with a steady, natural, unhurried stride. The sunken domed towers, arches and coral slide slowly past behind him with gentle parallax; the giant whale glides slowly through the water far overhead; light rays shimmer and small particles and bubbles drift. The camera's height and level stay fixed: no zoom, no tilt, no shake, no cuts. The stone and the buildings stay completely rigid with no bending or warping. Epic, calm, dreamlike. No text, no watermarks.",
+  "04-desert-statue": "Smooth sideways tracking shot: the camera glides steadily to the right at exactly walking pace, keeping the tiny desert nomad in the exact horizontal center of the frame the whole time as he walks left to right along the flat stone causeway with a steady, natural, unhurried stride, his robes moving gently. The golden dunes and the colossal seated stone statue slide slowly past behind him with gentle parallax; the huge setting sun stays still far away; fine sand drifts in the warm golden haze. The camera's height and level stay fixed: no zoom, no tilt, no shake, no cuts. The stone and the statue stay completely rigid with no bending or warping. Epic, calm, dreamlike. No text, no watermarks.",
+  "05-cyberpunk": "Smooth sideways tracking shot: the camera glides steadily to the right at exactly walking pace, keeping the tiny man in black techwear in the exact horizontal center of the frame the whole time as he walks left to right along the raised steel walkway with a steady, natural, unhurried stride. The neon-covered skyscrapers slide slowly past behind him with gentle parallax; searchlight beams sweep slowly across the sky; rain falls; flying cars drift far away; neon signs glow and flicker softly. The camera's height and level stay fixed: no zoom, no tilt, no shake, no cuts. The buildings and the walkway stay completely rigid with no bending or warping. Epic, calm, dreamlike. No text, no watermarks.",
+  "06-crystal-cave": "Smooth sideways tracking shot: the camera glides steadily to the right at exactly walking pace, keeping the tiny cloaked traveler in the exact horizontal center of the frame the whole time as he walks left to right along the flat rock path with a steady, natural, unhurried stride, his cloak swaying gently. The giant glowing purple crystals and the cavern walls slide slowly past behind him with gentle parallax; their soft glow shimmers and reflects in the still underground lake; tiny sparkles drift in the air. The camera's height and level stay fixed: no zoom, no tilt, no shake, no cuts. The crystals and the rock stay completely rigid with no bending or warping. Epic, calm, dreamlike. No text, no watermarks.",
+  "07-cloud-palace": "Smooth sideways tracking shot: the camera glides steadily to the right at exactly walking pace, keeping the tiny man in flowing white and gold robes in the exact horizontal center of the frame the whole time as he walks left to right along the flat white marble walkway with a steady, natural, unhurried stride, his robes moving gently. The sea of clouds drifts slowly and the colossal floating golden palace slides slowly past behind him with gentle parallax; golden sunbeams shimmer through the clouds. The camera's height and level stay fixed: no zoom, no tilt, no shake, no cuts. The palace and the marble stay completely rigid with no bending or warping. Epic, calm, dreamlike. No text, no watermarks."
+ },
+ "unused_worlds_for_reel_02": [
+  "knight castle (master)",
+  "jungle pyramid",
+  "clockwork",
+  "viking aurora",
+  "cherry torii",
+  "mushroom forest (mage, flat stone bridge)"
  ]
 }

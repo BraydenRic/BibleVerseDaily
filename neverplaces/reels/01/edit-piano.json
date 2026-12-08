@@ -1,0 +1,50 @@
+{
+  "_about": "Reel 01 on the Sleeping city piano cover (@pianokiwis_tutorial, the user's 'niche' pick): 166.7 BPM like Aura, 8 beats = 2.87 s; first big hit 3.255 s, so 1.945 s of silence first. It is mastered much louder (-12.2 LUFS) than the Instagram versions (-21), hence the negative gain.",
+  "song": "sleeping-city-piano.m4a",
+  "song_start": -1.945,
+  "pace": 1.0,
+  "gain_db": -4.3,
+  "out": "reel-piano.mp4",
+  "cuts": [
+    3.255,
+    6.12,
+    8.975,
+    11.845,
+    14.71,
+    17.58,
+    20.575
+  ],
+  "intro": true,
+  "sections": [
+    {
+      "clip": "clips/02-mars.mp4",
+      "end": 3.44,
+      "speed": 0.91
+    },
+    {
+      "clip": "clips/03-underwater.mp4",
+      "start": 0.27,
+      "speed": 1.06
+    },
+    {
+      "clip": "clips/04-desert-statue.mp4",
+      "start": 0.0,
+      "speed": 1.0
+    },
+    {
+      "clip": "clips/05-cyberpunk.mp4",
+      "start": 0.0,
+      "speed": 0.97
+    },
+    {
+      "clip": "clips/06-crystal-cave.mp4",
+      "start": 0.0,
+      "speed": 1.0
+    },
+    {
+      "clip": "clips/07-cloud-palace.mp4",
+      "start": 0.0,
+      "speed": 0.91
+    }
+  ]
+}

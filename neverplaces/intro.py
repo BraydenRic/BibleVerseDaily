@@ -1,20 +1,20 @@
-"""The opening cards for never.places Sideways Reels (v5, 2026-12-07).
+"""The opening cards for never.places Sideways Reels (v6, 2026-12-07).
 
 Usage: python neverplaces/intro.py <out.mp4> [total_seconds]
 
-Modeled on @agiaayush.arts' intro (the user's pick for the cleanest one):
-everything is drawn for a turned phone. The picture is laid out landscape
-(2560x1440) and rotated clockwise into a 1440x2560 file, the same size that
-account posts, so the cards read once the viewer turns the phone
-counterclockwise, the same turn the Reel's scenes need.
+Look modeled on @agiaayush.arts' intro (the user's pick for the cleanest one),
+in a 1440x2560 file (the size that account posts).
 
-Card 1 (0 .. 3.1 s): a glossy phone with a thin gold rim appears upright, two
-gold arrows grow, the phone turns a quarter counterclockwise to landscape,
-a light glint sweeps across its screen; bold gold "Rotate Your Phone" above
-and "For Better Experience" below (Orbitron Bold, gold gradient).
-Card 2 (3.25 s .. end): a solid white headphones icon over "USE HEADPHONES FOR
-THE BEST EXPERIENCE" (Lato Bold). The default total, 5.06 s, ends the intro on
-Sleeping city's first big hit, where the first world cuts in.
+Card 1 (0 .. 3.1 s), upright so it reads on a phone held normally (user,
+2026-12-07): a glossy phone with a gold rim, two gold arrows grow, the phone
+turns a quarter counterclockwise to landscape, a green circular arrow draws
+itself on its screen with a small pop, then a light glint sweeps across; bold
+gold "Rotate Your Phone" above and "For Better Experience" below (Orbitron
+Bold, gold gradient).
+Card 2 (3.25 s .. end), sideways like the scenes (laid out 2560x1440 and
+rotated clockwise): a white headphones icon over "USE HEADPHONES FOR THE BEST
+EXPERIENCE" (Lato Bold). The default total, 5.06 s, ends the intro on Sleeping
+city's first big hit, where the first world cuts in.
 
 Clean edges: shapes are drawn at 3x and scaled down, text is rendered at full
 size from vector fonts, the turn is motion-blurred over 4 sub-frames, and the
@@ -34,7 +34,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 FONTS = HERE / "fonts"
-W, H, FPS = 2560, 1440, 30          # landscape layout; the file is H x W after rotating
+W, H, FPS = 2560, 1440, 30          # card 2's sideways layout (rotated clockwise into the file)
+PW, PH = 1440, 2560                 # the file / card 1, upright
 SS = 3                              # supersampling for shapes
 GOLD_TOP, GOLD_MID, GOLD_LOW = (255, 232, 120), (246, 196, 44), (196, 134, 14)
 RIM = (214, 178, 96)
@@ -78,9 +79,9 @@ def fit_font(make, text: str, width: int) -> ImageFont.FreeTypeFont:
 
 
 @lru_cache(maxsize=None)
-def gold_text(text: str, width_frac: float) -> Image.Image:
+def gold_text(text: str, size_px: int) -> Image.Image:
     """Bold gold text with a vertical gradient, a dark edge and a soft glow (RGBA)."""
-    font = fit_font(orbitron, text, int(W * width_frac))
+    font = orbitron(size_px)
     left, top, right, bottom = font.getbbox(text, stroke_width=2)
     pad = 40
     size = (right - left + 2 * pad, bottom - top + 2 * pad)
@@ -142,8 +143,9 @@ def headphones_card() -> Image.Image:
 
 # ---- the phone ----------------------------------------------------------------
 
-PHONE_W, PHONE_H, PHONE_R = 210, 420, 30     # upright size (landscape layout pixels)
-ICON = 760                                    # square area around the phone
+PHONE_W, PHONE_H, PHONE_R = 300, 600, 44     # upright size, card 1 pixels
+ICON = 1100                                   # square area around the phone
+GREEN_A, GREEN_B = (120, 255, 150), (22, 196, 86)
 
 
 def rotated_rect(c: float, w: float, h: float, r: float, angle: float, steps: int = 12) -> list[tuple[float, float]]:
@@ -224,8 +226,40 @@ def phone_layer(t: float) -> Image.Image:
     shade = Image.new("L", big.size, 0)
     ImageDraw.Draw(shade).polygon(screen, fill=255)
     big.alpha_composite(screen_fill(big.size, shade, appear))
-    # Glint: a soft diagonal light band crossing the screen once the phone lies flat.
-    g = clamp((t - 1.65) / 0.7)
+    # Green circular arrow: draws itself counterclockwise on the screen once the
+    # phone lands (1.5 .. 2.0 s), then gives a small pop.
+    draw = in_out((t - 1.5) / 0.5)
+    if draw > 0:
+        pop = 1 + 0.09 * math.sin(math.pi * clamp((t - 1.95) / 0.3))
+        radius = 0.27 * PHONE_W * scale * pop
+        width = 0.085 * PHONE_W * scale * pop
+        start, sweep = 70, 285 * draw
+        steps = 60
+        pts = [(c + radius * math.cos(math.radians(start + sweep * k / steps)),
+                c - radius * math.sin(math.radians(start + sweep * k / steps))) for k in range(steps + 1)]
+        m = Image.new("L", big.size, 0)
+        md = ImageDraw.Draw(m)
+        md.line(pts, fill=255, width=int(width), joint="curve")
+        for x, y in (pts[0],):
+            md.ellipse([x - width / 2, y - width / 2, x + width / 2, y + width / 2], fill=255)
+        head = clamp((draw - 0.12) / 0.2)
+        if head > 0:
+            tip, prev = pts[-1], pts[-3]
+            ang = math.atan2(tip[1] - prev[1], tip[0] - prev[0])
+            sz = width * 1.25 * head
+            nose = (tip[0] + sz * 1.3 * math.cos(ang), tip[1] + sz * 1.3 * math.sin(ang))
+            left = (tip[0] + sz * math.cos(ang + math.pi / 2), tip[1] + sz * math.sin(ang + math.pi / 2))
+            right = (tip[0] + sz * math.cos(ang - math.pi / 2), tip[1] + sz * math.sin(ang - math.pi / 2))
+            md.polygon([nose, left, right], fill=255)
+        glow = Image.new("RGBA", big.size, GREEN_B + (0,))
+        glow.putalpha(m.filter(ImageFilter.GaussianBlur(14 * SS)).point(lambda v: int(v * 0.55)))
+        big.alpha_composite(glow)
+        rgb = _diagonal(big.size, ((0, GREEN_A), (0.5, (60, 226, 112)), (1, GREEN_B)))
+        face = Image.fromarray(rgb, "RGB").convert("RGBA")
+        face.putalpha(m)
+        big.alpha_composite(face)
+    # Glint: a soft diagonal light band crossing the screen after the arrow.
+    g = clamp((t - 2.05) / 0.6)
     if 0 < g < 1:
         mask = Image.new("L", big.size, 0)
         ImageDraw.Draw(mask).polygon(screen, fill=255)
@@ -233,7 +267,7 @@ def phone_layer(t: float) -> Image.Image:
         bd = ImageDraw.Draw(band)
         span = (w + h) * 0.9
         x = c - span / 2 + span * in_out(g)
-        bw = 46 * scale
+        bw = 60 * scale
         bd.polygon([(x - bw, c + h), (x + bw, c + h), (x + bw + h * 0.9, c - h), (x - bw + h * 0.9, c - h)], fill=150)
         band = band.filter(ImageFilter.GaussianBlur(18 * SS))
         light = Image.new("RGBA", big.size, (255, 255, 255, 0))
@@ -245,7 +279,7 @@ def phone_layer(t: float) -> Image.Image:
     if alpha > 0.01:
         color = GOLD_MID + (int(255 * alpha),)
         for base in (40, 220):
-            arrow(d, c, 300 * SS, base + 90 * turn, 48 * grow + 0.1, 20 * SS, color)
+            arrow(d, c, 430 * SS, base + 90 * turn, 48 * grow + 0.1, 26 * SS, color)
     return big.resize((ICON, ICON), Image.LANCZOS)
 
 
@@ -269,30 +303,39 @@ def place(frame: Image.Image, layer: Image.Image, cx: float, cy: float, opacity:
     frame.alpha_composite(layer, (int(cx - layer.width / 2), int(cy - layer.height / 2)))
 
 
+@lru_cache(maxsize=1)
+def text_size() -> int:
+    """One size for both lines: the longer one spans 80% of the upright width."""
+    return fit_font(orbitron, "For Better Experience", int(PW * 0.8)).size
+
+
 def frame_at(t: float, total: float) -> Image.Image:
-    frame = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    """The upright PW x PH frame at time t."""
     if t < CARD1_END:
+        frame = Image.new("RGBA", (PW, PH), (0, 0, 0, 255))
         card = window(t, 0, CARD1_END, fade_in=0.01, fade_out=0.3)
-        place(frame, blurred_phone(t), W / 2, H * 0.5, card)
-        top = gold_text("Rotate Your Phone", 0.34)
-        place(frame, top, W / 2, H * 0.19 - 14 * (1 - ease_out((t - 0.2) / 0.4)), card * ease_out((t - 0.2) / 0.4))
-        low = gold_text("For Better Experience", 0.395)
-        place(frame, low, W / 2, H * 0.78 + 14 * (1 - ease_out((t - 1.2) / 0.4)), card * ease_out((t - 1.2) / 0.4))
-    elif t >= CARD2_START:
+        place(frame, blurred_phone(t), PW / 2, PH * 0.5, card)
+        rise = ease_out((t - 0.2) / 0.4)
+        place(frame, gold_text("Rotate Your Phone", text_size()), PW / 2, PH * 0.29 - 18 * (1 - rise), card * rise)
+        rise = ease_out((t - 1.2) / 0.4)
+        place(frame, gold_text("For Better Experience", text_size()), PW / 2, PH * 0.71 + 18 * (1 - rise), card * rise)
+        return frame
+    side = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    if t >= CARD2_START:
         appear = ease_out((t - CARD2_START) / 0.35)
         layer = headphones_card()
         if appear < 1:
             s = 0.97 + 0.03 * appear
             layer = layer.resize((int(W * s), int(H * s)), Image.LANCZOS)
-        place(frame, layer, W / 2, H / 2, appear)
-    return frame
+        place(side, layer, W / 2, H / 2, appear)
+    return side.transpose(Image.Transpose.ROTATE_270)      # clockwise, like the scenes
 
 
 def render(out: str, total: float = 5.06) -> None:
     count = round(total * FPS)
     ffmpeg = subprocess.Popen(
-        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-         "-i", "-", "-vf", "transpose=1", "-c:v", "libx264", "-preset", "slow", "-crf", "12",
+        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{PW}x{PH}", "-r", str(FPS),
+         "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "12",
          "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for i in range(count):
         ffmpeg.stdin.write(frame_at(i / FPS, total).convert("RGB").tobytes())

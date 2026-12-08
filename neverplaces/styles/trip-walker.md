@@ -91,3 +91,13 @@ Faults:
 - Faults: Chrome still held the downloaded clip, so `mv` from Downloads
   failed with "Permission denied": copy it, delete later.
 - Keep test outputs out of `reels/04/reel.mp4` (posting is on).
+
+## User verdict on test 2 (2026-12-08)
+
+- "Looks weird cuz the background isn't moving": a slow uniform 8% zoom on
+  a still has no parallax (near rail and far islands move at the same rate)
+  while she walks, so it reads as a person on a photo. Needs real depth
+  motion (near things passing faster than far things).
+- **Not a rotate-your-phone Reel: make it vertical 9:16** with a different,
+  creative intro for the song's slow build (Flow-generated or otherwise).
+  So: walker plates/clips and worlds in 9:16; no rotate card.

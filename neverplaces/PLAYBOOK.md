@@ -88,8 +88,8 @@ decisions. **Update it whenever something is learned or decided.**
   to 2560x1440 with lanczos, then rotated).
 - **Intro v6 (user, 2026-12-07: "make it cleaner"):** card 1's words must
   read on a phone held normally (upright card), the headphones card stays
-  sideways; and a clean **green circular arrow** (seen on another account)
-  draws itself counterclockwise on the phone's screen when the turn lands
+  sideways; and a clean green animation (seen on another account; the user then clarified it is a **check**, not a reverse/refresh arrow: a green ring draws itself, then a checkmark inside)
+  on the phone's screen when the turn lands
   (1.5–2.0 s, small pop), before the glint. Waiting for the user's OK.
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost

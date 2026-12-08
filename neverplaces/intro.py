@@ -7,8 +7,8 @@ in a 1440x2560 file (the size that account posts).
 
 Card 1 (0 .. 3.1 s), upright so it reads on a phone held normally (user,
 2026-12-07): a glossy phone with a gold rim, two gold arrows grow, the phone
-turns a quarter counterclockwise to landscape, a green circular arrow draws
-itself on its screen with a small pop, then a light glint sweeps across; bold
+turns a quarter counterclockwise to landscape, a green ring draws itself on
+its screen and a green checkmark draws inside it with a small pop, then a light glint sweeps across; bold
 gold "Rotate Your Phone" above and "For Better Experience" below (Orbitron
 Bold, gold gradient).
 Card 2 (3.25 s .. end), sideways like the scenes (laid out 2560x1440 and
@@ -226,31 +226,38 @@ def phone_layer(t: float) -> Image.Image:
     shade = Image.new("L", big.size, 0)
     ImageDraw.Draw(shade).polygon(screen, fill=255)
     big.alpha_composite(screen_fill(big.size, shade, appear))
-    # Green circular arrow: draws itself counterclockwise on the screen once the
-    # phone lands (1.5 .. 2.0 s), then gives a small pop.
-    draw = in_out((t - 1.5) / 0.5)
+    # Green check: a ring draws itself on the screen once the phone lands, then a
+    # checkmark draws inside it, with a small pop (1.45 .. 2.0 s).
+    draw = in_out((t - 1.45) / 0.55)
     if draw > 0:
-        pop = 1 + 0.09 * math.sin(math.pi * clamp((t - 1.95) / 0.3))
-        radius = 0.27 * PHONE_W * scale * pop
-        width = 0.085 * PHONE_W * scale * pop
-        start, sweep = 70, 285 * draw
-        steps = 60
-        pts = [(c + radius * math.cos(math.radians(start + sweep * k / steps)),
-                c - radius * math.sin(math.radians(start + sweep * k / steps))) for k in range(steps + 1)]
+        pop = 1 + 0.1 * math.sin(math.pi * clamp((t - 1.92) / 0.3))
+        radius = 0.30 * PHONE_W * scale * pop
+        width = 0.06 * PHONE_W * scale * pop
         m = Image.new("L", big.size, 0)
         md = ImageDraw.Draw(m)
+        # The ring draws itself first (counterclockwise from the top) ...
+        ring = clamp(draw / 0.55)
+        steps = 90
+        sweep = 360 * ring
+        pts = [(c + radius * math.cos(math.radians(90 + sweep * k / steps)),
+                c - radius * math.sin(math.radians(90 + sweep * k / steps))) for k in range(steps + 1)]
         md.line(pts, fill=255, width=int(width), joint="curve")
-        for x, y in (pts[0],):
+        for x, y in (pts[0], pts[-1]):
             md.ellipse([x - width / 2, y - width / 2, x + width / 2, y + width / 2], fill=255)
-        head = clamp((draw - 0.12) / 0.2)
-        if head > 0:
-            tip, prev = pts[-1], pts[-3]
-            ang = math.atan2(tip[1] - prev[1], tip[0] - prev[0])
-            sz = width * 1.25 * head
-            nose = (tip[0] + sz * 1.3 * math.cos(ang), tip[1] + sz * 1.3 * math.sin(ang))
-            left = (tip[0] + sz * math.cos(ang + math.pi / 2), tip[1] + sz * math.sin(ang + math.pi / 2))
-            right = (tip[0] + sz * math.cos(ang - math.pi / 2), tip[1] + sz * math.sin(ang - math.pi / 2))
-            md.polygon([nose, left, right], fill=255)
+        # ... then the checkmark draws inside it.
+        tick = clamp((draw - 0.5) / 0.5)
+        if tick > 0:
+            u = radius / 100
+            p0, p1, p2 = (c - 42 * u, c + 2 * u), (c - 12 * u, c + 32 * u), (c + 46 * u, c - 30 * u)
+            first = clamp(tick / 0.35)
+            line = [p0, (p0[0] + (p1[0] - p0[0]) * first, p0[1] + (p1[1] - p0[1]) * first)]
+            if tick > 0.35:
+                second = (tick - 0.35) / 0.65
+                line.append((p1[0] + (p2[0] - p1[0]) * second, p1[1] + (p2[1] - p1[1]) * second))
+            tw = width * 1.15
+            md.line(line, fill=255, width=int(tw), joint="curve")
+            for x, y in (line[0], line[-1]):
+                md.ellipse([x - tw / 2, y - tw / 2, x + tw / 2, y + tw / 2], fill=255)
         glow = Image.new("RGBA", big.size, GREEN_B + (0,))
         glow.putalpha(m.filter(ImageFilter.GaussianBlur(14 * SS)).point(lambda v: int(v * 0.55)))
         big.alpha_composite(glow)

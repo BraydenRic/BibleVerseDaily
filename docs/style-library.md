@@ -193,3 +193,57 @@ account name (shortlist in `docs/growth-plan.md`).
   available"; `nowherevisions` is a live account. A name whose undotted
   twin exists is likely blocked. TikTok: `tiktok.com/@<name>` page title
   "Couldn't find this account" means free.
+
+
+## Audio + format sweep, 2026-12-07 (for never.places Reel 02+)
+
+Two passes: (1) the reference accounts' biggest recent Reels and the audio
+under each (Instagram audio pages, reel counts read 2026-12-07); (2) a web
+sweep of trend roundups (Tokchart, Buzzlytics, vidIQ, Virlo, SocialPilot,
+Later, NewEngen, Metricool, DashSocial; TikTok Creative Center wouldn't load).
+Listening copies: `Downloads/never-places-audio-research/` on the user's PC
+(A = library tracks, B = "Original audio" re-uploads via the Graph API
+download_url).
+
+**What the big AI-visual accounts use (Instagram):**
+
+| Reel | Views | Audio | Reels using it |
+|---|---|---|---|
+| @predmet_ai "Solar System" (3 parts) | 73.3M, 2.1M, 1.3M | "Weary Soul", Melodia Simples / Celestial Voices (library, 1968586227314780) | 46K |
+| @predmet_ai "Peace" | 24.6M | Original audio predmet_ai (29575166765455068) | 465 |
+| @rank.sss "Just relax" | 53.2M | "dream river.", Woodsman (1162158440841647) | 373K |
+| @rank.sss "A little art break" | 7.6M | Original audio rank.sss (30412664744990701) | 623 |
+| @voidseasonart galaxy (sideways) | 17.2M, 1.5M | Original audio ayaibrahimx (1071729404559721) | **361K** |
+| @voidseasonart star storm | 2.7M | "Ruslan Life", MELODERS (655459750434144) | 55K |
+| @with_peace_46 moody POV | 17.1M, 9.1M, 1.5M | "welcome home", Deepanwita Astutiernasri (1275156880948765) | 32K |
+| @ai.shione_art lone samurai | 3M, 810K | "Chubina (Chill)" / "(Slowed)", East Duo (848095941206358 / 2017160595433486) | 250K / 531K |
+| @agiaayush.arts sideways | 2.7M, 1.2M, 512K | their own Original audios (41345206198399841, 40589343460681478, 29413206058320580) | 381 / 1.5K / 259 |
+
+Patterns: each account sticks to one sound for many Reels (with_peace_46
+uses "welcome home" on all its hits); calm/ethereal instrumentals dominate;
+captions are a 1–3 word title + emoji; all show Instagram's "AI content"
+label.
+
+**Trending now (web sweep, early Dec 2026):** holiday songs lead; GTA VI's
+"Flower In A Hurricane" (Justice ft. Tame Impala…) is the big cinematic
+sound (major label: mute risk if baked in); "snowfall" by Øneheart &
+reidenshi is back (≈6.6M TikTok videos, independent, winter ambient);
+"forget everything" by PROTZ MARC KEANU is rising fast for visual
+transitions (+605%/week, ~101K videos). Rising calm library sounds
+(trendsetter lane, TikTok, lower mute risk by name, unverified): "Stoic
+Solitude" (Sabedoria), "Moonlit Cello Drift" (Molly Redmond), "Stargazing
+(Slowed + Reverb)" (Marcelo De Carvalho), "Whispers of a Distant Horizon"
+(Sam the Scribe). Cozy winter instrumentals: "Sleigh Bell Wagon" (Peg
+Hartley), "Christmas Waltz" (Rohan Stevenson), "Christmas Market" (Magical
+Vibe / Eoneun). Formats trending: game-world framing (GTA VI wave), year-end
+recaps ("one per month"), slow soft-focus edits + a comment prompt,
+glowing-lights-in-darkness Christmas visuals.
+
+**Mute risk:** our posts bake the song into the file. Major-label songs are
+likely muted/claimed when baked; "Original audio" re-uploads and library or
+independent tracks have worked (Soft Spots' "Let Go"). Check each new song on
+its first post (sound plays, no notice). Status of Sleeping city on Reel 01:
+to be checked on the phone.
+
+Decision pending: the user picks the style + audio for Reel 02 from the
+concepts sent 2026-12-07.

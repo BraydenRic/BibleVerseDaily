@@ -89,3 +89,16 @@ under 300 MB. `neverplaces/build_walker.py` does this (2026-12-07).
 <name>/state.json       what has posted (committed by the bot); never edit by hand while it's running
 <name>/.env             local secrets (git-ignored)
 ```
+
+## GitHub's schedule on this repo (checked 2026-12-07)
+
+The "Video accounts" workflow (cron every 30 min) was added 09:49 Pacific on
+Dec 7 and got its **first scheduled run at 22:07**, 12 hours later. Soft
+Spots' 30-minute cron gets about 3 runs a day. So a 15:00 slot can post
+hours late; `schedule.is_due` still fills the missed slot within 24 h (same
+as Soft Spots, where the user decided late is fine, 2026-12-05). TikTok is
+scheduled inside TikTok Studio, so it posts on time. The first post of an
+account is done by hand (`-f mode=now`); a folder's `post.json`
+`{"not_before": ...}` holds a Reel until its day (The Endless Place 02 is
+held until Dec 8 15:00, which is why nothing more went up on Dec 7).
+

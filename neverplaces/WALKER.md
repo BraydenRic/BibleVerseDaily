@@ -155,7 +155,9 @@ Instagram clips are only ~30 s (piano 40 s).
 
 `reels/NN/edit.json` (and `edit-speedup/slowed/piano.json`) hold the song,
 cuts, song_start, pace, gain and one section per world (clip, start or end,
-speed). The script renders the intro to end exactly on the first cut, snaps
+speed). Optional `fade_in` (s) + `fade_from_db`: the music swells in over
+the intro and is at full volume on the first cut (added for Reel 02,
+2026-12-07; recipe in `styles/winter-worlds.md`). The script renders the intro to end exactly on the first cut, snaps
 every cut to a 30 fps frame, trims/speeds each clip, scales it to 2560x1440
 (lanczos), turns it clockwise (`transpose=1`), adds the song and writes a
 **1440x2560** file (H.264 High, CRF 14 capped at 22 Mbps with an 11 Mbit

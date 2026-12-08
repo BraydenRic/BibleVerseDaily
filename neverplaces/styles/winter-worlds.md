@@ -163,7 +163,15 @@ Test scene 1 first, check it frame by frame, then the other five.
 - **Window used: 0.4 s → 1.43 s of every clip at 1x** (`edit.json`). At
   1x the motion already reads in 1 s, so no speed-up (snow would look
   sped up).
-- Song 02 is mastered loud (−9.6 LUFS), hence `gain_db −6.9` → −16.6.
+- Song 02 is mastered loud (−9.6 LUFS), hence `gain_db −6.9` → −16.5.
+- **Music swell into the first world (user's idea, 2026-12-07):** `edit.json`
+  `"fade_in": 4.70` (= the first cut) and `"fade_from_db": -24`. The level
+  rises in a straight line in dB under the intro and is at full volume
+  exactly when the train hits. Measured: −47 dB at 0.3 s, −36 at 2.3 s,
+  −21 at 4.0 s, full (−18) at 4.7 s. First try was ffmpeg `afade`
+  `curve=cub`: the first ~2 s were silent (−80..−40 dB), which risks
+  scrolls during the intro. Use the dB-linear swell on any Reel whose intro
+  runs over the song.
 - Built with `python -m neverplaces.build_walker neverplaces/reels/02`
   (the walker builder works for any sideways cut list): 10.8 s,
   1440x2560, ~11 Mbps.

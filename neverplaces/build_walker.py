@@ -14,6 +14,14 @@ Reads <folder>/edit.json (or the edit file named):
                 for a faster version of the song, slower for a slowed one
   "gain_db"     loudness fix for the song (default 0); aim for about -16.5
                 LUFS like The Endless Place (a limiter keeps peaks under -1 dB)
+  "fade_in"     seconds of music fade-in from Reel time 0 (default 0 = none).
+                Set it to the first cut's Reel time so the song swells under
+                the intro and is at full volume exactly when the first world
+                hits (user's idea, Reel 02, 2026-12-07)
+  "fade_from_db" where that fade starts (default -24 dB). The level rises in
+                a straight line in dB, which the ear hears as a steady swell;
+                an afade "cub" curve was tried first and left the first ~2 s
+                of the intro silent (-80..-40 dB)
   "out"         output file name (default reel.mp4)
   "sections"    one per gap between cuts: {"clip": "clips/NN-x.mp4",
                 "start": s | "end": s, "speed": x}. "start" picks where in
@@ -80,6 +88,11 @@ def build(folder: Path, edit_name: str = "edit.json") -> Path:
         inputs += ["-i", str(song)]
         total = frames[-1] / FPS
         fade = 0.25
+        fade_in = float(edit.get("fade_in", 0.0))
+        # After the limiter, so the limiter can't flatten the swell back up.
+        floor = float(edit.get("fade_from_db", -24.0))
+        swell = (f"volume='pow(10,({floor}*(1-min(t/{fade_in:.4f},1)))/20)':eval=frame,"
+                 if fade_in > 0 else "")
         concat = "".join(f"[v{i}]" for i in range(len(sections) + 1))
         if song_start >= 0:
             audio = f"[{audio_index}:a]atrim=start={song_start:.4f}:duration={total:.4f},asetpts=PTS-STARTPTS,"
@@ -89,7 +102,7 @@ def build(folder: Path, edit_name: str = "edit.json") -> Path:
         graph = ";".join(chains + [
             f"{concat}concat=n={len(sections) + 1}:v=1:a=0,format=yuv420p[v]",
             audio + f"volume={float(edit.get('gain_db', 0.0)):.2f}dB,alimiter=limit=0.891:level=false,"
-                    f"afade=t=out:st={total - fade:.4f}:d={fade}[a]",
+                    f"{swell}afade=t=out:st={total - fade:.4f}:d={fade}[a]",
         ])
         subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
                         "-r", str(FPS), "-c:v", "libx264", "-preset", "slow", "-crf", "14",

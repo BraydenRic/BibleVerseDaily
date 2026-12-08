@@ -63,3 +63,31 @@ Faults:
 - The walker framing varies (the dress one came back knee-up, the others
   hip-up), so with the same head height she looks smaller in it. Ask for
   "framed tightly from the waist up" and check sizes before the clips.
+
+## Test 2 (2026-12-08): walking clip, 9 credits
+
+- Flow: Video · Frames · Omni 1.2 Flash · 16:9 · 720p · 3 s · x1 = 9 credits
+  (Flow had x2 = 18 left over from images: check every time). Start frame =
+  `test/walker-dress.jpg` uploaded. Prompt (worked first time): "She walks
+  steadily away from the camera with a natural, relaxed stride: her hips and
+  shoulders sway, her arms swing gently, her dress and long hair move with
+  every step and her hat bobs slightly. The camera follows right behind her
+  at exactly the same distance, a smooth tracking shot, so she stays the
+  same size in the exact center of the frame the whole time. The background
+  stays perfectly flat, uniform pure green (#00FF00) the whole time: no
+  floor, no shadows, no objects, no light changes. No cuts. Photoreal."
+  Result: centered, constant size, flat green all 3 s (`test/walk-dress.mp4`,
+  1080p upscale, 24 fps).
+- Composite: `python neverplaces/tools/walkercomp.py test/walk-dress.mp4
+  test/world-bridge.jpg test/walk-bridge.mp4 --push 1.08`: each frame keyed;
+  scale, position and colour grade fixed from frame 0 (so only her own
+  movement shows); the world pushes in 8% over the clip around the vanishing
+  point. ~40 s for 72 frames.
+- Preview with intro: `python -m neverplaces.build_walker neverplaces/reels/04
+  edit-test.json` → `test/preview-walk.mp4`: song 24 from 3.69 s so the
+  approved 5.06 s intro ends exactly on the drop (song 8.75 s), gain −7.6 dB
+  (song is −8.9 LUFS) → −16.5. (At song_start 4.65, the original's start,
+  the intro shrinks to 4.1 s and the headphones card shows only 0.7 s.)
+- Faults: Chrome still held the downloaded clip, so `mv` from Downloads
+  failed with "Permission denied": copy it, delete later.
+- Keep test outputs out of `reels/04/reel.mp4` (posting is on).

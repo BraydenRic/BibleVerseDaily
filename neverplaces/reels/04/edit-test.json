@@ -1,0 +1,9 @@
+{
+  "_about": "Trip walker TEST (2026-12-08): rotate intro through song 24's quiet build, ending on the drop (song 8.75 s, the original Reel's first cut), then the dress walk composited on the bridge. song_start 3.69 = drop (8.75) minus the approved 5.06 s intro (the original Reel starts at 4.65 with a 4.1 s hook shot).",
+  "song": "24-mama-ma-instrumental-slowed.m4a",
+  "song_start": 3.69,
+  "gain_db": -7.6,
+  "out": "test/preview-walk.mp4",
+  "cuts": [8.75, 11.70],
+  "sections": [{"clip": "test/walk-bridge.mp4", "start": 0.0, "speed": 1.0}]
+}

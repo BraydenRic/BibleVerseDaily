@@ -86,8 +86,12 @@ upload, ~0.5 = same song, ~0.2 = different).
 | patrick-jane-roselithh.m4a | Original audio @_roselithh (29222573010715934) | **22K** | same song as @biel_hsg15's 2.4M-view edit (0.99); used on #thementalist #patrickjane edits; caption on one: "Welcome to the show" |
 | patrick-jane-c7pitano.m4a | Original audio @c7pitano (37775135662101407) | 558 | same song as @_45f60's 2M-view edit (0.55) |
 
-Waiting for the user to confirm which one they meant (sent as J and K).
-May contain show dialogue: check before using under visuals.
+**The user's pick (2026-12-07): neither of those, but the third sample:**
+**patrick-jane.m4a** = Original audio @lucasf1lmsss (27266544026288480, 57
+Reels, 22 s), taken from a Patrick Jane edit on the "patrick jane edit"
+search. The two rows above were deleted. Uncrowded upload: find out which
+song it is (and whether a bigger upload of the same song exists) before
+leaning on it. May contain show dialogue: check before using under visuals.
 
 ## Snowman: the user's keepers (2026-12-07)
 

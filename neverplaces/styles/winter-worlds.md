@@ -73,3 +73,10 @@ day.) Song: a bouncy edit, 12 or 13, not the slowed one.
   reindeer lake, giant snowman (red scarf). Flow fault: in a batch of 8 the
   **last 2 never start**: queue at most 6 at once, then the rest.
   Waiting for the user's verdict.
+- **Round 3** (user: hyperrealistic + more Christmasy): camera-and-lens
+  wording ("full-frame, 24mm, true-to-life materials, real snow, real lens
+  bokeh, not CGI") + saturated crimson/emerald/gold, on **Nano Banana Pro**
+  (also 0 credits). Result: clearly more real and more Christmas (red velvet
+  bows, garlands, brass bells). Trade-off seen: realism pulls the
+  impossible scale down (snow globe and carousel read near normal size);
+  push scale words harder if the user wants it bigger. Waiting for picks.

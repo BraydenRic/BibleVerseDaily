@@ -24,5 +24,18 @@
   "giant-snow-globe": "A gigantic snow globe the size of a mountain stands on a snowy hill, its glass holding a whole Victorian Christmas town glowing warm gold and red inside, a colossal red satin ribbon tied around its wooden base, snow swirling inside and outside the glass.",
   "reindeer-lake": "A herd of reindeer with red ribbons and tiny golden bells walks across a frozen snowy lake toward a cozy village of glowing wooden houses, a giant full moon rising behind a snow-covered clock tower, warm lantern light everywhere.",
   "giant-snowman": "A colossal snowman as tall as a mountain, with a long red knitted scarf, a black top hat dusted with snow and coal buttons the size of houses, stands at the edge of a cozy snowy village whose warm windows glow gold, a long red ribbon of lights winding up the hill to him."
+ },
+ "round3": {
+  "_about": "user 2026-12-07: round 2 'a step in the right direction', try hyperrealistic + more vibrant Christmasy (keep round 2 as fallback). Model **Nano Banana Pro** (0 credits, same as 2.1), 16:9, x4; 6 prompts at once all started.",
+  "start": "Hyperrealistic photograph, wide 16:9, shot at night on a full-frame camera with a 24mm lens, true-to-life materials and textures, real snow, natural light falloff, soft real lens bokeh around the lights, crisp fine detail, not CGI, not an illustration. ",
+  "look_end": "Bursting with Christmas color: saturated crimson red, deep emerald green, thousands of warm golden fairy lights, gold ornaments, fresh white snow, deep blue night sky. Heavy snowflakes falling close to the camera. Joyful, magical, nostalgic Christmas. No people, no text, no watermark.",
+  "worlds": [
+   "chandelier-avenue (gold chains, red velvet bows)",
+   "giant-snow-globe (dusk, carved wooden base, crimson ribbon)",
+   "giant-carousel (antique, gilded)",
+   "giant-snowman (packed snow, knitted crimson scarf, alpine village, red and gold light road)",
+   "forest-train (35mm, black locomotive, golden cars, red/gold lit pines, full moon)",
+   "reindeer-lake (blue hour, crimson ribbons, brass bells, Nordic village, clock tower, moon)"
+  ]
  }
 }

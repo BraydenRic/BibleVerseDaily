@@ -38,7 +38,11 @@ Schedule each Reel for the same slot Instagram will post it (15:00 Pacific
 for The Endless Place: Reel n goes up on the n-th posting day). Chrome must be
 logged into that account's TikTok (one account at a time on the website).
 The batch stops before the final click unless both checks say "No issues
-found" and the caption and slot are right. Record the link in state.json
+found" and the caption and slot are right. The first time an account
+schedules, TikTok asks "Allow your video to be saved for scheduled
+posting?"; the batch clicks **Allow** (never.places, 2026-12-07). Emoji in
+captions: the batch types them as-is (`ensure_ascii=False`); escaped
+`\ud83c…` text was typed literally once and had to be fixed by hand. Record the link in state.json
 (`"tiktok"`) after posting. First-time-on-a-PC notes are at the top of
 `reelpost/tiktok_studio.py`.
 

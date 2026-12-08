@@ -99,7 +99,7 @@ wait 1000
 click div[contenteditable='true']
 press Control+a
 press Backspace
-type {json.dumps(caption)}
+type {json.dumps(caption, ensure_ascii=False)}
 wait 1500
 press Escape"""
     # The music check switch is sometimes off on a fresh upload; a script
@@ -126,6 +126,8 @@ get url"""
     hour = f"{when.hour:02d}"
     return f"""{upload}
 click getByRole('radio', {{ name: 'Schedule' }})
+wait 1500
+eval "() => {{ const d=[...document.querySelectorAll('[role=dialog]')].find(e=>e.offsetParent && /saved for scheduled posting/i.test(e.innerText)); const b=d && [...d.querySelectorAll('button')].find(x=>x.innerText.trim()==='Allow'); if(b) b.click(); return b ? 'allowed scheduled posting (first time on this account)' : 'no first-time dialog'; }}"
 wait 1500
 click getByRole('combobox', {{ name: 'Select date' }})
 wait 1200

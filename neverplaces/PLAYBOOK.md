@@ -149,7 +149,16 @@ decisions. **Update it whenever something is learned or decided.**
 
 ## Status
 
-- **Reel 02 BUILT 2026-12-07, waiting for the user's OK** (not posted):
+- **Reel 02 SCHEDULED for Tue Dec 8, 17:00 Pacific** (user approved
+  2026-12-07 late; music swell from −32 dB). TikTok: scheduled in TikTok
+  Studio for Dec 8 5:00 PM with the tree cover and the AI label on (both
+  checks "No issues found"). Instagram + Facebook: `account.json`
+  `"enabled": true` (5 pm daily from now on) and `reels/02/post.json`
+  holds it until Dec 8 17:00; a `mode=check` run passed ("Instagram
+  accepted the video", 14.9 MB, cover_url set). GitHub's timer can make
+  Instagram/Facebook a few hours late. Record the TikTok link in
+  `state.json` after it goes up.
+- Reel 02 details:
   six hyperreal Christmas worlds (train → carousel → chandelier avenue →
   giant snowman → giant tree → snow-globe reveal) on song 02, the
   Christmas bells sound, cut every ~1.03 s (copied from rank.sss).

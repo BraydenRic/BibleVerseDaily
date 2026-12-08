@@ -149,6 +149,12 @@ decisions. **Update it whenever something is learned or decided.**
 
 ## Status
 
+- **Reel 03 = infinite zoom loop, v1 built 2026-12-08, waiting for the
+  user** (upright, no intro card; recipe `styles/infinite-zoom.md`). Song
+  not picked yet (Z1 vortexo original audio vs Z2 "Lagoon"). **Posting is
+  on, so don't commit `reels/03/reel.mp4` until the user approves it**: the
+  bot posts the next folder that has its video at the next 17:00 slot.
+
 - **Reel 02 SCHEDULED for Tue Dec 8, 17:00 Pacific** (user approved
   2026-12-07 late; music swell from −32 dB). TikTok: scheduled in TikTok
   Studio for Dec 8 5:00 PM with the tree cover and the AI label on (both

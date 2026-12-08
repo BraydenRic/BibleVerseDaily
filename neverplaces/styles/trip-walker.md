@@ -173,3 +173,29 @@ Faults fixed in `tools/walkercomp.py`:
   bottom-anchored, centered.
 - Autumn forest: asked twice for skyscraper-sized trunks, still normal big
   trees (used as is: the calm world in the set).
+
+## Reel 04 v1 built (2026-12-08), waiting for the user
+
+- Credits: 10 walk clips × 9 + portal 5 s × 15 = 105. All 11 clips worked
+  first time (same walk prompt for every outfit: "She walks steadily away …
+  her clothes and long hair move with every step … stays the same size in
+  the exact centre … background stays perfectly flat pure green …").
+  Portal prompt: "She smiles excitedly at the camera holding up her passport
+  and ticket, then turns around and walks into the glowing doorway behind
+  her … until the light swallows her. The camera stays still. The stone
+  doorway and the cliff stay completely rigid …" → turns at ~1.6 s, enters
+  at ~4.9 s, golden sparkles: lands exactly on the drop.
+- Autumn redo that worked: two mountain-sized trunks + "a tiny wooden cabin
+  with a lit window at the foot of an even bigger tree, showing the immense
+  scale" (scale anchor).
+- Downloads: video tiles' previews change after opening one, so finding a
+  tile by its src fails; open by grid position instead (stable while
+  nothing new is generating). Files come in click order (`ls -tr`).
+- Build: `neverplaces/build_trip.py` + `reels/04/trip.json` (run with the
+  scratch venv python for the depth model): portal at 0.98x to 5.06 s, then
+  each shot = walk clip from 0.4 s keyed over its world with the depth
+  dolly over the shot; cuts = the original's song times 8.75 … 14.55, last
+  shot held to 16.17 (1.6 s) so it lands. ~4 min render. 12.47 s.
+- Loudness: song 24 is hotter after the drop: −7.6 dB gave −14.9 LUFS;
+  **−9.2 dB → −16.5**.
+- Output is `reels/04/preview-v1.mp4` (not reel.mp4: posting is on).

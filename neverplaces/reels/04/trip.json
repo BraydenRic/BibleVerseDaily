@@ -1,0 +1,26 @@
+{
+  "_about": "Reel 04, 'how was your trip?' walker on song 24. Portal intro (5.06 s) ends on the drop (song 8.75 s); cuts copied from prashansaxadu's 6.2M Reel (song times); the last world holds 1.6 s to land the ending.",
+  "song": "24-mama-ma-instrumental-slowed.m4a",
+  "song_start": 3.69,
+  "gain_db": -9.2,
+  "intro": {"clip": "clips/portal.mp4", "start": 0.0, "speed": 0.98},
+  "cuts": [8.75, 9.38, 10.02, 10.68, 11.35, 11.98, 12.65, 13.25, 13.85, 14.55, 16.17],
+  "shots": [
+    {"walk": "clips/01.mp4", "world": "worlds/01-bridge.jpg", "start": 0.4},
+    {"walk": "clips/02.mp4", "world": "worlds/02-ice.jpg", "start": 0.4},
+    {"walk": "clips/03.mp4", "world": "worlds/03-neon.jpg", "start": 0.4},
+    {"walk": "clips/04.mp4", "world": "worlds/04-desert.jpg", "start": 0.4},
+    {"walk": "clips/05.mp4", "world": "worlds/05-tunnel.jpg", "start": 0.4},
+    {"walk": "clips/06.mp4", "world": "worlds/06-cherry.jpg", "start": 0.4},
+    {"walk": "clips/07.mp4", "world": "worlds/07-library.jpg", "start": 0.4},
+    {"walk": "clips/08.mp4", "world": "worlds/08-aurora.jpg", "start": 0.4},
+    {"walk": "clips/09.mp4", "world": "worlds/09-autumn.jpg", "start": 0.4},
+    {"walk": "clips/10.mp4", "world": "worlds/10-moon.jpg", "start": 0.4}
+  ],
+  "area": 0.31,
+  "near": 0.30,
+  "far": 0.03,
+  "size": [1080, 1920],
+  "fps": 30,
+  "out": "preview-v1.mp4"
+}

@@ -121,9 +121,12 @@ def zoomed(world_img: Image.Image, size: tuple[int, int], z: float) -> np.ndarra
     return np.asarray(world_img.resize(size, Image.BICUBIC, box=box), np.float32)
 
 
-def walk_video(walk: str, world_path: str, out: str, size=(1920, 1080), push: float = 1.08, **kw) -> None:
+def walk_video(walk: str, world_path: str, out: str, size=(1920, 1080), push: float = 1.08,
+               parallax: bool = False, near: float = 0.30, far: float = 0.03, **kw) -> None:
     """Every frame of a green-screen walk clip over a world that pushes in by
-    `push` over the clip (constant rate), at the clip's own frame rate."""
+    `push` over the clip (constant rate), at the clip's own frame rate.
+    parallax=True moves the camera through the world with depth instead
+    (tools/parallax.py): near things stream past, far things barely move."""
     import json, subprocess
     info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                                       "stream=width,height,r_frame_rate", "-of", "json", walk],
@@ -139,8 +142,15 @@ def walk_video(walk: str, world_path: str, out: str, size=(1920, 1080), push: fl
                             "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     fit = None
     n = len(frames)
+    dolly = None
+    if parallax:
+        import sys
+        sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+        from parallax import Dolly
+        dolly = Dolly(world_path, size, near=near, far=far)
     for i, f in enumerate(frames):
-        world = zoomed(world_img, size, push ** (i / max(n - 1, 1)))
+        t = i / max(n - 1, 1)
+        world = dolly.frame(t) if dolly else zoomed(world_img, size, push ** t)
         img = composite(Image.fromarray(f), None, size=size, fit=fit, world=world, **kw)
         fit = composite.last_fit
         enc.stdin.write(np.asarray(img).tobytes())
@@ -154,13 +164,18 @@ def main() -> None:
     ap.add_argument("world")
     ap.add_argument("out")
     ap.add_argument("--push", type=float, default=1.08, help="video: world push-in over the clip")
+    ap.add_argument("--parallax", action="store_true", help="video: depth dolly instead of a flat zoom")
+    ap.add_argument("--near", type=float, default=0.30)
+    ap.add_argument("--far", type=float, default=0.03)
+    ap.add_argument("--size", default="1920x1080", help="output WxH, e.g. 1080x1920 for vertical")
     ap.add_argument("--head", type=float, default=0.42)
     ap.add_argument("--grade", type=float, default=0.5)
     ap.add_argument("--wrap", type=float, default=0.6)
     args = ap.parse_args()
+    size = tuple(int(v) for v in args.size.split("x"))
     if args.walker.endswith(".mp4"):
-        walk_video(args.walker, args.world, args.out, push=args.push, head=args.head, grade=args.grade,
-                   wrap=args.wrap)
+        walk_video(args.walker, args.world, args.out, size=size, push=args.push, parallax=args.parallax,
+                   near=args.near, far=args.far, head=args.head, grade=args.grade, wrap=args.wrap)
     else:
         composite(Image.open(args.walker), Image.open(args.world), head=args.head, grade=args.grade,
                   wrap=args.wrap).save(args.out, quality=95)

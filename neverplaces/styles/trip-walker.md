@@ -106,3 +106,23 @@ Faults:
   then turns and steps through it on the drop; a Flow video), and
   **background motion = free 3D depth parallax** (depth map per world, the
   camera dollies forward through it, near things pass faster than far).
+
+## Test 3 (2026-12-08): vertical + depth parallax, 0 credits
+
+- Depth: Depth Anything V2 Small (`depth-anything/Depth-Anything-V2-Small-hf`)
+  through transformers, CPU torch (installed in a scratch venv:
+  `pip install torch --index-url https://download.pytorch.org/whl/cpu` +
+  `pip install transformers librosa`); ~1 s per image, cached as
+  `<world>.depth.png`. The bridge map was clean (bridge near, islands mid,
+  sky far).
+- `neverplaces/tools/parallax.py` (Dolly): camera moves toward the centre;
+  magnification 1/(1 − t·(far + (near − far)·depth)), far 0.03, near 0.30
+  over the shot; backward warp with 4 fixed-point steps; rendered at 1.25x
+  then downsized. No tearing at the frame edges.
+- `python neverplaces/tools/walkercomp.py test/walk-dress.mp4
+  test/world-bridge.jpg test/walk-bridge-parallax-v.mp4 --parallax --size
+  1080x1920` (run with the venv's python), ~70 s for 72 frames.
+  Preview with the drop audio: `test/preview-parallax-vertical.mp4`.
+- How many worlds: the 6.2M original has ~19 shots because it runs 17.5 s;
+  the user doesn't want 20. Plan ~10 worlds at the original's 0.64 s pace
+  (Reel ≈ 5 s portal intro + ~6.5 s), or fewer at 1.28 s each.

@@ -40,6 +40,14 @@ decisions. **Update it whenever something is learned or decided.**
   young man as in the reference, clean-shaven, no beard", hooded cloak
   instead of a pointed hat), and 2 of 44 had him off to the right. Prompts:
   `reels/01/prompts.json`; master 2K copy: `reels/01/worlds/01-knight-castle.jpg`.
+- **How the reference cuts this song (measured 2026-12-07):** @pazgtmc's
+  Reel DglnfANBUi1 (Sleeping city Aura, its audio starts 0.24 s before our
+  `sleeping-city-aura.m4a`): intro until the first big hit, then a switch
+  **every 8 beats (~2.87 s), steady to the end**; it does not speed up in
+  the double-time part. Cuts in song time: 5.06, 8.03, 10.93, 13.83, 16.63,
+  19.53, 22.33, 25.13, end ~27.4 → **8 scenes after the intro**. So Reel 01
+  needs 8 worlds (8 clips × 12 credits ≈ 96), not 11. User (2026-12-07):
+  "it doesn't need to be every single hit".
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost
   hangs (local network access not granted). Showing a canvas overlay in the

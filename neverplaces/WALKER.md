@@ -183,9 +183,12 @@ Each Reel gets **`reels/NN/cover.jpg`**: an **upright 9:16 crop of its most
 striking world** (center 864x1536 of the 2752x1536 2K image, lanczos to
 1080x1920, JPEG q95), with the walker centered. TikTok's profile grid crops
 it to 3:4 from the middle, which keeps the walker. Reel 01 uses the
-underwater whale world. Make all six crops and pick:
+underwater whale world. Make the candidates, look at the sheet, pick one:
 
-    python3 - (see the snippet in this section's history: crop x0=(w-h*9/16)/2)
+    python neverplaces/tools/covers.py neverplaces/reels/NN            # covers/*.jpg + covers/sheet.jpg
+    python neverplaces/tools/covers.py neverplaces/reels/NN 03-underwater   # writes reels/NN/cover.jpg
+
+(`covers/` is scratch; don't commit it.)
 
 - **Instagram:** `reelpost` sends a folder's `cover.jpg` as `cover_url`
   (public raw GitHub link; the file must be pushed before the post).

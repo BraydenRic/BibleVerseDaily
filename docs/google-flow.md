@@ -173,7 +173,10 @@ credits").** Square images: aspect menu → "1:1 Profile".
 - **Usage limit (2026-12-08):** after ~15 Nano Banana Pro x4 prompts in a
   few hours, Pro answered "You've reached your usage limit. Please try again
   later" (not charged; delete the failed tiles: each tile's Delete button).
-  Nano Banana 2.1 kept working. Spread big image sessions out.
+  Nano Banana 2.1 kept working. Pro was still limited ~9 h later. Images
+  cost no credits, but Google caps how many Pro images you can make in a
+  window. **User, 2026-12-08: use x2 per prompt instead of x4** (x4 only
+  for a hard first image), and fall back to Nano Banana 2.1.
 - **Outpainting works** (zoom out): upload a canvas with the picture shrunk
   into the middle of flat gray, attach it as the only ingredient, and say
   "keep that center picture exactly as it is … replace the gray area". The

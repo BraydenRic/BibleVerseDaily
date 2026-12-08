@@ -80,6 +80,8 @@ Steps that worked, in order:
 4. Render: `python -m neverplaces.zoomloop neverplaces/reels/03`
    (`--frames 0,60,120 --preview` for quick stills). 1080x1920, 30 fps,
    2 s per 3x zoom → 6 levels, 497x total, 339 frames = 11.30 s; ~2 min.
+   v3 (2026-12-08): no green, drift max 0.1 px, last→first 13.5 vs median
+   step 15.5. Waiting for the user's verdict and song pick.
 5. **Verify the loop numerically:** mean frame-to-frame change (median
    14.7) vs last→first (13.6): no jump. No spikes at level switches.
    **Verify no drift:** predict each frame as the previous one zoomed about
@@ -95,13 +97,24 @@ Renderer rules that made it seamless (all in `zoomloop.py`):
   W1 becomes 1330x2382). After: max 0.1 px, i.e. none. Outpaint canvases
   already put the child dead center. Next time, also ask for the portal in
   the exact center and check it before outpainting from it.
+- **Crop/regenerate a level ⇒ regenerate the levels painted around it.**
+  v2 cropped W1 after W6 had been painted around the uncropped W1: W6's
+  repaint no longer lined up, the "match" rule kept it, and a green crescent
+  (the old ball's bottom) plus faint window bars showed over the opening
+  frames (user: "what is the green circle under it?"). v3: W1 saved already
+  centered (`w1-study.jpg`; original kept as `w1-study-original.jpg`), W6 and
+  W5 repainted around it (Nano Banana 2.1; the `*-old.jpg` files are v1/v2).
+  W4 (the compartment) was NOT redone: its window frame hides the swap, and
+  `"match_band": 0.05` stops its old canal repaint from ghosting through.
+- **Check the render for leftover chroma green** (count pixels with
+  g > 140 and g − max(r, b) > 70 per frame): v3 = 0 frames.
 - Constant log-zoom speed; inside each level the camera follows the exact
   map from the level's frame to its child's rectangle, so frame N = frame 0.
 - **Draw from two levels further out**, otherwise the outer image vanishes
   in one frame at each level switch (the study around the ball popped).
 - Inner levels are pasted at their real pixels with a soft edge (2.5% of
-  the width; 12% where both sides are plain space, where a slightly
-  different shade showed as a box).
+  the width; 12% where both sides are plain space or plain sky, where a
+  slightly different shade showed as a box: galaxy→train, canal→townhouse).
 - Where the outer level painted something over the inner one from the edge
   (steam, a roof line), keep the outer pixels ("match": diff of the two,
   only regions touching the rectangle's edge, so no blurry holes in the
@@ -120,7 +133,10 @@ Faults hit (don't repeat):
   appeared.
 - **Nano Banana Pro hit "You've reached your usage limit. Please try again
   later"** after ~15 x4 prompts in this session (not charged; delete the
-  failed tiles). Nano Banana 2.1 still worked and did this outpaint better.
+  failed tiles), and was still limited ~9 h later. Nano Banana 2.1 kept
+  working and did the outpaints at least as well (W2, W6, W5 of v3).
+  User, 2026-12-08: generate **x2 instead of x4** from now on to stretch the
+  free quota (x4 only for a hard first image).
 - W5 repainted the inner townhouse's sky as facade, so a blend of the two
   showed as a flat blue bar; `match_range [12, 30]` on that link keeps the
   outer facade there.

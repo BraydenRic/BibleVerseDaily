@@ -4,7 +4,9 @@
     {
       "image": "levels/w1-study.jpg",
       "child": {
-        "portal": "green"
+        "portal": "green",
+        "center": false,
+        "note": "w1-study.jpg is already cropped so the ball is dead center (center_on_portal); w6 and w5 were repainted around it"
       }
     },
     {
@@ -24,17 +26,16 @@
     {
       "image": "levels/w4-compartment.jpg",
       "child": {
-        "scale": 3
+        "scale": 3,
+        "match_band": 0.05,
+        "note": "w5 was regenerated after w4 (2026-12-08): only the window frame border may cover it"
       }
     },
     {
       "image": "levels/w5-canal.jpg",
       "child": {
         "scale": 3,
-        "match_range": [
-          12,
-          30
-        ]
+        "feather": 0.12
       }
     },
     {

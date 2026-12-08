@@ -19,7 +19,12 @@ Reads <folder>/zoom.json:
   "size"     output [w, h] (default [1080, 1920]), "fps" (default 30)
   "feather"  soft edge of a pasted level, as a fraction of its width (0.025);
              a level's "child" can set its own (wider for plain space, where
-             a slightly different shade would show as a box)
+             a slightly different shade would show as a box). "match"
+             (default on) keeps the outer level's pixels where it painted
+             over the inner one from the edge; "match_range" [low, high]
+             tunes it, "match_band" (fraction of the width) limits it to a
+             thin border: use that when the inner level was regenerated
+             AFTER the outer one, or old repaint ghosts show through.
   "song", "song_start", "gain_db"  optional audio (neverplaces/sounds/), cut
              to the video length with a short crossfade-free loop point
   "out"      output file (default reel.mp4)
@@ -123,7 +128,7 @@ def rect_mask(size: tuple[int, int], rect: tuple[float, float, float, float], fe
 
 
 def overlay_mask(parent: Image.Image, child: Image.Image, rect: tuple[int, int, int, int],
-                 low: float, high: float) -> np.ndarray:
+                 low: float, high: float, band: float | None = None) -> np.ndarray:
     """1 where the child should show inside its rectangle, 0 where the parent's repaint must stay.
 
     Outpainting repaints the center a little; mostly that's harmless (the real
@@ -143,6 +148,10 @@ def overlay_mask(parent: Image.Image, child: Image.Image, rect: tuple[int, int, 
     labels, count = ndimage.label(keep_parent)
     edge = set(np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))) - {0}
     keep_parent = np.isin(labels, list(edge))
+    if band:                                  # only this close to the edge (a frame), never deeper
+        yy, xx = np.mgrid[0:h, 0:w]
+        near = np.minimum.reduce([xx, w - 1 - xx, yy, h - 1 - yy]) < band * w
+        keep_parent &= near
     strength = np.clip((diff - low) / (high - low), 0, 1) * keep_parent
     strength = ndimage.gaussian_filter(strength, 2.0)
     return 1.0 - np.clip(strength, 0, 1)
@@ -177,7 +186,8 @@ def load_levels(folder: Path, spec: dict) -> list[Level]:
             mask = rect_mask((w, h), rect, float(child.get("feather", feather)))
             if child.get("match", True):
                 low, high = child.get("match_range", [28, 60])
-                keep = overlay_mask(im, images[(idx + 1) % len(images)], rect, low, high)
+                keep = overlay_mask(im, images[(idx + 1) % len(images)], rect, low, high,
+                                    child.get("match_band"))
                 x, y = rect[0], rect[1]
                 region = mask[y:y + rh, x:x + rw].astype(np.float32) * keep
                 mask[y:y + rh, x:x + rw] = np.clip(region, 0, 255).astype(np.uint8)

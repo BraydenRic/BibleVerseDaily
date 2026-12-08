@@ -90,3 +90,14 @@ day.) Song: a bouncy edit, 12 or 13, not the slowed one.
   garland, leading lines, toy-sized real objects for scale, blue hour
   warm-vs-cold with rays and mist. The brief-first checklist now lives in
   `README.md`.
+- **Rounds 4–6 (iterating until satisfied, user: "keep iterating, they're
+  free"):** round 4 got composition/light/story right; carousel, globe,
+  snowman and tree still read normal-sized. Re-prompted each with explicit
+  size anchors (the exact phrases are in `../reels/02/prompts.json`
+  "scale_fixes_that_worked"); all four then read colossal. Every pick
+  checked at full size (1376x768 canvas overlay). **Final six, story
+  order:** arrival train → giant carousel market → chandelier avenue →
+  mountain snowman → skyscraper tree → mountain-sized snow globe reveal.
+  Recurring red-bow foreground in 4 of 6 (a deliberate thread; swap one if
+  it feels repetitive). Waiting for the user's OK, then song version +
+  timing, then video.

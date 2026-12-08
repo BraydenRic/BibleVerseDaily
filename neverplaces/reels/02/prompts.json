@@ -37,5 +37,24 @@
    "forest-train (35mm, black locomotive, golden cars, red/gold lit pines, full moon)",
    "reindeer-lake (blue hour, crimson ribbons, brass bells, Nordic village, clock tower, moon)"
   ]
+ },
+ "round4_to_6": {
+  "_about": "Brief-first rounds (2026-12-07), Nano Banana Pro, 16:9, x4. Each prompt: 'Scene N, <beat>. <camera: low angle / street level / hilltop, full-frame, 16-35mm>. <near-foreground element softly out of focus>. <subject with toy-sized real objects for scale>. <blue hour/night, cold blue snow vs warm gold, rays + mist>. True-to-life materials, real snow, real lens bokeh, cinematic color grade, deep layered composition. Bursting with Christmas color: crimson red, emerald green, warm gold, white snow. Heavy snowflakes close to the camera. No people, no text, no watermark.'",
+  "scale_fixes_that_worked": {
+   "carousel": "seen from a snowy hillside above the town; 'taller than the cathedral spire beside it… its horses each larger than the four-storey houses, which reach only to the horses' hooves; the whole market fits between two of its poles'",
+   "snow_globe": "from a high mountain ridge; 'low clouds drift around the middle of its glass, a whole pine forest and a frozen river with a stone bridge look tiny at its base, a steam train circling its base looks like a toy'",
+   "snowman": "'directly BEHIND the village, rising far above it and filling the sky… the snowy peaks beside him reach only his shoulders, the whole village is a tiny strip of lights at his foot, low clouds drift across his chest'",
+   "tree": "from a hilltop far outside the town; 'many times taller than the cathedral… the whole old town is a small cluster of lights around its base, low clouds wrap around its middle, its star glows above the clouds'"
+  },
+  "what_failed": "without explicit size anchors, realism shrinks the giant objects to normal size (round 3 and the first round-4 carousel/globe/snowman/tree)"
+ },
+ "final_picks": {
+  "_about": "Chosen by Claude after full-size checks (2026-12-07), waiting for the user's OK. Flow tile labels (collection never.places).",
+  "1 arrival": "Steam locomotive arriving in snow (round 4)",
+  "2 the market": "Giant carousel at snowy market (scale re-prompt, 'carousel-a')",
+  "3 the avenue": "Snowy avenue with chandeliers (round 4)",
+  "4 the giant": "Giant snowman looms over village (scale re-prompt)",
+  "5 the tree": "Giant Christmas tree in town (scale re-prompt)",
+  "6 the reveal": "Snow globe in snowy valley (scale re-prompt, aerial from a ridge)"
  }
 }

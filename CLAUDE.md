@@ -14,7 +14,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | Posting for the video accounts (Endless Place and later ones) | `reelpost/README.md` |
 | Adding more video accounts (rules, ideas) | `docs/growth-plan.md` |
 | Style library (formats for the multi-theme account, reference research) | `docs/style-library.md` |
-| never.places (@never.places, multi-theme; Reel 01 posted, Reel 02 built) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`**; every style's recipe: **`neverplaces/styles/`** |
+| never.places (@never.places, multi-theme; posts daily 17:00 when a Reel is ready) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`**; every style's recipe: **`neverplaces/styles/`** |
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:
@@ -29,6 +29,9 @@ Standing rules from the user:
   regenerate weak ones.
 - The repo is public, and that's fine. Never commit `.env` or tokens.
 - Clean up after any test (test downloads, test images in Flow, test posts) without being asked (2026-12-06).
+  Copies put in Downloads for the user to watch are temporary: once a thing
+  is posted or saved in the repo, delete them; never touch the user's own
+  files there (cleanup done 2026-12-07).
 - New accounts must not be linked to the user's personal Instagram: don't create or add them while logged into it, and never add them to its Accounts Center (2026-12-06).
 - Other bots push to `main` (post records), so `git pull --rebase` before pushing.
 
@@ -42,7 +45,8 @@ Git has all the code, docs, Reel folders (`softspots/scenes/`,
    manager), never through git or chat. GitHub Actions has its own copies as
    `SOFTSPOTS_*` secrets. Same for `endlessplace/.env` and `neverplaces/.env`
    (`FB_USER_TOKEN`, `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `IG_USER_ID`; GitHub has
-   `ENDLESSPLACE_*` / `NEVERPLACES_*`). Only local commands need them; the
+   `ENDLESSPLACE_*` / `NEVERPLACES_*`). Brand images live in the repo
+   (e.g. `softspots/brand/`), not in Downloads. Only local commands need them; the
    page tokens never expire, and one `FB_USER_TOKEN` serves every account
    (`reelpost/README.md`).
 2. **Tools**: Python 3.12, `pip install -r requirements-dev.txt` and
@@ -66,7 +70,8 @@ Posting status (2026-12-07): Soft Spots posts by itself (GitHub Actions) and
 TikTok is scheduled through Dec 22. The Endless Place posts daily at 15:00
 Pacific through `reelpost` + `.github/workflows/reels.yml`; Reels 01–10 are
 posted or scheduled Dec 7–16 on all three platforms (next empty slot Dec 17).
-never.places (multi-theme, `"enabled": false`): Reel 01 (sideways walker
-beat switch on "Sleeping city") is posted on all three platforms; Reel 02
-(Christmas worlds on the bells sound) is built and waiting for the user's
-OK. Status in `neverplaces/PLAYBOOK.md`.
+never.places (multi-theme) posts at 17:00 Pacific through `reelpost`
+(`"enabled": true` since 2026-12-07): Reel 01 (sideways walker beat switch
+on "Sleeping city") is up on all three platforms; Reel 02 (Christmas worlds
+on the bells sound) is scheduled for Dec 8 17:00 everywhere (TikTok in
+Studio). Status in `neverplaces/PLAYBOOK.md`.

@@ -73,3 +73,18 @@ decays, RT60 ~4.2 s, 48 kHz). Recipe:
 
 Airplane Mode is Limbo's recording (label unknown): mute risk unknown, test
 on the first post.
+
+## "The Patrick Jane viral one" (user, 2026-12-07, name unknown)
+
+Found by sampling Instagram's top "patrick jane edit" Reels (all "Original
+audio" re-uploads), downloading each audio and clustering them by spectrum
+(`scratchpad cluster.py` idea: cross-correlate log spectrograms; 0.99 = same
+upload, ~0.5 = same song, ~0.2 = different).
+
+| File | Audio | Reels | Evidence |
+|---|---|---|---|
+| patrick-jane-roselithh.m4a | Original audio @_roselithh (29222573010715934) | **22K** | same song as @biel_hsg15's 2.4M-view edit (0.99); used on #thementalist #patrickjane edits; caption on one: "Welcome to the show" |
+| patrick-jane-c7pitano.m4a | Original audio @c7pitano (37775135662101407) | 558 | same song as @_45f60's 2M-view edit (0.55) |
+
+Waiting for the user to confirm which one they meant (sent as J and K).
+May contain show dialogue: check before using under visuals.

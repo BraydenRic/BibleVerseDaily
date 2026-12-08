@@ -90,7 +90,11 @@ decisions. **Update it whenever something is learned or decided.**
   read on a phone held normally (upright card), the headphones card stays
   sideways; and a clean green animation (seen on another account; the user then clarified it is a **check**, not a reverse/refresh arrow: a green ring draws itself, then a checkmark inside)
   on the phone's screen when the turn lands
-  (1.5–2.0 s, small pop), before the glint. Waiting for the user's OK.
+  before the glint. User: "not bad at all" but came in too fast → now
+  unhurried: phone turns 0.7–1.35 s, ring draws 1.45–1.95 s, check
+  1.95–2.3 s, springy pop + glow pulse + faint green wash on the screen,
+  glint 2.5–3.1 s, card 1 ends 3.3 s, headphones 3.4–5.06 s. Waiting for
+  the user's OK.
 - Chrome on this PC blocks repeated script downloads from Flow (2nd canvas
   download never arrived) and a fetch from flow.google.com to localhost
   hangs (local network access not granted). Showing a canvas overlay in the

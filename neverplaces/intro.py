@@ -5,13 +5,13 @@ Usage: python neverplaces/intro.py <out.mp4> [total_seconds]
 Look modeled on @agiaayush.arts' intro (the user's pick for the cleanest one),
 in a 1440x2560 file (the size that account posts).
 
-Card 1 (0 .. 3.1 s), upright so it reads on a phone held normally (user,
+Card 1 (0 .. 3.3 s), upright so it reads on a phone held normally (user,
 2026-12-07): a glossy phone with a gold rim, two gold arrows grow, the phone
 turns a quarter counterclockwise to landscape, a green ring draws itself on
 its screen and a green checkmark draws inside it with a small pop, then a light glint sweeps across; bold
 gold "Rotate Your Phone" above and "For Better Experience" below (Orbitron
 Bold, gold gradient).
-Card 2 (3.25 s .. end), sideways like the scenes (laid out 2560x1440 and
+Card 2 (3.4 s .. end), sideways like the scenes (laid out 2560x1440 and
 rotated clockwise): a white headphones icon over "USE HEADPHONES FOR THE BEST
 EXPERIENCE" (Lato Bold). The default total, 5.06 s, ends the intro on Sleeping
 city's first big hit, where the first world cuts in.
@@ -39,8 +39,8 @@ PW, PH = 1440, 2560                 # the file / card 1, upright
 SS = 3                              # supersampling for shapes
 GOLD_TOP, GOLD_MID, GOLD_LOW = (255, 232, 120), (246, 196, 44), (196, 134, 14)
 RIM = (214, 178, 96)
-CARD1_END = 3.1
-CARD2_START = 3.25
+CARD1_END = 3.3
+CARD2_START = 3.4
 
 
 # ---- timing -------------------------------------------------------------------
@@ -208,7 +208,7 @@ def phone_layer(t: float) -> Image.Image:
     big = Image.new("RGBA", (ICON * SS, ICON * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(big)
     c = ICON * SS / 2
-    turn = in_out((t - 0.85) / 0.65)
+    turn = in_out((t - 0.7) / 0.65)
     angle = math.radians(90) * turn
     appear = ease_out(t / 0.35)
     scale = SS * (0.92 + 0.08 * appear)
@@ -226,17 +226,26 @@ def phone_layer(t: float) -> Image.Image:
     shade = Image.new("L", big.size, 0)
     ImageDraw.Draw(shade).polygon(screen, fill=255)
     big.alpha_composite(screen_fill(big.size, shade, appear))
-    # Green check: a ring draws itself on the screen once the phone lands, then a
-    # checkmark draws inside it, with a small pop (1.45 .. 2.0 s).
-    draw = in_out((t - 1.45) / 0.55)
-    if draw > 0:
-        pop = 1 + 0.1 * math.sin(math.pi * clamp((t - 1.92) / 0.3))
-        radius = 0.30 * PHONE_W * scale * pop
-        width = 0.06 * PHONE_W * scale * pop
+    # Green check, unhurried (user, 2026-12-07: the first version came in too
+    # fast): a short beat after the phone lands, the ring draws itself
+    # counterclockwise from the top (1.45 .. 1.95 s), the checkmark draws inside
+    # it (1.95 .. 2.3 s), then a springy pop with a glow pulse and a faint green
+    # wash over the screen.
+    ring = in_out((t - 1.45) / 0.5)
+    tick = in_out((t - 1.95) / 0.35)
+    if ring > 0:
+        since = t - 2.3
+        spring = 0.0 if since <= 0 else 0.13 * math.exp(-5.5 * since) * math.sin(since * 2 * math.pi / 0.42)
+        pulse = 0.0 if since <= 0 else math.exp(-3.0 * since) * min(1.0, since / 0.06)
+        size = 1 + spring
+        radius = 0.30 * PHONE_W * scale * size
+        width = 0.06 * PHONE_W * scale * size
+        if pulse > 0.01:
+            wash = Image.new("RGBA", big.size, GREEN_B + (0,))
+            wash.putalpha(shade.point(lambda v: int(v * 0.16 * pulse)))
+            big.alpha_composite(wash)
         m = Image.new("L", big.size, 0)
         md = ImageDraw.Draw(m)
-        # The ring draws itself first (counterclockwise from the top) ...
-        ring = clamp(draw / 0.55)
         steps = 90
         sweep = 360 * ring
         pts = [(c + radius * math.cos(math.radians(90 + sweep * k / steps)),
@@ -244,8 +253,6 @@ def phone_layer(t: float) -> Image.Image:
         md.line(pts, fill=255, width=int(width), joint="curve")
         for x, y in (pts[0], pts[-1]):
             md.ellipse([x - width / 2, y - width / 2, x + width / 2, y + width / 2], fill=255)
-        # ... then the checkmark draws inside it.
-        tick = clamp((draw - 0.5) / 0.5)
         if tick > 0:
             u = radius / 100
             p0, p1, p2 = (c - 42 * u, c + 2 * u), (c - 12 * u, c + 32 * u), (c + 46 * u, c - 30 * u)
@@ -254,19 +261,20 @@ def phone_layer(t: float) -> Image.Image:
             if tick > 0.35:
                 second = (tick - 0.35) / 0.65
                 line.append((p1[0] + (p2[0] - p1[0]) * second, p1[1] + (p2[1] - p1[1]) * second))
-            tw = width * 1.15
+            tw = width * 1.15 * (0.35 + 0.65 * clamp(tick / 0.12))   # no dot at the start
             md.line(line, fill=255, width=int(tw), joint="curve")
             for x, y in (line[0], line[-1]):
                 md.ellipse([x - tw / 2, y - tw / 2, x + tw / 2, y + tw / 2], fill=255)
         glow = Image.new("RGBA", big.size, GREEN_B + (0,))
-        glow.putalpha(m.filter(ImageFilter.GaussianBlur(14 * SS)).point(lambda v: int(v * 0.55)))
+        glow.putalpha(m.filter(ImageFilter.GaussianBlur((14 + 10 * pulse) * SS))
+                      .point(lambda v: int(min(255, v * (0.5 + 0.5 * pulse)))))
         big.alpha_composite(glow)
         rgb = _diagonal(big.size, ((0, GREEN_A), (0.5, (60, 226, 112)), (1, GREEN_B)))
         face = Image.fromarray(rgb, "RGB").convert("RGBA")
         face.putalpha(m)
         big.alpha_composite(face)
     # Glint: a soft diagonal light band crossing the screen after the arrow.
-    g = clamp((t - 2.05) / 0.6)
+    g = clamp((t - 2.5) / 0.6)
     if 0 < g < 1:
         mask = Image.new("L", big.size, 0)
         ImageDraw.Draw(mask).polygon(screen, fill=255)
@@ -281,8 +289,8 @@ def phone_layer(t: float) -> Image.Image:
         light.putalpha(Image.fromarray((np.asarray(band, float) * np.asarray(mask, float) / 255).astype(np.uint8)))
         big.alpha_composite(light)
     # Arrows: grow in, ride along with the turn, fade once it lands.
-    grow = ease_out((t - 0.35) / 0.4)
-    alpha = grow * (1 - ease_out((t - 1.5) / 0.3))
+    grow = ease_out((t - 0.25) / 0.4)
+    alpha = grow * (1 - ease_out((t - 1.3) / 0.3))
     if alpha > 0.01:
         color = GOLD_MID + (int(255 * alpha),)
         for base in (40, 220):
@@ -291,7 +299,7 @@ def phone_layer(t: float) -> Image.Image:
 
 
 def blurred_phone(t: float) -> Image.Image:
-    if not 0.8 < t < 1.55:
+    if not 0.65 < t < 1.4:
         return phone_layer(t)
     layer = phone_layer(t)
     for k in range(1, 4):
@@ -324,7 +332,7 @@ def frame_at(t: float, total: float) -> Image.Image:
         place(frame, blurred_phone(t), PW / 2, PH * 0.5, card)
         rise = ease_out((t - 0.2) / 0.4)
         place(frame, gold_text("Rotate Your Phone", text_size()), PW / 2, PH * 0.29 - 18 * (1 - rise), card * rise)
-        rise = ease_out((t - 1.2) / 0.4)
+        rise = ease_out((t - 1.05) / 0.4)
         place(frame, gold_text("For Better Experience", text_size()), PW / 2, PH * 0.71 + 18 * (1 - rise), card * rise)
         return frame
     side = Image.new("RGBA", (W, H), (0, 0, 0, 255))

@@ -57,3 +57,19 @@ day.) Song: a bouncy edit, 12 or 13, not the slowed one.
   almost every sky, so the set looks samey: vary the sky per world (galaxy,
   moon, star, sunset clouds) next time. Shown to the user as a numbered
   sheet in the Flow tab; waiting for picks.
+- 2026-12-07, **round 1 rejected** by the user: "they don't really scream
+  Sia … color scheme messed up, more Christmas themed". Research (top Reels
+  on Sia's Snowman audio, 1.5M Reels): the winners (1.9M, 2.3M, 3.6M views)
+  are **real Christmas snow**: heavy snowflakes at night, warm golden
+  streetlights, Christmas markets with carousels (Vienna), chandeliers over
+  a street, reindeer, snowy pines, a lit tree indoors; the earphones edit's
+  source Reel is a red cabin on a snowy fjord in daylight. Palette = **snow
+  white + warm gold + deep Christmas red + evergreen + navy night**; no
+  neon. **Lesson: before inventing a palette, look at what the song's top
+  Reels look like.**
+- **Round 2** (Christmas palette, prompts in `../reels/02/prompts.json`
+  "round2_*"): giant carousel, skyscraper tree, forest train, chandelier
+  avenue, red cabin fjord (daylight), giant snow globe with red ribbon,
+  reindeer lake, giant snowman (red scarf). Flow fault: in a batch of 8 the
+  **last 2 never start**: queue at most 6 at once, then the rest.
+  Waiting for the user's verdict.

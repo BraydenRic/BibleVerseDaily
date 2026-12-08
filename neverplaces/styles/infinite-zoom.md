@@ -188,4 +188,13 @@ Also tried (cands, not sent): Merry-Go-Round of Life (3 uploads), Once Upon
 a December (poor loop match 0.68–0.78), Cornfield Chase. Lagoon stays in
 `zoom.json` (not beat-synced yet).
 
-Still to do: the user's pick, cover, caption.
+**APPROVED (user, 2026-12-08): S1 Polar Express** ("definitely the one …
+fairly seamless as far as the transition"). `zoom.json` now holds it
+(cover 1.3184 on the study, 12.7478 s, start 6.2926 s, gain −2.0 dB);
+`reel.mp4` 1080x1920, 12.73 s, −16.4 LUFS. The other zoom-*.json are kept
+as recipes. Cover = frame 0 (the study with the train in the crystal ball):
+`python -m neverplaces.zoomloop neverplaces/reels/03 --frames 0` → JPEG q95.
+Caption: "Find where it starts 🔁✨" + #infinitezoom #infiniteloop
+#fantasyart #surreal #aiart (a rewatch hook; no film tags).
+Risk: Polar Express is a film score (Warner); built into the file it may be
+claimed or muted. TikTok's music check will show it before posting.

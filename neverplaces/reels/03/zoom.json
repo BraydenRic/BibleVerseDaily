@@ -6,7 +6,8 @@
       "child": {
         "portal": "green",
         "center": false,
-        "note": "w1-study.jpg is already cropped so the ball is dead center (center_on_portal); w6 and w5 were repainted around it"
+        "note": "w1-study.jpg is already cropped so the ball is dead center (center_on_portal); w6 and w5 were repainted around it",
+        "cover": 1.3184
       }
     },
     {
@@ -52,9 +53,10 @@
   "fps": 30,
   "feather": 0.025,
   "out": "reel.mp4",
-  "seconds": 12.0,
-  "song": "20-lagoon-hotel-pools.m4a",
-  "song_start": 2.4,
-  "gain_db": -7.7,
-  "song_note": "Lagoon repeats every 1.5 s phrase; 2.4 s + 12.0 s loops back with similarity 0.948 (random 0.828). -8.8 LUFS -> -7.7 dB."
+  "seconds": 12.7478,
+  "song": "21-polar-express-main-title.m4a",
+  "song_start": 6.2926,
+  "gain_db": -2.0,
+  "loop_crossfade": 0.25,
+  "song_note": "beat-synced with tools/loopfit.py: 5 beats per level (2.32 s), study 2 beats; loop 27 beats; similarity 0.899 vs 0.856. APPROVED by the user 2026-12-08 (\"S1 is definitely the one \u2026 fairly seamless\")."
 }

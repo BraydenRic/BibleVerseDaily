@@ -1,0 +1,123 @@
+"""Put a green-screen walker into a world image (never.places trip walker, 2026-12-08).
+
+    python neverplaces/tools/walkercomp.py <walker.jpg> <world.jpg> <out.jpg> [--head 0.42] [--grade 0.5]
+
+Keys out the flat #00FF00 background (soft matte + green spill removal),
+scales the walker so the top of the head sits at `head` of the frame height
+and the cut-off hips sit on the bottom edge (the framing of the viral "how
+was your trip?" Reels), centers it, then blends it into the world:
+- grade: moves the walker's average colour part of the way toward the
+  world's lower-middle area (0 = none, 1 = full), so a gold world warms her
+  and an ice world cools her;
+- light wrap: the world's light bleeds a few pixels over her outline, the
+  way a real back-lit person looks, instead of a cut-out edge.
+The same functions work per video frame for the walk clips later.
+"""
+from __future__ import annotations
+
+import argparse
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+
+def key(walker: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Return (rgb with green spill removed, alpha 0..1)."""
+    rgb = walker.astype(np.float32)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    greenness = g - np.maximum(r, b)                 # ~150+ on the screen, ~0 on skin/hair/cloth
+    # 10 -> opaque, 55 -> clear. (A looser 30..90 kept the backlit flyaway
+    # hairs half-transparent and lime-tinted: a yellow-green halo.)
+    alpha = np.clip((55.0 - greenness) / 45.0, 0, 1)
+    # keep only the walker (largest solid region), fill holes, soften the edge
+    solid = alpha > 0.5
+    labels, count = ndimage.label(solid)
+    if count:
+        sizes = ndimage.sum(solid, labels, range(1, count + 1))
+        main = ndimage.binary_fill_holes(labels == int(np.argmax(sizes)) + 1)
+        alpha = np.where(ndimage.binary_dilation(main, iterations=2), alpha, 0)
+        alpha = np.maximum(alpha, main.astype(np.float32) * (alpha > 0.15))
+    alpha = np.clip(ndimage.gaussian_filter(alpha, 0.8), 0, 1)
+    # Edge pixels are a mix of hair and screen: take the screen's share out
+    # (colour = a*fg + (1-a)*screen), otherwise a gold rim light + green
+    # screen leaves a yellow-green halo (first test, 2026-12-08).
+    screen = np.median(rgb[alpha < 0.02], axis=0) if (alpha < 0.02).any() else np.array([0, 255, 0], np.float32)
+    a3 = np.maximum(alpha, 0.08)[..., None]
+    fg = np.clip((rgb - (1 - a3) * screen) / a3, 0, 255)
+    fg = np.where(alpha[..., None] > 0.98, rgb, fg)
+    r, g, b = fg[..., 0], fg[..., 1], fg[..., 2]
+    fg[..., 1] = np.minimum(g, np.maximum(r, b) + 8)          # then no pixel greener than its red/blue
+    # Warm pixels (red >= blue) are never greener than red: gold light is
+    # r > g > b. Nano Banana paints a gold rim light on a green screen as a
+    # yellow-green glow; this turns it back to gold. Cyan/blue light (b > r)
+    # is left alone.
+    warm = fg[..., 0] >= fg[..., 2]
+    fg[..., 1] = np.where(warm, np.minimum(fg[..., 1], fg[..., 0] * 0.96), fg[..., 1])
+    # thin, see-through edge pixels: half their saturation (the over-bright
+    # unmixed colour of a stray hair otherwise reads as a coloured fringe)
+    edge = np.clip(1 - alpha, 0, 1)[..., None] * (alpha > 0)[..., None]
+    lum = fg.mean(axis=2, keepdims=True)
+    fg = fg + (lum - fg) * edge * 0.5
+    return fg, alpha
+
+
+def composite(walker_img: Image.Image, world_img: Image.Image, size=(1920, 1080),
+              head: float = 0.42, grade: float = 0.5, wrap: float = 0.6) -> Image.Image:
+    out_w, out_h = size
+    world = np.asarray(world_img.convert("RGB").resize(size, Image.LANCZOS), np.float32)
+    rgb, alpha = key(np.asarray(walker_img.convert("RGB")))
+    ys, xs = np.nonzero(alpha > 0.5)
+    top, bottom = ys.min(), alpha.shape[0]
+    cx = (xs.min() + xs.max()) / 2
+    scale = out_h * (1 - head) / (bottom - top)
+    new_w, new_h = round(alpha.shape[1] * scale), round(alpha.shape[0] * scale)
+    rgb_s = np.asarray(Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).resize((new_w, new_h), Image.LANCZOS),
+                       np.float32)
+    a_s = np.asarray(Image.fromarray((alpha * 255).astype(np.uint8)).resize((new_w, new_h), Image.LANCZOS),
+                     np.float32) / 255
+    # place: head top at head*H, bottom edge on the frame's bottom, centered
+    x0 = round(out_w / 2 - cx * scale)
+    y0 = out_h - new_h
+    layer = np.zeros_like(world)
+    mask = np.zeros(world.shape[:2], np.float32)
+    sx0, sy0 = max(0, -x0), max(0, -y0)
+    dx0, dy0 = max(0, x0), max(0, y0)
+    w = min(new_w - sx0, out_w - dx0)
+    h = min(new_h - sy0, out_h - dy0)
+    layer[dy0:dy0 + h, dx0:dx0 + w] = rgb_s[sy0:sy0 + h, sx0:sx0 + w]
+    mask[dy0:dy0 + h, dx0:dx0 + w] = a_s[sy0:sy0 + h, sx0:sx0 + w]
+
+    # grade toward the world's lower-middle colour (where she stands)
+    region = world[int(out_h * 0.45):, int(out_w * 0.3):int(out_w * 0.7)].reshape(-1, 3).mean(axis=0)
+    inside = mask > 0.5
+    her = layer[inside].mean(axis=0)
+    gain = (region / np.maximum(her, 1)) ** grade
+    gain = gain / gain.mean() * (region.mean() / max(her.mean(), 1)) ** (grade * 0.5)  # hue shift + gentle exposure
+    layer = np.clip(layer * gain, 0, 255)
+
+    # light wrap: blurred world light over her outline
+    edge = np.clip(ndimage.gaussian_filter(1 - mask, 6) * mask, 0, 1)[..., None]
+    glow = ndimage.gaussian_filter(world, (10, 10, 0))
+    layer = layer + (np.maximum(glow, layer) - layer) * edge * wrap * 1.5
+
+    out = world * (1 - mask[..., None]) + layer * mask[..., None]
+    return Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("walker")
+    ap.add_argument("world")
+    ap.add_argument("out")
+    ap.add_argument("--head", type=float, default=0.42)
+    ap.add_argument("--grade", type=float, default=0.5)
+    ap.add_argument("--wrap", type=float, default=0.6)
+    args = ap.parse_args()
+    composite(Image.open(args.walker), Image.open(args.world), head=args.head, grade=args.grade,
+              wrap=args.wrap).save(args.out, quality=95)
+    print(args.out)
+
+
+if __name__ == "__main__":
+    main()

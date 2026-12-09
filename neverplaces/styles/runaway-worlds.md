@@ -24,3 +24,16 @@ audio: agiaayush's sideways fantasy-landscape montages (1.2M / 848K / 332K).
   02 Christmas worlds (upright, bells), 03 zoom loop, 04 trip walker,
   so: sideways, no figure, vibrant spring/twilight palette, Runaway.
 - **Cost:** ~7 clips × 9–12 credits ≈ 70–85 (images free, Nano Banana 3).
+
+## Worlds (prompts, 2026-12-08): Nano Banana 3, 16:9, 2K, x2 each, Ultra account
+
+Shared look line appended to every prompt: "Wide 16:9 cinematic shot,
+hyper-vibrant dreamy fantasy, saturated orange, pink, violet and cyan
+glowing light, soft haze, highly detailed, photoreal, magical. No people, no
+text." Worlds: 1 lantern cliff village above a sea of clouds; 2 treehouse
+town in colossal glowing trees; 3 cottage island on a mirror lake under the
+Milky Way with lavender shores; 4 floating flower-meadow islands with
+waterfalls at sunrise; 5 cherry-blossom lantern canal town at dusk; 6
+bioluminescent flower valley under a giant moon; 7 pastel cliff village by a
+glowing sunset sea with hot-air balloons; 8 (the drop) a colossal glowing
+tree of life full of lanterns and tiny houses under swirling galaxies.

@@ -31,6 +31,14 @@ changes.**
   year**, used for Gemini, Flow and Antigravity once the plan's limit is hit.
   Optional auto-reload. Balance and history: one.google.com/ai/activity.
 
+**Second Google account, ULTRA plan (2026-12-08, the user):** a separate
+Google account (not the PRO one) now has Flow **Ultra: 10,050 credits,
+resets Jan 8**. In Chrome it's account index **/u/5/** (Flow URL
+`flow.google.com/u/5/`); its project **never.places** was created
+2026-12-08. Use it for never.places video work; the old PRO account (43
+credits left) still holds Reels 01–05's assets. The account button in Flow
+shows which account is active; don't write the address into this public repo.
+
 **Credit balance:** the account button (top right, "Account details") opens a
 menu with "**N Google Flow credits** · Resets <date>". 2026-12-08 evening:
 **121 credits, resets Jan 2** (PRO plan). Read it there instead of

@@ -95,3 +95,22 @@ lake 9.93, sakura 12.40, home 14.89, end 16.95 (4 worlds). cutcheck: each
 cut within 0.02 s. v1/v2 kept as `edit-v1.json` / `edit-v2.json`.
 Lesson: on a song with a famous line, **the first world goes on that
 line** (the hook the audience waits for), not on the first loud hit.
+
+
+## User verdict on v3 (2026-12-08 late): not approved yet, "not horrible"
+
+"Tell the other session to add maybe 1–2 clips at the end of it and that
+template is also pretty good, it does take a bit to start but maybe that's
+fine, I also really like that Japanese aesthetic."
+To do next session:
+- **Add 1–2 worlds at the end** (after the home cottage, on the next booms
+  ~17.4 / ~19.8). Our Runaway upload is only 17.2 s (it fades out at 16.5),
+  so first find a **longer upload of the same version** (same speed/key:
+  chroma-match it against `sounds/runaway-agiaayush.m4a`, method in
+  `sounds/README.md`), speech-check it, then extend the cut list. Unused
+  clips ready: `clips/01-cliffs`, `02-treehouse`, `04-islands`,
+  `06-moonvalley`, `07-seaside` (and the Japanese sakura canal is the
+  user's favourite look: consider making the ending world Japanese too,
+  e.g. a torii gate path or a lantern-lit ryokan street).
+- The slow start (intro cards until the drop at 7.43) is acceptable to the
+  user for now.

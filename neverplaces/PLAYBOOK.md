@@ -147,6 +147,11 @@ decisions. **Update it whenever something is learned or decided.**
   hangs (local network access not granted). Showing a canvas overlay in the
   Flow tab works for review (the user sees it too).
 
+## Taste notes (user)
+- 2026-12-08: **really likes the Japanese aesthetic** (Reel 05's cherry-blossom
+  lantern canal at dusk): bring it into more Reels and worlds.
+- 2026-12-08: doesn't like single-shot "impossible object" Reels (sky whales).
+
 ## Direction (user, 2026-12-08): explore "sendable" Reels seriously
 
 Reels people forward to someone (couples, best friends, family) are the

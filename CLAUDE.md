@@ -84,11 +84,14 @@ never.places 17:00). The Endless Place: Reels 01–10 posted or queued Dec
 queued for Dec 9, 04 (trip walker, now a proven template:
 `neverplaces/styles/trip-walker.md`) for Dec 10, all three platforms.
 
-**Handoff (2026-12-08 late night, switching PCs):** never.places Reels 05
-("Runaway worlds", sideways) and 06 ("Snowman's journey") are built
-(`reels/05|06/preview.mp4`, v3, the user's notes applied) and **waiting for
-the user's OK** → then rename to `reel.mp4`, add `post.json` (proposed Fri
-Dec 11 / Sat Dec 12 12:00) and schedule TikTok. Reel 07 needs a new idea
+**Handoff (2026-12-08 late night, switching PCs):** never.places **Reel 06 ("Snowman's journey") is
+APPROVED and scheduled Fri Dec 11 12:00 everywhere** (IG/FB via reelpost,
+TikTok in Studio); it's the template for "sendable story" Reels
+(`neverplaces/styles/snowman-journey.md`). **Reel 05 ("Runaway worlds")
+is NOT approved yet**: the user wants 1–2 more worlds at the end (needs a
+longer upload of the same Runaway version first) — exact to-do at the end
+of `neverplaces/styles/runaway-worlds.md`. The user **really likes the
+Japanese aesthetic** (the sakura lantern canal): use it more. Reel 07 needs a new idea
 (sky whales dropped; next = a "sendable" story, e.g. two lanterns finding
 each other; see `docs/style-library.md` → "STRATEGY: make Reels people SEND
 to someone"). Flow work now happens on the user's second Google account

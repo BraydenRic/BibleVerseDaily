@@ -1,5 +1,25 @@
 # Snowman's journey (vertical story, slowed "Snowman")
 
+**APPROVED 2026-12-08 (v3), user: "a very good template possibility and reel, I like it, approve".
+Scheduled Fri Dec 11 12:00 on Instagram/Facebook (`reels/06/reel.mp4` +
+`post.json`) and TikTok (Studio, AI label on, both checks "No issues found").**
+
+## TEMPLATE: the "sendable story" Reel (from Reel 06)
+A tiny journey of one cute stand-in character to meet someone, told in 8–9
+shots on a love song's big kicks, ending on a lyric about home/love:
+1. Hero image of the character (Nano Banana 3, 9:16, x2), then every shot
+   with the hero (or the latest two-character image) attached as a
+   reference: "the exact same [character] as in the reference image (…)".
+2. Shots: alone & longing → fast journey (1 bar each) → arrival (2 shots)
+   → meeting → close-up of them together on the key lyric → long ending.
+3. **A cut on every big kick while the singing is going** (the user asked for
+   both extra cuts: 11.20 and 15.55); only the ending shot may hold.
+4. Clips Omni 1.2 Flash 9:16 (3 s for 1-bar shots, 5 s for 2-bar, 8 s for
+   the ending), animate the characters gently; `build_cuts.py`; cutcheck.
+5. Caption: the story in one line + emoji; cover = the meeting/cuddle.
+Total ≈ 110 credits. Ideas for the next ones: `docs/style-library.md` →
+"STRATEGY: make Reels people SEND to someone".
+
 ## Reel 06 brief (2026-12-08; user: three Reels in parallel without check-ins, "minimize cost by perfecting the images first")
 
 Research (Instagram, 2026-12-08): on Sia "Snowman" the winners are romantic

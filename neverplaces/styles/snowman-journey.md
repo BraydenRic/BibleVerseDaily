@@ -23,3 +23,24 @@ home… let's hit the North Pole and live happily").
   the aurora, snow falling (end ~24 s).
 - **No enlarging:** 9:16 clips downloaded 4K and only scaled down.
 - **Cost:** 6 clips × 5 s × 3 credits = 90 (images free).
+
+## Reel 06 built (2026-12-08 night), waiting for the user
+
+- Images (Nano Banana 3, 9:16, x2): hero first (`images/1-alone.jpg`, pick a),
+  then every shot with the hero attached as an **ingredient** ("Add
+  ingredients to the prompt box" → the asset, click twice; it drops off
+  after each prompt, so re-attach every time) + "The exact same little
+  snowman as in the reference image (…)". Identity held in all 10 images.
+  Picks: sled a, train a, palace b (a looked like a famous theme-park
+  castle), meeting a (twig hands touching), hill a. Mrs. Snow = pink scarf +
+  holly sprig.
+- Clips (Omni 1.2 Flash, Frames, 9:16, 720p, x1): alone 5 s, sled 3 s, train
+  3 s, palace 5 s, meeting 5 s, hill 8 s = **87 credits**, all usable first
+  time; the snowmen are animated (he tilts his head up; they turn and hold
+  hands; she leans on his shoulder).
+- Cuts on the big kicks (waveform chart): 4.76, 6.92, 9.03, 13.33, 17.61,
+  end 24.0 (fade 1.6 s). The meeting covers "you are my home, my home for
+  all seasons" (14.9–19.2 s in the speech check, i.e. the lyric).
+- New builder **`neverplaces/build_cuts.py`** (upright, no intro): `edit.json`
+  → `preview.mp4`, 1080x1920, 24 s, −16.5 LUFS (gain −3.3). Cover = the
+  meeting image; caption "The snowman who found his home ☃️❄️".

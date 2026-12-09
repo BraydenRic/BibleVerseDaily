@@ -1,0 +1,19 @@
+{
+  "_about": "Reel 07 'Sky whales' (2026-12-08): one impossible idea, one calm shot (S3, predmet_ai style) on predmet's own 'Peace' original audio (their 24.6M Reel), 10.9 s.",
+  "song": "predmet-peace.m4a",
+  "song_start": 0.0,
+  "gain_db": -1.1,
+  "fade_in": 0.3,
+  "fade_out": 1.2,
+  "out": "preview.mp4",
+  "cuts": [
+    0.0,
+    10.9
+  ],
+  "sections": [
+    {
+      "clip": "clips/whales.mp4",
+      "start": 0.0
+    }
+  ]
+}

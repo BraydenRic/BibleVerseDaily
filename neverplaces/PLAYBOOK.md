@@ -154,6 +154,15 @@ decisions. **Update it whenever something is learned or decided.**
   skipped its scheduled runs; fixed in `reelpost/README.md`. TikTok keeps
   17:00 for the Reels already scheduled in Studio.
 
+- **Reels 05–07 built 2026-12-08 night, waiting for the user's OK** (user:
+  make three in parallel without check-ins, images first to save credits):
+  05 "Runaway worlds" (sideways, AURORA "Runaway", `styles/runaway-worlds.md`),
+  06 "Snowman's journey" (upright story, slowed "Snowman",
+  `styles/snowman-journey.md`), 07 "Sky whales" (one shot, predmet "Peace",
+  `styles/sky-whales.md`). Each folder has `preview.mp4` (not `reel.mp4`
+  until approved), cover, caption. Proposed: Fri Dec 11, Sat 12, Sun 13 at
+  noon. Made on the Ultra account (credits 10,050 → 9,845). The dropped
+  snow-globe Reel lives in `experiments/05-snowglobe/`.
 - **Reel 04 = "how was your trip?" trip walker, approved 2026-12-08** (v6:
   portal intro, 13 worlds/outfits on every big beat of song 24, depth
   parallax). **Scheduled Thu Dec 10, 12:00 Pacific on all three**:

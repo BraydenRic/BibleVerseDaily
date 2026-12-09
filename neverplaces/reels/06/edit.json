@@ -1,0 +1,45 @@
+{
+  "_about": "Reel 06 'Snowman's journey' (2026-12-08): slowed Snowman (@lecus_edits upload). Big kicks every ~2.14 s read off the waveform; the journey runs fast (sled, train: 1 bar each), then slows: palace 2 bars, the meeting on 'you are my home' 2 bars, the hill to the end (song fades).",
+  "song": "snowman-slowed-lecus.m4a",
+  "song_start": 0.0,
+  "gain_db": -3.3,
+  "fade_in": 0.15,
+  "fade_out": 1.6,
+  "out": "preview.mp4",
+  "cuts": [
+    0.0,
+    4.76,
+    6.92,
+    9.03,
+    13.33,
+    17.61,
+    24.0
+  ],
+  "sections": [
+    {
+      "clip": "clips/1-alone.mp4",
+      "start": 0.1
+    },
+    {
+      "clip": "clips/2-sled.mp4",
+      "start": 0.5
+    },
+    {
+      "clip": "clips/3-train.mp4",
+      "start": 0.5
+    },
+    {
+      "clip": "clips/4-palace.mp4",
+      "start": 0.3
+    },
+    {
+      "clip": "clips/5-meet.mp4",
+      "start": 0.4
+    },
+    {
+      "clip": "clips/6-hill.mp4",
+      "start": 0.6,
+      "speed": 1.0
+    }
+  ]
+}

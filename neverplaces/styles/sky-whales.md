@@ -13,3 +13,15 @@ swells ~4–5 s), the audio of their 24.6M Reel.
   drifting, village lights twinkling. 9:16, 4K download scaled down.
 - Images first (free, several variants), then one 12 s clip (36 credits).
 - Caption "Sky whales 🐋" + 5 tags.
+
+## Reel 07 built (2026-12-08 night), waiting for the user
+
+- Images: two prompts × 2 (a pod in front of a full moon; a single whale
+  under the Milky Way): pick = the pod with the moon (`images/whales.jpg`):
+  the clearest single idea.
+- Clip: Omni 1.2 Flash, 9:16, **11 s = 33 credits** (length slider on
+  Ultra goes to 20 s; past 10 s it moves in 2 s steps, and clicking the
+  slider jumps to where you click: use End then ArrowLeft and read the
+  credit count). The pod glides across the moon, push-in over the village.
+- `build_cuts.py`, `edit.json` → `preview.mp4` 10.9 s, −16.5 LUFS (gain
+  −1.1). Cover = frame at 4 s; caption "Sky whales 🐋✨".

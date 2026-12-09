@@ -197,3 +197,18 @@ audio is mid af".
   C a real music-box lullaby; configs in `reels/05/sound-options/`. All three
   speech-checked clean, 0 green frames, -16.2..-16.3 LUFS. Waiting for the
   user's pick.
+
+## Verdict on the snow-globe/jar reveal (user, 2026-12-08 night): "mid ass reel"
+
+"The waves audio is just mid and the resolution isn't fixed." Dropped.
+**Lesson (the root cause, not the symptoms):** Flow video is ~720p of real
+detail on this plan (4K locked). A shot that starts *inside* a small object
+must enlarge the clip 2–3x, and no amount of upscaling, sharpening, grain or
+detail transfer makes that look right to the user. Design shots so every
+AI clip is shown at about its own size (≤1.3x): one slow push-in on a full
+frame, cuts between full frames, or code camera moves that only *shrink*
+the clip. Don't build a concept that fights the tool's resolution, and
+don't lean on AI-generated ambient sound (the storm roar) as the payoff.
+Hours spent: ~4; credits: 78 (storm 30, two room clips 24 + 24).
+The renderer (`neverplaces/portal_reveal.py`) still works for shots that
+pull back from a FULL-frame scene (it shrinks, never enlarges).

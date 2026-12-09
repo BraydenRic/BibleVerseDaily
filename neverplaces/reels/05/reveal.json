@@ -66,5 +66,26 @@
   "out": "test/preview-globe.mp4",
   "end_zoom": 1.15,
   "end_center_y": 0.47,
-  "end_center_x": 0.545
+  "end_center_x": 0.545,
+  "inner_detail": {
+    "image": "test/l1-storm-b.jpg",
+    "rects": [
+      [
+        0.415,
+        0.295,
+        0.595,
+        0.64
+      ]
+    ],
+    "ellipses": [
+      [
+        0.5,
+        0.68,
+        0.37,
+        0.065
+      ]
+    ],
+    "feather": 0.012,
+    "strength": 1.0
+  }
 }

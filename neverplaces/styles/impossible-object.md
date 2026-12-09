@@ -172,3 +172,28 @@ and the audio is talking about event horizon in a black hole". Two causes:
   4.74x pull-back, 11.5 s, -16.4 LUFS, no speech, 0 green frames, no jumps.
 - Cover = frame at 5.2 s (globe and base filling the frame); caption "A
   storm in a snow globe ❄️" + 5 tags.
+
+## v3 (2026-12-08 night): sharp opening + music-box sound options
+
+User on v2: "the resolution of it is horrible at least at the start and the
+audio is mid af".
+- **Detail transfer (`inner_detail`):** the lighthouse and rocks never move,
+  and the Nano Banana 3 still they were animated from has ~2x the clip's
+  real detail. The renderer adds the still's fine texture (the band finer
+  than the 720p clip can show, σ 1.3 still px) onto the enlarged clip inside
+  fixed regions (tower rect [0.415, 0.295, 0.595, 0.64], rocks ellipse
+  [0.5, 0.68, 0.37, 0.065]), scaled by the clip's local brightness, backing
+  off where the clip is >1.12x brighter than the still (spray, the beam
+  flaring into the lens: at the first threshold 1.35 the railings were drawn
+  over the glare), much darker, or near white. Camera checked locked first
+  (phase correlation: 0 px shift all clip long). Result: stone blocks,
+  railings, icicles crisp at the opening. Sky and sea stay clip-only (they
+  move; a still's texture there would look like dirt on the lens).
+- **Sound:** a snow globe is a music box, so the storm roars alone for
+  2.3 s, then gets muffled while a music-box-like melody comes in (`song_at`
+  2.3, `song_fade_in` 1.5, `song_start_db` -8, each song pre-balanced to
+  ~-16 LUFS by `gain_db`). Three options rendered with `--remux` (sound only,
+  same picture): A Hedwig's Theme (celesta), B Once Upon a December (piano),
+  C a real music-box lullaby; configs in `reels/05/sound-options/`. All three
+  speech-checked clean, 0 green frames, -16.2..-16.3 LUFS. Waiting for the
+  user's pick.

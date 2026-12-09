@@ -33,6 +33,10 @@ Reads <folder>/reveal.json:
             "outer_clip_start" (Reel seconds, default = when the pull starts)
             at "outer_clip_speed"; "outer_clip_region" {"above": 0.635,
             "circles": [[x, y, r]], "feather"} picks the parts (else a motion map)
+  "inner_detail" {"image": sharp still of the inner scene (the clip's start
+            frame), "rects": [[x0,y0,x1,y1]], "ellipses": [[cx,cy,rx,ry]] (inner-frame
+            fractions: the parts that never move), "strength"}: adds the still's
+            fine texture there while the clip is shown enlarged
   "inner_sharpen" [radius, percent]: unsharp mask on the inner clip when it's
             shown enlarged (use the 720p ORIGINAL download, not Flow's 1080p
             upscale); "grain": film grain (std, 0-255) over the whole frame
@@ -40,6 +44,7 @@ Reads <folder>/reveal.json:
   "outer_clip_region": {"still_pad": [top, bottom, side]} (fractions of the
             portal size) keeps the glass object itself from the sharp still
   "size", "fps", "out"; optional "song", "song_start", "gain_db", "fade_out",
+  "song_at" (Reel s, the song starts there), "song_fade_in" (s),
   "lufs" (-16), "sound": {"inner_db", "muffled_db", "muffle_hz", "outer_db",
             "song_start_db"}: the inner clip's sound is loud, then muffled (low
             pass) as the camera pulls out; room sound and the song rise with it
@@ -145,6 +150,60 @@ class Inner:
                 ).astype(np.uint8)
 
 
+class Detail:
+    """Fine texture from a sharp still of the inner scene, added to the
+    enlarged inner clip on the parts that don't move (2026-12-08, Reel 05: the
+    720p storm clip enlarged ~3x at the globe's opening looked soft; the
+    lighthouse and rocks never move and the 2K Nano Banana still has ~2x the
+    real detail). Only detail finer than the clip can show is added, scaled to
+    the clip's local brightness (the beam relights the tower), and it backs
+    off where the clip is much brighter or darker than the still there
+    (spray over the rocks, the lamp flaring)."""
+
+    def __init__(self, folder: Path, cfg: dict, inner: "Inner"):
+        img = Image.open(folder / cfg["image"]).convert("RGB")
+        W = img.width
+        H = round(W * inner.h / inner.w)
+        img = img.resize((W, H), Image.LANCZOS)
+        d = np.asarray(img, np.float32)
+        sigma = float(cfg.get("sigma", 0.6 * W / inner.w))   # the clip's real resolution in still px
+        self.hf = d - ndimage.gaussian_filter(d, (sigma, sigma, 0))
+        self.low = ndimage.gaussian_filter(d.mean(-1), 6 * W / inner.w)
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        u, v = xx / W, yy / H
+        m = np.zeros((H, W), np.float32)
+        feather = float(cfg.get("feather", 0.012))
+        for x0, y0, x1, y1 in cfg.get("rects", []):
+            inside = np.minimum.reduce([u - x0, x1 - u, (v - y0) * H / W, (y1 - v) * H / W])
+            m = np.maximum(m, np.clip(inside / feather + 0.5, 0, 1))
+        for cx, cy, rx, ry in cfg.get("ellipses", []):
+            r = np.sqrt(((u - cx) / rx) ** 2 + ((v - cy) / ry) ** 2)
+            m = np.maximum(m, np.clip((1 - r) * min(rx, ry) / feather + 0.5, 0, 1))
+        self.mask = m * float(cfg.get("strength", 1.0))
+        self.W, self.H = W, H
+        print(f"detail from {cfg['image']}: {W}x{H}, band below {sigma:.1f} px, mask {float((m > 0.5).mean()):.1%}")
+
+    def apply(self, rgb: np.ndarray, fu: np.ndarray, fv: np.ndarray) -> np.ndarray:
+        """rgb: the sampled clip on screen; fu, fv: each screen pixel's position in the inner frame (0..1)."""
+        cx_, cy_ = fu * self.W - 0.5, fv * self.H - 0.5
+        m = ndimage.map_coordinates(self.mask, [cy_, cx_], order=1, mode="constant")
+        if m.max() <= 0:
+            return rgb
+        low_s = ndimage.map_coordinates(self.low, [cy_, cx_], order=1, mode="nearest")
+        lum = rgb.mean(-1)
+        low_v = ndimage.gaussian_filter(lum, 8)
+        ratio = np.clip((low_v + 6) / (low_s + 6), 0.3, 3.0)
+        # back off where the clip is brighter than the still (spray, the beam
+        # flaring into the lens: the railings showed through the glare at
+        # 1.35..1.95) or near white, and where it's much darker
+        guard = (np.clip(1 - (ratio - 1.12) / 0.3, 0, 1) * np.clip((ratio - 0.45) / 0.25, 0, 1)
+                 * np.clip((225 - low_v) / 45, 0, 1))
+        a = (m * guard)[..., None]
+        hf = np.stack([ndimage.map_coordinates(self.hf[..., c], [cy_, cx_], order=1, mode="constant")
+                       for c in range(3)], -1)
+        return rgb + a * hf * np.minimum(ratio, 1.6)[..., None]
+
+
 class Room:
     """Cinemagraph of the outer image: the still stays (sharp, 2K) and only the
     parts that move in a locked-camera clip of it (candle flame, falling snow)
@@ -207,6 +266,16 @@ class Room:
 def smoothstep(x: float) -> float:
     x = min(max(x, 0.0), 1.0)
     return x * x * (3 - 2 * x)
+
+
+def remux(folder: Path, spec_name: str, video_from: Path, out: Path) -> Path:
+    """Redo only the sound (another song or mix) on an already rendered video."""
+    spec = json.loads((folder / spec_name).read_text())
+    timing = spec["timing"]
+    hold_a, pull, hold_b = (float(timing[k]) for k in ("hold_start", "pull", "hold_end"))
+    _mux(spec, folder, video_from, out, hold_a + pull + hold_b, (hold_a, pull))
+    print(out)
+    return out
 
 
 def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None = None,
@@ -274,6 +343,7 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
     if spec.get("outer_clip"):
         room = Room(folder / spec["outer_clip"], outer.shape[:2], main, float(spec.get("outer_clip_start", hold_a)),
                     float(spec.get("outer_clip_speed", 1.0)), outer, spec.get("outer_clip_region"))
+    detail = Detail(folder, spec["inner_detail"], inner) if spec.get("inner_detail") else None
     sharp = spec.get("inner_sharpen")
     sharpen = (float(sharp[0]), int(sharp[1])) if sharp else None
     grain = float(spec.get("grain", 0.0))
@@ -391,6 +461,8 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
             py = (iy - in_y0) / in_h * fh - 0.5
             i_rgb = np.stack([ndimage.map_coordinates(fr[..., c], [py, px], order=1, mode="nearest")
                               for c in range(3)], -1)
+            if detail is not None and on_screen_w > inner.w * 1.05:
+                i_rgb = detail.apply(i_rgb, (px + 0.5) / fw, (py + 0.5) / fh)
             i_rgb = i_rgb * (1 - (1 - sh) * g) + sn * g
             img = i_rgb * a + o_rgb * (1 - a)
             if grain:
@@ -472,7 +544,14 @@ def _mux(spec: dict, folder: Path, video: Path, out: Path, total: float, timing:
         song = Path(spec["song"])
         if not song.is_absolute():
             song = HERE / "sounds" / song
-        music = _audio(song, float(spec.get("song_start", 0.0)), 1.0, total)
+        # "song_at": Reel time where the song comes in (storm alone before it)
+        at = float(spec.get("song_at", 0.0))
+        music = _audio(song, float(spec.get("song_start", 0.0)), 1.0, total - at)
+        music = np.concatenate([np.zeros(int(at * SR), np.float32), music])[:n]
+        music = np.pad(music, (0, n - len(music)))
+        fade_in = float(spec.get("song_fade_in", 0.0))
+        if fade_in > 0:
+            music *= np.clip((tt - at) / fade_in, 0, 1)
         low = 10 ** (float(snd.get("song_start_db", -14.0)) / 20)
         mix += 10 ** (float(spec.get("gain_db", 0.0)) / 20) * (low + (1 - low) * u) * music
     fade = float(spec.get("fade_out", 1.0))
@@ -488,7 +567,7 @@ def _mux(spec: dict, folder: Path, video: Path, out: Path, total: float, timing:
     wav = out.with_suffix(".wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                     str(wav)], input=mix.tobytes(), check=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(wav), "-map", "0:v", "-map", "1:a",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(wav), "-map", "0:v:0", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ac", "2", "-shortest", str(out)], check=True)
     wav.unlink()
     print(f"audio: {_lufs(mix):.1f} LUFS")
@@ -500,7 +579,12 @@ def main() -> None:
     parser.add_argument("spec", nargs="?", default="reveal.json")
     parser.add_argument("--frames", help="comma-separated frame numbers: save stills to test/ instead")
     parser.add_argument("--preview", action="store_true", help="write test/preview-reveal.mp4")
+    parser.add_argument("--remux", nargs=2, metavar=("VIDEO", "OUT"),
+                        help="only redo the sound: take the picture from VIDEO, write OUT")
     args = parser.parse_args()
+    if args.remux:
+        remux(Path(args.folder), args.spec, Path(args.remux[0]), Path(args.remux[1]))
+        return
     frames = [int(f) for f in args.frames.split(",")] if args.frames else None
     build(Path(args.folder), args.spec, frames, args.preview)
 

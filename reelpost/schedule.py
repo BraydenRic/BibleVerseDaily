@@ -86,3 +86,13 @@ def is_due(state: dict, schedule: dict, now: datetime | None = None) -> tuple[bo
     if times and now - times[-1] < timedelta(hours=schedule["min_hours_between_posts"]):
         return False, f"last post was under {schedule['min_hours_between_posts']}h ago"
     return True, f"{open_slots} open slot(s) in the last 24h"
+
+
+def next_slot(schedule: dict, now: datetime | None = None) -> datetime:
+    """The first post time after now (today's if it's still ahead, else tomorrow's)."""
+    zone = ZoneInfo(schedule["timezone"])
+    now = (now or datetime.now(timezone.utc)).astimezone(zone)
+    return min(datetime.combine(day, time.fromisoformat(value), tzinfo=zone)
+               for day in (now.date(), now.date() + timedelta(days=1))
+               for value in schedule["post_times"]
+               if datetime.combine(day, time.fromisoformat(value), tzinfo=zone) > now)

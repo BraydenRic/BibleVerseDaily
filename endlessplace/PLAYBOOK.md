@@ -9,11 +9,15 @@ this file whenever something is learned or decided** (the user asked for it,
 
 As of **2026-12-07 late night**:
 - **01** posted Dec 7 (Instagram, Facebook, TikTok).
-- **02-10** queued one a day at 15:00 Pacific, **Dec 8-16**, on all three:
+- **02** posted Dec 8 (Instagram/Facebook late, 17:39, by a manual run:
+  GitHub skipped the scheduled runs; TikTok on time).
+- **Instagram/Facebook moved to noon Pacific from Dec 9** (user, 2026-12-08);
+  TikTok stays at 15:00 as scheduled in Studio.
+- **03-10** queued one a day, **Dec 9-16**, on all three:
   Instagram/Facebook by the workflow (each folder's `post.json` "not_before"),
   TikTok scheduled in TikTok Studio. Sounds alternate (odd main, even heavens).
   09-10 are the @lawsonthing-style eerie megacities (wall city, mirror city).
-- **Next empty slot: Dec 17 15:00.**
+- **Next empty day: Dec 17** (noon on Instagram/Facebook).
 - **To do: tidy Flow** (user, 2026-12-07): one collection per *account*, kept
   clean. Keep the image items listed in `endlessplace/flow-keepers.json` and
   all videos; trash the rest. Plan: favorite the keepers (open each by its

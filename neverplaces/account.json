@@ -11,10 +11,10 @@
     "schedule": {
       "timezone": "America/Los_Angeles",
       "post_times": [
-        "17:00"
+        "12:00"
       ],
       "min_hours_between_posts": 3,
-      "note": "5 pm Pacific (8 pm Eastern), clear of Soft Spots' 12:00/19:00 and The Endless Place's 15:00. Turned on 2026-12-07 when the user said to schedule Reel 02 for tomorrow. Each Reel has its own caption.txt; the caption here is only a fallback."
+      "note": "Noon Pacific every day (the user's call, 2026-12-08, after GitHub skipped every run between 10:38 and 17:37 that day). Was 17:00 before. Same time as Soft Spots' first slot; separate workflow, so no clash. TikTok times are set separately in TikTok Studio."
     }
   }
 }

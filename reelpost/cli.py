@@ -1,6 +1,7 @@
 """Command line.
 
-    python -m reelpost due                            which accounts have a Reel due now (the workflow's first step)
+    python -m reelpost wait [--up-to MIN]             sleep until the next post time if it's within MIN minutes (the workflow's first step)
+    python -m reelpost due                            which accounts have a Reel due now
     python -m reelpost <account> queue                list the Reels and which are posted
     python -m reelpost <account> next [--daily]       post the next unposted Reel (--daily: only if a slot is due)
     python -m reelpost <account> post <folder>        post one Reel folder
@@ -20,7 +21,8 @@ import argparse
 import os
 import subprocess
 import sys
-from datetime import datetime
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .account import (REPO_ROOT, SECRET_KEYS, Account, AccountError, default_video_name, discover_accounts,
@@ -28,7 +30,7 @@ from .account import (REPO_ROOT, SECRET_KEYS, Account, AccountError, default_vid
                       read_secrets, reel_folders, write_secrets)
 from .meta import MetaError, find_page_for, post_facebook_reel, post_instagram_reel, token_expiry
 from . import tiktok_studio
-from .schedule import is_due, load_state, posted_folders, record_extra, record_post
+from .schedule import is_due, load_state, next_slot, posted_folders, record_extra, record_post
 
 
 def _next_reel(account: Account, now: datetime | None = None):
@@ -87,6 +89,43 @@ def _due(args: argparse.Namespace) -> int:
     if output:
         with open(output, "a") as handle:
             handle.write(f"accounts={' '.join(due_accounts)}\n")
+    return 0
+
+
+def _wait(args: argparse.Namespace, now: datetime | None = None, sleep=time.sleep) -> int:
+    """Sleep until the next slot of any account that's on, if it's within args.up_to minutes.
+
+    GitHub starts this repo's scheduled runs only 2-3 times a day (and drops
+    the rest), so a run every 30 minutes can't be counted on. Instead, any run
+    that lands in the hours before a slot stays up and posts it on time.
+    Nothing to wait for (a slot is already open, or the next one is too far
+    off) means no sleep: the normal "due" check runs straight away.
+    """
+    now = now or datetime.now(timezone.utc)
+    upcoming = []
+    for name in discover_accounts():
+        account = load_account(name)
+        if not account.enabled:
+            continue
+        if is_due(load_state(account.state_path), account.schedule, now=now)[0]:
+            print(f"{name}: a slot is open now, no wait")
+            return 0
+        slot = next_slot(account.schedule, now)
+        if _next_reel(account, slot)[0] is None:
+            print(f"{name}: nothing ready for {slot:%b %d %H:%M}, not waiting for it")
+            continue
+        upcoming.append((slot, name))
+    if not upcoming:
+        print("no account is on")
+        return 0
+    slot, name = min(upcoming)
+    seconds = (slot - now).total_seconds() + 30
+    if seconds > args.up_to * 60:
+        print(f"next slot {name} {slot:%b %d %H:%M %Z} is over {args.up_to} min away; not waiting")
+        return 0
+    print(f"waiting {seconds / 60:.0f} min for {name}'s slot at {slot:%b %d %H:%M %Z}")
+    sys.stdout.flush()
+    sleep(seconds)
     return 0
 
 
@@ -208,6 +247,10 @@ def _push_secrets(account: Account, args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["wait"]:
+        parser = argparse.ArgumentParser(prog="python -m reelpost wait")
+        parser.add_argument("--up-to", type=int, default=330, help="longest wait in minutes")
+        return _run(lambda: _wait(parser.parse_args(argv[1:])))
     if argv[:1] == ["due"]:
         parser = argparse.ArgumentParser(prog="python -m reelpost due")
         parser.add_argument("--account", help="only this account (also when it's off)")

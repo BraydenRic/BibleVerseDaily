@@ -14,7 +14,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | Posting for the video accounts (Endless Place and later ones) | `reelpost/README.md` |
 | Adding more video accounts (rules, ideas) | `docs/growth-plan.md` |
 | Style library (formats for the multi-theme account, reference research) | `docs/style-library.md` |
-| never.places (@never.places, multi-theme; posts daily 17:00 when a Reel is ready) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`**; every style's recipe: **`neverplaces/styles/`** |
+| never.places (@never.places, multi-theme; posts daily at noon when a Reel is ready) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`**; every style's recipe: **`neverplaces/styles/`** |
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:
@@ -66,12 +66,12 @@ Git has all the code, docs, Reel folders (`softspots/scenes/`,
 5. **Claude's memory notes** (`~/.claude/...`) stay on each PC. These repo
    docs are the source of truth, so keep them updated.
 
-Posting status (2026-12-07): Soft Spots posts by itself (GitHub Actions) and
-TikTok is scheduled through Dec 22. The Endless Place posts daily at 15:00
-Pacific through `reelpost` + `.github/workflows/reels.yml`; Reels 01–10 are
-posted or scheduled Dec 7–16 on all three platforms (next empty slot Dec 17).
-never.places (multi-theme) posts at 17:00 Pacific through `reelpost`
-(`"enabled": true` since 2026-12-07): Reel 01 (sideways walker beat switch
-on "Sleeping city") is up on all three platforms; Reel 02 (Christmas worlds
-on the bells sound) is scheduled for Dec 8 17:00 everywhere (TikTok in
-Studio). Status in `neverplaces/PLAYBOOK.md`.
+Posting status (2026-12-08): Soft Spots posts by itself (GitHub Actions) and
+TikTok is scheduled through Dec 22. **The Endless Place and never.places post
+to Instagram/Facebook at noon Pacific every day** (user, 2026-12-08; were
+15:00 and 17:00) through `reelpost` + `.github/workflows/reels.yml`, whose
+scheduled runs wait for the post time (`reelpost/README.md`). TikTok keeps
+the times already set in TikTok Studio (Endless 15:00 through Dec 16,
+never.places 17:00). The Endless Place: Reels 01–10 posted or queued Dec
+7–16 (next empty day Dec 17). never.places: Reels 01–02 up everywhere, 03
+queued for Dec 9. Status in `neverplaces/PLAYBOOK.md`.

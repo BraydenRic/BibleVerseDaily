@@ -284,3 +284,15 @@ def test_without_a_cover_the_first_frame_is_used(fake_meta, account_on_disk):
     assert cli.main(["dreamy", "next", "--check"]) == 0
     create = next(call for call in fake_meta if call[0] == "post" and call[1].endswith("/media"))
     assert create[2]["thumb_offset"] == "0" and "cover_url" not in create[2]
+
+
+# ---- waiting for the post time ---------------------------------------------------
+
+from reelpost.schedule import next_slot
+
+
+def test_next_slot_is_today_then_tomorrow():
+    noon = {"timezone": "America/Los_Angeles", "post_times": ["12:00"], "min_hours_between_posts": 3}
+    assert next_slot(noon, at(9, 10, 38)) == at(9, 12)
+    assert next_slot(noon, at(9, 12, 0)) == at(10, 12)
+    assert next_slot(noon, at(9, 17)) == at(10, 12)

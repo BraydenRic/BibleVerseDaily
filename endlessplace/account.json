@@ -14,10 +14,10 @@
     "schedule": {
       "timezone": "America/Los_Angeles",
       "post_times": [
-        "15:00"
+        "12:00"
       ],
       "min_hours_between_posts": 3,
-      "note": "The user's call, 2026-12-07: one Reel a day at 3 pm Pacific (6 pm Eastern), clear of Soft Spots' 12:00 and 19:00. Caption approved the same day."
+      "note": "Noon Pacific every day (the user's call, 2026-12-08, after GitHub skipped every run between 10:38 and 17:37 that day). Was 15:00 before. Same time as Soft Spots' first slot; separate workflow, so no clash. TikTok times are set separately in TikTok Studio."
     }
   }
 }

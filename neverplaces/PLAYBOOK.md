@@ -149,6 +149,11 @@ decisions. **Update it whenever something is learned or decided.**
 
 ## Status
 
+- **Posting time is noon Pacific on Instagram/Facebook from Dec 9** (user,
+  2026-12-08; was 17:00). Reel 02 went up late on Dec 8 (17:40) because GitHub
+  skipped its scheduled runs; fixed in `reelpost/README.md`. TikTok keeps
+  17:00 for the Reels already scheduled in Studio.
+
 - **Reel 03 = infinite zoom loop, approved 2026-12-08** (upright, no intro
   card, Polar Express main title, beat-synced; recipe
   `styles/infinite-zoom.md`). **Scheduled for Wed Dec 9, 17:00 Pacific on

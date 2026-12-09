@@ -50,7 +50,8 @@ jobs:
   post:
     if: github.event_name != 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # Up to 6 hours: a run that lands before a post time waits for it (below).
+    timeout-minutes: 360
     steps:
       # The tip of main, so a delayed run sees what the last run recorded.
       - uses: actions/checkout@v7.0.1
@@ -60,6 +61,16 @@ jobs:
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: "3.12"
+
+      # GitHub starts this repo's scheduled runs only 2-3 times a day, so
+      # don't count on one landing right after the post time: a scheduled run
+      # within 5.5 hours of the next post time sleeps until it (free on a
+      # public repo), then fetches main again so it sees any newer records.
+      - name: Wait for the post time
+        if: github.event_name == 'schedule' || inputs.mode == 'scheduled'
+        run: |
+          python -m reelpost wait --up-to 330
+          git pull -q --ff-only origin main
 
       - name: Anything due?
         id: due

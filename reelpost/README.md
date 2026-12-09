@@ -34,8 +34,10 @@ python -m reelpost endlessplace tiktok 02 2026-12-08T15  # prints the Browser MC
 python -m reelpost endlessplace tiktok 01 now            # same, but posts right away
 ```
 
-Schedule each Reel for the same slot Instagram will post it (15:00 Pacific
-for The Endless Place: Reel n goes up on the n-th posting day). Chrome must be
+Schedule each Reel on the same day Instagram will post it (Instagram and
+Facebook post at noon Pacific since 2026-12-08; TikTok times picked before
+that stay at 15:00 for The Endless Place and 17:00 for never.places, and
+noon is fine for new ones). Chrome must be
 logged into that account's TikTok (one account at a time on the website).
 The batch stops before the final click unless both checks say "No issues
 found" and the caption and slot are right. The first time an account
@@ -114,4 +116,16 @@ Facebook. The user noticed at 17:36. Fix that day: `gh workflow run reels.yml
 TikTok (scheduled in Studio) posted both on time. If you're in a session
 near a slot, check `gh run list --workflow reels.yml` after the slot and
 dispatch `mode=scheduled` when no run happened.
+
+**Fix (2026-12-08): post at noon, and scheduled runs wait for it.** The user
+asked for one simple time, noon every day, for both accounts. The workflow's
+first step, `python -m reelpost wait --up-to 330`, makes any scheduled run
+that starts within 5.5 hours before the next post time sleep until it (plus
+30 s), pull main, then post. GitHub's few runs a day usually include a
+morning one, so noon goes out on time; the job timeout is 360 min (GitHub's
+maximum). If no run lands in those 5.5 hours, the old catch-up still posts
+on the next run. No outside timer (user: "no way we need an outside timer").
+Free: Actions minutes cost nothing on a public repo. While a run waits, the
+`reels` concurrency group holds later runs as pending (they then find
+nothing due).
 

@@ -22,6 +22,8 @@ Reads <folder>/reveal.json:
             soft reflection arc (upper left), so it reads as glass
   "timing"  {"hold_start": s, "pull": s, "hold_end": s}: the pull-back eases in
             and out (smoothstep in log-zoom)
+  "end_zoom" (>= 1), "end_center_x" / "end_center_y" (0..1): end on a tighter crop of the
+            outer image instead of all of it
   "start_fill"  0..1: frame 0 is the largest screen-shaped rectangle inside
             the portal circle times this (0.95), so it shows only the inner
             scene; that's ~2x closer than the inner frame's own size, so use a
@@ -31,6 +33,12 @@ Reads <folder>/reveal.json:
             "outer_clip_start" (Reel seconds, default = when the pull starts)
             at "outer_clip_speed"; "outer_clip_region" {"above": 0.635,
             "circles": [[x, y, r]], "feather"} picks the parts (else a motion map)
+  "inner_sharpen" [radius, percent]: unsharp mask on the inner clip when it's
+            shown enlarged (use the 720p ORIGINAL download, not Flow's 1080p
+            upscale); "grain": film grain (std, 0-255) over the whole frame
+  "glass": {"glint": [angle_deg, rho, size]} adds a warm light reflection (sphere)
+  "outer_clip_region": {"still_pad": [top, bottom, side]} (fractions of the
+            portal size) keeps the glass object itself from the sharp still
   "size", "fps", "out"; optional "song", "song_start", "gain_db", "fade_out",
   "lufs" (-16), "sound": {"inner_db", "muffled_db", "muffle_hz", "outer_db",
             "song_start_db"}: the inner clip's sound is loud, then muffled (low
@@ -46,7 +54,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
@@ -162,8 +170,9 @@ class Room:
             ys, xs = np.nonzero(portal)
             pw, ph = xs.max() - xs.min(), ys.max() - ys.min()
             box = np.zeros((H, W), np.float32)
-            box[max(0, int(ys.min() - 0.3 * ph)):int(ys.max() + 0.05 * ph),
-                max(0, int(xs.min() - 0.12 * pw)):int(xs.max() + 0.12 * pw)] = 1
+            top, bottom, side = region.get("still_pad", [0.3, 0.05, 0.12])
+            box[max(0, int(ys.min() - top * ph)):int(ys.max() + bottom * ph),
+                max(0, int(xs.min() - side * pw)):int(xs.max() + side * pw)] = 1
             box = ndimage.gaussian_filter(box, feather / 2)
             m = m * (1 - box)
             del yy, xx
@@ -248,9 +257,15 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
           f"({inner.w * s_w / in_w:.0f} source px across the screen)")
     s_h = s_w * aspect
     S = np.array([cx - s_w / 2, cy - s_h / 2])
-    e_w = W2 if H2 / W2 >= aspect else H2 / aspect
+    e_w = (W2 if H2 / W2 >= aspect else H2 / aspect) / float(spec.get("end_zoom", 1.0))
     e_h = e_w * aspect
-    E = np.array([(W2 - e_w) / 2, (H2 - e_h) / 2])
+    # end view: centred on the portal sideways; its centre height a fraction of
+    # the outer image ("end_center_y"), kept inside the image
+    ecx = float(spec["end_center_x"]) * W2 if "end_center_x" in spec else cx
+    ecx = min(max(ecx, e_w / 2), W2 - e_w / 2)
+    ecy = float(spec.get("end_center_y", 0.5)) * H2
+    ecy = min(max(ecy, e_h / 2), H2 - e_h / 2)
+    E = np.array([ecx - e_w / 2, ecy - e_h / 2])
     k = e_w / s_w
     P = (E - k * S) / (1 - k)
     print(f"pull-back {k:.2f}x about ({P[0]:.0f}, {P[1]:.0f})")
@@ -259,6 +274,10 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
     if spec.get("outer_clip"):
         room = Room(folder / spec["outer_clip"], outer.shape[:2], main, float(spec.get("outer_clip_start", hold_a)),
                     float(spec.get("outer_clip_speed", 1.0)), outer, spec.get("outer_clip_region"))
+    sharp = spec.get("inner_sharpen")
+    sharpen = (float(sharp[0]), int(sharp[1])) if sharp else None
+    grain = float(spec.get("grain", 0.0))
+    grain_rng = np.random.default_rng(5)
     lens = float(spec.get("lens", 0.15))
     glass = spec.get("glass", {})
     edge_dark = float(glass.get("edge", 0.35))
@@ -284,6 +303,12 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
         ang = np.arctan2(dy, dx)
         arc = np.exp(-((rho - 0.80) / 0.07) ** 2) * np.clip(np.cos(ang + 2.3), 0, 1) ** 3
         shine = (highlight * 255 * arc)[..., None] * np.ones(3, np.float32)
+        glint = glass.get("glint")   # [angle_deg, rho, size]: a warm reflection of a light (the candle)
+        if glint:
+            gx = float(glint[1]) * np.cos(np.radians(glint[0]))
+            gy = -float(glint[1]) * np.sin(np.radians(glint[0]))
+            spot = np.exp(-(((dx - gx) ** 2 + (dy - gy) ** 2) / float(glint[2]) ** 2))
+            shine = shine + (255 * 0.9 * spot)[..., None] * np.array([1.0, 0.8, 0.55], np.float32)
     del yy, xx
 
     out = folder / (spec.get("out", "reel.mp4") if not preview else "test/preview-reveal.mp4")
@@ -335,9 +360,18 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
             # inner layer through the portal, with sphere refraction
             frame = Image.fromarray(inner.at(t))
             on_screen_w = in_w / scale               # the inner frame's width on screen, px
-            target = max(64, min(inner.w, int(on_screen_w * 1.25)))
-            if target < inner.w:
+            if on_screen_w > inner.w * 1.05:
+                # enlarged: Lanczos to the on-screen size, then a light unsharp
+                # mask (measured 2026-12-08: the raw 720p clip enlarged this way
+                # looks photographic; Flow's own 1080p upscale enlarged looked painted)
+                target = int(on_screen_w)
                 frame = frame.resize((target, round(target * inner.h / inner.w)), Image.LANCZOS)
+                if sharpen:
+                    frame = frame.filter(ImageFilter.UnsharpMask(radius=sharpen[0], percent=sharpen[1], threshold=2))
+            else:
+                target = max(64, min(inner.w, int(on_screen_w * 1.25)))
+                if target < inner.w:
+                    frame = frame.resize((target, round(target * inner.h / inner.w)), Image.LANCZOS)
             fr = np.asarray(frame, np.float32)
             fh, fw = fr.shape[:2]
             ddx, ddy = (ox - cx) / half_w, (oy - cy) / half_h
@@ -358,6 +392,10 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
                               for c in range(3)], -1)
             i_rgb = i_rgb * (1 - (1 - sh) * g) + sn * g
             img = i_rgb * a + o_rgb * (1 - a)
+            if grain:
+                # one film grain over everything: hides the enlarged inner clip's
+                # softness and makes the layers read as one camera
+                img = img + grain_rng.normal(0, grain, img.shape[:2])[..., None]
             img = np.clip(img + 0.5, 0, 255).astype(np.uint8)
             if frames is not None:
                 Image.fromarray(img).save(folder / f"test/reveal-frame-{f:04d}.jpg", quality=92)

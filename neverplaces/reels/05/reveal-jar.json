@@ -1,0 +1,52 @@
+{
+  "_about": "Reel 05: storm in a glass jar (bottled storm). Pull back from inside the storm to the jar on a windowsill (camera move in code: neverplaces/portal_reveal.py). A snow globe was tried first: reveal-globe.json.",
+  "outer": "test/l2-jar-a.jpg",
+  "inner": "clips/storm.mp4",
+  "cover": 1.0,
+  "lens": 0.08,
+  "glass": {
+    "edge": 0.3,
+    "highlight": 0.3
+  },
+  "timing": {
+    "hold_start": 2.5,
+    "pull": 6.0,
+    "hold_end": 3.0
+  },
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "out": "test/preview-jar.mp4",
+  "start_fill": 0.95,
+  "inner_speed": 0.8,
+  "shape": "cylinder",
+  "outer_clip": "clips/room-jar.mp4",
+  "outer_clip_start": 2.5,
+  "outer_clip_speed": 0.92,
+  "song": "26-snowfall-oneheart.m4a",
+  "song_start": 0.0,
+  "gain_db": 0.0,
+  "fade_out": 1.2,
+  "lufs": -16.0,
+  "sound": {
+    "inner_db": 0.0,
+    "muffled_db": -12.0,
+    "muffle_hz": 320,
+    "outer_db": 4.0,
+    "song_start_db": -16.0
+  },
+  "outer_clip_region": {
+    "above": 0.635,
+    "circles": [
+      [
+        0.83,
+        0.69,
+        0.09
+      ]
+    ],
+    "feather": 0.015
+  },
+  "inner_start": 0.8
+}

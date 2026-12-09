@@ -140,3 +140,35 @@ inside the glass is moving footage.
 - Cover = the frame at 4.8 s (the corked jar filling the frame, storm
   inside); caption "Bottled storm ⛈️" + 5 tags.
 - Preview `reels/05/test/preview-jar.mp4`, 11.5 s; waiting for the user.
+
+## v2 (2026-12-08 late): back to the SNOW GLOBE, clean song
+
+User on the jar version: "kinda mid af … the snowglobe would've been better
+and the audio is talking about event horizon in a black hole". Two causes:
+1. **The song upload had a voice-over.** "Original sound" uploads of songs
+   often carry someone talking (this one from a physics account). Claude
+   can't listen, so: **`tools/speechcheck.py`** (faster-whisper "small",
+   CPU, audio decoded with ffmpeg) now runs on every song and clip. It caught
+   the black-hole voice-over word for word; 4 of 6 "snowfall" uploads had
+   speech. Song 26 is now the speech-free @zhuanghongyiart upload (chroma
+   match 0.70 to the song vs 0.53 for an unrelated one). The whole library
+   was checked: only real lyrics (Airplane Mode, Runaway, shader).
+2. **The jar was the wrong call** (it was technically sharper, but the
+   user's taste wins: a snow globe is the magical object). The globe's
+   sharpness problem was solved instead: Flow's **1080p upscale** enlarged
+   2.2x looks painted; the **720p ORIGINAL** download enlarged with Lanczos
+   to the on-screen size + unsharp mask (2 px, 60%) + film grain (σ 4.5 over
+   the whole frame) looks photographic even at ~3.3x (`inner_sharpen`,
+   `grain`; compared side by side on the same crop).
+- Globe config (`reveal.json`; the jar one is `reveal-jar.json`):
+  `clips/storm-720.mp4` from 0.8 s at 0.8x, `cover` 1.02, `lens` 0.12,
+  start inside the circle (`start_fill` 0.95), glass rim darkening + upper-
+  left reflection arc + a small warm candle glint on the rim (`glint`
+  [12°, 0.9, 0.035]; at rho 0.74 it read as a light inside the storm), room
+  cinemagraph from `clips/room-globe.mp4` (window above 55.3% of the height
+  + a circle round the candle; the globe and its base always from the
+  still), end on a 1.15x crop centred at x 0.545 / y 0.47 (the full frame
+  left a big dark band under the globe; centred, the candle was cut in half).
+  4.74x pull-back, 11.5 s, -16.4 LUFS, no speech, 0 green frames, no jumps.
+- Cover = frame at 5.2 s (globe and base filling the frame); caption "A
+  storm in a snow globe ❄️" + 5 tags.

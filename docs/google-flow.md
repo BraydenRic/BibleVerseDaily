@@ -31,6 +31,11 @@ changes.**
   year**, used for Gemini, Flow and Antigravity once the plan's limit is hit.
   Optional auto-reload. Balance and history: one.google.com/ai/activity.
 
+**Credit balance:** the account button (top right, "Account details") opens a
+menu with "**N Google Flow credits** · Resets <date>". 2026-12-08 evening:
+**121 credits, resets Jan 2** (PRO plan). Read it there instead of
+estimating from what was spent (the estimate said ~12; it was 121).
+
 ## Models (checked 2026-12-06)
 
 - **Images:** Nano Banana 2.1 (default; Imagen is no longer offered). x1–x4

@@ -1,7 +1,7 @@
 {
   "plan_index": 1,
   "next_day": 1,
-  "last_posted_date": "2026-12-07",
+  "last_posted_date": "2026-12-08",
   "history": [
     {
       "plan": "01-gospel-of-mark",
@@ -324,6 +324,13 @@
       "ref": "Malachi 3:1",
       "date": "2026-12-07",
       "media_id": "17974453880961826"
+    },
+    {
+      "plan": "02-advent",
+      "day": 10,
+      "ref": "Luke 1:13",
+      "date": "2026-12-08",
+      "media_id": "17993428821093421"
     }
   ]
 }

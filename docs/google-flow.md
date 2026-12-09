@@ -35,6 +35,20 @@ changes.**
 
 - **Images:** Nano Banana 2.1 (default; Imagen is no longer offered). x1–x4
   images per prompt, all free.
+- **Nano Banana 3 (launched 2026-12-08, checked live the same evening):**
+  in the model menu as "Nano Banana 2 Lite / Nano Banana 2.1 / **Nano
+  Banana 3**"; it replaces Nano Banana Pro. Settings with it: **Image
+  resolution 1k / 2k** (native 2K on paid plans: no 62 s upscale download
+  step), Thinking level Low/Medium/High, x1–x4; the bar still says **0
+  credits**. Picking it reset the count to x1: set **x2** again (user rule).
+  Flow's announcement (pasted by the user): better precision and text, **up
+  to 14 reference images** (character consistency across worlds), an
+  interactive editor (click/box-select an object to edit, recolor, move or
+  remove it; up to 5 at once; style transfer; **isolate a transparent
+  PNG**), and Flow Tools that split subject / background / text into
+  layers or SVGs; 8K upscale only on AI Ultra. Usage limits: see Flow's
+  Help Center (not checked yet); Pro hit "usage limit" after ~15 x4
+  prompts, so watch for it.
 - **Video:**
   - **Omni 1.2 Flash**: the user's pick for slow, calm motion. **3 credits per
     second** at 720p (4 s = 12, 5 s = 15, 10 s = 30), times the x1–x4 count.
@@ -80,8 +94,8 @@ changes.**
   "Editable text" box: fill, Enter). Checked 2026-12-07.
 - **Prompt bar settings ("Settings trigger")**:
   - Image: aspect ratio (16:9, 3:2, 4:3, 5:4, 1:8, 1:4, **9:16**, 2:3, 3:4,
-    4:5, 1:1), model (**Nano Banana 2.1**, Nano Banana Pro, Nano Banana 2
-    Lite), **Thinking level** (Low / Medium / High / Extra thorough), x1–x4.
+    4:5, 1:1), model (**Nano Banana 2.1**, **Nano Banana 3** since 2026-12-08
+    (replaced Pro), Nano Banana 2 Lite), **Thinking level** (Low / Medium / High / Extra thorough), x1–x4.
     Always 0 credits.
   - Video: **Frames** (start/end image) or **Ingredients** (reference
     images), 16:9 or 9:16, model, **360p or 720p**, Length slider (**3–15 s**),

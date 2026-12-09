@@ -1,0 +1,93 @@
+{
+  "_about": "Reel 05: storm in a snow globe (user, 2026-12-08: the globe over the jar). Pull back from inside the storm to the globe on a windowsill; camera move in code (neverplaces/portal_reveal.py). Storm = the 720p ORIGINAL clip enlarged with Lanczos + unsharp + grain (Flow's 1080p upscale looked painted at the globe's 3x). Jar version: reveal-jar.json.",
+  "outer": "test/l2-globe-a.jpg",
+  "inner": "clips/storm-720.mp4",
+  "inner_start": 0.8,
+  "inner_speed": 0.8,
+  "inner_sharpen": [
+    2,
+    60
+  ],
+  "grain": 4.5,
+  "shape": "sphere",
+  "cover": 1.02,
+  "lens": 0.12,
+  "start_fill": 0.95,
+  "glass": {
+    "edge": 0.35,
+    "highlight": 0.22,
+    "glint": [
+      12,
+      0.9,
+      0.035
+    ]
+  },
+  "timing": {
+    "hold_start": 2.5,
+    "pull": 6.0,
+    "hold_end": 3.0
+  },
+  "outer_clip": "clips/room-globe.mp4",
+  "outer_clip_start": 2.5,
+  "outer_clip_speed": 0.92,
+  "outer_clip_region": {
+    "above": 0.553,
+    "circles": [
+      [
+        0.9,
+        0.53,
+        0.1
+      ]
+    ],
+    "feather": 0.015,
+    "still_pad": [
+      0.08,
+      0.5,
+      0.08
+    ]
+  },
+  "song": "27-once-upon-a-december-piano.m4a",
+  "song_start": 0.0,
+  "gain_db": 5.8,
+  "fade_out": 1.2,
+  "lufs": -16.0,
+  "sound": {
+    "inner_db": 0.0,
+    "muffled_db": -12.0,
+    "muffle_hz": 320,
+    "outer_db": 4.0,
+    "song_start_db": -8.0
+  },
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "out": "test/preview-globe.mp4",
+  "end_zoom": 1.15,
+  "end_center_y": 0.47,
+  "end_center_x": 0.545,
+  "inner_detail": {
+    "image": "test/l1-storm-b.jpg",
+    "rects": [
+      [
+        0.415,
+        0.295,
+        0.595,
+        0.64
+      ]
+    ],
+    "ellipses": [
+      [
+        0.5,
+        0.68,
+        0.37,
+        0.065
+      ]
+    ],
+    "feather": 0.012,
+    "strength": 1.0
+  },
+  "song_at": 2.3,
+  "song_fade_in": 1.5
+}

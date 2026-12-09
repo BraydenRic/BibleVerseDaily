@@ -23,7 +23,7 @@ difference real quick since it's free … by trying to create Reel 05".
 
 ## Nano Banana 3 vs 2.1 (2026-12-08): same prompts, 9:16, x2 each
 
-Files: `../reels/05/test/nb3-*.jpg`, `nb21-*.jpg`.
+Files: `../experiments/05-snowglobe/test/nb3-*.jpg`, `nb21-*.jpg`.
 
 | | Nano Banana 2.1 | **Nano Banana 3** |
 |---|---|---|
@@ -58,11 +58,11 @@ and soft rims).
 - Images: Nano Banana 3, 9:16, x2 each. Credits on hand: 121.
 
 ### Built so far (2026-12-08 night)
-- Images (Nano Banana 3, x2 each): `reels/05/test/l2-globe-a.jpg` (picked:
+- Images (Nano Banana 3, x2 each): `experiments/05-snowglobe/test/l2-globe-a.jpg` (picked:
   room, frosty window, village, candle; globe dead center, **green disc clean
   first try**), `l2-globe-b.jpg`; `l1-storm-b.jpg` (picked: lighthouse dead
   center, huge waves), `l1-storm-a.jpg`.
-- Renderer `neverplaces/portal_reveal.py` + `reels/05/reveal.json`: finds the
+- Renderer `neverplaces/portal_reveal.py` + `experiments/05-snowglobe/reveal.json`: finds the
   green disc (centre, radius), maps the inner scene into it with a slight
   sphere refraction (`lens` 0.12), rim darkening + a reflection arc, and pulls
   the camera back about ONE fixed point with a smoothstep ease in log-zoom
@@ -73,7 +73,7 @@ and soft rims).
   frame). Starting inside the circle means ~2x enlargement of the inner
   scene, so the storm video must be downloaded at **4K Upscaled** (Flow
   offers 270p GIF / 720p / 1080p / 4K for videos).
-- Still-storm test `reels/05/test/preview-still.mp4`: 11 s, frame-to-frame
+- Still-storm test `experiments/05-snowglobe/test/preview-still.mp4`: 11 s, frame-to-frame
   change smooth (max 9.4, median 7.1, step-size jumps ≤ 0.41: no jerks).
 
 ## Reel 05 built (2026-12-08 night): the BOTTLED STORM (jar), not the globe
@@ -139,7 +139,7 @@ inside the glass is moving footage.
   dropped; kept as `clips/room-globe.mp4`) + jar room clip 24 = **78**.
 - Cover = the frame at 4.8 s (the corked jar filling the frame, storm
   inside); caption "Bottled storm ⛈️" + 5 tags.
-- Preview `reels/05/test/preview-jar.mp4`, 11.5 s; waiting for the user.
+- Preview `experiments/05-snowglobe/test/preview-jar.mp4`, 11.5 s; waiting for the user.
 
 ## v2 (2026-12-08 late): back to the SNOW GLOBE, clean song
 
@@ -194,7 +194,7 @@ audio is mid af".
   2.3, `song_fade_in` 1.5, `song_start_db` -8, each song pre-balanced to
   ~-16 LUFS by `gain_db`). Three options rendered with `--remux` (sound only,
   same picture): A Hedwig's Theme (celesta), B Once Upon a December (piano),
-  C a real music-box lullaby; configs in `reels/05/sound-options/`. All three
+  C a real music-box lullaby; configs in `experiments/05-snowglobe/sound-options/`. All three
   speech-checked clean, 0 green frames, -16.2..-16.3 LUFS. Waiting for the
   user's pick.
 

@@ -1,6 +1,6 @@
 """Render a "pull back to reveal" Reel through a green portal (never.places, 2026-12-08).
 
-    python -m neverplaces.portal_reveal neverplaces/reels/05 [reveal.json] [--frames 0,90,200 --preview]
+    python -m neverplaces.portal_reveal neverplaces/experiments/05-snowglobe [reveal.json] [--frames 0,90,200 --preview]
 
 The camera starts inside the portal (the inner scene fills the screen) and
 pulls back until the whole outer image is in view. The camera move is pure

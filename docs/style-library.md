@@ -314,6 +314,36 @@ to be checked on the phone.
 Decision pending: the user picks the style + audio for Reel 02 from the
 concepts sent 2026-12-07.
 
+## STRATEGY: make Reels people SEND to someone (user, 2026-12-08) — top priority to explore
+
+User, on Reel 06 (the snowman's journey to meet Mrs. Snow): "this could be a
+huge style… Reels explode when it's something you can send to other people,
+this is something couples can send to each other… record this as a serious
+thing to look into… reels that are able to be sent to others is a style we
+should explore for a lot of different themes and reel ideas".
+Why it matters: sends/shares are the strongest reach signal on Instagram
+and TikTok; a Reel that says something *about* a relationship gets forwarded
+("this is us", "tag your person"). Design rules for "sendable" Reels:
+- **A clear relationship it's about:** couple, best friend, sibling, mum/dad,
+  long distance, "my person", "the friend who…". One look at it and the
+  viewer thinks of one specific person.
+- **A tiny story with a payoff** (journey → meeting / reunion / "home"),
+  not a montage; characters the viewer projects onto (cute non-human
+  stand-ins work: snowmen, two birds, two lanterns, two little robots…).
+- **Lyric or caption that does the sending:** "you are my home", "send this
+  to your person", "tag who you'd run away with".
+- Keep our visual strengths (impossible worlds, one character kept identical
+  with Nano Banana 3 reference images, cuts on the song's big hits).
+Idea bank (to build out): long-distance couple as two lanterns drifting
+across the sky until they meet; two penguins sliding across an ice world to
+each other; best friends as two little paper boats sailing impossible seas
+together; a fox and a rabbit sharing an umbrella through rain worlds;
+"mum/dad" version: a big and a little snowman / bear; "my person" version
+of the trip walker (two travellers holding hands across worlds); seasonal:
+Valentine's (Feb), Mother's/Father's Day.
+Measure: shares/sends per view on each Reel (Instagram Insights "Shares")
+vs. the non-sendable ones.
+
 ## "Runaway" (AURORA) research, 2026-12-08 (user: "lets use runaway by aurora, I like that song")
 
 - Our copy `neverplaces/sounds/runaway-agiaayush.m4a` = agiaayush's original

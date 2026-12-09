@@ -147,6 +147,13 @@ decisions. **Update it whenever something is learned or decided.**
   hangs (local network access not granted). Showing a canvas overlay in the
   Flow tab works for review (the user sees it too).
 
+## Direction (user, 2026-12-08): explore "sendable" Reels seriously
+
+Reels people forward to someone (couples, best friends, family) are the
+top direction to explore across many themes; Reel 06 (snowman's journey to
+Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
+"STRATEGY: make Reels people SEND to someone".
+
 ## Status
 
 - **Posting time is noon Pacific on Instagram/Facebook from Dec 9** (user,

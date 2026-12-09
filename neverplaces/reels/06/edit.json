@@ -5,7 +5,7 @@
   "gain_db": -3.3,
   "fade_in": 0.15,
   "fade_out": 1.6,
-  "out": "preview.mp4",
+  "out": "reel.mp4",
   "cuts": [
     0.0,
     4.76,

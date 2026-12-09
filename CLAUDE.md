@@ -37,6 +37,10 @@ Standing rules from the user:
 - **Show only the best version** (user, 2026-12-08): if you can already see
   how a preview could be better, do it before showing it; don't present a
   version and offer the improvements as options. Take the time it needs.
+- **Proven never.places templates** (exact recipe at the top of each): trip walker
+  (`neverplaces/styles/trip-walker.md`), Runaway worlds (`neverplaces/styles/runaway-worlds.md`,
+  2026-12-09), Snowman's journey (`neverplaces/styles/snowman-journey.md`), infinite zoom
+  (`neverplaces/styles/infinite-zoom.md`).
 - **Templates are for technique, not content** (user, 2026-12-08): when a
   proven format is made again, reuse the method (timing, settings, checks)
   but change the theme, subject, intro, finale and hook so every Reel looks

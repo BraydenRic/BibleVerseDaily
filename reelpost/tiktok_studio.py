@@ -72,11 +72,15 @@ def commands(account: Account, reel_name: str, when: datetime | None) -> str:
     caption_start = json.dumps(caption.split()[0])
     # A folder's cover.jpg replaces TikTok's default cover (the first frame,
     # black for Reels that open on a black card). Learned 2026-12-07.
+    # The cover editor's Save can sit above the viewport (y < 0 on a tall
+    # sideways cover, 2026-12-09), so it's scrolled into view first.
     cover = reel.folder / "cover.jpg"
     cover_steps = (f"""click getByText('Edit cover')
 wait 2500
 upload getByText('Upload cover') {cover}
 wait 4000
+eval "() => {{ const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent && x.innerText.trim()==='Save'); if(!b) throw new Error('no cover Save button'); b.scrollIntoView({{block:'center'}}); return 'cover Save in view'; }}"
+wait 800
 click getByRole('button', {{ name: 'Save' }})
 wait 2500
 """ if cover.is_file() else "")

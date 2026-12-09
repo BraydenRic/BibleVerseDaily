@@ -161,6 +161,13 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
 
 ## Status
 
+- **2026-12-09: Runaway worlds approved and scheduled as Reel 06, Sat Dec 12
+  12:00** (IG/FB via reelpost, TikTok in Studio with cover + AI label, both
+  checks clear). **Snowman's journey is now folder 05** (Fri Dec 11), so the
+  folder order matches the dates. Runaway is a proven template (recipe at
+  the top of `styles/runaway-worlds.md`). Queue: 04 Dec 10, 05 Dec 11, 06
+  Dec 12; **next empty day Sun Dec 13** (Reel 07: a "sendable" story idea).
+
 - **Posting time is noon Pacific on Instagram/Facebook from Dec 9** (user,
   2026-12-08; was 17:00). Reel 02 went up late on Dec 8 (17:40) because GitHub
   skipped its scheduled runs; fixed in `reelpost/README.md`. TikTok keeps

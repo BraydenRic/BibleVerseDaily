@@ -1,5 +1,78 @@
 # Runaway worlds (sideways, vibrant places to run away to)
 
+## TEMPLATE: make the next "Runaway worlds" Reel (approved 2026-12-09)
+
+**Status: proven template.** Reel 06 ("Runaway Edition", v5) approved by
+the user ("Perfect"), scheduled Sat Dec 12 12:00 on all three. The recipe
+below is exact; the dated sections further down are the history (what went
+wrong and why).
+
+**What it is:** sideways (rotate-your-phone) 1440x2560, 16.9 s, AURORA
+"Runaway" (agiaayush's upload, `sounds/runaway-agiaayush.m4a`, original audio
+40589343460681478). Black intro cards (rotate + headphones,
+`neverplaces/intro.py`) carry the build-up; **the first world lands on the
+famous line "and I was running" (the drop, 7.43)**, then a new world on each
+boom: 7.43 · 9.93 · 12.40 · 14.89 → end 16.95 as the song fades. **4 worlds.**
+Hyper-vibrant fantasy refuges, no people.
+
+**Make each one look new** (the user's rule: templates fix the technique,
+never the content). Pick a theme for the set and write it in the brief:
+e.g. all-Japanese (the user loves it: torii paths, pagodas above clouds,
+lantern canals, ryokan streets, bamboo forests, snowy shrines), winter
+refuges, ocean/underwater, desert oases, sky kingdoms, autumn, night
+cities, one colour per world. Vary time of day and palette.
+
+### Steps
+1. **Images (free, perfect them first even with Ultra credits; user rule):**
+   Flow Ultra account (`/u/5/` on the first PC, `/u/1/` on the second),
+   project never.places. Image, **Nano Banana 3, 16:9, 2K, x2** per idea.
+   End every prompt with: "Wide 16:9 cinematic shot, hyper-vibrant dreamy
+   fantasy, saturated orange, pink, violet and cyan glowing light, soft
+   haze, highly detailed, photoreal, magical. No people, no text."
+   Check close up (structures, lanterns, roofs, text-like marks), make
+   contact sheets, show the user, and animate only approved images.
+2. **Clips:** Video, **Frames**, 16:9, **Omni 1.2 Flash, 720p, 3 s, x1 = 9
+   credits** (the Length slider: focus it and press Home for 3 s; check the
+   bar says 9 credits). Start → asset list → click the image twice; verify
+   the attached thumbnail is the right one (names can differ by one word).
+   Motion prompt: "Slow cinematic camera push-in [toward / up …], smooth and
+   steady. [living things: petals drift, lantern flames flicker, mist /
+   clouds roll, water flows]. Everything else stays solid and in place:
+   [main objects] keep their exact shape, no new objects appear. No people,
+   no text, no cuts." Download **1080p Upscaled** (free; one at a time,
+   wait for the "Upscaling your video" notice; files arrive as
+   `<Title>_<id>_1080p.mp4`) → `reels/NN/clips/`.
+3. **Edit:** copy `reels/06/edit.json` (v5): `"song":
+   "runaway-agiaayush.m4a"`, `"cuts": [7.43, 9.93, 12.4, 14.89, 16.95]`,
+   `"fade_in": 7.43`, `"fade_from_db": -14`, `"gain_db": -2.1`, one section
+   per world (`"start": 0.3–0.4`). Build: `python -m neverplaces.build_walker
+   neverplaces/reels/NN` (needs `ffprobe`) → `preview.mp4`.
+4. **Check:** `python neverplaces/tools/cutcheck.py preview.mp4 chart.png`:
+   every cut within ~0.03 s of a visible peak. Look at frames from each
+   world in the rotated video. Show the user the preview (one video at a
+   time).
+5. **Post:** `reel.mp4` = the approved preview, `post.json`
+   `{"not_before": "YYYY-MM-DDT12:00"}`. **Folder numbers must follow the
+   dates**: a held Reel stops everything after it in the queue (2026-12-09
+   Runaway and Snowman were swapped to 06/05 for this). `caption.txt`:
+   title + ❤️, a keyword line of the worlds actually in the Reel, 5 tags
+   (agiaayush's pattern). `cover.jpg` = a world cropped upright. Commit +
+   push (Instagram/Facebook post themselves at noon). TikTok:
+   `python -m reelpost neverplaces tiktok-serve` + `python -m reelpost
+   neverplaces tiktok NN YYYY-MM-DDT12` (cover, AI label, checks; the
+   music check often starts **off**: click its `.Switch__thumb`).
+
+### Limits learned
+- The song is only **17.2 s** and no longer copy of this version exists on
+  Instagram (2026-12-09 search: other recordings/mixes only), so **4 worlds
+  after the drop is the maximum.** Don't loop the sung chorus to stretch it:
+  the user heard it as the audio "resetting".
+- Cut only on clearly audible hits, never on a beat tracker's soft beats.
+- Never enlarge 720p AI clips more than ~1.3x (the builder shows 1080p
+  clips at 2560 tall; that's fine).
+- Cost: 4 clips × 9 = **36 credits**; images free.
+
+
 ## Reel 05 brief (2026-12-08, waiting for the user's OK + the new account's credits)
 
 The user picked the song (AURORA "Runaway") and asked for research first

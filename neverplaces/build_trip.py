@@ -5,8 +5,12 @@
 Reads <folder>/trip.json:
   "song", "song_start", "gain_db"   the music (neverplaces/sounds/)
   "intro": [{"clip": "clips/portal.mp4", "start": s, "end": s, "speed": x,
-             "zoom_per_s": z, "blur": r, "contrast": c}, …]   (zoom_per_s: digital
-            push-in per clip-second; blur/contrast: match a clip's look to the one before)
+             "zoom_per_s": z, "blur": r, "contrast": c, "match": true}, …]
+            (zoom_per_s: digital push-in per clip-second; blur/contrast: set a
+            clip's look by hand; match: fit blur + per-channel colour so its first
+            frame matches the previous clip's last frame, overriding blur/contrast)
+  "xfade_frames" (per intro segment) dissolve in from the previous clip's last frame
+  "intro_blend"  true: mix neighbouring clip frames (no repeated frames)
             segments played back to back from Reel time 0; the last one is
             cut/extended so the intro ends exactly on the first cut (the drop)
   "cuts"    SONG times of the cuts: the first is the drop (end of the
@@ -50,6 +54,29 @@ def read_frames(path: Path) -> tuple[np.ndarray, float]:
     return np.frombuffer(raw, np.uint8).reshape(-1, info["height"], info["width"], 3), num / den
 
 
+def _fine_detail(img: Image.Image) -> float:
+    """Variance of the Laplacian of the grey image at half size.
+
+    Half size on purpose: at full size the measure is mostly the first clip's
+    compression grain, and matching that left portal2 ~28% crisper at the
+    detail you actually see (measured 2026-12-08)."""
+    g = np.asarray(img.convert("L").reduce(2), np.float32)
+    lap = 4 * g[1:-1, 1:-1] - g[:-2, 1:-1] - g[2:, 1:-1] - g[1:-1, :-2] - g[1:-1, 2:]
+    return float(lap.var())
+
+
+def _match_blur(img: Image.Image, target: Image.Image) -> float:
+    """The Gaussian blur radius that gives img the target's fine sharpness (0 if already softer)."""
+    want = _fine_detail(target)
+    if _fine_detail(img) <= want:
+        return 0.0
+    lo, hi = 0.0, 3.0
+    for _ in range(14):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if _fine_detail(img.filter(ImageFilter.GaussianBlur(mid))) > want else (lo, mid)
+    return (lo + hi) / 2
+
+
 def build(folder: Path, spec_name: str = "trip.json") -> Path:
     spec = json.loads((folder / spec_name).read_text())
     fps = int(spec.get("fps", 30))
@@ -80,31 +107,83 @@ def build(folder: Path, spec_name: str = "trip.json") -> Path:
             segs.append((frames, clip_fps, start, end, float(part.get("speed", 1.0)),
                          float(part.get("zoom_per_s", 1.0)), float(part.get("blur", 0.0)),
                          float(part.get("contrast", 1.0))))
+        blend = bool(spec.get("intro_blend", False))
         n = 0
+        last = None   # the previous segment's final frame, for "match"
         for k, (frames, clip_fps, start, end, speed, zoom, blur, contrast) in enumerate(segs):
             own = round((end - start) / speed * fps)
             if k == len(segs) - 1:
                 own = frame_at[0] - n
-            for m in range(own):
+
+            def raw(m: int) -> Image.Image:
                 t = start + m / fps * speed
-                f = Image.fromarray(frames[min(int(round(t * clip_fps)), len(frames) - 1)])
+                pos = min(t * clip_fps, len(frames) - 1)
+                if blend:
+                    # mix the two nearest clip frames: a 24 fps clip at 1.1x into
+                    # 30 fps otherwise repeats a frame every ~8 (a small stutter)
+                    i0 = int(pos)
+                    i1 = min(i0 + 1, len(frames) - 1)
+                    w = pos - i0
+                    a = frames[i0].astype(np.float32) * (1 - w) + frames[i1].astype(np.float32) * w
+                    f = Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8))
+                else:
+                    f = Image.fromarray(frames[int(round(pos))])
                 if zoom != 1.0:
                     # digital push-in (per clip-second) so a locked-off clip keeps the
                     # previous clip's camera move going (the camera "stopped" at the join)
                     z = zoom ** (t - start)
                     w, h = f.size
                     f = f.crop(((w - w / z) / 2, (h - h / z) / 2, (w + w / z) / 2, (h + h / z) / 2))
-                f = f.resize(size, Image.LANCZOS)
+                return f.resize(size, Image.LANCZOS)
+
+            gain = offset = None
+            grain = 0.0
+            rng = np.random.default_rng(k)
+            if parts[k].get("match") and last is not None:
+                # a clip generated from a still starts crisper and a little off in
+                # colour from the clip before it ended (portal2: ~45% more fine
+                # detail); fit blur and per-channel colour so its first frame
+                # matches the previous clip's last frame, then keep them for the clip
+                first = raw(0)
+                blur = _match_blur(first, last)
+                a = np.asarray(first.filter(ImageFilter.GaussianBlur(blur)) if blur else first, np.float32)
+                b = np.asarray(last, np.float32)
+                sa, sb = a.reshape(-1, 3).std(0), b.reshape(-1, 3).std(0)
+                gain = sb / np.maximum(sa, 1e-3)
+                offset = b.reshape(-1, 3).mean(0) - a.reshape(-1, 3).mean(0) * gain
+                # the first clip also carries a fine grain (Flow's compression)
+                # that the cleaner continuation lacks; add luma grain to match:
+                # 4-neighbour Laplacian of white noise has variance 20 sigma^2
+                def grain_var(img: Image.Image) -> float:
+                    g = np.asarray(img.convert("L"), np.float32)
+                    return float((4 * g[1:-1, 1:-1] - g[:-2, 1:-1] - g[2:, 1:-1] - g[1:-1, :-2] - g[1:-1, 2:]).var())
+                missing = grain_var(last) - grain_var(Image.fromarray(np.clip(a * gain + offset + 0.5, 0, 255).astype(np.uint8)))
+                grain = float(np.sqrt(max(missing, 0.0) / 20))
+                print(f"intro {k}: match blur {blur:.2f}, gain {np.round(gain, 3)}, offset {np.round(offset, 1)}, grain {grain:.2f}")
+            # "xfade_frames": dissolve from the previous clip's last frame over
+            # this many frames (the continuation barely moves at its start, so
+            # holding that frame underneath doesn't ghost)
+            xfade = int(parts[k].get("xfade_frames", 0)) if last is not None else 0
+            held = np.asarray(last, np.float32) if xfade else None
+            for m in range(own):
+                f = raw(m)
                 if blur:
-                    # a clip generated from a still starts much crisper than the
-                    # clip before it ended (portal2: sharpness 17.9 vs 9.1), which
-                    # reads as a jump at the join; soften it to match
                     f = f.filter(ImageFilter.GaussianBlur(blur))
-                if contrast != 1.0:
+                if gain is not None:
+                    a = np.asarray(f, np.float32) * gain + offset
+                    if grain:
+                        a += rng.normal(0.0, grain, a.shape[:2])[..., None]
+                    f = Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8))
+                elif contrast != 1.0:
                     a = np.asarray(f, np.float32)
                     a = a.mean() + (a - a.mean()) * contrast
                     f = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+                if m < xfade:
+                    w = (m + 1) / (xfade + 1)
+                    f = Image.fromarray(np.clip(held * (1 - w) + np.asarray(f, np.float32) * w + 0.5,
+                                                0, 255).astype(np.uint8))
                 write(np.asarray(f))
+                last = f
             n += own
         print(f"intro: {n} frames")
 

@@ -275,3 +275,43 @@ doesn't swap scenes on every beat like it should", "the beats change midway
    crisper; match it.
 - v4: 12.57 s, −16.2 LUFS, `reels/04/preview-v4.mp4`; chart: every cut on a
   big hit. Credits on Reel 04: 9 + 105 + 9 + 9 = 132.
+
+## v5 (2026-12-08): user "just about perfect" on the intro join; "add 1 more clip at the end for 1 more beat"
+
+Brief (written before generating):
+- **12th world, the finale:** lantern lake. A long straight wooden boardwalk
+  over a vast mirror-calm lake at blue-hour twilight, thousands of warm
+  glowing paper lanterns rising into the deep blue sky and mirrored in the
+  water, misty mountains either side, a big warm glow of lanterns straight
+  ahead (back-lit). Different from all 11 worlds (no other water-at-night or
+  lantern world); warm gold on blue after the castle's lavender sunset.
+- **Outfit 12:** long flowing ivory chiffon dress with a soft cream knit
+  shawl, no hat (like 09–11). Light on her: soft warm amber. Ivory keys
+  cleanly (average despill keeps it from going mint).
+- Nano Banana 2.1, 9:16, **x2** per prompt (user rule), 2K downloads;
+  walk clip = the usual walk prompt, Omni 1.2 Flash, 9:16, 3 s, 9 credits.
+- Cuts: … 14.25 (castle), **14.81 (lanterns)**, end **15.38** (next big
+  hit, 0.57 s on) with the same 0.45 s fade; verify on the cut-vs-waveform chart.
+- Result: world `worlds/12-lanterns.jpg` (pick 1 of 2: its boardwalk catches
+  the lantern glow and runs deeper; the other's planks were wider/closer),
+  walker `walkers/12-ivory.jpg` (pick 2 of 2: waist-up like 09–11; the other
+  came back full length), clip `clips/12.mp4` worked first time (9 credits).
+  Still composite: 0 green pixels, same size/head height as the castle shot.
+- **Intro join, measured fix (no new clip):** the v4 hand settings matched
+  sharpness at one scale only. At half size (the detail you see) portal2 was
+  still ~28–45% crisper, its colour a touch off (red −1.7), and both intro
+  clips repeated a frame every ~8 (24 fps at 1.1x into 30 fps: a small
+  stutter). `build_trip.py` now has, per intro segment, **`match: true`**
+  (fits blur by bisection on the half-size Laplacian, per-channel gain/offset,
+  and luma grain σ from the full-size Laplacian gap, all to the previous
+  clip's last frame; portal2 got blur 0.81, gain ≈0.98, grain 2.9),
+  **`xfade_frames: 3`** (dissolve in from that last frame; portal2 barely
+  moves in its first frames, so no ghosting), and **`intro_blend: true`**
+  (mix the two nearest source frames). Across the join now: colour
+  continuous, half-size detail 1310 → 1285, frame-to-frame change 3.8 → 1.7 →
+  2.1 → 3.2 (was a 6.3 spike). Lesson: measure a join at the scale you see,
+  not pixel level (pixel level is mostly the first clip's compression grain).
+- v5: 13.13 s, −16.0 LUFS, `reels/04/preview-v5.mp4`; cut check (cuts found
+  in the rendered video, drawn over its own audio): 12 cuts, each within
+  0.04 s of a big hit, ending as the 15.38 hit lands. Credits on Reel 04:
+  132 + 9 = 141.

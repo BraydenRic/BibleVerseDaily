@@ -49,6 +49,9 @@ changes.**
   layers or SVGs; 8K upscale only on AI Ultra. Usage limits: see Flow's
   Help Center (not checked yet); Pro hit "usage limit" after ~15 x4
   prompts, so watch for it.
+  **First test (2026-12-08):** clearly more photoreal than 2.1 (details in
+  `neverplaces/styles/impossible-object.md`); download "Original size (2K)"
+  is instant (1530×2720 for 9:16). Default model for never.places images.
 - **Video:**
   - **Omni 1.2 Flash**: the user's pick for slow, calm motion. **3 credits per
     second** at 720p (4 s = 12, 5 s = 15, 10 s = 30), times the x1–x4 count.

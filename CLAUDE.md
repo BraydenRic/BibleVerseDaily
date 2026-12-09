@@ -82,4 +82,20 @@ the times already set in TikTok Studio (Endless 15:00 through Dec 16,
 never.places 17:00). The Endless Place: Reels 01–10 posted or queued Dec
 7–16 (next empty day Dec 17). never.places: Reels 01–02 up everywhere, 03
 queued for Dec 9, 04 (trip walker, now a proven template:
-`neverplaces/styles/trip-walker.md`) for Dec 10, all three platforms. Status in `neverplaces/PLAYBOOK.md`.
+`neverplaces/styles/trip-walker.md`) for Dec 10, all three platforms.
+
+**Handoff (2026-12-08 late night, switching PCs):** never.places Reels 05
+("Runaway worlds", sideways) and 06 ("Snowman's journey") are built
+(`reels/05|06/preview.mp4`, v3, the user's notes applied) and **waiting for
+the user's OK** → then rename to `reel.mp4`, add `post.json` (proposed Fri
+Dec 11 / Sat Dec 12 12:00) and schedule TikTok. Reel 07 needs a new idea
+(sky whales dropped; next = a "sendable" story, e.g. two lanterns finding
+each other; see `docs/style-library.md` → "STRATEGY: make Reels people SEND
+to someone"). Flow work now happens on the user's second Google account
+(Ultra, ~9,800 credits, Chrome `/u/5/`, project "never.places"): details in
+`docs/google-flow.md`. Local tools used tonight need, besides the usual
+requirements: `torch` (CPU), `transformers`, `librosa`, `matplotlib`,
+`scipy`, `faster-whisper` (for `neverplaces/tools/speechcheck.py`: run it on
+every new song). Checks to do Dec 9: Reel 03 posted at noon (dispatch
+`gh workflow run reels.yml -f mode=scheduled` if GitHub skipped it), then a
+`mode=check` run for Reel 04, and record Reel 03's TikTok link. Status in `neverplaces/PLAYBOOK.md`.

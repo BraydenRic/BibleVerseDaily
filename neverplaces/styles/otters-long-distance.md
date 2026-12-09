@@ -44,3 +44,20 @@ lighter cream face, small pink flower behind one ear. Hero image attached as
 a reference to every later image (Snowman method).
 **Cost:** ~9 clips ≈ 100 credits (images free). Proposed slot: **Sun Dec 13
 12:00** (folder 07).
+
+## Images (2026-12-09, Ultra account, Nano Banana 3, 9:16, 2K, x2 each; all free)
+- Hero "otters-ref" (C2 of 4, close-up, paws clasped; checked close up:
+  faces, flower, paws fine) → `reels/07/images/1-hero.jpg`. Every later
+  image had it attached (tile → More options → **Add to prompt**) with "The
+  exact same two sea otters as in the reference image (him: bigger, darker
+  brown fur; her: smaller, light cream face with a small pink flower behind
+  one ear)" or "Only the bigger/smaller otter from the reference image…".
+- Picks, renamed in Flow so animating picks the exact image: **07-1 drift,
+  07-2 her (lantern stilt-house cove), 07-3 him (bioluminescent lagoon),
+  07-4 whale, 07-5 jelly, 07-6 ice, 07-7 wave, 07-8 lanterns, 07-9
+  reunion**. Rejected: both first whales (tall shark/orca dorsal fin:
+  regenerated as "a real humpback… knobby head, long white pectoral fin…
+  NO tall dorsal fin"), jelly #11 (stretched body).
+- Storyboard sent to the user before any video credits (rule).
+- Clip plan (~135 credits): hero 5 s, drift 6 s, her 8 s + him 8 s (split
+  screen), 5 journey shots 3 s each, reunion 5 s.

@@ -61,3 +61,22 @@ a reference to every later image (Snowman method).
 - Storyboard sent to the user before any video credits (rule).
 - Clip plan (~135 credits): hero 5 s, drift 6 s, her 8 s + him 8 s (split
   screen), 5 journey shots 3 s each, reunion 5 s.
+
+## v1 built (2026-12-09), preview to the user
+- Clips (Ultra, Omni 1.2 Flash, Frames, 9:16, 720p, x1, 1080p downloads):
+  asleep 6 s, drift 4 s, her 8 s, him 8 s, whale/jelly/ice/wave 3 s,
+  lanterns 4 s, reunion 4 s = **138 credits**, all usable first time.
+  Start frames from the renamed images via Start → **Search assets** (the
+  picker list is virtualised; searching the name and one click attaches it).
+  Flow auto-titled her clip "Woman floating…": just the title (the prompt
+  said "she"); the clip is the otter.
+- Downloads: after switching to another clip on the edit page, the first
+  "Download media → 1080p" click does nothing; open the menu, Escape, open it
+  again, then click 1080p (check for the "Upscaling your video" notice).
+- Split screen = `clips/3b-split.mp4`: side by side (not stacked) so each
+  half keeps the otter AND the moon: her crop x 380, his x 340, 540 px each,
+  4 px white@0.55 divider.
+- Cuts (strong onsets, 1.87 s bars): 0, 5.65, 9.42, 16.90, 18.77, 20.65,
+  22.53, 24.42, 26.28, end 30.10 (fade 0.9). Song is −11 LUFS → gain −5.5 dB
+  → −16.7 LUFS. `python -m neverplaces.build_cuts neverplaces/reels/07`.
+- Caption draft in `reels/07/caption.txt`.

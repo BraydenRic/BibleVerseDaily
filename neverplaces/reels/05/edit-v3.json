@@ -1,0 +1,35 @@
+{
+  "_about": "Reel 05 'Runaway worlds' v3 (user: 'the images should appear on Runaway on the beat drop when she says and I was running'). Intro cards (rotate + headphones) run to the drop at 7.43; the first world (tree of life) hits on the drop, then a new world on each boom every ~2.47 s (9.93, 12.40, 14.89); end 16.95. v1 = edit-v1.json (started at 5.09 in the lull), v2 = edit-v2.json (started at 2.72).",
+  "song": "runaway-agiaayush.m4a",
+  "song_start": 0.0,
+  "pace": 1.0,
+  "gain_db": -2.1,
+  "fade_in": 7.43,
+  "fade_from_db": -14,
+  "out": "preview.mp4",
+  "cuts": [
+    7.43,
+    9.93,
+    12.4,
+    14.89,
+    16.95
+  ],
+  "sections": [
+    {
+      "clip": "clips/08-tree.mp4",
+      "start": 0.3
+    },
+    {
+      "clip": "clips/03-lake.mp4",
+      "start": 0.4
+    },
+    {
+      "clip": "clips/05-sakura.mp4",
+      "start": 0.4
+    },
+    {
+      "clip": "clips/09-home.mp4",
+      "start": 0.6
+    }
+  ]
+}

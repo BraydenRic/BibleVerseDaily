@@ -114,3 +114,24 @@ To do next session:
   e.g. a torii gate path or a lantern-lit ryokan street).
 - The slow start (intro cards until the drop at 7.43) is acceptable to the
   user for now.
+
+## v4 in progress (2026-12-09): 2 more worlds at the end (user, after rewatching v3)
+
+- **Song extended in our own recording** (no other upload matched: the 7
+  longest "Runaway" uploads on Instagram are other speeds/keys, best 0.57 with
+  a tempo + key change, so a splice would be audible). At the boom **14.907**
+  the audio jumps back to the boom **9.938** (40 ms crossfade under the boom;
+  spectrum/harmony similarity 0.77/0.65 on the 1.6 s after each). Result
+  `sounds/runaway-agiaayush-extended.m4a`, 22.17 s: new booms at **17.40**
+  and **19.88**, then the song's own fade. Everything before 14.9 s is
+  unchanged.
+- Worlds: tree (7.43), lake, sakura, **NEW Japanese world (14.89)**, lantern
+  cliff village (17.40, existing clip, free), home (19.88 → 22.1, still the
+  ending). Draft `reels/05/edit-v4.json`; v3 kept as `edit-v3.json`.
+- To do: Japanese world images (free; user rule: perfect the images first,
+  even with Ultra credits) on the Ultra account → pick → Omni 3 s 16:9 720p
+  (9 credits) → `clips/10-japan.mp4` → build with edit-v4 → cutcheck →
+  preview to the user. Then give 05 a `not_before` after 06 (Dec 11) so it
+  doesn't jump the queue.
+- The Ultra Google account isn't signed into Chrome on the second PC yet
+  (it only has /u/0–/u/4); the user adds it there.

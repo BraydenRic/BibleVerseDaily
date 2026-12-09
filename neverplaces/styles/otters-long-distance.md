@@ -92,3 +92,8 @@ a reference to every later image (Snowman method).
   unused. Lesson: don't put two near-identical close-ups back to back (the
   first v2 had reunion → asleep close-up: looked like a glitch).
 - Total spend on Reel 07: 138 + 24 = 162 credits.
+
+## Approved 2026-12-09 ("a bit mid but not horrible") and scheduled Sun Dec 13 12:00
+`reels/07/reel.mp4` + `post.json`; cover = the reunion frame at 16.4 s; TikTok
+scheduled in Studio (AI label on, both checks "No issues found"). The
+user's verdict on the "Two Different Worlds" version: song "mid".

@@ -93,21 +93,14 @@ never.places 17:00). The Endless Place: Reels 01–10 posted or queued Dec
 queued for Dec 9, 04 (trip walker, now a proven template:
 `neverplaces/styles/trip-walker.md`) for Dec 10, all three platforms.
 
-**Handoff (2026-12-08 late night, switching PCs):** never.places **Reel 06 ("Snowman's journey") is
-APPROVED and scheduled Fri Dec 11 12:00 everywhere** (IG/FB via reelpost,
-TikTok in Studio); it's the template for "sendable story" Reels
-(`neverplaces/styles/snowman-journey.md`). **Reel 05 ("Runaway worlds")
-is NOT approved yet**: the user wants 1–2 more worlds at the end (needs a
-longer upload of the same Runaway version first) — exact to-do at the end
-of `neverplaces/styles/runaway-worlds.md`. The user **really likes the
-Japanese aesthetic** (the sakura lantern canal): use it more. Reel 07 needs a new idea
-(sky whales dropped; next = a "sendable" story, e.g. two lanterns finding
-each other; see `docs/style-library.md` → "STRATEGY: make Reels people SEND
-to someone"). Flow work now happens on the user's second Google account
-(Ultra, ~9,800 credits, Chrome `/u/5/`, project "never.places"): details in
-`docs/google-flow.md`. Local tools used tonight need, besides the usual
-requirements: `torch` (CPU), `transformers`, `librosa`, `matplotlib`,
-`scipy`, `faster-whisper` (for `neverplaces/tools/speechcheck.py`: run it on
-every new song). Checks to do Dec 9: Reel 03 posted at noon (dispatch
-`gh workflow run reels.yml -f mode=scheduled` if GitHub skipped it), then a
-`mode=check` run for Reel 04, and record Reel 03's TikTok link. Status in `neverplaces/PLAYBOOK.md`.
+**Handoff (2026-12-09 evening, second PC done for the day):** never.places
+is scheduled through **Sun Dec 13** on all three platforms: 04 trip walker
+(Thu), 05 Snowman (Fri), 06 Runaway worlds (Sat, now a proven template), 07
+long-distance otters on the Snowman template (Sun). **Next: Reel 08 for Mon
+Dec 14** (use a proven template: same song + cuts, new content). The Endless
+Place needs **Reel 11 for Dec 17** (Chrome's TikTok is on never.places; log
+the.endless.place back in for its scheduling). Soft Spots runs out Dec 22
+(needs a Christmas batch). On this PC the Ultra Google account is Chrome
+**/u/1/**; `ffprobe` comes from `~/ffenv` (conda-forge) linked in
+`~/.local/bin`. Chrome's Instagram web login here is the user's **personal**
+account: don't use it for research. Status in `neverplaces/PLAYBOOK.md`.

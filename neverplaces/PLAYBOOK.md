@@ -161,6 +161,14 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
 
 ## Status
 
+- **End of 2026-12-09 (second PC):** queue 04 Thu Dec 10 (trip walker) →
+  05 Fri Dec 11 (Snowman) → 06 Sat Dec 12 (Runaway) → **07 Sun Dec 13
+  (long-distance otters, on the Snowman template)**, all three platforms.
+  **Next empty day: Mon Dec 14** (Reel 08). Credits on the Ultra account:
+  about 9,800 − 18 (Runaway) − 162 (otters) ≈ 9,620; check the account menu.
+- Rule learned today: **a template = the same song + the same cuts** (only
+  the clips change); a new song = a new template, only when the user asks.
+
 - **2026-12-09: Runaway worlds approved and scheduled as Reel 06, Sat Dec 12
   12:00** (IG/FB via reelpost, TikTok in Studio with cover + AI label, both
   checks clear). **Snowman's journey is now folder 05** (Fri Dec 11), so the

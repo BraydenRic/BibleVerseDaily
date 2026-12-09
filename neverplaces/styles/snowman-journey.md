@@ -5,6 +5,15 @@ Scheduled Fri Dec 11 12:00 on Instagram/Facebook (`reels/05/reel.mp4` +
 `post.json`) and TikTok (Studio, AI label on, both checks "No issues found").**
 
 ## TEMPLATE: the "sendable story" Reel (from Reel 06)
+**A template = the same song + the same cut points** (user, 2026-12-09). New
+Reels from it copy `reels/05/edit.json`'s `song` and `cuts` exactly
+(slowed Snowman; 0, 4.76, 6.92, 9.03, 11.20, 13.33, 15.55, 17.61, 24.0) and
+only drop new clips into the 8 slots: 1 alone/longing (4.76 s) · 2–5 journey
+(~2.1 s each) · 6 the meeting · 7 **"you are my home"** (together) · 8 long
+wide ending (6.4 s; needs an 8 s clip). Second use: **Reel 07, long-distance
+otters** (`styles/otters-long-distance.md`): slot 1 was a side-by-side split
+screen of the two of them apart. User on it: "a bit mid but not horrible".
+
 A tiny journey of one cute stand-in character to meet someone, told in 8–9
 shots on a love song's big kicks, ending on a lyric about home/love:
 1. Hero image of the character (Nano Banana 3, 9:16, x2), then every shot

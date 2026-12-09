@@ -72,17 +72,17 @@ def commands(account: Account, reel_name: str, when: datetime | None) -> str:
     caption_start = json.dumps(caption.split()[0])
     # A folder's cover.jpg replaces TikTok's default cover (the first frame,
     # black for Reels that open on a black card). Learned 2026-12-07.
-    # The cover editor's Save can sit above the viewport (y < 0 on a tall
-    # sideways cover, 2026-12-09), so it's scrolled into view first.
+    # The cover editor's Save can sit above the viewport (y = -29 on
+    # 2026-12-09, twice) where Browser MCP's click can't reach it, even after
+    # scrollIntoView; a pointer-event click dispatched from the page works.
     cover = reel.folder / "cover.jpg"
     cover_steps = (f"""click getByText('Edit cover')
 wait 2500
 upload getByText('Upload cover') {cover}
 wait 4000
-eval "() => {{ const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent && x.innerText.trim()==='Save'); if(!b) throw new Error('no cover Save button'); b.scrollIntoView({{block:'center'}}); return 'cover Save in view'; }}"
-wait 800
-click getByRole('button', {{ name: 'Save' }})
+eval "() => {{ const el=[...document.querySelectorAll('button')].find(x=>x.offsetParent && x.innerText.trim()==='Save'); if(!el) throw new Error('no cover Save button'); const r=el.getBoundingClientRect(); const o={{bubbles:true,cancelable:true,view:window,clientX:r.x+r.width/2,clientY:r.y+r.height/2,button:0}}; for (const e of ['pointerover','mouseover','pointerdown','mousedown','pointerup','mouseup','click']) el.dispatchEvent(e.startsWith('pointer')?new PointerEvent(e,{{...o,pointerType:'mouse',isPrimary:true}}):new MouseEvent(e,o)); return 'cover Save clicked'; }}"
 wait 2500
+eval "() => {{ if([...document.querySelectorAll('button')].some(b=>b.offsetParent && b.innerText.trim()==='Save')) throw new Error('cover editor still open'); return 'cover saved'; }}"
 """ if cover.is_file() else "")
     # The fetch runs in the background on the page: a 27 MB Reel took over a
     # minute through WSL's localhost, past Browser MCP's 30 s limit for one step.
@@ -106,11 +106,14 @@ press Backspace
 type {json.dumps(caption, ensure_ascii=False)}
 wait 1500
 press Escape"""
-    # The music check switch is sometimes off on a fresh upload; a script
-    # .click() doesn't flip it, a real click on its thumb does. The guard below
-    # stops the batch if it is still off; then run the click line by hand.
+    # The music check switch is often off on a fresh upload; a script .click()
+    # doesn't flip it, and on 2026-12-09 Browser MCP's own click on the thumb
+    # didn't either, but a pointer-event click dispatched from the page did.
+    # The guard below still stops the batch if it is off.
     checks = f"""wait 3000
-eval "() => document.querySelector('[data-e2e=copyright_container] [role=switch]').checked ? 'music check on' : 'MUSIC CHECK OFF: click it'"
+eval "() => {{ const s=document.querySelector('[data-e2e=copyright_container] [role=switch]'); if (s.checked) return 'music check on'; s.scrollIntoView({{block:'center'}}); const el=document.querySelector('[data-e2e=copyright_container] .Switch__thumb') || s; const r=el.getBoundingClientRect(); const o={{bubbles:true,cancelable:true,view:window,clientX:r.x+r.width/2,clientY:r.y+r.height/2,button:0}}; for (const e of ['pointerover','mouseover','pointerdown','mousedown','pointerup','mouseup','click']) el.dispatchEvent(e.startsWith('pointer')?new PointerEvent(e,{{...o,pointerType:'mouse',isPrimary:true}}):new MouseEvent(e,o)); return 'music check was off: clicked'; }}"
+wait 2000
+eval "() => document.querySelector('[data-e2e=copyright_container] [role=switch]').checked ? 'music check on' : 'MUSIC CHECK STILL OFF: click its .Switch__thumb'"
 wait --text "Content check lite"
 eval "async () => {{ for (let i=0;i<55;i++) {{ const t=document.body.innerText; if ((t.match(/No issues found/g)||[]).length>=2 || /limit for today|issues? found:|Violat/i.test(t)) return 'checks finished'; await new Promise(r=>setTimeout(r,500)); }} return 'still checking'; }}"
 wait 25000"""

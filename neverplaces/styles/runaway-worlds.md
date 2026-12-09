@@ -1,0 +1,26 @@
+# Runaway worlds (sideways, vibrant places to run away to)
+
+## Reel 05 brief (2026-12-08, waiting for the user's OK + the new account's credits)
+
+The user picked the song (AURORA "Runaway") and asked for research first
+(`docs/style-library.md` → "Runaway" research). What wins on this exact
+audio: agiaayush's sideways fantasy-landscape montages (1.2M / 848K / 332K).
+
+- **Format:** sideways (rotate-your-phone) like Reel 01 and the reference,
+  with our approved intro cards (`neverplaces/intro.py`, shortened to end on
+  the song's first big hit). 16:9 clips rotated into 1080x1920 = **shown at
+  their own size** (the Reel 05 globe lesson: never enlarge AI clips).
+- **Theme (make it new):** "places you'd run away to": one hyper-vibrant
+  refuge per hit, every one a *living* 3–4 s clip (not stills): a lantern
+  village on cliffs above a sea of clouds at golden hour; a treehouse town in
+  glowing giant trees; a cottage on a mirror lake under an aurora; floating
+  meadow islands with waterfalls at sunrise; a cherry-blossom river town at
+  dusk with lanterns; a moonlit glowing-flower valley… Agiaayush's palette:
+  saturated orange / blue / purple / pink, glowing light, no muddy middle.
+  No people (different from the walker Reels).
+- **Cuts** on the song's big hits (read off the waveform, verify with
+  `tools/cutcheck.py`); the drop at 7.4 s gets the most spectacular world.
+- **Different from earlier Reels:** 01 walker (sideways, a man walking),
+  02 Christmas worlds (upright, bells), 03 zoom loop, 04 trip walker,
+  so: sideways, no figure, vibrant spring/twilight palette, Runaway.
+- **Cost:** ~7 clips × 9–12 credits ≈ 70–85 (images free, Nano Banana 3).

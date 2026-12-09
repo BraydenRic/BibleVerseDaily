@@ -313,3 +313,31 @@ to be checked on the phone.
 
 Decision pending: the user picks the style + audio for Reel 02 from the
 concepts sent 2026-12-07.
+
+## "Runaway" (AURORA) research, 2026-12-08 (user: "lets use runaway by aurora, I like that song")
+
+- Our copy `neverplaces/sounds/runaway-agiaayush.m4a` = agiaayush's original
+  audio 40589343460681478 (1.5K Reels): the **chorus**, 17.2 s, sung from
+  0.2 s (no quiet intro); envelope hits ≈ 1.7, 2.7, 3.0, **7.4 (the drop:
+  "and I was running far away")**, 9.7, 12.4, 13.2, 14.7, 15.05 s; fades out
+  16.5–17.0. Speech check: only lyrics (the earlier "Who are you?" was
+  Whisper mishearing the vocal).
+- **Top Reels on that audio** (audio page, 2026-12-08): agiaayush.arts
+  "Village Edition" **1.2M** (55K likes, Dec 3; 1440x2560, 17.2 s = the
+  whole clip), "If peace was a place" **848K** (27K likes), "Feel the
+  Frames" **332K**, "Max Brightness" 153K; then small accounts (72K travel
+  montage, 57K). All of agiaayush's: **sideways** dreamy fantasy-landscape
+  montages, captions = short title + ❤️ + "Created using @higgsfield.ai" + a
+  long keyword list ("Enchanted countryside, blossom-covered cottages,
+  springtime paradise, moonlit treehouses, fairytale villages…").
+- Keyword search "runaway aurora": nature/"piece of heaven" edits ("i saw a
+  piece of heaven 🌿"), cinematic landscape montages (103K likes), lyric
+  edits; theme = escaping to beautiful, peaceful places.
+- Other "Runaway" original-sound uploads exist (beautifuldestinations 9–10 s,
+  slowed, piano, acapella: `r00..r14` in the scratch folder, not kept).
+- **Mute risk:** major-label song baked into the file. Post it once and check
+  it plays with sound before building more on it (`growth-plan.md`).
+- Downloading other creators' Reels (yt-dlp, CDN URLs) and reading their
+  pixels in the browser are blocked by Claude's safety rules: study them by
+  watching (the earlier 2.7M frame-by-frame study is in this file, "Opening
+  cards"), not by downloading.

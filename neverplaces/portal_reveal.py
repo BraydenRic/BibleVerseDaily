@@ -320,7 +320,8 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
         if frames is None:
             enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                                     "-s", f"{size[0]}x{size[1]}", "-r", str(fps), "-i", "-", "-c:v",
-                                    "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p",
+                                    "libx264", "-preset", "slow", "-crf", "15", "-maxrate", "22M", "-bufsize", "11M",
+                                    "-pix_fmt", "yuv420p",
                                     str(video)], stdin=subprocess.PIPE)
         sy, sx = np.mgrid[0:size[1], 0:size[0]].astype(np.float32)
         for f in sel:

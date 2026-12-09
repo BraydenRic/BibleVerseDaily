@@ -56,7 +56,8 @@ Git has all the code, docs, Reel folders (`softspots/scenes/`,
    (e.g. `softspots/brand/`), not in Downloads. Only local commands need them; the
    page tokens never expire, and one `FB_USER_TOKEN` serves every account
    (`reelpost/README.md`).
-2. **Tools**: Python 3.12, `pip install -r requirements-dev.txt` and
+2. **Tools** (needs `ffprobe` too: on the second PC it came from
+   `conda create -p ~/ffenv -c conda-forge ffmpeg`, linked into `~/.local/bin`): Python 3.12, `pip install -r requirements-dev.txt` and
    `pip install -r softspots/requirements-dev.txt`, ffmpeg (plus libfribidi0
    for the scripture text), `gh` logged in (`gh auth login`) for workflow
    runs and secrets.

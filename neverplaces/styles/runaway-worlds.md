@@ -128,10 +128,23 @@ To do next session:
 - Worlds: tree (7.43), lake, sakura, **NEW Japanese world (14.89)**, lantern
   cliff village (17.40, existing clip, free), home (19.88 → 22.1, still the
   ending). Draft `reels/05/edit-v4.json`; v3 kept as `edit-v3.json`.
-- To do: Japanese world images (free; user rule: perfect the images first,
-  even with Ultra credits) on the Ultra account → pick → Omni 3 s 16:9 720p
-  (9 credits) → `clips/10-japan.mp4` → build with edit-v4 → cutcheck →
-  preview to the user. Then give 05 a `not_before` after 06 (Dec 11) so it
-  doesn't jump the queue.
-- The Ultra Google account isn't signed into Chrome on the second PC yet
-  (it only has /u/0–/u/4); the user adds it there.
+- **Built 2026-12-09 (v4 preview, waiting for the user):** the user wanted two
+  *new* clips (not the unused cliff village), so both Japanese images went in:
+  **torii-gate tunnel up a sakura mountain at dusk with Fuji** (14.89,
+  `clips/10-japan.mp4`) and **five-story pagoda above a sea of clouds at
+  sunrise with Fuji** (17.40, `clips/11-pagoda.mp4`). Images: Nano Banana 3,
+  16:9, 2K, x2 per idea, checked close up (beams, roofs, lanterns clean).
+  Clips: Omni 1.2 Flash, Frames, 16:9, 720p, 3 s, x1 = 9 credits each (18
+  total), 1080p upscale download (free). Motion prompts: "Slow cinematic
+  camera push-in up the path of torii gates / toward the pagoda, smooth and
+  steady. [petals drift, lantern flames flicker, mist / the sea of clouds
+  rolls, sunrise rays shift, lanterns sway]. Everything else stays solid and
+  in place: [the gates, steps, lanterns, pagoda, mountain] keep their exact
+  shape, no new objects appear. No people, no text, no cuts." Both usable
+  first try. Preview 22.1 s; cutcheck: every cut within 0.02 s (7.43, 9.93,
+  12.40, 14.90, 17.40, 19.87).
+- After approval: `reel.mp4` + `post.json` with a `not_before` **after 06
+  (Fri Dec 11)**, e.g. Sat Dec 12 12:00, or it jumps ahead of 06; TikTok in
+  Studio (AI label on); cover + caption already in the folder.
+- On the second PC the Ultra account is Chrome's **/u/1/** (it's /u/5/ on the
+  first PC); the project URL ends `0f2b8c28-…`.

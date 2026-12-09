@@ -18,6 +18,37 @@ doorway on a misty cliff, turns and walks in; on the drop she's seen from
 behind walking through a new impossible world **in a new outfit on every
 big beat** (13 worlds), with a depth-parallax push on each world.
 
+### Make each one look new (user, 2026-12-08)
+"When we recreate a similar reel we don't want to copy it exactly … it
+should look actually different and unique." The template fixes the
+**technique**, never the content. Keep: song timing method, cut checking,
+green-screen walker + keying, depth parallax, intro join matching, posting
+steps. **Change every time, and write the choices in the brief:**
+- **A theme for the whole set** instead of "13 random worlds": e.g. only
+  winter, only ocean/underwater, only cities of the future, only
+  storybook/fairytale, only space, only one colour per world (a colour
+  run), seasons in order, day → night across the Reel.
+- **A different traveller:** another person (a man, a couple, a kid with a
+  backpack, someone with red or blonde hair, a dog walking beside her), so
+  the account doesn't look like one recycled girl. Keep that one person the
+  same inside the Reel.
+- **A new intro idea** instead of the passport + cliff doorway: stepping
+  out of a plane door, a train pulling into a glowing station, opening a
+  wardrobe, an elevator whose doors open onto light, falling asleep on a
+  plane, a suitcase that opens into a world. Still: face the camera first,
+  then enter it right on the drop.
+- **Outfits tied to the theme** (snowsuits for the winter set, swimwear and
+  sarongs for the ocean set) and no outfit repeated from an earlier trip Reel.
+- **A different finale** and colour arc (Reel 04: cool night → warm bright
+  sunflowers; next time e.g. bright day → one dark starry world).
+- **A different song**, or song 24 with a new beat section (its big hits
+  continue every 0.57 s to ~27 s; re-measure if the start moves). Song 25
+  "Two Different Worlds" is saved for later.
+- **New caption hook and cover** (not "how was your trip?" every time).
+- Self-check before generating: put a frame of the new brief next to
+  Reel 04's cover and worlds. If a viewer would say "I've seen this one",
+  change more.
+
 ### Costs and time
 13 walk clips × 9 = **117 credits** (reuse the intro clips) or **+24** for a
 new portal intro (portal 5 s = 15, continuation 3 s = 9). Images are free.

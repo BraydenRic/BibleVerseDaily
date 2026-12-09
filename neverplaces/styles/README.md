@@ -5,7 +5,11 @@ was made so the next one in that style costs no guesswork: the image prompt
 template and what made images pass, the video settings and motion prompt,
 the song and its cut timing, assembly, cover, the result (user verdict,
 views), and every fault hit on the way. Don't copy a Reel 1:1: reuse the
-recipe with new worlds. **Update the style's file the moment something
+recipe with new worlds. **Templates fix the technique, not the content**
+(user, 2026-12-08): each repeat of a style needs its own theme, look,
+subject, intro idea, finale and hook, so it looks new next to the last one
+(see "Make each one look new" in `trip-walker.md`; the same rule holds for
+every style). **Update the style's file the moment something
 works, gets approved or fails** (standing rule in the root CLAUDE.md).
 
 | Style | Recipe | Reels | Status |

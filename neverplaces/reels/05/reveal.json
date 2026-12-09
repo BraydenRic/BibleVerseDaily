@@ -1,0 +1,23 @@
+{
+  "_about": "Reel 05: storm in a snow globe. Pull back from inside the storm to the globe on a windowsill (camera move in code: neverplaces/portal_reveal.py). Test: still storm.",
+  "outer": "test/l2-globe-a.jpg",
+  "inner": "test/l1-storm-b.jpg",
+  "cover": 1.02,
+  "lens": 0.12,
+  "glass": {
+    "edge": 0.35,
+    "highlight": 0.22
+  },
+  "timing": {
+    "hold_start": 2.5,
+    "pull": 6.0,
+    "hold_end": 2.5
+  },
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "out": "test/preview-still.mp4",
+  "start_fill": 0.95
+}

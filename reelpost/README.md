@@ -106,3 +106,12 @@ account is done by hand (`-f mode=now`); a folder's `post.json`
 `{"not_before": ...}` holds a Reel until its day (The Endless Place 02 is
 held until Dec 8 15:00, which is why nothing more went up on Dec 7).
 
+**Dec 8 2026: both slots missed until a manual run.** GitHub ran the
+workflow on schedule only once all day (10:38 Pacific), so neither the 15:00
+Endless Place slot nor the 17:00 never.places slot posted to Instagram or
+Facebook. The user noticed at 17:36. Fix that day: `gh workflow run reels.yml
+-f mode=scheduled` (posts only what is due; both went up at 17:39/17:40).
+TikTok (scheduled in Studio) posted both on time. If you're in a session
+near a slot, check `gh run list --workflow reels.yml` after the slot and
+dispatch `mode=scheduled` when no run happened.
+

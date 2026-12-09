@@ -315,3 +315,26 @@ Brief (written before generating):
   in the rendered video, drawn over its own audio): 12 cuts, each within
   0.04 s of a big hit, ending as the 15.38 hit lands. Credits on Reel 04:
   132 + 9 = 141.
+
+## v6 (2026-12-08): user "1 more clip tbh and it would be perfect"
+
+Brief: **13th world** = a narrow dirt path through an endless field of
+sunflowers taller than a person, toward a huge glowing setting sun on the
+horizon (golden hour, warm, bright: the set's finale after the blue lantern
+night). **Outfit 13** = flowing black off-the-shoulder maxi dress (no
+yellow: the average despill clamps green to (r+b)/2, which turns yellow
+cloth orange). Cuts: … 14.81 (lanterns), **15.38 (sunflowers)**, end
+**15.95** (next big hit; waveform peak 16.03 like the others' +0.04–0.08).
+- Result: world `worlds/13-sunflowers.jpg` (pick 1 of 2: tall sunflowers
+  framing the path, sun at the vanishing point; the other had short rows and
+  an empty top), walker `walkers/13-black.jpg` (pick 1 of 2: waist-up on even
+  green; the other was smaller on a pale green), clip `clips/13.mp4` first
+  time (9 credits). Composite 0 green pixels.
+- Flow fault: after switching the settings menu Image → Video, the video
+  settings had reverted to **Ingredients and x2 (18 credits)**; always read
+  the radio states and the credit count ("9 credits") before generating.
+  Screenshots of an opened image timed out (>5 s) in this session: download
+  the 2K files (free) and check them locally instead.
+- v6: 13.70 s, −15.9 LUFS, `reels/04/preview-v6.mp4`; cut check: 13 cuts
+  in the video, each within 0.05 s of a big hit, ending as the 15.95 hit
+  lands. Credits on Reel 04: 141 + 9 = 150.

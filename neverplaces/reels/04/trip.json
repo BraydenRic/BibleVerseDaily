@@ -1,5 +1,5 @@
 {
-  "_about": "Reel 04 v3 (user: v2 timing 'completely off'; 'the beats are extremely noticeable'). Cuts on song 24's BIG hits, read off the waveform: a steady beat every 0.57 s from the drop (9.11), plus the one doubled hit at 13.40 (the quick part); every beat gets a new world, end one beat after the 10th. Intro: portal + continuation both at 1.1x, the continuation keeps the first clip's push-in (1.0075 per 6 frames, measured) so the camera doesn't stop at the join. v4 (user: ending cut off abruptly; portal 2 looked 'a tiny bit different'): 11th world (glass bridge to a floating castle, lavender dress) on the beat after the moon, one beat (14.25-14.81, so no big hit goes uncut), the song ending on the next beat with a 0.45 s fade; portal2 softened (blur 0.65) and contrast 0.97 to match portal 1's end. v5 (user: intro join 'just about perfect', add one more beat at the end): 12th world (lantern lake, ivory dress) on 14.81, end on the next big hit 15.38 (checked on the waveform) with the same fade; portal2 now matched automatically (match: blur + per-channel colour + grain fitted to portal's last frame, 3-frame dissolve) and both intro clips frame-blended (no repeated frames).",
+  "_about": "Reel 04 v3 (user: v2 timing 'completely off'; 'the beats are extremely noticeable'). Cuts on song 24's BIG hits, read off the waveform: a steady beat every 0.57 s from the drop (9.11), plus the one doubled hit at 13.40 (the quick part); every beat gets a new world, end one beat after the 10th. Intro: portal + continuation both at 1.1x, the continuation keeps the first clip's push-in (1.0075 per 6 frames, measured) so the camera doesn't stop at the join. v4 (user: ending cut off abruptly; portal 2 looked 'a tiny bit different'): 11th world (glass bridge to a floating castle, lavender dress) on the beat after the moon, one beat (14.25-14.81, so no big hit goes uncut), the song ending on the next beat with a 0.45 s fade; portal2 softened (blur 0.65) and contrast 0.97 to match portal 1's end. v5 (user: intro join 'just about perfect', add one more beat at the end): 12th world (lantern lake, ivory dress) on 14.81, end on the next big hit 15.38 (checked on the waveform) with the same fade; portal2 now matched automatically (match: blur + per-channel colour + grain fitted to portal's last frame, 3-frame dissolve) and both intro clips frame-blended (no repeated frames). v6 (user: '1 more clip tbh and it would be perfect'): 13th world (sunflower field at sunset, black off-the-shoulder dress) on 15.38, end on the next big hit 15.95.",
   "song": "24-mama-ma-instrumental-slowed.m4a",
   "song_start": 2.237,
   "gain_db": -8.3,
@@ -33,7 +33,8 @@
     13.68,
     14.25,
     14.81,
-    15.38
+    15.38,
+    15.95
   ],
   "shots": [
     {
@@ -95,6 +96,11 @@
       "walk": "clips/12.mp4",
       "world": "worlds/12-lanterns.jpg",
       "start": 0.4
+    },
+    {
+      "walk": "clips/13.mp4",
+      "world": "worlds/13-sunflowers.jpg",
+      "start": 0.4
     }
   ],
   "area": 0.31,
@@ -105,7 +111,7 @@
     1920
   ],
   "fps": 30,
-  "out": "preview-v5.mp4",
+  "out": "preview-v6.mp4",
   "dolly_seconds": 1.0,
   "fade_out": 0.45,
   "intro_blend": true

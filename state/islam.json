@@ -1,7 +1,7 @@
 {
   "plan_index": 2,
-  "next_day": 17,
-  "last_posted_date": "2026-12-08",
+  "next_day": 18,
+  "last_posted_date": "2026-12-09",
   "history": [
     {
       "plan": "01-al-fatiha",
@@ -345,6 +345,13 @@
       "ref": "Al-Ma'idah 5:32",
       "date": "2026-12-08",
       "media_id": "18093613025275437"
+    },
+    {
+      "plan": "03-al-imran-to-at-tawbah",
+      "day": 17,
+      "ref": "Al-Ma'idah 5:112",
+      "date": "2026-12-09",
+      "media_id": "17920846299497351"
     }
   ]
 }

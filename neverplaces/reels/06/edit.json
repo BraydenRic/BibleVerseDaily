@@ -1,5 +1,5 @@
 {
-  "_about": "Reel 06 'Snowman's journey' (2026-12-08): slowed Snowman (@lecus_edits upload). Big kicks every ~2.14 s read off the waveform; the journey runs fast (sled, train: 1 bar each), then slows: palace 2 bars, the meeting on 'you are my home' 2 bars, the hill to the end (song fades). v2 (user: 'there's a part where the song is like I want you to know that I'm never leaving and it stays on the crystal fortress picture\u2026 needs another cut on that same background beat'): the palace now cuts at the 11.20 kick to a new closer shot, the snowman walking up the lantern path to the palace gates (clips/4b-gate.mp4). v1 = edit-v1.json.",
+  "_about": "Reel 06 'Snowman's journey' (2026-12-08): slowed Snowman (@lecus_edits upload). Big kicks every ~2.14 s read off the waveform; the journey runs fast (sled, train: 1 bar each), then slows: palace 2 bars, the meeting on 'you are my home' 2 bars, the hill to the end (song fades). v2 (user: 'there's a part where the song is like I want you to know that I'm never leaving and it stays on the crystal fortress picture\u2026 needs another cut on that same background beat'): the palace now cuts at the 11.20 kick to a new closer shot, the snowman walking up the lantern path to the palace gates (clips/4b-gate.mp4). v1 = edit-v1.json. v3 (user: 'that cut is perfect, but we need to do that same thing one more time when she says you are my home when the two snowmen are cuddling, there's another beat here'): cut on the 15.55 kick from the meeting to a close-up of the two cuddling (clips/5b-cuddle.mp4). v2 = edit-v2.json.",
   "song": "snowman-slowed-lecus.m4a",
   "song_start": 0.0,
   "gain_db": -3.3,
@@ -13,6 +13,7 @@
     9.03,
     11.2,
     13.33,
+    15.55,
     17.61,
     24.0
   ],
@@ -39,6 +40,10 @@
     },
     {
       "clip": "clips/5-meet.mp4",
+      "start": 0.4
+    },
+    {
+      "clip": "clips/5b-cuddle.mp4",
       "start": 0.4
     },
     {

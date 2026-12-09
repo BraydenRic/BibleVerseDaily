@@ -1,0 +1,46 @@
+{
+  "_about": "Reel 05 'Runaway worlds' v2 (user on v1: 'the timing of when the images start is not right and when they swap is also not right'). v1 started the worlds at 5.09 in the song's lull and cut on soft beats that the beat tracker placed ~0.14 s before the audible peaks. v2: the worlds start on the first big boom (2.72) and cut only on the clearly audible hits: 2.72, 3.88, the drop 7.43, then the booms every ~2.47 s (9.93, 12.40, 14.89); the 3.88 world holds calmly through the lull. Intro = the rotate card only (ends at 2.72). v1 = edit-v1.json.",
+  "song": "runaway-agiaayush.m4a",
+  "song_start": 0.0,
+  "pace": 1.0,
+  "gain_db": -2.1,
+  "fade_in": 2.72,
+  "fade_from_db": -20,
+  "out": "preview.mp4",
+  "cuts": [
+    2.72,
+    3.88,
+    7.43,
+    9.93,
+    12.4,
+    14.89,
+    16.95
+  ],
+  "sections": [
+    {
+      "clip": "clips/04-islands.mp4",
+      "start": 0.5
+    },
+    {
+      "clip": "clips/01-cliffs.mp4",
+      "start": 0.0,
+      "speed": 0.84
+    },
+    {
+      "clip": "clips/08-tree.mp4",
+      "start": 0.3
+    },
+    {
+      "clip": "clips/03-lake.mp4",
+      "start": 0.4
+    },
+    {
+      "clip": "clips/05-sakura.mp4",
+      "start": 0.4
+    },
+    {
+      "clip": "clips/09-home.mp4",
+      "start": 0.6
+    }
+  ]
+}

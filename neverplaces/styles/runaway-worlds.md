@@ -85,3 +85,13 @@ tree of life full of lanterns and tiny houses under swirling galaxies.
   listener hears a hit (strongest onsets + the kick-band booms) and verify
   with `cutcheck.py` that each cut is within ~0.03 s *of a peak you can
   see on the chart*.
+
+## v3 (2026-12-08 night): user "the images should appear on the beat drop when she says and I was running…"
+
+The worlds now start **on the drop (7.43)**, the line "and I was running";
+the rotate + headphones cards cover the build-up (intro 7.43 s; song
+swells in from −14 dB). Then a world on each boom: tree of life (drop),
+lake 9.93, sakura 12.40, home 14.89, end 16.95 (4 worlds). cutcheck: each
+cut within 0.02 s. v1/v2 kept as `edit-v1.json` / `edit-v2.json`.
+Lesson: on a song with a famous line, **the first world goes on that
+line** (the hook the audience waits for), not on the first loud hit.

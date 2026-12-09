@@ -53,3 +53,12 @@ path to the palace's open gates (`images/4b-gate.jpg`, ref-image prompt,
 pick b of 2; clip `clips/4b-gate.mp4`, 3 s = 9 credits). Cuts now 4.76,
 6.92, 9.03, **11.20**, 13.33, 17.61, end 24.0. Rule for this format: **every
 big kick during singing gets a cut** unless the shot is the ending.
+
+## v3 (2026-12-08 night): user "that cut is perfect, but … one more time when she says you are my home when the two snowmen are cuddling"
+
+Cut on the **15.55** kick (in "you are my home") from the meeting to a
+close-up of the two cuddling (`images/5b-cuddle.jpg`, made with the
+meeting image as the reference so both stay identical; pick a = eyes
+closed, his arm around her; clip `clips/5b-cuddle.mp4`, 3 s = 9 credits).
+Cuts: 4.76, 6.92, 9.03, 11.20, 13.33, 15.55, 17.61, end 24.0; cutcheck:
+all within 0.08 s of a kick. The hill ending still holds 17.61–24.0.

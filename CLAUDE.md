@@ -34,6 +34,9 @@ Standing rules from the user:
   files there (cleanup done 2026-12-07).
 - New accounts must not be linked to the user's personal Instagram: don't create or add them while logged into it, and never add them to its Accounts Center (2026-12-06).
 - Other bots push to `main` (post records), so `git pull --rebase` before pushing.
+- **Show only the best version** (user, 2026-12-08): if you can already see
+  how a preview could be better, do it before showing it; don't present a
+  version and offer the improvements as options. Take the time it needs.
 - **Templates are for technique, not content** (user, 2026-12-08): when a
   proven format is made again, reuse the method (timing, settings, checks)
   but change the theme, subject, intro, finale and hook so every Reel looks

@@ -111,7 +111,7 @@
     1920
   ],
   "fps": 30,
-  "out": "preview-v6.mp4",
+  "out": "reel.mp4",
   "dolly_seconds": 1.0,
   "fade_out": 0.45,
   "intro_blend": true

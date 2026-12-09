@@ -15,7 +15,9 @@ Reads <folder>/reveal.json:
             plays from "inner_start" at "inner_speed" (it should last the Reel)
   "cover"   how far the inner frame overfills the portal circle (1.0 = its
             width equals the circle's diameter)
-  "lens"    0..0.4: sphere refraction (magnifies the middle, squeezes the rim)
+  "shape"   "sphere" (snow globe, default) or "cylinder" (an upright jar: the
+            portal's bounding box, sideways-only refraction, vertical reflections)
+  "lens"    0..0.4: refraction (magnifies the middle, squeezes the rim)
   "glass"   {"edge": 0.35, "highlight": 0.22}: darker rim inside the glass and a
             soft reflection arc (upper left), so it reads as glass
   "timing"  {"hold_start": s, "pull": s, "hold_end": s}: the pull-back eases in
@@ -24,7 +26,15 @@ Reads <folder>/reveal.json:
             the portal circle times this (0.95), so it shows only the inner
             scene; that's ~2x closer than the inner frame's own size, so use a
             4K inner video (Flow: Download → 4K Upscaled)
-  "size", "fps", "out"; optional "song", "song_start", "gain_db", "fade_out"
+  "outer_clip"  optional locked-camera clip of the outer image (made from it in
+            Flow); only its moving parts are used (cinemagraph), from
+            "outer_clip_start" (Reel seconds, default = when the pull starts)
+            at "outer_clip_speed"; "outer_clip_region" {"above": 0.635,
+            "circles": [[x, y, r]], "feather"} picks the parts (else a motion map)
+  "size", "fps", "out"; optional "song", "song_start", "gain_db", "fade_out",
+  "lufs" (-16), "sound": {"inner_db", "muffled_db", "muffle_hz", "outer_db",
+            "song_start_db"}: the inner clip's sound is loud, then muffled (low
+            pass) as the camera pulls out; room sound and the song rise with it
 """
 from __future__ import annotations
 
@@ -43,7 +53,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def portal_mask(rgb: np.ndarray) -> tuple[np.ndarray, float, float, float]:
-    """Soft alpha of the largest flat-green region, and its centre and radius."""
+    """Soft alpha of the largest flat-green region, its centre, radius, and the hard mask."""
     r, g, b = (rgb[..., i].astype(np.float32) for i in range(3))
     greenness = g - np.maximum(r, b)
     hard = (g > 120) & (greenness > 60)
@@ -52,7 +62,14 @@ def portal_mask(rgb: np.ndarray) -> tuple[np.ndarray, float, float, float]:
         raise SystemExit("no green portal found in the outer image")
     sizes = ndimage.sum(hard, labels, range(1, n + 1))
     main = labels == (int(np.argmax(sizes)) + 1)
-    main = ndimage.binary_fill_holes(main)
+    # also take green pieces split off by a thin glass feature (the band under a
+    # jar's lid, cut off by the neck ring): any green inside the main region's
+    # box grown by 15%
+    ys, xs = np.nonzero(main)
+    py, px = 0.15 * (ys.max() - ys.min()), 0.15 * (xs.max() - xs.min())
+    box = np.zeros_like(main)
+    box[max(0, int(ys.min() - py)):int(ys.max() + py) + 1, max(0, int(xs.min() - px)):int(xs.max() + px) + 1] = True
+    main = ndimage.binary_fill_holes(main | (hard & box))
     # anti-aliased rim: partial greenness right around the main region counts too
     near = ndimage.binary_dilation(main, iterations=4)
     alpha = np.clip((greenness - 15) / 45, 0, 1) * near
@@ -60,7 +77,21 @@ def portal_mask(rgb: np.ndarray) -> tuple[np.ndarray, float, float, float]:
     ys, xs = np.nonzero(main)
     cy, cx = ys.mean(), xs.mean()
     radius = float(np.sqrt(main.sum() / np.pi))
-    return alpha.astype(np.float32), float(cx), float(cy), radius
+    return alpha.astype(np.float32), float(cx), float(cy), radius, main
+
+
+def inside_rect(main: np.ndarray, cx: float, cy: float, aspect: float) -> float:
+    """Width of the largest rectangle (height = width x aspect) centred on (cx, cy)
+    that lies entirely inside the portal mask."""
+    lo, hi = 1.0, float(main.shape[1])
+    for _ in range(30):
+        w = (lo + hi) / 2
+        h = w * aspect
+        x0, x1 = int(round(cx - w / 2)), int(round(cx + w / 2))
+        y0, y1 = int(round(cy - h / 2)), int(round(cy + h / 2))
+        ok = x0 >= 0 and y0 >= 0 and x1 <= main.shape[1] and y1 <= main.shape[0] and main[y0:y1, x0:x1].all()
+        lo, hi = (w, hi) if ok else (lo, w)
+    return lo
 
 
 def despill(rgb: np.ndarray, alpha: np.ndarray) -> np.ndarray:
@@ -106,6 +137,64 @@ class Inner:
                 ).astype(np.uint8)
 
 
+class Room:
+    """Cinemagraph of the outer image: the still stays (sharp, 2K) and only the
+    parts that move in a locked-camera clip of it (candle flame, falling snow)
+    come from the clip. The motion mask is found from the clip itself."""
+
+    def __init__(self, path: Path, shape: tuple[int, int], portal: np.ndarray, start: float, speed: float,
+                 still: np.ndarray, region: dict | None = None):
+        self.clip = Inner(path, 0.0, 1.0)
+        self.start, self.speed = start, speed
+        H, W = shape
+        if region:
+            # clean regions instead of a motion map (a motion map is patchy: the
+            # AI clip's frost and wood "boil" while sparse snow barely registers):
+            # everything above "above" (fraction of the height: the window and
+            # the candle), plus "circles" [[x, y, r], …] (fractions of the width)
+            feather = float(region.get("feather", 0.015)) * H
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            m = np.clip((region["above"] * H - yy) / feather + 0.5, 0, 1)
+            for cx_, cy_, r_ in region.get("circles", []):
+                d = np.sqrt((xx - cx_ * W) ** 2 + (yy - cy_ * H) ** 2)
+                m = np.maximum(m, np.clip((r_ * W - d) / feather + 0.5, 0, 1))
+            # the portal's object (jar and lid) always comes from the sharp still
+            ys, xs = np.nonzero(portal)
+            pw, ph = xs.max() - xs.min(), ys.max() - ys.min()
+            box = np.zeros((H, W), np.float32)
+            box[max(0, int(ys.min() - 0.3 * ph)):int(ys.max() + 0.05 * ph),
+                max(0, int(xs.min() - 0.12 * pw)):int(xs.max() + 0.12 * pw)] = 1
+            box = ndimage.gaussian_filter(box, feather / 2)
+            m = m * (1 - box)
+            del yy, xx
+        else:
+            small = self.clip.frames[:, ::4, ::4].astype(np.float32).mean(-1)
+            motion = small.std(0)
+            m = np.clip((motion - 2.0) / 6.0, 0, 1)
+            m = ndimage.grey_dilation(m, size=(5, 5))
+            m = ndimage.gaussian_filter(m, 3)
+            m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR),
+                           np.float32) / 255
+        # never inside the portal (its green may flicker in the clip)
+        keep_out = ndimage.binary_dilation(portal, iterations=12)
+        m[keep_out] = 0
+        self.mask = m[..., None]
+        # match the clip's colour to the still inside the moving areas
+        first = np.asarray(Image.fromarray(self.clip.frames[0]).resize((W, H), Image.BILINEAR), np.float32)
+        w = self.mask[..., 0] > 0.2
+        if w.sum() > 100:
+            self.gain = (still[w].astype(np.float32).mean(0) + 1) / (first[w].mean(0) + 1)
+        else:
+            self.gain = np.ones(3, np.float32)
+        self.size = (W, H)
+        print(f"room clip: moving area {float((self.mask > 0.2).mean()):.1%} of the frame, colour gain {np.round(self.gain, 3)}")
+
+    def frame(self, t: float, still: np.ndarray) -> np.ndarray:
+        ct = max(0.0, t - self.start) * self.speed
+        f = np.asarray(Image.fromarray(self.clip.at(ct)).resize(self.size, Image.BICUBIC), np.float32) * self.gain
+        return still * (1 - self.mask) + f * self.mask
+
+
 def smoothstep(x: float) -> float:
     x = min(max(x, 0.0), 1.0)
     return x * x * (3 - 2 * x)
@@ -123,16 +212,25 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
 
     outer = np.asarray(Image.open(folder / spec["outer"]).convert("RGB"))
     H2, W2 = outer.shape[:2]
-    alpha, cx, cy, radius = portal_mask(outer)
+    alpha, cx, cy, radius, main = portal_mask(outer)
     outer_f = despill(outer, alpha)
-    print(f"portal: centre ({cx:.0f}, {cy:.0f}), radius {radius:.0f} px of {W2}x{H2}")
+    shape = spec.get("shape", "sphere")
+    ys, xs = np.nonzero(main)
+    if shape == "cylinder":
+        # an upright jar: centre and half-sizes from the mask's bounding box
+        cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
+        half_w, half_h = (xs.max() - xs.min()) / 2, (ys.max() - ys.min()) / 2
+    else:
+        half_w = half_h = radius
+    print(f"portal ({shape}): centre ({cx:.0f}, {cy:.0f}), half size {half_w:.0f}x{half_h:.0f} px of {W2}x{H2}")
 
     inner = Inner(folder / spec["inner"], float(spec.get("inner_start", 0.0)),
                   float(spec.get("inner_speed", 1.0)))
     # the inner frame in OUTER pixel coordinates: centred on the portal, its
     # width = circle diameter x cover, its aspect its own
     cover = float(spec.get("cover", 1.1))
-    in_w = 2 * radius * cover
+    # the inner frame must cover the portal both ways
+    in_w = max(2 * half_w, 2 * half_h * inner.w / inner.h) * cover
     in_h = in_w * inner.h / inner.w
     in_x0, in_y0 = cx - in_w / 2, cy - in_h / 2
 
@@ -145,7 +243,9 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
     # circle (times start_fill < 1 for a margin), so frame 0 is only the inner
     # scene; the inner video must be sharp enough for that (4K for a globe)
     start_fill = float(spec.get("start_fill", 0.95))
-    s_w = 2 * radius / np.sqrt(1 + aspect * aspect) * start_fill
+    s_w = inside_rect(main, cx, cy, aspect) * start_fill
+    print(f"start view {s_w:.0f} px wide = {s_w / in_w:.0%} of the inner frame "
+          f"({inner.w * s_w / in_w:.0f} source px across the screen)")
     s_h = s_w * aspect
     S = np.array([cx - s_w / 2, cy - s_h / 2])
     e_w = W2 if H2 / W2 >= aspect else H2 / aspect
@@ -155,21 +255,36 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
     P = (E - k * S) / (1 - k)
     print(f"pull-back {k:.2f}x about ({P[0]:.0f}, {P[1]:.0f})")
 
+    room = None
+    if spec.get("outer_clip"):
+        room = Room(folder / spec["outer_clip"], outer.shape[:2], main, float(spec.get("outer_clip_start", hold_a)),
+                    float(spec.get("outer_clip_speed", 1.0)), outer, spec.get("outer_clip_region"))
     lens = float(spec.get("lens", 0.15))
     glass = spec.get("glass", {})
     edge_dark = float(glass.get("edge", 0.35))
     highlight = float(glass.get("highlight", 0.22))
 
-    # glass look, precomputed in OUTER coordinates (normalised radius rho)
+    # glass look, precomputed in OUTER coordinates
     yy, xx = np.mgrid[0:H2, 0:W2].astype(np.float32)
-    dx, dy = (xx - cx) / radius, (yy - cy) / radius
-    rho = np.sqrt(dx * dx + dy * dy)
-    shade = 1 - edge_dark * np.clip((rho - 0.7) / 0.3, 0, 1) ** 1.6
-    # reflection arc: a soft band along the upper-left of the sphere
-    ang = np.arctan2(dy, dx)
-    arc = np.exp(-((rho - 0.80) / 0.07) ** 2) * np.clip(np.cos(ang + 2.3), 0, 1) ** 3
-    shine = highlight * 255 * arc
-    del yy, xx, ang, arc
+    dx, dy = (xx - cx) / half_w, (yy - cy) / half_h
+    if shape == "cylinder":
+        # a jar: darker towards the left/right walls, vertical reflection
+        # streaks (a cool one from the window on the left, a warm candle glint
+        # on the right), fading out towards the top and bottom
+        ax = np.abs(dx)
+        shade = 1 - edge_dark * np.clip((ax - 0.72) / 0.28, 0, 1) ** 1.6
+        fade = np.clip((1 - np.abs(dy)) / 0.15, 0, 1)
+        cool = np.exp(-((dx + 0.58) / 0.07) ** 2)[..., None] * np.array([0.85, 0.92, 1.0], np.float32)
+        warm = 0.8 * np.exp(-((dx - 0.74) / 0.035) ** 2)[..., None] * np.array([1.0, 0.78, 0.5], np.float32)
+        shine = highlight * 255 * (cool + warm) * fade[..., None]
+    else:
+        rho = np.sqrt(dx * dx + dy * dy)
+        shade = 1 - edge_dark * np.clip((rho - 0.7) / 0.3, 0, 1) ** 1.6
+        # reflection arc: a soft band along the upper-left of the sphere
+        ang = np.arctan2(dy, dx)
+        arc = np.exp(-((rho - 0.80) / 0.07) ** 2) * np.clip(np.cos(ang + 2.3), 0, 1) ** 3
+        shine = (highlight * 255 * arc)[..., None] * np.ones(3, np.float32)
+    del yy, xx
 
     out = folder / (spec.get("out", "reel.mp4") if not preview else "test/preview-reveal.mp4")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -192,8 +307,12 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
             scale = vw / size[0]                     # outer px per screen px
             ox = V0[0] + (sx + 0.5) * scale - 0.5    # outer coords of every screen pixel
             oy = V0[1] + (sy + 0.5) * scale - 0.5
-            # outer layer (smooth when magnified; prefilter when shrunk)
-            src = outer_f
+            # glass reflections fade in as the camera leaves the jar, so frame 0
+            # shows only the inner scene
+            g = smoothstep(u / 0.3) if pull > 0 else 1.0
+            # outer layer (smooth when magnified; prefilter when shrunk); with an
+            # outer clip, its moving parts (flame, falling snow) over the still
+            src = room.frame(t, outer_f) if room is not None else outer_f
             src_alpha, src_shade, src_shine = alpha, shade, shine
             order = 3 if scale < 1 else 1
             if scale > 1.5:
@@ -201,7 +320,7 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
                 src = ndimage.zoom(outer_f, (1 / fac, 1 / fac, 1), order=1, prefilter=False)
                 src_alpha = ndimage.zoom(alpha, 1 / fac, order=1, prefilter=False)
                 src_shade = ndimage.zoom(shade, 1 / fac, order=1, prefilter=False)
-                src_shine = ndimage.zoom(shine, 1 / fac, order=1, prefilter=False)
+                src_shine = ndimage.zoom(shine, (1 / fac, 1 / fac, 1), order=1, prefilter=False)
                 cx_, cy_ = ox / fac, oy / fac
             else:
                 fac, cx_, cy_ = 1.0, ox, oy
@@ -210,7 +329,8 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
                               for c in range(3)], -1)
             a = ndimage.map_coordinates(src_alpha, coords, order=1, mode="constant")[..., None]
             sh = ndimage.map_coordinates(src_shade, coords, order=1, mode="nearest")[..., None]
-            sn = ndimage.map_coordinates(src_shine, coords, order=1, mode="constant")[..., None]
+            sn = np.stack([ndimage.map_coordinates(src_shine[..., c], coords, order=1, mode="constant")
+                           for c in range(3)], -1)
 
             # inner layer through the portal, with sphere refraction
             frame = Image.fromarray(inner.at(t))
@@ -220,16 +340,23 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
                 frame = frame.resize((target, round(target * inner.h / inner.w)), Image.LANCZOS)
             fr = np.asarray(frame, np.float32)
             fh, fw = fr.shape[:2]
-            ddx, ddy = (ox - cx) / radius, (oy - cy) / radius
-            rr = np.sqrt(ddx * ddx + ddy * ddy)
-            bend = (1 - lens) + lens * np.clip(rr, 0, 1) ** 2   # <1 in the middle: magnified
-            ix = cx + ddx * bend * radius
-            iy = cy + ddy * bend * radius
+            ddx, ddy = (ox - cx) / half_w, (oy - cy) / half_h
+            if shape == "cylinder":
+                # a cylinder bends light sideways only: magnified in the middle,
+                # squeezed towards the walls
+                bend = (1 - lens) + lens * np.clip(np.abs(ddx), 0, 1) ** 2
+                ix = cx + ddx * bend * half_w
+                iy = oy
+            else:
+                rr = np.sqrt(ddx * ddx + ddy * ddy)
+                bend = (1 - lens) + lens * np.clip(rr, 0, 1) ** 2   # <1 in the middle: magnified
+                ix = cx + ddx * bend * half_w
+                iy = cy + ddy * bend * half_h
             px = (ix - in_x0) / in_w * fw - 0.5
             py = (iy - in_y0) / in_h * fh - 0.5
             i_rgb = np.stack([ndimage.map_coordinates(fr[..., c], [py, px], order=1, mode="nearest")
                               for c in range(3)], -1)
-            i_rgb = i_rgb * sh + sn
+            i_rgb = i_rgb * (1 - (1 - sh) * g) + sn * g
             img = i_rgb * a + o_rgb * (1 - a)
             img = np.clip(img + 0.5, 0, 255).astype(np.uint8)
             if frames is not None:
@@ -243,23 +370,89 @@ def build(folder: Path, spec_name: str = "reveal.json", frames: list[int] | None
             return folder / "test"
         enc.stdin.close()
         enc.wait()
-        _mux(spec, video, out, total)
+        _mux(spec, folder, video, out, total, (hold_a, pull))
     print(out)
     return out
 
 
-def _mux(spec: dict, video: Path, out: Path, total: float) -> None:
-    if not spec.get("song"):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-c", "copy", str(out)], check=True)
-        return
-    song = Path(spec["song"])
-    if not song.is_absolute():
-        song = HERE / "sounds" / song
+SR = 48000
+
+
+def _audio(path: Path, start: float, speed: float, length: float) -> np.ndarray:
+    """Mono float audio from start (source seconds), at speed (pitch kept), length seconds."""
+    af = []
+    s = speed
+    while s < 0.5:
+        af.append("atempo=0.5")
+        s /= 0.5
+    af.append(f"atempo={s:.4f}")
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(start, 0):.3f}", "-i", str(path), "-vn", "-af",
+                          ",".join(af), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).copy()
+    n = int(length * SR)
+    return np.pad(x, (0, max(0, n - len(x))))[:n]
+
+
+def _lufs(x: np.ndarray) -> float:
+    proc = subprocess.run(["ffmpeg", "-nostats", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af",
+                           "ebur128", "-f", "null", "-"], input=x.astype(np.float32).tobytes(),
+                          capture_output=True)
+    for line in proc.stderr.decode().splitlines()[::-1]:
+        if line.strip().startswith("I:"):
+            return float(line.split()[1])
+    return -70.0
+
+
+def _mux(spec: dict, folder: Path, video: Path, out: Path, total: float, timing: tuple[float, float]) -> None:
+    """Sound design: the inner clip's own sound (the storm) is loud at first and
+    gets muffled, as if behind glass, while the camera pulls out; the outer
+    clip's room sound and the song come up as the room is revealed."""
+    from scipy import signal
+    hold_a, pull = timing
+    n = int(total * SR)
+    tt = np.arange(n) / SR
+    u = np.clip((tt - hold_a) / pull, 0, 1) if pull > 0 else np.ones(n)
+    u = u * u * (3 - 2 * u)
+    mix = np.zeros(n, np.float32)
+    snd = spec.get("sound", {})
+    if spec["inner"].endswith(".mp4"):
+        storm = _audio(folder / spec["inner"], float(spec.get("inner_start", 0.0)),
+                       float(spec.get("inner_speed", 1.0)), total)
+        sos = signal.butter(4, float(snd.get("muffle_hz", 450)), "low", fs=SR, output="sos")
+        muffled = signal.sosfiltfilt(sos, storm).astype(np.float32)
+        g = 10 ** (float(snd.get("inner_db", 0.0)) / 20)
+        mix += g * ((1 - u) * storm + u * muffled * 10 ** (float(snd.get("muffled_db", -4.0)) / 20))
+    if spec.get("outer_clip"):
+        start = float(spec.get("outer_clip_start", hold_a))
+        room = _audio(folder / spec["outer_clip"], 0.0, float(spec.get("outer_clip_speed", 1.0)), total - start)
+        room = np.concatenate([np.zeros(int(start * SR), np.float32), room])[:n]
+        room = np.pad(room, (0, n - len(room)))
+        mix += 10 ** (float(snd.get("outer_db", -6.0)) / 20) * u * room
+    if spec.get("song"):
+        song = Path(spec["song"])
+        if not song.is_absolute():
+            song = HERE / "sounds" / song
+        music = _audio(song, float(spec.get("song_start", 0.0)), 1.0, total)
+        low = 10 ** (float(snd.get("song_start_db", -14.0)) / 20)
+        mix += 10 ** (float(spec.get("gain_db", 0.0)) / 20) * (low + (1 - low) * u) * music
     fade = float(spec.get("fade_out", 1.0))
-    af = f"volume={float(spec.get('gain_db', 0.0))}dB,afade=t=out:st={total - fade:.3f}:d={fade:.3f}"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-ss", str(spec.get("song_start", 0.0)),
-                    "-i", str(song), "-t", f"{total:.3f}", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-af", af, "-c:a", "aac", "-b:a", "192k", str(out)], check=True)
+    mix *= np.clip((total - tt) / fade, 0, 1)
+    target = float(spec.get("lufs", -16.0))
+    mix *= 10 ** ((target - _lufs(mix)) / 20)
+    # soft-limit the peaks instead of turning everything down (a wave crash
+    # would otherwise pull the whole Reel below the loudness target)
+    knee = 0.8
+    over = np.abs(mix) > knee
+    mix[over] = np.sign(mix[over]) * (knee + (1 - knee) * np.tanh((np.abs(mix[over]) - knee) / (1 - knee)))
+    mix *= 0.97
+    wav = out.with_suffix(".wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                    str(wav)], input=mix.tobytes(), check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(wav), "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ac", "2", "-shortest", str(out)], check=True)
+    wav.unlink()
+    print(f"audio: {_lufs(mix):.1f} LUFS")
 
 
 def main() -> None:

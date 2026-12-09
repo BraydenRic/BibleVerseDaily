@@ -75,3 +75,68 @@ and soft rims).
   offers 270p GIF / 720p / 1080p / 4K for videos).
 - Still-storm test `reels/05/test/preview-still.mp4`: 11 s, frame-to-frame
   change smooth (max 9.4, median 7.1, step-size jumps ≤ 0.41: no jerks).
+
+## Reel 05 built (2026-12-08 night): the BOTTLED STORM (jar), not the globe
+
+User, on the still-storm globe test: "has potential when it gets animated,
+is this the best best u think"; then "u shouldn't even have presented me
+with the option if u think it could be improved … take ur time" (standing
+rule now: show only the best version).
+
+**Why a jar, not a snow globe (measured):** the opening must be only storm,
+so it starts with the largest 9:16 rectangle that fits INSIDE the portal. In
+a round globe that rectangle is ~46% of the storm frame's width → the storm
+clip shown 2.2x enlarged. Flow caps this plan at **1080p** (the **4K
+Upscaled** download is greyed out for videos AND images on this plan,
+2026-12-08), and 2.2x on Flow's upscale looked painted (stones, waves). A
+tall straight jar is the phone's shape: 81% of the frame → 1.3x. Same idea
+("a storm trapped in glass on a windowsill"), sharp opening, and every part
+inside the glass is moving footage.
+
+**Recipe that worked:**
+1. Storm (inner): Nano Banana 3, "lone stone lighthouse … in the exact
+   center … violent winter storm … seen straight on from sea level,
+   symmetrical" → `test/l1-storm-b.jpg`. Flow video from it, Omni, 9:16,
+   **10 s = 30 credits**: "Locked-off camera on a tripod, completely still …
+   huge dark waves … explode white … the lamp's bright beam slowly sweeps …
+   snow blows sideways … Sound: roaring wind, crashing waves, no music, no
+   voices. No cuts." → `clips/storm.mp4` (locked, centred, with storm audio).
+2. Room (outer): Nano Banana 3, "a tall, straight-sided cylindrical glass
+   jar with a cork stopper … exact center … about one third of the frame
+   height … body about 1.8 times as tall as wide … inside filled completely
+   with flat, uniform pure green (#00FF00) … right up to the glass … a lit
+   candle in a brass holder … frost … snowy village … Nothing else green" →
+   `test/l2-jar-a.jpg` (pick 1 of 2: straight jar; the other was a
+   shouldered bottle, 1:2.3, worse fit). Green came out clean first try.
+3. Room clip from that still, Omni 8 s = 24 credits: "Locked-off camera …
+   Nothing in the room moves except the candle … snow falls slowly outside
+   the window. The glass jar stays perfectly still and its flat green inside
+   stays exactly the same flat green" → `clips/room-jar.mp4`.
+4. `python -m neverplaces.portal_reveal neverplaces/reels/05` (scratch venv)
+   with `reveal.json`: `shape: cylinder` (bounding box of the green, sideways
+   refraction `lens` 0.08, darker walls, a cool reflection streak left and a
+   warm candle glint right, faded in over the first 30% of the pull so frame
+   0 shows no glass), `inner_start` 0.8 / `inner_speed` 0.8 (slow-mo waves,
+   the clip lasts exactly the Reel), timing 2.5 s hold / 6 s pull / 3 s hold
+   = 11.5 s, 4.3x pull-back about one fixed point.
+   **Room = cinemagraph:** the sharp 2K still everywhere, the clip only in
+   `outer_clip_region` (everything above 63.5% of the height: window +
+   candle, plus a circle round the candle holder), never on the jar/lid box.
+   A motion map was tried first: 80% of the frame "moved" (AI texture boil);
+   tightened it got patchy (sparse snow barely registers) → regions instead.
+5. Sound (`sound` in reveal.json): the storm clip's own roar at full volume,
+   cross-faded with a 320 Hz low-passed copy at −12 dB as the camera pulls
+   out ("trapped behind glass"); the room clip's crackle (+4 dB) and the
+   song (26 "snowfall", from −16 dB) rise with the pull; soft limiter;
+   normalised to −16 LUFS (got −16.3); 1.2 s fade at the end.
+6. Checks: 0 frames with chroma green; frame-to-frame change smooth (max
+   9.96 mid-pull, median 3.16); a 1-per-second contact sheet.
+- Faults fixed on the way: a green strip under the lid (the neck ring split
+  the green into two regions: the mask now takes green inside the main
+  region's box grown 15%); reflection streaks gave the glass away at frame 0
+  (now faded in with the pull).
+- Credits: storm 30 + globe room clip 24 (wasted when the globe was
+  dropped; kept as `clips/room-globe.mp4`) + jar room clip 24 = **78**.
+- Cover = the frame at 4.8 s (the corked jar filling the frame, storm
+  inside); caption "Bottled storm ⛈️" + 5 tags.
+- Preview `reels/05/test/preview-jar.mp4`, 11.5 s; waiting for the user.

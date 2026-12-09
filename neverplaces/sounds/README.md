@@ -24,6 +24,7 @@ in `neverplaces/WALKER.md`.
 | 23 | 23-experience-einaudi.m4a | "Experience", Ludovico Einaudi, original audio @samyula | 138419082610069 | 27.6 s | Reel 03 candidate, 161.5 BPM; -15.4 LUFS |
 | 24 | 24-mama-ma-instrumental-slowed.m4a | **"MAMA MA (INSTRUMENTAL Slowed)", SXLLX: the "how was your trip?" beat-drop song** (user, 2026-12-08: "H1 is it") | 1337424611509263 (16K Reels, top 6.2M) | 30 s clip (full song 89 s) | quiet build, **drop at ~8.8 s** (+26 dB in ~1 s), then ~105 BPM (beat 0.57 s: 8.57, 9.13, 9.71, 10.26 …). For the "trip walker" Reel (see docs/style-library.md) |
 | 25 | 25-two-different-worlds.m4a | "Two Different Worlds", KoruSe & mzmff (user: "potential future song") | 1168642204301389 (19K Reels, top 2.9M) | 30 s clip (full 141 s) | slow swell from silence to full by ~15 s, ~129 BPM; good for a reveal/build Reel |
+| 26 | 26-snowfall-oneheart.m4a | **"snowfall", Øneheart × reidenshi** (independent winter ambient, trending Dec 2026: ~6.6M TikTok videos), original audio @glamour_physics | 243364194728125 | 59.5 s | Reel 05 (bottled storm); steady, no drop; -16.6 LUFS. Other uploads: 237549341986049 (42 s), 753411929586119 (60 s, quieter) |
 | 18 | patrick-jane.m4a | "the Patrick Jane viral one", original audio @lucasf1lmsss | 27266544026288480 (57 Reels) | 22 s | song name unknown; check for dialogue |
 
 **Song hunt for a later Reel (user, 2026-12-08):** "a song with large beat

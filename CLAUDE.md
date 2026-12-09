@@ -74,4 +74,5 @@ scheduled runs wait for the post time (`reelpost/README.md`). TikTok keeps
 the times already set in TikTok Studio (Endless 15:00 through Dec 16,
 never.places 17:00). The Endless Place: Reels 01–10 posted or queued Dec
 7–16 (next empty day Dec 17). never.places: Reels 01–02 up everywhere, 03
-queued for Dec 9. Status in `neverplaces/PLAYBOOK.md`.
+queued for Dec 9, 04 (trip walker, now a proven template:
+`neverplaces/styles/trip-walker.md`) for Dec 10, all three platforms. Status in `neverplaces/PLAYBOOK.md`.

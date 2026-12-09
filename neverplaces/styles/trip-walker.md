@@ -1,10 +1,138 @@
-# "How was your trip?" walker (sideways, beat cuts on song 24)
+# "How was your trip?" walker (vertical, beat cuts on song 24)
 
 User, 2026-12-08: an AI version of the viral "how was your trip?" Reels on
 song 24 ("MAMA MA (Instrumental Slowed)"), option 1 (one continuous walker
 composited over swapping worlds), and **the walker changes clothes to match
 each world**. Test images first. Reference measurements: `../../docs/style-library.md`
 → "How was your trip?" walker.
+
+## TEMPLATE: make the next trip walker Reel (approved 2026-12-08)
+
+**Status: proven template.** Reel 04 v6 approved by the user ("this is the
+one"), scheduled Dec 10 12:00 on all three. Everything below is the exact
+recipe; the dated sections further down are the history (faults and why).
+
+**What it is:** vertical 9:16, 13.7 s, song 24. A traveller (long wavy
+dark-brown hair) smiles at the camera with her passport in front of a glowing
+doorway on a misty cliff, turns and walks in; on the drop she's seen from
+behind walking through a new impossible world **in a new outfit on every
+big beat** (13 worlds), with a depth-parallax push on each world.
+
+### Costs and time
+13 walk clips × 9 = **117 credits** (reuse the intro clips) or **+24** for a
+new portal intro (portal 5 s = 15, continuation 3 s = 9). Images are free.
+About 2–3 h of session time; render ~3.5 min.
+
+### 1. Brief (in this file, before generating)
+Pick 13 worlds + 13 outfits. Rules: every world different from the others
+**and from earlier trip Reels** (Reel 04 used: floating-island bridge, ice
+cavern, neon rain alley, desert road between colossal statues, underwater
+glass tunnel with whales, cherry-blossom path to a pagoda, endless library,
+aurora over a frozen lake, autumn giant trees with a cabin, moon walkway
+under a ringed planet, glass bridge to a floating castle, lantern lake,
+sunflower field at sunset). Order: varied light, cool/night worlds through
+the middle, **warm and bright for the last one** (the finale). Outfits: **no
+green, no yellow** (the despill turns yellow orange), no hats except world 1,
+light colour on her matching her world.
+
+### 2. Images (Google Flow, Nano Banana 2.1, 9:16, **x2** per prompt, 0 credits)
+- **World:** "Tall vertical cinematic photograph, 9:16, no people. A long
+  straight [path] runs from the bottom center of the frame to a vanishing
+  point in the exact middle, [world]. [Big light source] directly ahead at
+  the far end, so the scene is back-lit [and the light catches the path].
+  Camera at chest height, symmetrical, deep perspective, the lower middle of
+  the frame is just the empty [path]. Photoreal, magical, highly detailed."
+  Pick: path vanishing dead center, light behind where her head will be,
+  depth along the path. Add a small real object for scale if the world is
+  "giant" (the cabin under the giant trees).
+- **Walker:** "A young woman with long wavy dark-brown hair, smooth and neat
+  with no flyaway strands, seen from directly behind, walking away from the
+  camera, framed tightly from the waist up, centered, her head at about 40%
+  from the top of the frame. She wears [outfit], no hat. Soft [warm amber /
+  cool white-blue / …] light from ahead gives a subtle edge on her
+  shoulders, no glowing halo, no backlit frizz. Background perfectly flat
+  pure green (#00FF00), evenly lit, no shadows, no objects, no green
+  reflections on her. Photoreal." Pick the waist-up one on even green (the
+  other often comes back full length or on pale green).
+- Downloads: open the tile → Download → **2K Upscaled** (1536×2752). If a
+  screenshot of the opened image times out, download both and compare
+  locally. Files: `worlds/NN-name.jpg`, `walkers/NN-outfit.jpg`.
+- **Check each pair before any credits:** `composite()` from
+  `tools/walkercomp.py` with `area=0.31` → `comps/NN.jpg`; must have 0
+  green pixels and the same size/head height as the others.
+
+### 3. Clips (Flow video, 9 credits each)
+Settings, **read them before every clip** (they revert): Video · **Frames**
+· 9:16 · 720p · 3 s · **x1** · Omni 1.2 Flash · the bar says "9 credits".
+Start → Upload media → the walker jpg (click the asset twice). Prompt, same
+for every outfit: "She walks steadily away from the camera with a natural,
+relaxed stride: her hips and shoulders sway, her arms swing gently, her
+[clothes] and long hair move with every step. The camera follows right
+behind her at exactly the same distance, a smooth tracking shot, so she
+stays the same size in the exact center of the frame the whole time. The
+background stays perfectly flat, uniform pure green (#00FF00) the whole
+time: no floor, no shadows, no objects, no light changes. No cuts.
+Photoreal." Download **1080p Upscaled** → `clips/NN.mp4`. All 13 of Reel
+04's worked first time.
+
+**Portal intro** (only for a new one): image "Vertical cinematic
+photograph, 9:16. A young woman with long wavy dark-brown hair, wearing a
+flowing white linen sundress and a wide straw hat, stands facing the camera
+with a warm excited smile, holding up a passport and a boarding ticket.
+Right behind her stands a tall glowing doorway frame alone on a misty cliff
+top at dusk; through the open doorway you can see a bright golden world of
+floating islands and waterfalls at sunrise, its warm light spilling out
+around her. Around the cliff: deep blue dusk sky, mist, the first stars.
+She is centered, framed from the knees up, the doorway centered behind
+her. Photoreal, cinematic, magical, rich detail. No text." → 5 s clip (15
+credits): "She smiles excitedly at the camera holding up her passport and
+ticket, then turns around and walks into the glowing doorway behind her,
+stepping through into the golden light of the floating-island world beyond
+until the light swallows her. The camera stays still. The stone doorway and
+the cliff stay completely rigid, mist drifts slowly around the cliff, the
+warm light from the doorway flickers softly. No cuts. Photoreal, cinematic,
+magical. No text." → `clips/portal.mp4`; its last frame → 3 s (9 credits):
+"She keeps walking forward through the glowing doorway into the bright
+golden light and disappears completely into it; the light flares brighter
+and fills the whole doorway with sparkles. The camera stays still. The
+stone doorway and the cliff stay completely rigid, mist drifts slowly. No
+cuts. Photoreal, cinematic, magical. No text." → `clips/portal2.mp4`.
+World 1 should match the world seen through the doorway.
+
+### 4. Assemble: copy `reels/04/trip.json`, change only the file names
+Everything timed is already in it and verified: song 24, `song_start`
+2.237, `gain_db` −8.3, intro = portal 0–4.96 s at 1.1x + portal2 at 1.1x
+with `zoom_per_s` 1.0303, `match: true`, `xfade_frames: 3`,
+`intro_blend: true`; **cuts (song seconds) 9.11 9.69 10.26 10.83 11.40
+11.97 12.54 13.11 13.40 13.68 14.25 14.81 15.38, end 15.95** (the 13.40
+extra = the song's doubled hit); shot `start` 0.4; `area` 0.31, `near`
+0.30, `far` 0.03, `dolly_seconds` 1.0, `fade_out` 0.45. More or fewer
+worlds = add/remove one 0.57 s beat at the end (the big hits keep coming
+every 0.57 s to ~27 s; check new ones on the waveform).
+
+    python -m neverplaces.build_trip neverplaces/reels/NN   # scratch venv python (needs the depth model)
+
+The depth model needs a venv with `torch` (CPU), `transformers`, `numpy`,
+`pillow`, `scipy` (+ `matplotlib` for the check); it caches
+`worlds/*.depth.png` (commit those).
+
+### 5. Check (never skip)
+- `python neverplaces/tools/cutcheck.py reels/NN/reel.mp4 chart.png`:
+  every cut within ~0.05 s of a big hit (Reel 04: 13/13).
+- Loudness about −16 LUFS (`ffmpeg -i reel.mp4 -af ebur128 -f null -`).
+- Look at a frame from every world: key clean, she's centered, same size.
+- Send the video to the user; only their OK makes it a post.
+
+### 6. Package and schedule
+`reel.mp4` (render straight to it, `"out": "reel.mp4"`), `cover.jpg` = the
+frame at 0.3 s (her smiling with the passport: the hook), `caption.txt`
+"how was your trip? ✈️ which world would you stay in?" + 5 hashtags
+(`#travel #fantasyworld #dreamworld #aiart #howwasyourtrip`), `post.json`
+`{"not_before": "YYYY-MM-DDT12:00"}`; commit + push (the cover must be on
+GitHub before posting). TikTok: `tiktok-serve` + `tiktok NN
+YYYY-MM-DDT12` batch in the never.places TikTok Studio tab; on 2026-12-08
+the **music copyright check was off** and the batch stopped at its guard:
+switch it on, wait ~30 s for "No issues found" ×2, then Schedule.
 
 ## Brief (written before generating, 2026-12-08)
 

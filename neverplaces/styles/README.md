@@ -11,9 +11,9 @@ works, gets approved or fails** (standing rule in the root CLAUDE.md).
 | Style | Recipe | Reels | Status |
 |---|---|---|---|
 | Walker beat switch (sideways, tiny man, worlds switch on the beat) | `../WALKER.md` | 01 | approved, posted 2026-12-07 |
-| Winter worlds (hyperreal Christmas worlds, push-ins, bells sound) | `winter-worlds.md` | 02 | scheduled Dec 8 |
-| Infinite zoom (upright perfect loop, worlds inside worlds) | `infinite-zoom.md` | 03 | scheduled Dec 9 |
-| "How was your trip?" walker (sideways, beat cuts, song 24) | `trip-walker.md` | 04 | image test done |
+| Winter worlds (hyperreal Christmas worlds, push-ins, bells sound) | `winter-worlds.md` | 02 | posted Dec 8 |
+| Infinite zoom (upright perfect loop, worlds inside worlds) | `infinite-zoom.md` | 03 | scheduled Dec 9 12:00 |
+| "How was your trip?" trip walker (vertical, portal intro, new world + outfit on every beat, song 24) | `trip-walker.md` (**template at the top**) | 04 | **approved 2026-12-08, proven template**; scheduled Dec 10 12:00 |
 
 ## Before generating any images: write the brief, critique it, then prompt
 

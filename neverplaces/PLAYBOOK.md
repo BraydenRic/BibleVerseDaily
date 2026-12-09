@@ -154,6 +154,17 @@ decisions. **Update it whenever something is learned or decided.**
   skipped its scheduled runs; fixed in `reelpost/README.md`. TikTok keeps
   17:00 for the Reels already scheduled in Studio.
 
+- **Reel 04 = "how was your trip?" trip walker, approved 2026-12-08** (v6:
+  portal intro, 13 worlds/outfits on every big beat of song 24, depth
+  parallax). **Scheduled Thu Dec 10, 12:00 Pacific on all three**:
+  `reels/04/reel.mp4` + `post.json` hold, cover = her smiling with the
+  passport, TikTok scheduled in Studio (Dec 10 12:00 PM, AI label on, both
+  checks "No issues found"). **It's now a proven template:** the exact
+  recipe to make the next one is at the top of `styles/trip-walker.md`
+  (~117 credits each). To do on Dec 9 after Reel 03 posts: `gh workflow run
+  reels.yml -f mode=check -f account=neverplaces` (04 is then next) and add
+  03's TikTok link to `state.json`.
+
 - **Reel 03 = infinite zoom loop, approved 2026-12-08** (upright, no intro
   card, Polar Express main title, beat-synced; recipe
   `styles/infinite-zoom.md`). **Scheduled for Wed Dec 9, 17:00 Pacific on

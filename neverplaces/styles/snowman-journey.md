@@ -1,7 +1,7 @@
 # Snowman's journey (vertical story, slowed "Snowman")
 
 **APPROVED 2026-12-08 (v3), user: "a very good template possibility and reel, I like it, approve".
-Scheduled Fri Dec 11 12:00 on Instagram/Facebook (`reels/06/reel.mp4` +
+Scheduled Fri Dec 11 12:00 on Instagram/Facebook (`reels/05/reel.mp4` +
 `post.json`) and TikTok (Studio, AI label on, both checks "No issues found").**
 
 ## TEMPLATE: the "sendable story" Reel (from Reel 06)

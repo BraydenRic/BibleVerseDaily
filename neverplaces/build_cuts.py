@@ -1,6 +1,6 @@
 """Put an upright never.places Reel together from clips cut on the beat (2026-12-08).
 
-    python -m neverplaces.build_cuts neverplaces/reels/06 [edit-<version>.json]
+    python -m neverplaces.build_cuts neverplaces/reels/05 [edit-<version>.json]
 
 The upright sibling of build_walker.py (no intro cards, no turn): Reel 06
 (Snowman's journey) and Reel 07 (sky whales). Reads <folder>/edit.json:

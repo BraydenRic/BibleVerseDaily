@@ -40,7 +40,7 @@ tree of life full of lanterns and tiny houses under swirling galaxies.
 
 ## Reel 05 built (2026-12-08 night), waiting for the user with 06 and 07
 
-- Images: 2 per world (x2), picks a/b noted in `reels/05/worlds/` (rejects in
+- Images: 2 per world (x2), picks a/b noted in `reels/06/worlds/` (rejects in
   `worlds/cand/`, untracked); 9th world "home" (cottage at the end of a
   lantern path) added so no beat goes uncut. All 18 images passed close-up.
 - Clips (Ultra account): Omni 1.2 Flash · Frames · 16:9 · 720p · 3 s · x1 =
@@ -62,8 +62,8 @@ tree of life full of lanterns and tiny houses under swirling galaxies.
   14.89) with soft beats between (8.71, 11.19, 13.68). Approved intro cards
   to 5.09 (≈ their 5.06 design length); worlds: cliffs, islands, **tree of
   life on the drop**, lake, sakura, treehouses, moon valley, seaside, home
-  (holds to 16.95 as the song fades). `reels/05/edit.json`,
-  `python -m neverplaces.build_walker neverplaces/reels/05` → `preview.mp4`
+  (holds to 16.95 as the song fades). `reels/06/edit.json`,
+  `python -m neverplaces.build_walker neverplaces/reels/06` → `preview.mp4`
   (1440x2560, 16.9 s, gain −2.1 dB → −16.5 LUFS, song swells in under the
   intro from −20 dB). `tools/cutcheck.py`: every cut on its hit (drop 7.43
   exact). Cover = the tree of life cropped upright; caption agiaayush-style
@@ -127,7 +127,7 @@ To do next session:
   unchanged.
 - Worlds: tree (7.43), lake, sakura, **NEW Japanese world (14.89)**, lantern
   cliff village (17.40, existing clip, free), home (19.88 → 22.1, still the
-  ending). Draft `reels/05/edit-v4.json`; v3 kept as `edit-v3.json`.
+  ending). Draft `reels/06/edit-v4.json`; v3 kept as `edit-v3.json`.
 - **Built 2026-12-09 (v4 preview, waiting for the user):** the user wanted two
   *new* clips (not the unused cliff village), so both Japanese images went in:
   **torii-gate tunnel up a sakura mountain at dusk with Fuji** (14.89,

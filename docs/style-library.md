@@ -353,6 +353,17 @@ Village", "The Moonlit Gateway of Dreams", "The Infinite Architectural
 Canyon", "Moonlit Dreamcore Garden Above the Clouds"). Caption pattern:
 "The [epic place name] — A [World Beyond Reality]" + "Made with
 @madewithopenart" + #dreamcore #liminalspaces #dream #weird #weirdcore.
-Same niche as The Endless Place (impossible-scale places). Visuals not
-studied yet: Instagram screenshots time out unless Chrome is the front
-window, and downloading other creators' videos is blocked.
+Same niche as The Endless Place (impossible-scale places).
+**Watched 2026-12-08 (screenshots at 0, 4, 6.3, 8.5, 11, 13.5 s; they work
+when Chrome is the front window):** 3 scenes, ~5 s each, each one slow
+drone drift with almost no other motion: (1) night, an endless grid of
+ordinary American suburban houses with a mile-high wall of forest curving
+beside it, moon; (2) day, broccoli-shaped trees hundreds of metres tall
+over tiny farmhouses and a winding road; (3) day, a valley of cypress
+terraces spiralling down into the earth, white and terracotta houses in
+front, cumulus clouds. Palette: deep blue sky + deep greens, slightly
+illustrated/painterly, no glow. **Why it feels "unreal but relaxing":**
+impossible natural scale next to completely ordinary, familiar homes (the
+eye reads the size instantly), calm slow camera, cool colours, no people,
+no text. Twist vs our Endless Place (concrete megastructures): giant
+*nature* over normal towns.

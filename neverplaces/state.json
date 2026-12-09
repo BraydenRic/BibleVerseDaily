@@ -7,6 +7,13 @@
       "posted_at": "2026-12-08T05:48:12+00:00",
       "facebook": "https://www.facebook.com/reel/1146376074681138/",
       "tiktok": "https://www.tiktok.com/@never.places/video/7716804492427054367"
+    },
+    {
+      "folder": "02",
+      "media_id": "17873071923660187",
+      "permalink": "https://www.instagram.com/reel/Dgta00RJuwx/",
+      "posted_at": "2026-12-09T01:40:04+00:00",
+      "facebook": "https://www.facebook.com/reel/1167826985981841/"
     }
   ],
   "replaced": [
@@ -18,7 +25,7 @@
       "facebook": "https://www.facebook.com/reel/1886347745744048/",
       "tiktok": "https://www.tiktok.com/@never.places/video/7716804492427054367",
       "replaced": "2026-12-07: reposted to Instagram + Facebook with cover.jpg (this one had the black first-frame cover); TikTok link stays valid",
-      "facebook_deleted": "2026-12-07 by Claude (Facebook web, the reel's More options \u2192 Delete, as the Page admin)",
+      "facebook_deleted": "2026-12-07 by Claude (Facebook web, the reel's More options → Delete, as the Page admin)",
       "instagram_deleted": "2026-12-07 by the user in the Instagram app"
     }
   ]

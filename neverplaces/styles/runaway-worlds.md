@@ -148,3 +148,14 @@ To do next session:
   Studio (AI label on); cover + caption already in the folder.
 - On the second PC the Ultra account is Chrome's **/u/1/** (it's /u/5/ on the
   first PC); the project URL ends `0f2b8c28-…`.
+
+## v5 (2026-12-09): user "the audio just resets midway … no home cottage, just the 2 new ones"
+
+- The v4 song extension (jump back to an earlier boom) is **audible as a
+  reset**: the lyric repeats. Don't loop a sung chorus to lengthen it.
+- No longer copy of this version exists: the 7 longest "Runaway" uploads are
+  other recordings/mixes (best match ~0.5 even after testing speed-ups
+  0.84–1.24 with a 36-bin chroma), so a splice can't be seamless.
+- v5 = the original 17.2 s song, uncut: tree of life (drop 7.43), sakura
+  (9.93), **torii tunnel (12.40)**, **pagoda above the clouds (14.89 → 16.95)**;
+  lake and home dropped. cutcheck: all within 0.02 s. `edit-v5.json`.

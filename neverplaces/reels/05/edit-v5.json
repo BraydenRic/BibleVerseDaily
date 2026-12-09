@@ -1,0 +1,35 @@
+{
+  "_about": "Reel 05 'Runaway worlds' v5 (user 2026-12-09: the v4 song extension audibly 'resets midway', and no home cottage at the end, just the 2 new worlds). No longer copy of agiaayush's Runaway exists on Instagram, so the original 17.2 s song, uncut. Worlds: tree of life on the drop 7.43, sakura 9.93, NEW torii tunnel 12.40, NEW pagoda above the clouds 14.89 to the end 16.95 (lake and home dropped). v3 = edit-v3.json, v4 (looped song) = edit-v4.json.",
+  "song": "runaway-agiaayush.m4a",
+  "song_start": 0.0,
+  "pace": 1.0,
+  "gain_db": -2.1,
+  "fade_in": 7.43,
+  "fade_from_db": -14,
+  "out": "preview.mp4",
+  "cuts": [
+    7.43,
+    9.93,
+    12.4,
+    14.89,
+    16.95
+  ],
+  "sections": [
+    {
+      "clip": "clips/08-tree.mp4",
+      "start": 0.3
+    },
+    {
+      "clip": "clips/05-sakura.mp4",
+      "start": 0.4
+    },
+    {
+      "clip": "clips/10-japan.mp4",
+      "start": 0.3
+    },
+    {
+      "clip": "clips/11-pagoda.mp4",
+      "start": 0.4
+    }
+  ]
+}

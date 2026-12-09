@@ -170,6 +170,10 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
   until approved), cover, caption. Proposed: Fri Dec 11, Sat 12, Sun 13 at
   noon. Made on the Ultra account (credits 10,050 → 9,845). The dropped
   snow-globe Reel lives in `experiments/05-snowglobe/`.
+  **Later the same night:** 05 v2 (timing fixed: cuts only on audible hits),
+  06 v2 (extra cut at 11.20; the user: "could be so fire", started the
+  "sendable Reels" direction), **07 sky whales dropped** ("very mid") →
+  `experiments/07-sky-whales/`; Reel 07 needs a new idea (a sendable story).
 - **Reel 04 = "how was your trip?" trip walker, approved 2026-12-08** (v6:
   portal intro, 13 worlds/outfits on every big beat of song 24, depth
   parallax). **Scheduled Thu Dec 10, 12:00 Pacific on all three**:

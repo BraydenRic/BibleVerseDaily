@@ -44,3 +44,12 @@ home… let's hit the North Pole and live happily").
 - New builder **`neverplaces/build_cuts.py`** (upright, no intro): `edit.json`
   → `preview.mp4`, 1080x1920, 24 s, −16.5 LUFS (gain −3.3). Cover = the
   meeting image; caption "The snowman who found his home ☃️❄️".
+
+## v2 (2026-12-08 night): user "almost perfect… on 'I want you to know that I'm never leaving' it stays on the crystal fortress… needs another cut on that same background beat"
+
+The palace shot held 2 bars (9.03–13.33) over that lyric. Added a cut on the
+**11.20** kick to a new closer shot: the snowman walking up the lamp-lit
+path to the palace's open gates (`images/4b-gate.jpg`, ref-image prompt,
+pick b of 2; clip `clips/4b-gate.mp4`, 3 s = 9 credits). Cuts now 4.76,
+6.92, 9.03, **11.20**, 13.33, 17.61, end 24.0. Rule for this format: **every
+big kick during singing gets a cut** unless the shot is the ending.

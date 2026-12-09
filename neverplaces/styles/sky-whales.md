@@ -25,3 +25,10 @@ swells ~4–5 s), the audio of their 24.6M Reel.
   credit count). The pod glides across the moon, push-in over the village.
 - `build_cuts.py`, `edit.json` → `preview.mp4` 10.9 s, −16.5 LUFS (gain
   −1.1). Cover = frame at 4 s; caption "Sky whales 🐋✨".
+
+## Verdict (user, 2026-12-08): "very mid, I don't like this style very much at all"
+
+Dropped; moved to `experiments/07-sky-whales/`. It was one 11 s Flow clip
+(33 credits), no cuts. **Don't pitch single-shot "impossible object" Reels
+to this user again** (S3 is out, even with research behind it). Reel 07
+gets a new idea (see PLAYBOOK).

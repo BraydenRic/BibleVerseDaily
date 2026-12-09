@@ -68,3 +68,20 @@ tree of life full of lanterns and tiny houses under swirling galaxies.
   intro from −20 dB). `tools/cutcheck.py`: every cut on its hit (drop 7.43
   exact). Cover = the tree of life cropped upright; caption agiaayush-style
   title + keyword list.
+
+## v2 (2026-12-08 night): user "the timing of when the images start is not right and when they swap is also not right"
+
+- v1's faults: the worlds started at 5.09, **inside the song's quiet lull**
+  (nothing in the music says "go"), and the soft-beat cuts (5.10, 6.27, 8.70,
+  11.19, 13.68) came from the beat tracker, **~0.14 s before** the audible
+  peaks (cutcheck: 5.10 vs 5.25, 6.27 vs 6.42, 8.70 vs 8.84).
+- v2: cut **only on the clearly audible hits**: the 4 strongest onsets of
+  the clip (2.72, 3.88, 7.43 drop) then the booms every ~2.47 s (9.93,
+  12.40, 14.89); end 16.95. Six worlds: islands (2.72), lantern cliffs held
+  through the lull at 0.84x (3.88–7.43), tree of life on the drop, lake,
+  sakura, home. Intro = the rotate card only, ending on 2.72. cutcheck:
+  every cut within 0.02 s of its hit. v1 kept as `edit-v1.json`.
+- Lesson: **a beat tracker's soft beats are not cut points.** Cut where a
+  listener hears a hit (strongest onsets + the kick-band booms) and verify
+  with `cutcheck.py` that each cut is within ~0.03 s *of a peak you can
+  see on the chart*.

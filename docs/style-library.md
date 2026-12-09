@@ -341,3 +341,18 @@ concepts sent 2026-12-07.
   pixels in the browser are blocked by Claude's safety rules: study them by
   watching (the earlier 2.7M frame-by-frame study is in this file, "Opening
   cards"), not by downloading.
+
+## @arcade_ai1 (user's find, 2026-12-08: "looked so unreal but relaxing")
+
+Small dreamcore/liminal account (3.9K followers, 327 posts, OpenArt
+affiliate). One breakout: **"The Giants of the Endless Green World — A
+Forgotten Realm Beyond Imagination"** (DgsphsXzytw, posted 2026-12-08, 108K
+views, 8.1K likes, 1080x1920, 15.1 s, its own original audio
+30064201576521374 used on 4 Reels); the rest 1–7K ("The Infinite Sky Vortex
+Village", "The Moonlit Gateway of Dreams", "The Infinite Architectural
+Canyon", "Moonlit Dreamcore Garden Above the Clouds"). Caption pattern:
+"The [epic place name] — A [World Beyond Reality]" + "Made with
+@madewithopenart" + #dreamcore #liminalspaces #dream #weird #weirdcore.
+Same niche as The Endless Place (impossible-scale places). Visuals not
+studied yet: Instagram screenshots time out unless Chrome is the front
+window, and downloading other creators' videos is blocked.

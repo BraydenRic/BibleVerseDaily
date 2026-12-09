@@ -41,10 +41,14 @@ Standing rules from the user:
   (`neverplaces/styles/trip-walker.md`), Runaway worlds (`neverplaces/styles/runaway-worlds.md`,
   2026-12-09), Snowman's journey (`neverplaces/styles/snowman-journey.md`), infinite zoom
   (`neverplaces/styles/infinite-zoom.md`).
-- **Templates are for technique, not content** (user, 2026-12-08): when a
-  proven format is made again, reuse the method (timing, settings, checks)
-  but change the theme, subject, intro, finale and hook so every Reel looks
-  new and unique next to the previous ones.
+- **A template = the same song + the same cut points** (user, 2026-12-09:
+  "a template is almost always a type of video with the same audio … we don't
+  want to have to line up the new audio every time"). A new Reel from a
+  template reuses its `edit.json` song and `cuts` exactly and only drops new
+  clips into the slots. **What changes is the content** (user, 2026-12-08):
+  theme, characters, worlds, story, palette, hook, so every Reel still looks
+  new next to the previous ones. A new song means a new template, only when
+  the user asks for one.
 
 ## Setting up another PC (written 2026-12-06)
 

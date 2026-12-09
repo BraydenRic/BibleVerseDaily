@@ -1,0 +1,59 @@
+{
+  "_about": "Reel 07 'otters, long distance' v1 (2026-12-09): song 25 'Two Different Worlds' (KoruSe & mzmff). Slow part: asleep holding paws (0) -> drifting apart (5.65) -> split screen her cove | his lagoon (9.42, clips/3b-split.mp4 built from 3-her + 4-him, side by side, both moons). Journey on the hits read off the waveform: whale 16.90, jellyfish 18.77, icebergs 20.65, star wave 22.53, lanterns 24.42; reunion 26.28 to the end 30.10.",
+  "song": "25-two-different-worlds.m4a",
+  "song_start": 0.0,
+  "gain_db": -5.5,
+  "fade_in": 0.0,
+  "fade_out": 0.9,
+  "out": "preview.mp4",
+  "cuts": [
+    0.0,
+    5.65,
+    9.42,
+    16.9,
+    18.77,
+    20.65,
+    22.53,
+    24.42,
+    26.28,
+    30.1
+  ],
+  "sections": [
+    {
+      "clip": "clips/1-asleep.mp4",
+      "start": 0.2
+    },
+    {
+      "clip": "clips/2-drift.mp4",
+      "start": 0.1
+    },
+    {
+      "clip": "clips/3b-split.mp4",
+      "start": 0.0
+    },
+    {
+      "clip": "clips/5-whale.mp4",
+      "start": 0.3
+    },
+    {
+      "clip": "clips/6-jelly.mp4",
+      "start": 0.3
+    },
+    {
+      "clip": "clips/7-ice.mp4",
+      "start": 0.3
+    },
+    {
+      "clip": "clips/8-wave.mp4",
+      "start": 0.3
+    },
+    {
+      "clip": "clips/9-lanterns.mp4",
+      "start": 0.3
+    },
+    {
+      "clip": "clips/10-reunion.mp4",
+      "start": 0.05
+    }
+  ]
+}

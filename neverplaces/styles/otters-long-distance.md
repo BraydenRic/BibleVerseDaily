@@ -80,3 +80,15 @@ a reference to every later image (Snowman method).
   22.53, 24.42, 26.28, end 30.10 (fade 0.9). Song is −11 LUFS → gain −5.5 dB
   → −16.7 LUFS. `python -m neverplaces.build_cuts neverplaces/reels/07`.
 - Caption draft in `reels/07/caption.txt`.
+
+## v2 (2026-12-09): on the Snowman template (user: the song is "mid"; a template = same song + same cuts)
+- Song + cuts copied exactly from Snowman (`reels/05/edit.json`): slowed
+  "Snowman", cuts 0, 4.76, 6.92, 9.03, 11.20, 13.33, 15.55, 17.61, 24.0.
+  Slots: alone/longing = split screen; journey = whale, jellyfish, star wave,
+  lanterns; meeting = her in the cove looking up (3-her from 5.5 s, a part
+  the split screen didn't show); "you are my home" = reunited holding paws;
+  long ending = both asleep under the moon (NEW clip `11-ending.mp4`, 8 s,
+  24 credits, from the wide moon image). Drift + icebergs + asleep close-up
+  unused. Lesson: don't put two near-identical close-ups back to back (the
+  first v2 had reunion → asleep close-up: looked like a glitch).
+- Total spend on Reel 07: 138 + 24 = 162 credits.

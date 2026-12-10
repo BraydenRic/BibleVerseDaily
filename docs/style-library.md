@@ -465,3 +465,17 @@ back pocket in case we don't get any better ones and remember this style".
   in `docs/dreamcore-account.md` → "First images in the new look").
 - Not the dreamcode_films look itself (see that doc for the differences);
   use it when a calmer, landscape-photography journey fits.
+
+## "POV dreams" style (kept by the user, 2026-12-09)
+
+User: "this is a good style that I want to keep but it wasn't the one I was
+thinking of … make two reels with this style for endless right now, perfect
+the images before anything". First-person view: the viewer *is* the
+red-raincoat wanderer (red raincoat hem/sleeves, light jeans, white canvas
+sneakers in frame) in a soft pastel dream: stepping across floating planks
+over pink clouds, swinging over floating islands, rowing toward a giant
+moon. Prompt start: "First-person POV photograph, vertical 9:16, soft
+dreamy film look, pastel colours, gentle grain. Looking straight down at my
+own legs and feet …" Inspired by dreamcode_films' "Gateway". Exploration
+images: `endlessplace/explore/2026-12-09-dreamcode-look/r-, s-, t-*.jpg`.
+Still open: the dreamcode look the user actually had in mind.

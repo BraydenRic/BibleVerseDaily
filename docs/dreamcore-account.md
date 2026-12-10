@@ -406,3 +406,18 @@ left in almost every image: vary its side in the prompt.
      the top centre. Warm natural late light, not dark overall.
   "Minecraft Jump ☁️💭" (524K, allcore.ai sound) is a different lane: fast
   POV dives with real camera motion (Seedance-type).
+- **Round 4 (4-band layout, bright):** right layout but postcard-bright,
+  and the top half read as a flipped copy (tulips, desert).
+- **Round 5 (round-1 grade + layout + "cliffs seen edge-on"):** right mood
+  but the top became plain real mountains: nothing impossible.
+- **Round 6 (closest so far):** the decisive cue is **flat-ground things on
+  the vertical walls**. Top-half wording: "beyond the clouds **gravity turns
+  90 degrees**: the valley floor itself bends and rises straight up on both
+  sides, so [fields, winding roads, a whole lake, chalets, pine forests]
+  continue **sideways up the vertical walls, standing on the walls as if
+  they were the ground**, receding upward in steep perspective into haze
+  toward a tiny strip of pale sky at the top centre. It is not a mirror
+  image of the valley below." Plus the 4 bands (sunlit slope + tiny figure;
+  real village with a train on a viaduct / camels / horses; flat cloud
+  bank; the turned land), film grade, one sunbeam. Best: desert, Iceland,
+  Scotland, Swiss. The Dutch one still looked mirrored.

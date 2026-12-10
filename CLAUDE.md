@@ -41,6 +41,19 @@ Standing rules from the user:
   (`neverplaces/styles/trip-walker.md`), Runaway worlds (`neverplaces/styles/runaway-worlds.md`,
   2026-12-09), Snowman's journey (`neverplaces/styles/snowman-journey.md`), infinite zoom
   (`neverplaces/styles/infinite-zoom.md`).
+- **Generate each clip only as long as its slot needs** (user, 2026-12-09:
+  "we shouldn't waste credits by generating too long of videos … all
+  templates require different seconds"): read the slot length off the
+  template's `cuts`, add the trim margin the clip needs (~0.3–0.5 s), and
+  pick the shortest Flow length that covers it (3 s minimum; 2 s steps past
+  10 s). Never a default length.
+- **New template = stop after the images** (user, 2026-12-09: "for new
+  templates and not repeat reels using a similar template we should stop
+  after images and show me"): perfect the images, show them, and wait for
+  the OK before spending video credits. Repeat Reels on a proven template
+  go straight through to the preview.
+- **Queue target (user, 2026-12-09): never.places and The Endless Place
+  scheduled through the same last day as Soft Spots (Dec 22 now).**
 - **A template = the same song + the same cut points** (user, 2026-12-09:
   "a template is almost always a type of video with the same audio … we don't
   want to have to line up the new audio every time"). A new Reel from a

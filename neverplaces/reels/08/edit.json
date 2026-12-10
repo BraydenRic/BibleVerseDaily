@@ -1,0 +1,21 @@
+{
+  "_about": "Reel 08 'Tanabata' (2026-12-09), first Reel on the Two Different Worlds template (styles/two-worlds.md). Song 25 from its start; cuts on the measured downbeats (bar 1.873 s): build slots 2 bars, then 1 bar each from 11.24; 15.00 = bass cuts out (magpies rise), 16.86 = the drop (bridge), 18.74 = full power (they meet), long ending with a fade. Gain: song 0-25.2 s measures -11.7 LUFS, so -4.8 dB for -16.5.",
+  "song": "25-two-different-worlds.m4a",
+  "song_start": 0.0,
+  "gain_db": -4.8,
+  "fade_in": 0.0,
+  "fade_out": 1.6,
+  "out": "preview.mp4",
+  "cuts": [0.0, 3.76, 7.5, 11.24, 13.11, 15.0, 16.86, 18.74, 20.61, 25.2],
+  "sections": [
+    {"clip": "clips/1-hook.mp4", "start": 0.05},
+    {"clip": "clips/2-her.mp4", "start": 0.1},
+    {"clip": "clips/3-him.mp4", "start": 0.1},
+    {"clip": "clips/4-her-hand.mp4", "start": 0.5},
+    {"clip": "clips/5-his-hand.mp4", "start": 0.5},
+    {"clip": "clips/6-magpies.mp4", "start": 0.5},
+    {"clip": "clips/7-bridge.mp4", "start": 0.5},
+    {"clip": "clips/8-meet.mp4", "start": 0.5},
+    {"clip": "clips/9-ending.mp4", "start": 0.2}
+  ]
+}

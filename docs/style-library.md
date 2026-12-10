@@ -341,6 +341,10 @@ together; a fox and a rabbit sharing an umbrella through rain worlds;
 "mum/dad" version: a big and a little snowman / bear; "my person" version
 of the trip walker (two travellers holding hands across worlds); seasonal:
 Valentine's (Feb), Mother's/Father's Day.
+**Balance (user, 2026-12-09):** "it seems like we are pushing a bit too
+hard into the sending-Reels genre": keep sendable stories as one strand
+among spectacle Reels (dreamcode-style worlds, walkers, Runaway worlds), not
+every new template.
 Measure: shares/sends per view on each Reel (Instagram Insights "Shares")
 vs. the non-sendable ones.
 

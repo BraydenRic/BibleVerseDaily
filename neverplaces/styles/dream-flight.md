@@ -1,0 +1,56 @@
+# Dream flight (vertical seamless loop on The Endless Place's "main" song)
+
+New template, asked for by the user 2026-12-09: "another theme for
+never.places is a video with the Endless Place song, just more unique,
+more like dreamcode_films". Research on @dreamcode_films:
+`docs/dreamcore-account.md` ("Research sweep: @dreamcode_films"): its hits
+(7.6M, 2.6M, 2.3M, 1.6M) are real, warm landscapes bent impossibly
+(valleys curling overhead into a terraced spiral, dunes into a rock
+vortex), giant cloud banks *inside* the world for scale, a small window of
+sky at the centre, a speck of a figure, golden light, ~14.5 s on this song.
+
+## How it differs from The Endless Place (same song)
+
+The Endless Place = concrete megastructures, the red-raincoat wanderer, 4
+separate angles of one world with hard cuts. **Dream flight = one
+continuous forward flight through four different bent natural worlds, with
+no cuts at all:** each clip is a Flow **Frames** clip from world N's image
+(start) to world N+1's image (end), so on every bass hit the camera has
+just flown out of one world into the next. The last clip ends on world 1's
+image, so the Reel **loops seamlessly** (the song loops seamlessly too),
+which drives rewatches. Warm, natural, golden-hour palette; no wanderer
+(at most a speck of a figure, different each world).
+
+## Song and cut points (the template: reuse exactly)
+
+`endlessplace/sounds/` "main" (anotherworldcore 25755317267452712), the
+user-approved timing from `endlessplace/sounds.json`: start 0.012,
+**cuts 3.622, 7.245, 10.879, end 14.5**; 4 sections of 8 beats at
+132.5 BPM; loops seamlessly. Gain −1.1 dB.
+
+Slots 3.61–3.63 s → **4 s clips** (shortest Flow length that covers them
+plus trim; user rule 2026-12-09). 4 × 4 s × 3 = **48 credits** a Reel.
+
+## Image rules (all 9:16, Nano Banana 3, x2)
+
+- Each world: a real landscape bent impossibly around the camera (curling
+  up into a vortex/tunnel/spiral), giant cumulus clouds inside it, and a
+  bright **opening at the centre** of the frame (sky window, arch, gap in
+  the clouds) that the camera flies into, and that becomes the next world.
+- The centre opening of world N should already hint at world N+1's colour
+  (so the morph reads as flying through, not a crossfade).
+- Warm golden light, deep shadows, rays, mist.
+- Order the four worlds for contrast: e.g. autumn valley → desert canyon
+  vortex → green sea-cliff lagoon → snowy mountain spiral → (back to 1).
+
+## Motion prompt (per clip)
+
+"Smooth continuous FPV drone flight straight forward into the bright
+opening at the centre of the frame, accelerating gently; the landscape
+curls past on all sides; we fly through the opening and emerge into [world
+N+1, described in full]. One unbroken shot, no cuts, no fades, no shaking."
+
+## Status
+
+2026-12-09: brief written; first Reel to be built after the Two Worlds
+template (Reel 08).

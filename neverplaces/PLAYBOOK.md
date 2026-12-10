@@ -161,6 +161,21 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
 
 ## Status
 
+- **2026-12-09 (user): fill never.places and The Endless Place through
+  Tue Dec 22, the day Soft Spots' queue ends** (Soft Spots needs nothing
+  extra). never.places = Reels 08–16 (Dec 14–22), The Endless Place = Reels
+  11–16 (Dec 17–22). Make several at once.
+- **New templates (user, 2026-12-09):** (1) **"Two Different Worlds"**
+  (song 25): two characters, each alone in their own world, meet on the
+  song's drop; first one = the Tanabata lovers (Japanese) →
+  `styles/two-worlds.md`. (2) **A never.places Reel on The Endless Place's
+  song** (anotherworldcore "main"), "more unique, more like
+  @dreamcode_films" → `styles/dream-flight.md`. Rejected: "friends through
+  the seasons" on "7 Weeks & 3 Days" (user: "we are pushing a bit too hard
+  into the sending-Reels genre") and the Polar Express train.
+- **Balance (user, 2026-12-09):** sendable Reels are one strand, not the
+  whole account; mix them with pure-spectacle ones.
+
 - **End of 2026-12-09 (second PC):** queue 04 Thu Dec 10 (trip walker) →
   05 Fri Dec 11 (Snowman) → 06 Sat Dec 12 (Runaway) → **07 Sun Dec 13
   (long-distance otters, on the Snowman template)**, all three platforms.

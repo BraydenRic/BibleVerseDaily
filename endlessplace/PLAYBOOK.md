@@ -194,3 +194,23 @@ before", "dreams in 2012", "I feel something but I can't explain").
   the old TV, porch, attic, kitchen) · 16 "Night drive" (back-seat window,
   empty mall, carnival, motel pool).
 - New look → images first, shown to the user before any video.
+- **Images (2026-12-10, Nano Banana 3, x2):** the first try ("cinematic film
+  still" + floating playground island, spiral water slide) read as clean AI
+  fantasy. What gave the "I've been here before" feeling: **"Photo taken on
+  a cheap disposable film camera in 2007, vertical 9:16, eye level, soft
+  focus, faded warm colours, slightly overexposed, light leak at the edge,
+  fine grain, low contrast, real and imperfect, not cinematic, not HDR."**
+  + a real, lived-in place with concrete details (wood chips, chain-link
+  fence, garden hose, lockers, floral sofa, CRT TV, magnets on the fridge)
+  + **"The one impossible thing: …"** (the pool runs on into the sea, a
+  cloud rests on the lawn like a mountain, the hallway never ends with a
+  cloud inside, the classroom floor is still water with little clouds, the
+  window shows only clouds, the sea comes up to the kitchen door, clouds
+  drift inside the empty mall, a city floats past the car window, the ferris
+  wheel is so colossal it fills the sky) + the red-raincoat figure + "Quiet,
+  empty, like a half-remembered [summer], like I have been here before".
+  For a giant object, say "ten times taller than a skyscraper, so huge that
+  only its lower curve is visible" or it comes out normal size.
+  Flow silently skipped 3 of ~20 prompts: check the newest tile's label
+  after each submit and re-run the missing ones.
+  Picks: `reels/13-16/shot1-4-*.jpg`.

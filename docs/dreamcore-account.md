@@ -359,3 +359,21 @@ and eerie. No text, no watermarks."
 - Picks: `endlessplace/reels/11/world1-gorge, world2-chalk-dome,
   world3-autumn-bowl, world4-glacier-wave` (morning → afternoon → golden
   hour → dusk).
+
+### Exploring closer to dreamcode (2026-12-09, after the user saved "Drift")
+
+User: "this isn't really the dreamcode_films style … keep exploring".
+What moved it closer (`endlessplace/explore/2026-12-09-dreamcode-look/`):
+"Cinematic film still … soft focus, slight atmospheric haze, low clarity,
+crushed blacks, muted [teal-and-amber] grade, fine grain, not HDR, not
+sharp. **Most of the frame lies in deep shadow; a single shaft of hard
+sunlight lights only the foreground.** Foreground: [tea rows / wheat hill
+/ surf / lavender road / snow slope] running diagonally across the bottom
+third; a tiny figure in a red hooded raincoat [walks / flies a kite / rides
+a bicycle / pulls a sled], lit by the sun. Behind: **the [land] itself rises
+impossibly into colossal vertical walls of [the same material] miles high
+that curve overhead and close in like the inside of a giant bowl**, almost
+black in shadow; a towering bright white cumulus cloud pours down one wall
+like a slow waterfall; one tiny window of sky." Best: wheat-kite (the
+patchwork fields curve right overhead). Fault: the cloud ended up on the
+left in almost every image: vary its side in the prompt.

@@ -240,6 +240,33 @@ before", "dreams in 2012", "I feel something but I can't explain").
   `endlessplace/explore/2026-12-10-endless-suburbia/`. Prompt tail: "Quiet,
   eerie, dystopian and nostalgic at the same time, like a half-remembered
   dream of where I grew up."
+- **"Dystopian suburbia" v2 (2026-12-10, user: "get the image down of the
+  dystopian style stuff"):** shown to the user, not yet approved for
+  video. What makes it work: **ordinary, identical tract houses (beige
+  siding, grey gabled roofs, garage doors, porch lights) piled up or
+  repeated at an impossible scale, seen from an ordinary street**
+  (minivan, mailbox, tricycle, green trash bins, basketball hoop) with the
+  tiny red-raincoat figure; overcast or dusk light; no other people. Same
+  film header as the nostalgic images but "35mm film … muted faded colours
+  … not CGI" + the even-colour line, tail "No other people anywhere, no
+  cars moving. Quiet, eerie, dystopian and nostalgic at the same time, like
+  a half-remembered dream of where I grew up." 15 prompts x2 (Nano Banana
+  3), exact text in `explore/2026-12-10-dystopian-suburbia/prompts.json`.
+  **Kept 8:** house canyon (houses stacked hundreds of storeys on both
+  sides of a street), cliff of houses (a cliff face covered in houses on
+  ledges), cul-de-sac sinkhole, house tower, house mountain, fog rooftops,
+  mile-high forest wall at night, identical backyards.
+  **Faults:** "a tower of houses stacked" came out as a plain apartment
+  block: say "ordinary detached houses piled on top of each other like toy
+  blocks, slightly crooked and offset, each a complete separate house with
+  its own gabled roof … It is not an apartment building." The figure comes
+  out too big unless you say "tiny … very small" and where it sits in the
+  frame. "Night" scenes look like digital paintings unless you add "real
+  night photo on film, grainy, slightly blurry, not a painting." Weak (too
+  normal): the empty 20-lane highway, "every house is the same house",
+  infinite street (no curvature showed); a giant arch of houses looked
+  silly. Downloading tiles at full size: `img.src.replace('=s512-rw','=s0')`
+  and keep `?authuser=5` (dropping it gives 2 KB 403 files).
 - **Clips (2026-12-10, user OK'd video after the v2 images; "everyone makes
   these with Higgsfield … we should be able to mimic them"):** each clip is
   written like a Higgsfield camera preset: **one** slow camera move (crane

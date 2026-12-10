@@ -2,8 +2,7 @@
 
 First Reel: **never.places 09 "would you live here? 💧"** (moody jungle
 waterfall villa), approved by the user 2026-12-10 ("Yeah I like this
-niceee"). Prepared for Mon Dec 15 12:00 (`neverplaces/reels/09/`, local
-only until the user confirms posting it on never.places). Source files:
+niceee"). Scheduled Mon Dec 15 12:00 on all three (user: "yeah schedule it for dec 15"). Source files:
 `architecture/tours/01-waterfall-villa/`. The format may later get its own
 account (`docs/growth-plan.md`, AI architecture / house tours).
 

@@ -161,6 +161,11 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
 
 ## Status
 
+- **2026-12-10: Reel 09 "would you live here? 💧" = the first house tour**
+  (moody jungle waterfall villa, 6 rooms, still camera, "snowfall"),
+  approved and scheduled by the user for **Mon Dec 15 12:00** (post.json +
+  cover). New proven template: `styles/house-tour.md`. Next empty day:
+  **Dec 16** (Reels 10–16 for Dec 16–22).
 - **2026-12-09 (user): fill never.places and The Endless Place through
   Tue Dec 22, the day Soft Spots' queue ends** (Soft Spots needs nothing
   extra). never.places = Reels 08–16 (Dec 14–22), The Endless Place = Reels

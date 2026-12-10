@@ -491,3 +491,15 @@ Still open: the dreamcode look the user actually had in mind.
   world. **Rules:** look forward (world fills the frame, body only at the
   edges), vary the framing (hands / feet in at most one shot / wide), give
   every shot an action with a payoff, keep a little story across the 4.
+- **Reel 11 fix (user: "the first shot the person is walking not down the
+  steps, the second shot the pathway jerks and changes midway"):** Omni
+  can't animate first-person *walking*: legs step on the spot while the
+  world stays put, and a plank path rearranges itself mid-clip (planks swap,
+  the curve changes). Re-prompting the same image ("I stand still") didn't
+  help: the image itself (feet straddling two planks) asks for a step.
+  Fixes that worked: **keep the feet planted and move the world** (the
+  spiral staircase slowly turning beneath you like a carousel), and **a new
+  image with both feet on ONE wide plank** gliding like a raft; its first
+  1.85 s were clean (later the planks ahead slid into the raft), so it's
+  used at half speed with minterpolate. Rule for POV: never ask for walking
+  steps; the body stays still, the world or the vehicle moves.

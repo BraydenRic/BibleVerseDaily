@@ -336,3 +336,26 @@ the red-raincoat wanderer **doing one continuous action** across them (a
 mini journey), photographic prompts in the style above, locked-off camera
 clips where only clouds and the wanderer move. New look = stop after the
 images and show the user (new-template rule).
+
+### First images in the new look (Endless Reel 11 "Drift", 2026-12-09)
+
+Nano Banana 3, 9:16, 2K, x2. Prompt skeleton that worked: "35mm film
+photograph, vertical 9:16, Kodak Portra, [hard morning sun raking from one
+side / warm low golden hour / cool blue dusk with a last band of warm
+light], deep shadows, muted film colours, subtle grain, not HDR, not
+oversaturated. [believable foreground: still lake / beach / autumn forest].
+[a tiny old wooden rowboat with a lone wanderer in a red hooded raincoat
+rowing], **about 2% of the frame**, in the lower left/right third, ripples.
+[The impossible part:] **'ten times taller than any real cliff'**, 'rises
+for miles … bending inward until they almost meet overhead like a vast
+cathedral ceiling in deep shadow', 'hundreds of dark stone terraces …
+curving overhead like the inside of a giant amphitheatre', 'curls forward
+like a frozen tidal wave'; an enormous cumulus cloud bank inside for scale;
+one small window of sky. Asymmetric, real photographic detail, peaceful
+and eerie. No text, no watermarks."
+- Round 1 without the "ten times taller / meets overhead" words came out
+  as **normal real places** (a plain glacier, a plain mountain with a
+  hole); one had the wanderer in close-up. Round 2 fixed all three.
+- Picks: `endlessplace/reels/11/world1-gorge, world2-chalk-dome,
+  world3-autumn-bowl, world4-glacier-wave` (morning → afternoon → golden
+  hour → dusk).

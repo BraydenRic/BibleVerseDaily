@@ -7,6 +7,20 @@ this file whenever something is learned or decided** (the user asked for it,
 
 ## Status (update every session)
 
+**2026-12-10 update:** Reels **11 "Dreamwalk" and 12 "Let go"** (new
+"POV dreams" style: first-person, red raincoat, pastel floating worlds;
+`docs/style-library.md`) approved and scheduled **Dec 17 and Dec 18 12:00**
+on Instagram/Facebook (post.json) and TikTok (AI label on, both checks
+clear, each confirmed once in the content list). **Next empty day: Dec 19**
+(Reels 13-16 for Dec 19-22). Look research for the next ones:
+`docs/dreamcore-account.md` (dreamcode_films study) and the saved styles
+"Drift" and "POV dreams". **Chrome's TikTok is now on the.endless.place**
+(switch: TikTok has no account switcher on the web, only Log out; log out,
+then tiktok.com/login → "Continue with Google" → pick the user's personal
+Google account in the popup; the popup ignores simulated mouse clicks, so
+click the account row with `eval` on `[data-identifier=…]`). never.places
+TikTok has to be logged back in the same way for its next scheduling.
+
 As of **2026-12-07 late night**:
 - **01** posted Dec 7 (Instagram, Facebook, TikTok).
 - **02** posted Dec 8 (Instagram/Facebook late, 17:39, by a manual run:

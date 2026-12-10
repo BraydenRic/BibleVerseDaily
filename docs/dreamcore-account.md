@@ -377,3 +377,17 @@ black in shadow; a towering bright white cumulus cloud pours down one wall
 like a slow waterfall; one tiny window of sky." Best: wheat-kite (the
 patchwork fields curve right overhead). Fault: the cloud ended up on the
 left in almost every image: vary its side in the prompt.
+- **Round 2 (layers):** "Three layers of depth: foreground … middle
+  ground far below, a real valley with [river, chapel, village, lighthouse]
+  … background …" gave great depth but mostly **normal real valleys**
+  again (only the savanna-balloon one arched overhead).
+- **Round 3 (what worked best so far):** open with "**We are deep inside an
+  impossibly gigantic hollow: the whole upper half of the image is the
+  underside of the land itself, [vineyards, hedges and farmhouses / rice
+  terraces / pastures and forest / cliffs and red houses] curving up the
+  walls and continuing OVERHEAD like a ceiling, upside-down in near-black
+  shadow, closing around one small round opening of bright blue sky**",
+  then the sunbeam + foreground figure + middle-ground village/lake + "a
+  towering bright white cumulus cloud pours down from the opening along the
+  [LEFT/RIGHT/CENTRE]". Best: vineyard-overhead (upside-down farmhouses and
+  roads), rice-overhead (sunbeam), swing, coast runner, fjord dive.

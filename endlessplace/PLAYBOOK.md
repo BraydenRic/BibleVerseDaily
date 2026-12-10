@@ -7,6 +7,11 @@ this file whenever something is learned or decided** (the user asked for it,
 
 ## Status (update every session)
 
+**2026-12-10 afternoon:** Reels **13-16** ("I've been here before":
+13 Summer '07, 14 After school, 15 Grandma's house, 16 Night drive) are
+built, checked and shown to the user; **waiting for the OK** before
+post.json (Dec 19-22 12:00) and TikTok scheduling.
+
 **2026-12-10 update:** Reels **11 "Dreamwalk" and 12 "Let go"** (new
 "POV dreams" style: first-person, red raincoat, pastel floating worlds;
 `docs/style-library.md`) approved and scheduled **Dec 17 and Dec 18 12:00**
@@ -232,3 +237,27 @@ before", "dreams in 2012", "I feel something but I can't explain").
   `endlessplace/explore/2026-12-10-endless-suburbia/`. Prompt tail: "Quiet,
   eerie, dystopian and nostalgic at the same time, like a half-remembered
   dream of where I grew up."
+- **Clips (2026-12-10, user OK'd video after the v2 images; "everyone makes
+  these with Higgsfield … we should be able to mimic them"):** each clip is
+  written like a Higgsfield camera preset: **one** slow camera move (crane
+  up, dolly forward, push-in, tilt up, or locked-off) + natural motion in the
+  scene (sprinkler arcs, swing, waves, fireflies, CRT flicker, rain on the
+  window) + the figure still or barely moving + "Calm, nostalgic, dreamy,
+  like an old home video. [Big object] stays solid. No cuts, no text."
+  Omni 1.2 Flash, Frames (start = the shot image), 720p, 4 s, x1 = 12
+  credits each, 16 clips = 192 credits. Exact prompts: `reels/NN/prompts.json`.
+  Build: `python -m endlessplace.build endlessplace/reels/NN --sound all`;
+  13 and 15 post `reel-main`, 14 and 16 `reel-heavens`. Checks passed:
+  cuts within 0.05 s of the bass, −16.5 LUFS, 1080×1920.
+  **Faults:** (1) the 1080p upscale only finishes if you stay on the edit
+  page: requesting 4 in a row and navigating away delivered just 1; the
+  rest came back as the 720p original (no `_1080p` in the name). Do one
+  clip per page and wait ~40 s. (2) 3 clips (water slide, sprinkler, swing)
+  returned 720p on every retry, so they were upscaled locally:
+  `ffmpeg -i in.mp4 -vf "scale=1080:1920:flags=lanczos,unsharp=5:5:0.5"
+  -c:v libx264 -crf 14 -preset slow -an out.mp4`; it looks fine in the Reel.
+  (3) Grid tile order ≠ shot order: match each clip to its shot by first
+  frame (mean grey diff of a 54×96 thumbnail, right match ~2.5 vs ≥25).
+  (4) `cutcheck` on 15 flagged "7.10": that's the attic push-in speeding up
+  at the end of clip 2, not a cut; frame diffs confirm cuts at
+  3.60/7.23/10.87.

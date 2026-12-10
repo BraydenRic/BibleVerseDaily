@@ -256,7 +256,14 @@ before", "dreams in 2012", "I feel something but I can't explain").
   and clean, no grain, no haze, no people, no text." 10 subjects × 2 on
   Nano Banana Pro (NB3 still at its daily limit). Best of each kept in
   `explore/2026-12-10-uniform-dreamcore/` (prompts.json there). Shown to
-  the user; waiting for feedback.
+  the user. **User verdict (2026-12-10): "yes, this is what I was looking
+  for this entire time."** Ratings (sheet order): 01 tree line liked;
+  02 pastel row decent, could be better; 03 broccoli giants bad; 04 cypress
+  spiral bad; 05 pool grid "decent, pretty bad"; 06 hedge wall not bad;
+  07 house terraces not bad; **08 street under giant trees good; 09 round
+  pond good**; 10 cloud pillars not rated. Song for it: **The Endless
+  Place's song ("main")**. The user wants **a new account just for this
+  style** (see `docs/growth-plan.md` idea 15); keep it in mind, not started.
 - **"Dystopian suburbia" v2 (2026-12-10, user: "get the image down of the
   dystopian style stuff"):** shown to the user, not yet approved for
   video. What makes it work: **ordinary, identical tract houses (beige

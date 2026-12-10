@@ -279,3 +279,15 @@ anything like that … with some aura edits around it." Same per-Reel idea as
 the house tour (one vehicle per Reel: outside, interior, the crazy feature),
 cut with an "aura" style edit (glow, flashes, beat-synced effects). Not
 started; research the big AI car / aura-edit accounts first.
+
+## Idea 15 (user, 2026-12-10, by voice): a new account for "uniform dreamcore"
+
+"this is what I was looking for this entire time … we should even make just
+another account and just focus it on exactly this style." The look: too
+perfect, too clean, too uniform (giant trees in a dead-straight line,
+identical houses in different pastel colours in a row, one flat green, deep
+blue sky, round white clouds), recipe and the user's ratings in
+`endlessplace/PLAYBOOK.md` ("Uniform dreamcore"), images in
+`endlessplace/explore/2026-12-10-uniform-dreamcore/`. Song: The Endless
+Place's "main". The user creates the account (never linked to the personal
+Instagram). Not started; never.places' Dec 16-22 Reels come first.

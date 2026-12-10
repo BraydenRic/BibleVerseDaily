@@ -347,6 +347,16 @@ among spectacle Reels (dreamcode-style worlds, walkers, Runaway worlds), not
 every new template.
 Measure: shares/sends per view on each Reel (Instagram Insights "Shares")
 vs. the non-sendable ones.
+**Not every world bent into a vortex (user, 2026-12-09):** "a lot of the
+reasons why our images are not looking like some of these other people are
+because we are just duplicating the bottom to the top … it can be used
+sometimes, like for this reel, but it shouldn't be the default". The
+look in question: the ground curls up the sides and over the top (spiral
+tunnel, "Inception fold"), so the top of the frame repeats the bottom. Keep
+it for the dream-flight template (its openings need it); everywhere else
+default to **one believable world with a normal horizon/sky**, and get the
+impossible part from something else (scale, an object, light, weather, a
+single bent element), not from mirroring the land overhead.
 
 ## "Runaway" (AURORA) research, 2026-12-08 (user: "lets use runaway by aurora, I like that song")
 

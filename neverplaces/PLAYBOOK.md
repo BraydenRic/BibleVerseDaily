@@ -178,6 +178,9 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
   Reel 08 still open. Details: `styles/two-worlds.md`.
 - **Balance (user, 2026-12-09):** sendable Reels are one strand, not the
   whole account; mix them with pure-spectacle ones.
+- **Look rule (user, 2026-12-09):** the land-curled-overhead vortex (top of
+  the frame mirrors the bottom) is for dream flight only; default to one
+  believable world with a normal horizon (`docs/style-library.md`).
 
 - **End of 2026-12-09 (second PC):** queue 04 Thu Dec 10 (trip walker) →
   05 Fri Dec 11 (Snowman) → 06 Sat Dec 12 (Runaway) → **07 Sun Dec 13

@@ -11,7 +11,8 @@
           190
         ],
         "mask": "masks/1-autumn.png"
-      }
+      },
+      "video": "clips/live/1-autumn.mp4"
     },
     {
       "image": "images/2-desert.jpg",
@@ -69,10 +70,11 @@
     1920
   ],
   "fps": 30,
-  "out": "reel-v4.mp4",
+  "out": "reel-v5.mp4",
   "song": "../../endlessplace/sounds/main.m4a",
   "song_start": 0.012,
   "gain_db": -1.1,
   "loop_crossfade": 0.0,
-  "rim_fade": 0.18
+  "rim_fade": 0.18,
+  "loop_seconds": 7.25
 }

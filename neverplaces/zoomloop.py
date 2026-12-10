@@ -34,6 +34,12 @@ Reads <folder>/zoom.json:
   "rim_fade"  (optional, fraction of a level) fade out the wall of an opening
              the camera has flown through instead of letting it hang at the
              frame edges (see render_frame).
+  "video"   (optional, on a level, 2026-12-09) a Flow clip made from that
+             level's image with a locked-off camera (only clouds/water move):
+             the level shows the clip instead of the still, looping every
+             "loop_seconds" (top level; half the Reel works) with a
+             "crossfade" (seconds, default 0.6) from the clip's end into its
+             start. The clip must line up with the image (same framing).
   "motion_blur"  (optional) {"samples": n, "shutter": 0.5}: each frame is the
              average of n renders spread over that part of a frame interval.
   "seconds_per_3x"  zoom speed: time for a 3x zoom (constant all the way, so
@@ -98,6 +104,7 @@ class Level:
     mask: Image.Image                        # L, full size: where the child shows (255) in this image
     mips: list[Image.Image] = field(default_factory=list)
     mask_mips: list[Image.Image] = field(default_factory=list)
+    clip: "LoopClip | None" = None          # moving picture instead of the still (see LoopClip)
 
     @property
     def size(self) -> tuple[int, int]:
@@ -209,6 +216,7 @@ def load_levels(folder: Path, spec: dict) -> list[Level]:
     images = [Image.open(folder / e["image"]).convert("RGB") for e in entries]
     holes: dict[int, tuple[float, float, float, float]] = {}
     masks: dict[int, np.ndarray] = {}
+    boxes: dict[int, tuple] = {}
     for idx, entry in enumerate(entries):
         if "portal" in entry["child"] and entry["child"].get("center", True):
             images[idx] = center_on_portal(images[idx])
@@ -221,7 +229,10 @@ def load_levels(folder: Path, spec: dict) -> list[Level]:
                 hole = [cx, cy, (xs.max() - xs.min() + 1) / 2, (ys.max() - ys.min() + 1) / 2]
                 cut, _ = center_on_hole(cut, hole)
                 masks[idx] = np.asarray(cut)
+            orig_size = images[idx].size
             images[idx], holes[idx] = center_on_hole(images[idx], hole)
+            box = (round(hole[0] - holes[idx][0]), round(hole[1] - holes[idx][1]))
+            boxes[idx] = (box[0], box[1], box[0] + images[idx].size[0], box[1] + images[idx].size[1], *orig_size)
     levels = []
     for idx, entry in enumerate(entries):
         im = images[idx]
@@ -262,8 +273,67 @@ def load_levels(folder: Path, spec: dict) -> list[Level]:
         level = Level(im, tuple(float(v) for v in rect), Image.fromarray(mask, "L"))
         level.mips = pyramid(level.image)
         level.mask_mips = pyramid(level.mask)
+        if "video" in entry:
+            w0, h0 = boxes[idx][4:] if idx in boxes else im.size
+            box = boxes[idx][:4] if idx in boxes else (0, 0, w0, h0)
+            level.clip = LoopClip(folder / entry["video"], (w0, h0), box, im.size,
+                                  float(spec["loop_seconds"]), float(entry.get("crossfade", 0.6)))
         levels.append(level)
     return levels
+
+
+class LoopClip:
+    """A level's moving picture: a clip of the level's own image, played as a seamless loop.
+
+    Frame for time t: the clip at u = t mod period; for u < crossfade it blends
+    in the clip at u + period, so the end of the loop runs straight into its
+    start (needs clip length >= period + crossfade). Each frame is cropped the
+    way the still was (centre on the opening) and scaled to the still's size,
+    so the mask and the child's rectangle still fit.
+    """
+
+    def __init__(self, path: Path, orig_size, box, size, period: float, crossfade: float):
+        self.path, self.box, self.size = path, box, size
+        probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                "stream=width,height,r_frame_rate,nb_frames", "-of", "csv=p=0", str(path)],
+                               capture_output=True, text=True, check=True).stdout.strip().split(",")
+        self.w, self.h = int(probe[0]), int(probe[1])
+        num, den = probe[2].split("/")
+        self.fps = float(num) / float(den)
+        self.count = int(probe[3])
+        self.period, self.crossfade = period, crossfade
+        if (period + crossfade) * self.fps > self.count:
+            raise SystemExit(f"{path}: {self.count / self.fps:.2f} s is too short for a {period} s loop "
+                             f"with a {crossfade} s crossfade")
+        k = self.w / orig_size[0]                       # clip pixels per still pixel
+        self.crop = tuple(round(v * k) for v in box)
+        self.frames = self._decode()
+        self.cache: dict[float, Image.Image] = {}
+
+    def _decode(self) -> np.ndarray:
+        """All frames, cropped (still at clip resolution: ~0.5 GB for an 8 s 1080p clip)."""
+        x0, y0, x1, y1 = self.crop
+        # (crop in numpy: ffmpeg's crop rounds to even sizes on 4:2:0 video)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(self.path), "-f", "rawvideo",
+                              "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+        return np.frombuffer(raw, np.uint8).reshape(-1, self.h, self.w, 3)[:, y0:y1, x0:x1]
+
+    def _frame(self, u: float) -> np.ndarray:
+        i = min(len(self.frames) - 1, int(round(u * self.fps)))
+        return self.frames[i].astype(np.float32)
+
+    def at(self, t: float) -> Image.Image:
+        u = t % self.period
+        key = round(u * self.fps)
+        if key not in self.cache:
+            pic = self._frame(u)
+            if u < self.crossfade:
+                w = u / self.crossfade
+                w = w * w * (3 - 2 * w)
+                pic = pic * w + self._frame(u + self.period) * (1 - w)
+            im = Image.fromarray(np.clip(pic + 0.5, 0, 255).astype(np.uint8)).resize(self.size, Image.BICUBIC)
+            self.cache = {key: im}                      # frames come in order: keep only the last
+        return self.cache[key]
 
 
 def sample(mips: list[Image.Image], full_w: int, a: float, bx: float, by: float,
@@ -376,7 +446,7 @@ def main() -> None:
             total_log / math.log(3) * float(spec.get("seconds_per_3x", 2.0))
     frames = round(seconds * fps)
     depth = depth_schedule(spec, levels, frames, fps)
-    blur = dict(spec.get("motion_blur") or {}, rim_fade=spec.get("rim_fade", 0.0))
+    blur = dict(spec.get("motion_blur") or {}, rim_fade=spec.get("rim_fade", 0.0), fps=fps)
     print(f"{len(levels)} levels, total zoom {math.exp(total_log):.0f}x, {frames} frames = {frames / fps:.2f} s")
     for k, l in enumerate(levels):
         print(f"  level {k}: scale {l.scale:.3f}, child rect {tuple(round(v, 1) for v in l.rect)}")
@@ -452,6 +522,10 @@ def depth_schedule(spec: dict, levels: list[Level], frames: int, fps: int):
 def blurred_frame(levels, depth, n: int, blur: dict, out_w: int, out_h: int) -> np.ndarray:
     samples = int(blur.get("samples", 1))
     rim_fade = float(blur.get("rim_fade", 0.0))
+    fps = float(blur.get("fps", 30))
+    for level in levels:                               # moving worlds: this frame's picture
+        if level.clip is not None:
+            level.mips = pyramid(level.clip.at(n / fps))
     if samples <= 1:
         return render_frame(levels, depth(n), out_w, out_h, rim_fade)
     shutter = float(blur.get("shutter", 0.5))

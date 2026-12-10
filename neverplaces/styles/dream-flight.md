@@ -33,6 +33,11 @@ plus trim; user rule 2026-12-09). 4 × 4 s × 3 = **48 credits** a Reel.
 
 ## Image rules (all 9:16, Nano Banana 3, x2)
 
+> The curl-everything-overhead vortex is **this template's** look only, not
+> never.places' default (user, 2026-12-09: "we are just duplicating the
+> bottom to the top … shouldn't be the default"). See
+> `docs/style-library.md`.
+
 - Each world: a real landscape bent impossibly around the camera (curling
   up into a vortex/tunnel/spiral), giant cumulus clouds inside it, and a
   bright **opening at the centre** of the frame (sky window, arch, gap in
@@ -160,10 +165,32 @@ Render: `python -m neverplaces.zoomloop neverplaces/reels/08` (~12 min;
 `--frames 0,100` for quick checks; needs `opencv-python-headless` only for
 holemask). Output `reel-v4.mp4` (gitignored, rebuild from zoom.json).
 
-Still open: the worlds are stills (no moving clouds or water). Next step
-the user was offered: Flow clips of each world with a **locked-off camera**
-(only clouds, mist and water move; ~8 s each, ~96 credits for 4) used as
-the levels' pictures, so the openings stay put and the zoom still works.
+User on v4 (2026-12-09): "the transition is still a bit mid" → chose
+"keep it and animate the worlds … start with just 1 world first, then 2,
+then the rest".
+
+**Live worlds (v5, 2026-12-09):** each world becomes a Flow clip of its own
+image with a locked-off camera, and the renderer plays it in place of the
+still (`"video"` on the level + top-level `"loop_seconds"`).
+- Flow: Video, **Frames, Start = the world image (df-1 autumn), no End**,
+  Omni 1.2 Flash, 9:16, 720p, **8 s** (slider Home + 5× ArrowRight),
+  x1 = **24 credits**. 8 s because every world is on screen in some form
+  for the whole loop: the clip loops every 7.25 s (half the Reel) with a
+  0.6 s crossfade, so it needs 7.85 s.
+- Prompt: "Locked-off static camera on a tripod: absolutely no camera
+  movement, no zoom, no pan, no tilt, no rotation, no dolly. The frame stays
+  exactly as in the image; the landscape, [the world's features] and the
+  round bright opening in the centre stay perfectly still and unchanged.
+  Only natural ambient motion: [clouds drift slowly and gently billow, mist
+  flows, river glints, trees sway very slightly, light shimmers]. Calm,
+  slow, peaceful, like a living photograph. One continuous shot, no cuts."
+- Result for autumn: **zero camera drift** over 8 s (phase correlation
+  0,0 at every checked frame), frame 0 aligned with the still (0,0), clouds
+  and mist moving (mean frame diff ~1.1). Download **1080p Upscaled**
+  (free; **4K costs 50 credits a clip** on this account). Saved as
+  `reels/08/clips/live/1-autumn.mp4` (committed, 13 MB).
+- Check every new clip the same way (drift and alignment) before rendering:
+  a moving camera would slide the opening off its cut-out.
 
 **For later Reels on this template**: every world needs a clear opening
 with a solid edge (rock, snow, cliff) roughly in the middle; the bigger

@@ -118,3 +118,15 @@ Self-critique against the checklist (`styles/README.md`):
 - **Fault (process):** this was a NEW template and went straight to video;
   the user's rule (2026-12-09): new templates stop after the images for
   their OK. Repeat Reels on a proven template go straight through.
+
+## Verdict (user, 2026-12-09): dropped
+
+"I just don't really know if it makes much sense and the song doesn't
+really fit the vibe at all." Why, as far as we can tell: the story leans on
+a legend most viewers don't know (red-thread close-ups and magpies read as
+random without it), and "Two Different Worlds" is an EDM build that suits a
+hype reveal, not a tender love story. Moved to
+`experiments/08-tanabata/` (96 credits spent). Lessons: a story Reel must
+read with zero background knowledge; match the song's mood to the story
+before building (this song = energy/reveal, not romance). The template is
+not proven; don't reuse it as is.

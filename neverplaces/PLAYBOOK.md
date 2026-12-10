@@ -173,6 +173,9 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
   @dreamcode_films" → `styles/dream-flight.md`. Rejected: "friends through
   the seasons" on "7 Weeks & 3 Days" (user: "we are pushing a bit too hard
   into the sending-Reels genre") and the Polar Express train.
+- **Tanabata on "Two Different Worlds" dropped** (user, 2026-12-09: "doesn't
+  make much sense, the song doesn't fit the vibe") → `experiments/08-tanabata/`;
+  Reel 08 still open. Details: `styles/two-worlds.md`.
 - **Balance (user, 2026-12-09):** sendable Reels are one strand, not the
   whole account; mix them with pure-spectacle ones.
 

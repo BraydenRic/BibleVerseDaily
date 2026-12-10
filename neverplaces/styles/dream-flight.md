@@ -101,6 +101,49 @@ dreamcode_films".
   "jungle seen through the rock rim" to the full jungle image: reads as a
   punch-in on the hit. Loop seam (14.4 → 0.0) matches.
 
+## Reel 08 v2: transitions rendered locally (2026-12-09) — USE THIS METHOD
+
+User on the Flow-clip preview: "not horrible but the transitions are
+pretty bad". Measured why:
+- **Dead stop at every cut**: motion ~14 right before each cut, ~2.5 right
+  after (every Frames clip starts from rest on its start image).
+- **Morph, not flight**: Flow never really flies through the opening; the
+  next world grows inside the hole while the rim dissolves. Sharpness
+  (mean Laplacian, 540x960) falls from ~20–39 at 0 s to ~2–6 at 2.0–2.5 s:
+  over a second of mush per transition. Retiming can't fix that.
+
+Fix, **0 credits, no Flow clips at all**: the infinite-zoom renderer
+(`neverplaces/zoomloop.py`, see `infinite-zoom.md`) with a new
+`"hole"` child type. Each world image's opening is an oval
+`[cx, cy, rx, ry]` (original image pixels, read off a 50 px grid crop);
+the image is cropped so the oval is dead center, and the next world shows
+through a soft oval mask (`hole_feather` 0.3). The worlds' own "preview"
+inside the opening is replaced by the real next world, which holds the
+one after it, and so on, so the camera flies into nested tunnels and the
+previous world's rim slides out past the frame edges. Snow's opening
+holds autumn: a perfect loop (seam diff = normal per-frame motion).
+
+Settings (`reels/08/zoom.json`):
+- `"scale": 3.4` on every level (the most the smallest opening allows; equal
+  scales mean equal speed).
+- `"level_seconds"` = the template's cut intervals `[3.61, 3.623, 3.634, 3.621]`,
+  so each next world fills the frame exactly on a bass hit.
+- `"ramp": {"amount": 0.6, "peak": 0.9}`: the camera surges into each
+  opening just before the hit and eases off after (speed 0.4–1.6x, continuous).
+- `"motion_blur": {"samples": 4, "shutter": 0.5}`.
+- Song `../../endlessplace/sounds/main.m4a`, start 0.012, gain −1.1,
+  `loop_crossfade` 0.
+
+Render: `python -m neverplaces.zoomloop neverplaces/reels/08` (~15 min
+with blur; `--frames 0,100` for quick checks). Output `reel-v2.mp4`,
+14.5 s, motion per 0.2 s between 2.5 and 11.6 with no spikes.
+
+**For later Reels on this template**: images still need a clear, roughly
+round opening, ideally near the centre (an off-centre one works but
+the crop to centre it costs picture), and every opening narrower than
+~1/3.4 of the frame width so one common scale works. What the opening shows doesn't matter (it gets replaced). No video
+credits are needed unless we want Flow motion back.
+
 ## Reel 09: "more like dreamcode_films" (2026-12-09), images shown before video
 
 User: "there's just something about his and a few others that I feel like

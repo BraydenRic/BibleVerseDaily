@@ -13,6 +13,23 @@ Reads <folder>/zoom.json:
                    the next level shows through the flat green area of this
                    image (a chroma-key portal), filling the 9:16 rectangle
                    that just covers it
+               {"image": "worlds/1.jpg", "child": {"hole": [cx, cy, rx, ry], "scale": 3.4}}
+                   (2026-12-09, dream flight) the next level shows through an
+                   oval opening painted in this image (pixels of the original
+                   image): the image is cropped so the opening is dead center,
+                   a soft oval mask ("hole_feather", fraction of the radius,
+                   default 0.3) lets the next level through, and the next
+                   level fills the centered 1/scale rectangle (default: the
+                   smallest 9:16 box that covers the oval). Give every level
+                   the same "scale" so the speed is the same in each.
+  "level_seconds"  (optional) seconds per level, e.g. the song's cut
+             intervals: each level's next one fills the frame exactly on its
+             cut. "ramp": {"amount": A, "peak": p} (optional) speeds the camera
+             up toward fraction p of each level and slows it after, by
+             1 +/- A; with equal levels the speed stays continuous across
+             levels and across the loop point.
+  "motion_blur"  (optional) {"samples": n, "shutter": 0.5}: each frame is the
+             average of n renders spread over that part of a frame interval.
   "seconds_per_3x"  zoom speed: time for a 3x zoom (constant all the way, so
                     the loop point has no speed change)
   "seconds"  optional total length instead; overrides seconds_per_3x
@@ -160,19 +177,52 @@ def overlay_mask(parent: Image.Image, child: Image.Image, rect: tuple[int, int, 
     return 1.0 - np.clip(strength, 0, 1)
 
 
+def center_on_hole(im: Image.Image, hole: list[float]) -> tuple[Image.Image, tuple[float, float, float, float]]:
+    """Crop to the largest same-shape frame centered on an oval opening (see center_on_portal)."""
+    cx, cy, rx, ry = (float(v) for v in hole)
+    w, h = im.size
+    half_h = min(cy, h - cy, min(cx, w - cx) * h / w)
+    half_w = half_h * w / h
+    box = (round(cx - half_w), round(cy - half_h), round(cx + half_w), round(cy + half_h))
+    return im.crop(box), (cx - box[0], cy - box[1], rx, ry)
+
+
+def oval_mask(size: tuple[int, int], hole: tuple[float, float, float, float], feather: float) -> np.ndarray:
+    """255 inside the opening, a smooth edge `feather` (fraction of the radius) wide centered on its outline."""
+    w, h = size
+    cx, cy, rx, ry = hole
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32) + 0.5
+    dist = np.sqrt(((xs - cx) / rx) ** 2 + ((ys - cy) / ry) ** 2)     # 1.0 on the outline
+    t = np.clip((1.0 + feather / 2 - dist) / feather, 0, 1)
+    return (t * t * (3 - 2 * t) * 255).astype(np.uint8)
+
+
 def load_levels(folder: Path, spec: dict) -> list[Level]:
     feather = float(spec.get("feather", 0.025))
     entries = spec["levels"]
     images = [Image.open(folder / e["image"]).convert("RGB") for e in entries]
+    holes: dict[int, tuple[float, float, float, float]] = {}
     for idx, entry in enumerate(entries):
         if "portal" in entry["child"] and entry["child"].get("center", True):
             images[idx] = center_on_portal(images[idx])
+        if "hole" in entry["child"]:
+            images[idx], holes[idx] = center_on_hole(images[idx], entry["child"]["hole"])
     levels = []
     for idx, entry in enumerate(entries):
         im = images[idx]
         w, h = im.size
         child = entry["child"]
-        if "portal" in child:
+        if "hole" in child:
+            cx, cy, rx, ry = holes[idx]
+            mask = oval_mask((w, h), holes[idx], float(child.get("hole_feather", 0.3)))
+            cover_w = max(2 * rx, 2 * ry * w / h)                  # 9:16 box that just covers the oval
+            s = float(child.get("scale", w / cover_w))
+            rw, rh = w / s, h / s
+            if rw < cover_w * 0.999:
+                raise SystemExit(f"level {idx}: scale {s} is too big, the next level would not cover the "
+                                 f"opening (at most {w / cover_w:.3f})")
+            rect = (cx - rw / 2, cy - rh / 2, rw, rh)
+        elif "portal" in child:
             mask = green_mask(im)
             ys, xs = np.nonzero(mask > 127)
             cx, cy = (xs.min() + xs.max() + 1) / 2, (ys.min() + ys.max() + 1) / 2
@@ -292,10 +342,14 @@ def main() -> None:
         out_w, out_h = out_w // 2, out_h // 2
     fps = int(spec.get("fps", 30))
     total_log = sum(math.log(l.scale) for l in levels)
-    seconds = float(spec["seconds"]) if "seconds" in spec else \
-        total_log / math.log(3) * float(spec.get("seconds_per_3x", 2.0))
+    if "level_seconds" in spec:
+        seconds = sum(float(v) for v in spec["level_seconds"])
+    else:
+        seconds = float(spec["seconds"]) if "seconds" in spec else \
+            total_log / math.log(3) * float(spec.get("seconds_per_3x", 2.0))
     frames = round(seconds * fps)
-    rate = total_log / frames                                # log-zoom per frame: frame `frames` == frame 0
+    depth = depth_schedule(spec, levels, frames, fps)
+    blur = spec.get("motion_blur") or {}
     print(f"{len(levels)} levels, total zoom {math.exp(total_log):.0f}x, {frames} frames = {frames / fps:.2f} s")
     for k, l in enumerate(levels):
         print(f"  level {k}: scale {l.scale:.3f}, child rect {tuple(round(v, 1) for v in l.rect)}")
@@ -303,7 +357,7 @@ def main() -> None:
     if args.frames:
         for n in (int(v) for v in args.frames.split(",")):
             path = folder / f"frame-{n:04d}.png"
-            Image.fromarray(render_frame(levels, n * rate, out_w, out_h)).save(path)
+            Image.fromarray(blurred_frame(levels, depth, n, blur, out_w, out_h)).save(path)
             print(path)
         return
 
@@ -313,18 +367,66 @@ def main() -> None:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-an", "-c:v", "copy", str(video_only)],
                        check=True)
     else:
-        render_video(levels, frames, rate, fps, out_w, out_h, video_only)
+        render_video(levels, frames, depth, blur, fps, out_w, out_h, video_only)
     finish_audio(spec, out, video_only, seconds, frames, fps)
 
 
-def render_video(levels, frames, rate, fps, out_w, out_h, video_only):
+def depth_schedule(spec: dict, levels: list[Level], frames: int, fps: int):
+    """Log-zoom depth at frame position n (a float, so motion blur can sample between frames).
+
+    Default: constant rate, frame `frames` == frame 0. With "level_seconds",
+    level k's child fills the frame exactly at the end of its interval (on
+    the song's cut), and "ramp" shapes the speed inside each level with
+    f'(tau) = 1 + A cos(2 pi (tau - peak)): periodic, so the speed is the
+    same on both sides of every level change and of the loop point.
+    """
+    logs = [math.log(l.scale) for l in levels]
+    total = sum(logs)
+    if "level_seconds" not in spec:
+        rate = total / frames
+        return lambda n: n * rate
+    secs = [float(v) for v in spec["level_seconds"]]
+    if len(secs) != len(levels):
+        raise SystemExit("level_seconds needs one entry per level")
+    scale_t = frames / fps / sum(secs)            # whole frames: stretch the cuts by that tiny difference
+    starts = np.cumsum([0.0] + secs[:-1]) * scale_t
+    durs = [v * scale_t for v in secs]
+    log_starts = np.cumsum([0.0] + logs[:-1])
+    ramp = spec.get("ramp") or {}
+    amp, peak = float(ramp.get("amount", 0.0)), float(ramp.get("peak", 0.5))
+    if not 0 <= amp < 1:
+        raise SystemExit("ramp amount must be in [0, 1)")
+    two_pi = 2 * math.pi
+
+    def depth(n: float) -> float:
+        t = (n / fps) % (frames / fps)
+        k = int(np.searchsorted(starts, t, side="right")) - 1
+        tau = (t - starts[k]) / durs[k]
+        f = tau + amp / two_pi * (math.sin(two_pi * (tau - peak)) + math.sin(two_pi * peak))
+        return float(log_starts[k] + logs[k] * f)
+
+    return depth
+
+
+def blurred_frame(levels, depth, n: int, blur: dict, out_w: int, out_h: int) -> np.ndarray:
+    samples = int(blur.get("samples", 1))
+    if samples <= 1:
+        return render_frame(levels, depth(n), out_w, out_h)
+    shutter = float(blur.get("shutter", 0.5))
+    acc = np.zeros((out_h, out_w, 3), np.float32)
+    for j in range(samples):
+        acc += render_frame(levels, depth(n + shutter * (j / (samples - 1) - 0.5)), out_w, out_h)
+    return np.clip(acc / samples + 0.5, 0, 255).astype(np.uint8)
+
+
+def render_video(levels, frames, depth, blur, fps, out_w, out_h, video_only):
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                             "-s", f"{out_w}x{out_h}", "-r", str(fps), "-i", "-",
                             "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-maxrate", "22M",
                             "-bufsize", "11M", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
                             str(video_only)], stdin=subprocess.PIPE)
     for n in range(frames):
-        enc.stdin.write(render_frame(levels, n * rate, out_w, out_h).tobytes())
+        enc.stdin.write(blurred_frame(levels, depth, n, blur, out_w, out_h).tobytes())
         if n % 60 == 0:
             print(f"  frame {n}/{frames}", flush=True)
     enc.stdin.close()

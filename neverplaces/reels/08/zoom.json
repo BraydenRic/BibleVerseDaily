@@ -1,0 +1,19 @@
+{
+  "_about": "Reel 08 dream flight v2 (2026-12-09): the camera flies into each world's opening and the next world is already there, rendered locally from the 4 world images (no Flow clips: they morphed and stopped dead at every cut). Levels in zoom-in order; the snow world's opening holds the autumn world again, so the loop closes.",
+  "levels": [
+    {"image": "images/1-autumn.jpg", "child": {"hole": [765, 1355, 215, 190], "scale": 3.4}},
+    {"image": "images/2-desert.jpg", "child": {"hole": [765, 1345, 150, 158], "scale": 3.4}},
+    {"image": "images/3-lagoon.jpg", "child": {"hole": [810, 1310, 200, 170], "scale": 3.4}},
+    {"image": "images/4-snow.jpg",   "child": {"hole": [785, 1345, 215, 195], "scale": 3.4}}
+  ],
+  "level_seconds": [3.61, 3.623, 3.634, 3.621],
+  "ramp": {"amount": 0.6, "peak": 0.9},
+  "motion_blur": {"samples": 4, "shutter": 0.5},
+  "size": [1080, 1920],
+  "fps": 30,
+  "out": "reel-v2.mp4",
+  "song": "../../endlessplace/sounds/main.m4a",
+  "song_start": 0.012,
+  "gain_db": -1.1,
+  "loop_crossfade": 0.0
+}

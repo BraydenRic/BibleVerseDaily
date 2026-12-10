@@ -520,3 +520,21 @@ Still open: the dreamcode look the user actually had in mind.
   with a 3° twist** (PIL affine per frame; a masked rotation of only the
   inner rings ghosted where the spiral crossed the blend circle).
   Fix cost for Reel 11 in all: 144 credits.
+
+## Sound bank: saved for later (start 2026-12-10)
+
+Sounds the user liked but that didn't fit the current project. Check here
+before searching for a new song.
+
+- **"golden hour" (piano instrumental), Chilled Pig**
+  (youtube.com/watch?v=ZkUQcn1DU5I; ~2.2M Reels per a May 2026 trend list).
+  User, 2026-12-10: "amazing but not for this dark and gloomy vibe, that
+  would be for a brighter vibe." **Good for:** bright, warm, sunlit
+  visuals: the golden-hour version of the house-tour account (sunbeams,
+  glowing water, aspirational "would you live here?"), sunny travel or
+  dream-place Reels, cozy warm Soft Spots-style scenes. Not for moody,
+  misty, overcast or night looks. Steady soft piano pulse: room or scene
+  cuts every ~3-4 s land naturally. No vocals. It's a cover of JVKE's
+  "Golden Hour": baked into our MP4 it may be muted on copyright, so prefer
+  picking it from Instagram's own audio library when posting, or check
+  before use.

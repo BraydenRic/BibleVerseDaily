@@ -131,6 +131,11 @@ for recommendation problems.
     still in the menu, "Leaving Dec 22", separate limit; outputs 768×1376,
     so upscale to 2K on download for real use). Redo in Nano Banana 3 if
     the user approves the format.
+    **User, 2026-12-10, on animation:** "keep a completely still camera with
+    just the scene animated cleanly" (no tilts or camera moves). So each
+    clip is a locked-off tripod shot where only real motion moves (water,
+    mist, leaves, curtains, ripples), cut on the beat between rooms. Song
+    still open: research the big house-tour accounts' audio first.
 
 ## Account 4: multi-theme, **never.places** (started 2026-12-07)
 

@@ -22,12 +22,18 @@ Reads <folder>/zoom.json:
                    level fills the centered 1/scale rectangle (default: the
                    smallest 9:16 box that covers the oval). Give every level
                    the same "scale" so the speed is the same in each.
+                   Better: add "mask": "masks/1.png" from tools/holemask.py,
+                   cut along the painted edge (then "hole" is only its rough
+                   guess and the mask's box sets the centre and size).
   "level_seconds"  (optional) seconds per level, e.g. the song's cut
              intervals: each level's next one fills the frame exactly on its
              cut. "ramp": {"amount": A, "peak": p} (optional) speeds the camera
              up toward fraction p of each level and slows it after, by
              1 +/- A; with equal levels the speed stays continuous across
              levels and across the loop point.
+  "rim_fade"  (optional, fraction of a level) fade out the wall of an opening
+             the camera has flown through instead of letting it hang at the
+             frame edges (see render_frame).
   "motion_blur"  (optional) {"samples": n, "shutter": 0.5}: each frame is the
              average of n renders spread over that part of a frame interval.
   "seconds_per_3x"  zoom speed: time for a 3x zoom (constant all the way, so
@@ -202,11 +208,20 @@ def load_levels(folder: Path, spec: dict) -> list[Level]:
     entries = spec["levels"]
     images = [Image.open(folder / e["image"]).convert("RGB") for e in entries]
     holes: dict[int, tuple[float, float, float, float]] = {}
+    masks: dict[int, np.ndarray] = {}
     for idx, entry in enumerate(entries):
         if "portal" in entry["child"] and entry["child"].get("center", True):
             images[idx] = center_on_portal(images[idx])
         if "hole" in entry["child"]:
-            images[idx], holes[idx] = center_on_hole(images[idx], entry["child"]["hole"])
+            hole = entry["child"]["hole"]
+            if "mask" in entry["child"]:                    # cut along the real edge (tools/holemask.py)
+                cut = Image.open(folder / entry["child"]["mask"]).convert("L")
+                ys, xs = np.nonzero(np.asarray(cut) > 127)
+                cx, cy = (xs.min() + xs.max() + 1) / 2, (ys.min() + ys.max() + 1) / 2
+                hole = [cx, cy, (xs.max() - xs.min() + 1) / 2, (ys.max() - ys.min() + 1) / 2]
+                cut, _ = center_on_hole(cut, hole)
+                masks[idx] = np.asarray(cut)
+            images[idx], holes[idx] = center_on_hole(images[idx], hole)
     levels = []
     for idx, entry in enumerate(entries):
         im = images[idx]
@@ -214,7 +229,7 @@ def load_levels(folder: Path, spec: dict) -> list[Level]:
         child = entry["child"]
         if "hole" in child:
             cx, cy, rx, ry = holes[idx]
-            mask = oval_mask((w, h), holes[idx], float(child.get("hole_feather", 0.3)))
+            mask = masks[idx] if idx in masks else oval_mask((w, h), holes[idx], float(child.get("hole_feather", 0.3)))
             cover_w = max(2 * rx, 2 * ry * w / h)                  # 9:16 box that just covers the oval
             s = float(child.get("scale", w / cover_w))
             rw, rh = w / s, h / s
@@ -268,7 +283,7 @@ def sample(mips: list[Image.Image], full_w: int, a: float, bx: float, by: float,
                        resample=Image.BICUBIC)
 
 
-def render_frame(levels: list[Level], depth: float, out_w: int, out_h: int) -> np.ndarray:
+def render_frame(levels: list[Level], depth: float, out_w: int, out_h: int, rim_fade: float = 0.0) -> np.ndarray:
     n = len(levels)
     logs = [math.log(l.scale) for l in levels]
     total = sum(logs)
@@ -278,6 +293,13 @@ def render_frame(levels: list[Level], depth: float, out_w: int, out_h: int) -> n
         depth -= logs[i]
         i = (i + 1) % n
     level = levels[i]
+    # "rim_fade" (fraction of a level, 2026-12-09 dream flight): once the camera
+    # is through an opening, the wall around it (tall frame, round opening)
+    # would hang at the top and bottom, blown up and soft, for most of the next
+    # level. Fade it out over this much of the level instead; the level it
+    # surrounds already covers the whole frame by then.
+    through = min(1.0, depth / logs[i] / rim_fade) if rim_fade > 0 else 0.0
+    through = through * through * (3 - 2 * through)
     w, h = level.size
     z = math.exp(depth)
     rx, ry, rw, rh = level.rect
@@ -302,6 +324,7 @@ def render_frame(levels: list[Level], depth: float, out_w: int, out_h: int) -> n
 
     canvas = np.asarray(sample(level.mips, level.size[0], a, bx, by, (0, 0, out_w, out_h)), np.float32)
     j = i
+    step = 0
     while True:
         parent = levels[j]
         prx, pry, prw, prh = parent.rect
@@ -318,6 +341,10 @@ def render_frame(levels: list[Level], depth: float, out_w: int, out_h: int) -> n
         box = (x0, y0, x1, y1)
         layer = np.asarray(sample(child.mips, cw, ca, cbx, cby, box), np.float32)
         alpha = np.asarray(sample(parent.mask_mips, parent.size[0], a, bx, by, box), np.float32)[..., None] / 255
+        if rim_fade > 0 and step < ANCESTORS:                # an outer wall we've already flown through
+            fade = through if step == ANCESTORS - 1 else 1.0
+            alpha = alpha + (1 - alpha) * fade
+        step += 1
         region = canvas[y0:y1, x0:x1]
         canvas[y0:y1, x0:x1] = region + (layer - region) * alpha
         a, bx, by = ca, cbx, cby
@@ -349,7 +376,7 @@ def main() -> None:
             total_log / math.log(3) * float(spec.get("seconds_per_3x", 2.0))
     frames = round(seconds * fps)
     depth = depth_schedule(spec, levels, frames, fps)
-    blur = spec.get("motion_blur") or {}
+    blur = dict(spec.get("motion_blur") or {}, rim_fade=spec.get("rim_fade", 0.0))
     print(f"{len(levels)} levels, total zoom {math.exp(total_log):.0f}x, {frames} frames = {frames / fps:.2f} s")
     for k, l in enumerate(levels):
         print(f"  level {k}: scale {l.scale:.3f}, child rect {tuple(round(v, 1) for v in l.rect)}")
@@ -377,8 +404,8 @@ def depth_schedule(spec: dict, levels: list[Level], frames: int, fps: int):
     Default: constant rate, frame `frames` == frame 0. With "level_seconds",
     level k's child fills the frame exactly at the end of its interval (on
     the song's cut), and "ramp" shapes the speed inside each level with
-    f'(tau) = 1 + A cos(2 pi (tau - peak)): periodic, so the speed is the
-    same on both sides of every level change and of the loop point.
+    a periodic surge A cos(2 pi (tau - peak)) on a base speed that glides
+    between the levels' own mean speeds (see below).
     """
     logs = [math.log(l.scale) for l in levels]
     total = sum(logs)
@@ -398,24 +425,39 @@ def depth_schedule(spec: dict, levels: list[Level], frames: int, fps: int):
         raise SystemExit("ramp amount must be in [0, 1)")
     two_pi = 2 * math.pi
 
+    # Levels can zoom by different amounts in the same time (each opening is
+    # its own size), so the mean speed differs per level. The base speed
+    # glides from one level's mean to the next (b[k] at each level change,
+    # plus a sine bump so each level still covers exactly its own zoom) and
+    # the ramp adds the same periodic surge everywhere: speed is continuous at
+    # every level change and at the loop point.
+    means = [l / d for l, d in zip(logs, durs)]
+    m = len(means)
+    bounds = [(means[k - 1] + means[k]) / 2 for k in range(m)]          # speed at the start of level k
+    bumps = [(means[k] - (bounds[k] + bounds[(k + 1) % m]) / 2) * math.pi / 2 for k in range(m)]
+    surge = amp * sum(logs) / sum(durs)
+
     def depth(n: float) -> float:
         t = (n / fps) % (frames / fps)
         k = int(np.searchsorted(starts, t, side="right")) - 1
         tau = (t - starts[k]) / durs[k]
-        f = tau + amp / two_pi * (math.sin(two_pi * (tau - peak)) + math.sin(two_pi * peak))
-        return float(log_starts[k] + logs[k] * f)
+        b0, b1, c = bounds[k], bounds[(k + 1) % m], bumps[k]
+        base = b0 * (tau - tau * tau / 2) + b1 * tau * tau / 2 + c * (1 - math.cos(math.pi * tau)) / math.pi
+        wave = surge / two_pi * (math.sin(two_pi * (tau - peak)) + math.sin(two_pi * peak))
+        return float(log_starts[k] + durs[k] * (base + wave))
 
     return depth
 
 
 def blurred_frame(levels, depth, n: int, blur: dict, out_w: int, out_h: int) -> np.ndarray:
     samples = int(blur.get("samples", 1))
+    rim_fade = float(blur.get("rim_fade", 0.0))
     if samples <= 1:
-        return render_frame(levels, depth(n), out_w, out_h)
+        return render_frame(levels, depth(n), out_w, out_h, rim_fade)
     shutter = float(blur.get("shutter", 0.5))
     acc = np.zeros((out_h, out_w, 3), np.float32)
     for j in range(samples):
-        acc += render_frame(levels, depth(n + shutter * (j / (samples - 1) - 0.5)), out_w, out_h)
+        acc += render_frame(levels, depth(n + shutter * (j / (samples - 1) - 0.5)), out_w, out_h, rim_fade)
     return np.clip(acc / samples + 0.5, 0, 255).astype(np.uint8)
 
 

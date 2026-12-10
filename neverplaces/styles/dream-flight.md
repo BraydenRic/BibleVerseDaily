@@ -123,26 +123,52 @@ one after it, and so on, so the camera flies into nested tunnels and the
 previous world's rim slides out past the frame edges. Snow's opening
 holds autumn: a perfect loop (seam diff = normal per-frame motion).
 
-Settings (`reels/08/zoom.json`):
-- `"scale": 3.4` on every level (the most the smallest opening allows; equal
-  scales mean equal speed).
-- `"level_seconds"` = the template's cut intervals `[3.61, 3.623, 3.634, 3.621]`,
-  so each next world fills the frame exactly on a bass hit.
-- `"ramp": {"amount": 0.6, "peak": 0.9}`: the camera surges into each
-  opening just before the hit and eases off after (speed 0.4–1.6x, continuous).
-- `"motion_blur": {"samples": 4, "shutter": 0.5}`.
-- Song `../../endlessplace/sounds/main.m4a`, start 0.012, gain −1.1,
-  `loop_crossfade` 0.
+v2 settings: oval masks (`hole_feather` 0.3), common `"scale": 3.4`,
+ramp 0.6, blur 4 x 0.5. **User on v2 (2026-12-09): "it's like we are
+zooming in on low definition images instead of videos … the image zooms
+look a bit off, they just look weird".** What was wrong, and the v3/v4
+fixes (all in `zoomloop.py` + `tools/holemask.py`):
+1. **Double exposure**: the soft oval let two worlds show through each other
+   in a wide ring, and the next world sat in the rock like a round sticker.
+   Fix: cut each opening along its painted edge with GrabCut
+   (`python neverplaces/tools/holemask.py IMAGE masks/N.png cx cy rx ry`;
+   the oval is only the rough guess) and give the level `"mask"`. Check the
+   masks with a magenta overlay before rendering.
+2. **Crossfade instead of fly-through**: forcing one common scale onto a
+   small opening (desert: natural 4.85, forced 2.8) meant the next world
+   "filled the frame" while the opening was still half the frame wide, so
+   the rock just dissolved. Fix: **no "scale"**, each level zooms exactly to
+   its own opening (2.85 / 4.85 / 3.55 / 3.37 here); the speed schedule
+   glides between the levels' mean speeds, so it stays continuous anyway.
+3. **Old walls hanging**: a round opening in a tall frame leaves the wall at
+   the top and bottom, blown up and soft, for most of the next level. Fix:
+   `"rim_fade": 0.18` (fades it over the first 18% of the next level,
+   ~0.6 s, while the camera is fastest). 0.3 ghosted visibly.
+4. **Elastic speed**: ramp 0.6 pumped 0.4–1.6x; now `"amount": 0.3`.
+   Less blur too: `"motion_blur": {"samples": 3, "shutter": 0.35}`.
+5. Lower zoom per level = less up-scaling = sharper (v2's 3.4 everywhere
+   blew the 2K images up ~2.4x at the end of each level).
 
-Render: `python -m neverplaces.zoomloop neverplaces/reels/08` (~15 min
-with blur; `--frames 0,100` for quick checks). Output `reel-v2.mp4`,
-14.5 s, motion per 0.2 s between 2.5 and 11.6 with no spikes.
+Current settings (`reels/08/zoom.json`, v4): masks `masks/1-autumn.png`
+etc., `level_seconds` = the template's cut intervals `[3.61, 3.623, 3.634,
+3.621]` (each next world fills the frame exactly on a bass hit), ramp
+0.3 / peak 0.9, rim_fade 0.18, blur 3 x 0.35, song
+`../../endlessplace/sounds/main.m4a` start 0.012, gain −1.1,
+`loop_crossfade` 0.
 
-**For later Reels on this template**: images still need a clear, roughly
-round opening, ideally near the centre (an off-centre one works but
-the crop to centre it costs picture), and every opening narrower than
-~1/3.4 of the frame width so one common scale works. What the opening shows doesn't matter (it gets replaced). No video
-credits are needed unless we want Flow motion back.
+Render: `python -m neverplaces.zoomloop neverplaces/reels/08` (~12 min;
+`--frames 0,100` for quick checks; needs `opencv-python-headless` only for
+holemask). Output `reel-v4.mp4` (gitignored, rebuild from zoom.json).
+
+Still open: the worlds are stills (no moving clouds or water). Next step
+the user was offered: Flow clips of each world with a **locked-off camera**
+(only clouds, mist and water move; ~8 s each, ~96 credits for 4) used as
+the levels' pictures, so the openings stay put and the zoom still works.
+
+**For later Reels on this template**: every world needs a clear opening
+with a solid edge (rock, snow, cliff) roughly in the middle; the bigger
+the opening, the less the picture gets blown up. What the opening shows
+doesn't matter (it gets replaced).
 
 ## Reel 09: "more like dreamcode_films" (2026-12-09), images shown before video
 

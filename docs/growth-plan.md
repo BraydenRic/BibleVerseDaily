@@ -94,6 +94,21 @@ for recommendation problems.
     beat, impossible features per room); research the big house-tour and
     supercar AI accounts before the first brief. The user creates the
     account (never linked to the personal Instagram).
+    **First example images (2026-12-10, user: "lets focus on coming up with
+    some interiors or crazy architecture or house tours … let me see some
+    example images"):** 9 kept in `architecture/explore/2026-12-10-examples/`
+    (aquarium living room, waterfall bedroom, glass-floor bedroom over clouds,
+    redwood atrium with a spiral stair, underwater dome bedroom, sea-cave
+    living room, cliff house with a pool waterfall, waterfall villa,
+    treehouse mansion). Header that worked first try with Nano Banana 3:
+    "Professional architectural photograph for a luxury real estate listing,
+    vertical 9:16, wide-angle lens, natural light, real materials and
+    textures, sharp, photorealistic, like a photo in Architectural Digest,
+    not a 3D render, no people, no text." + one sentence per room. Prompts
+    in `prompts.json`. **Fault:** after ~33 Nano Banana 3 prompts (x2) in one
+    day Flow answered "You've reached your usage limit" (0 credits charged);
+    the sea-stack house, mountain car garage and slide-into-pool prompts
+    are still to run. Waiting for the user's pick of direction.
 
 ## Account 4: multi-theme, **never.places** (started 2026-12-07)
 

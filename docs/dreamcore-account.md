@@ -421,3 +421,26 @@ left in almost every image: vary its side in the prompt.
   real village with a train on a viaduct / camels / horses; flat cloud
   bank; the turned land), film grade, one sunbeam. Best: desert, Iceland,
   Scotland, Swiss. The Dutch one still looked mirrored.
+- **User (2026-12-09): "gravity turns is what we had been doing … you must
+  be looking at the wrong reels".** (@dreamcore_films is an unrelated
+  53-follower videographer; dreamcode_films is right.) I had only studied
+  their big *older* hits. Their **recent** Reels branch out:
+  - **POV**: "Gateway 💭☁️" (DgKE1aDxPmH): your own leg stepping across
+    floating grass blocks in a pastel dusk sky; "Minecraft Jump" first-person
+    dive.
+  - **Pastel surreal**: "On the edge of a dream" (DfvdJTboeSz): a pink house,
+    pink car and pool on a sheer cliff edge above clouds.
+  - **Clean retro sci-fi art**: "Multiplayer dream(s)" (DgLDkyyRQpx,
+    DgLCVT6xQ8h): a group of tiny friends at turquoise pools / lagoon beach
+    inside smooth giant arches, cloud waterfalls.
+  - **One epic real moment**: "Dreamwave ☁️💭🌊" (DgBB5J5xW-f): a surfer in
+    a barrel wave inside a dark fjord.
+  - (Skits: "Project blue beam", the politician one: not ours.)
+- **Round 7 (our own takes on those, all usable first try):** POV swing
+  over floating islands (red raincoat hem + jeans + sneakers in frame), POV
+  stepping across floating planks over pink clouds, POV rowing toward a
+  giant moon, a pastel mint caravan on a cliff edge above clouds, four
+  friends on a white pier under a ringed planet, a kayaker under a waterfall
+  falling out of the clouds. Prompts: "First-person POV photograph … looking
+  straight down at my own legs and feet in white canvas sneakers and the hem
+  of a red raincoat …" (our wanderer becomes the viewer).

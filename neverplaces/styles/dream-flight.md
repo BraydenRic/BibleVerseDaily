@@ -100,3 +100,30 @@ dreamcode_films".
   fades (it loops). preview.mp4 14.5 s. The desert→jungle cut jumps from
   "jungle seen through the rock rim" to the full jungle image: reads as a
   punch-in on the hit. Loop seam (14.4 → 0.0) matches.
+
+## Reel 09: "more like dreamcode_films" (2026-12-09), images shown before video
+
+User: "there's just something about his and a few others that I feel like
+we aren't completely capturing, maybe cuz they use seedance … but I feel
+like we could mimic it". Web search found no breakdown of dreamcode's
+workflow (Higgsfield partner; Higgsfield runs Seedance, Kling, Veo; a
+dreamcore tutorial credits Seedance's forgiving transitions). What we
+changed against Reel 08's look, from our Dec 7 notes on their hits:
+- **Grounded view, not a top-down vortex:** a drone a few metres above
+  the ground looking straight ahead; the land runs ahead and **rises like
+  a wave into a wall that folds overhead** (an Inception fold), instead of
+  a symmetric radial tunnel (which reads as "AI vortex").
+- **Photographic restraint:** "35mm film photograph, Kodak Portra 400,
+  natural muted colours, soft hazy/overcast light, atmospheric
+  perspective, subtle film grain, not HDR, not oversaturated, no lens
+  flare, no fisheye". Reel 08 was saturated golden "wallpaper".
+- **A tiny human for scale** (hiker, farmer, figure in a dark jacket;
+  never the red raincoat, which is The Endless Place's) + a small sky
+  window **off centre**, clouds inside the fold at mid height.
+- Mood words: "peaceful and eerie at the same time".
+Worlds (all usable first try; `reels/09/images/`, Flow `dc-1 moor` …
+`dc-4 iceland`): Scottish moor with a hiker → Norwegian fjord with a
+sailboat → rice terraces with a farmer → Icelandic black sand and moss with
+the glacial river running up into the ceiling → (loops to the moor).
+Next, if approved: same Frames chaining, but a **slow drone glide**
+instead of an accelerating FPV, so it feels calm like theirs.

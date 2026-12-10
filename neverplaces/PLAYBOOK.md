@@ -163,9 +163,18 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
 
 - **2026-12-10: Reel 09 "would you live here? 💧" = the first house tour**
   (moody jungle waterfall villa, 6 rooms, still camera, "snowfall"),
-  approved and scheduled by the user for **Mon Dec 15 12:00** (post.json +
+  approved and scheduled by the user for **Tue Dec 15 12:00** (post.json +
   cover). New proven template: `styles/house-tour.md`. Next empty day:
   **Dec 16** (Reels 10–16 for Dec 16–22).
+  TikTok scheduled in Studio the same day (Dec 15 12:00 PM, cover, AI
+  label on, both checks clear, confirmed once in the content list).
+  **Chrome's TikTok is now never.places.** Switching accounts: open
+  `tiktok.com/logout` (logs out directly), then "Continue with Google" and
+  click the account row with `eval` on `[data-identifier=…]`. never.places
+  uses **its own Google account** (the user's, kept out of this public repo;
+  ask if unsure). The.endless.place uses the user's personal Google account.
+  The chooser lists 8 Google accounts and signing in with the wrong one
+  logs into (or creates) a different TikTok, so never guess.
 - **2026-12-09 (user): fill never.places and The Endless Place through
   Tue Dec 22, the day Soft Spots' queue ends** (Soft Spots needs nothing
   extra). never.places = Reels 08–16 (Dec 14–22), The Endless Place = Reels

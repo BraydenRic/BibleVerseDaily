@@ -27,7 +27,9 @@ clear, each confirmed once in the content list). **Next empty day: Dec 19**
 then tiktok.com/login → "Continue with Google" → pick the user's personal
 Google account in the popup; the popup ignores simulated mouse clicks, so
 click the account row with `eval` on `[data-identifier=…]`). never.places
-TikTok has to be logged back in the same way for its next scheduling.
+TikTok has to be logged back in the same way for its next scheduling (done
+2026-12-10: Chrome's TikTok is never.places again; `tiktok.com/logout` logs
+out directly).
 
 As of **2026-12-07 late night**:
 - **01** posted Dec 7 (Instagram, Facebook, TikTok).

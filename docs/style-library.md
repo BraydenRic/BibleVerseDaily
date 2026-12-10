@@ -479,3 +479,15 @@ dreamy film look, pastel colours, gentle grain. Looking straight down at my
 own legs and feet …" Inspired by dreamcode_films' "Gateway". Exploration
 images: `endlessplace/explore/2026-12-09-dreamcode-look/r-, s-, t-*.jpg`.
 Still open: the dreamcode look the user actually had in mind.
+- **What went wrong in Endless Reel 11 "Dreamwalk" (user: "12 is not
+  horrible but 11 is pretty shit", 2026-12-09):** all four shots were the
+  same framing (looking straight down at jeans + sneakers, the red raincoat
+  hem filling 30-40% of the bottom like a blanket), so only the background
+  changed; almost no action (feet shift, swing barely moves, motion 1.5-3);
+  no journey; two shots with no horizon; odd scale (huge steps, floaty
+  feet). Reel 12 "Let go" worked better because each shot has a clear
+  action with a payoff (door opens and you walk out, the lantern leaves your
+  hands and rises, the oars pull you to the moon) and looks *forward* at the
+  world. **Rules:** look forward (world fills the frame, body only at the
+  edges), vary the framing (hands / feet in at most one shot / wide), give
+  every shot an action with a payoff, keep a little story across the 4.

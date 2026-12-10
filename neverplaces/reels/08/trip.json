@@ -1,0 +1,118 @@
+{
+  "_about": "Reel 08 'Japan dream trip' on the proven trip-walker template (song 24, Reel 04's exact cuts). New: a young man, 13 Japan worlds, torii-gate portal intro (night outside, sunrise inside), outfits per world. Images Nano Banana 3; clips Omni 1.2 Flash 3 s.",
+  "song": "24-mama-ma-instrumental-slowed.m4a",
+  "song_start": 2.237,
+  "gain_db": -8.3,
+  "intro": [
+    {
+      "clip": "clips/portal.mp4",
+      "start": 0.0,
+      "end": 4.96,
+      "speed": 1.1
+    },
+    {
+      "clip": "clips/portal2.mp4",
+      "start": 0.0,
+      "end": 2.6,
+      "speed": 1.1,
+      "zoom_per_s": 1.0,
+      "match": true,
+      "xfade_frames": 3
+    }
+  ],
+  "cuts": [
+    9.11,
+    9.69,
+    10.26,
+    10.83,
+    11.4,
+    11.97,
+    12.54,
+    13.11,
+    13.4,
+    13.68,
+    14.25,
+    14.81,
+    15.38,
+    15.95
+  ],
+  "shots": [
+    {
+      "walk": "clips/01.mp4",
+      "world": "worlds/01-torii-stairs.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/02.mp4",
+      "world": "worlds/02-bamboo.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/03.mp4",
+      "world": "worlds/03-koi-sky.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/04.mp4",
+      "world": "worlds/04-maple-stairs.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/05.mp4",
+      "world": "worlds/05-torii-lake.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/06.mp4",
+      "world": "worlds/06-wisteria.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/07.mp4",
+      "world": "worlds/07-onsen-village.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/08.mp4",
+      "world": "worlds/08-torii-corridor.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/09.mp4",
+      "world": "worlds/09-snow-shrine.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/10.mp4",
+      "world": "worlds/10-lantern-terraces.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/11.mp4",
+      "world": "worlds/11-moon-castle.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/12.mp4",
+      "world": "worlds/12-dawn-ridge.jpg",
+      "start": 0.4
+    },
+    {
+      "walk": "clips/13.mp4",
+      "world": "worlds/13-cosmos-volcano.jpg",
+      "start": 0.4
+    }
+  ],
+  "area": 0.31,
+  "near": 0.3,
+  "far": 0.03,
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "out": "reel.mp4",
+  "dolly_seconds": 1.0,
+  "fade_out": 0.45,
+  "intro_blend": true
+}

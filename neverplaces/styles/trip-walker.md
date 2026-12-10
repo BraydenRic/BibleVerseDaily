@@ -553,3 +553,31 @@ Reel 04 (self-check: nothing below is in Reel 04):
 - **Caption hook (new):** "which stop would you get off at? 🚃" (not "how
   was your trip?").
 - Credits: 13 walk clips × 9 = 117 + new intro 24 = **141**.
+
+## Reel 08 build notes (2026-12-09): what worked, what broke
+
+- Built as briefed: 13 worlds + 13 walkers (Nano Banana 3), 13 walk clips
+  (Omni 1.2 Flash, 3 s, x1, 117 credits) + torii intro 5 s (15) +
+  continuation 3 s (9) = **141 credits**. Cut check 13/13 within 0.05 s,
+  −15.9 LUFS, 13.7 s. `reels/08/trip.json` = Reel 04's with new file names
+  and `zoom_per_s` 1.0 (this continuation clip already pushes in ~2%/s by
+  itself; Reel 04's 1.0303 would have doubled it).
+- **Intro image:** the first try (sunrise everywhere) didn't read as a
+  portal. What worked: attach world 1 + walker 1 as ingredients and say
+  "It is a dark blue night … ONLY inside the opening of the gate is a
+  different world … Outside the gate everything stays night."
+- **Flow picker only renders part of the asset list:** an asset further
+  down is "not found". Fix: **rename every asset you'll pick** (open
+  `/edit/<media-id>`, "Editable text" box, Enter, then **wait ~3 s or the
+  rename is lost**; check with a reload) and search the name
+  (`np08-w01` … `np08-w13`, `np08-world01`, `np08-intro`).
+- **Grid DOM order ≠ tile index for `nth=`:** downloads by `nth` grabbed the
+  wrong tiles. Fetch images by media id instead (`img.src` `=s512-rw` →
+  `=s0`), and pick video tiles in page code by filtering the
+  `main [role=group]` list each time.
+- **4 of 13 "1080p Upscaled" clicks silently did nothing.** Download, then
+  match every clip to its walker by first frame (mean abs diff at 54×96;
+  right one ~9–12, next ~17+) and re-download only the missing ones.
+- **Uploading a frame** (the continuation's start) opens Flow's "Rights to
+  use this image" agreement: Claude may not accept it; ask the user to
+  click "I agree" (2026-12-09: they did).

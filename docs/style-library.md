@@ -460,7 +460,7 @@ back pocket in case we don't get any better ones and remember this style".
   frozen wave), a cloud bank inside for scale, one window of sky.
 - **Story:** one character doing one action across 4 worlds (Reel 11: the
   red-raincoat wanderer rowing a small wooden boat), morning → dusk.
-- **Backup set:** `endlessplace/reels/11/world1-gorge, world2-chalk-dome,
+- **Backup set:** `endlessplace/explore/2026-12-09-drift-backup/world1-gorge, world2-chalk-dome,
   world3-autumn-bowl, world4-glacier-wave` (Nano Banana 3, prompt recipe
   in `docs/dreamcore-account.md` → "First images in the new look").
 - Not the dreamcode_films look itself (see that doc for the differences);

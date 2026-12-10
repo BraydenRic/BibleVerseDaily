@@ -503,3 +503,20 @@ Still open: the dreamcode look the user actually had in mind.
   1.85 s were clean (later the planks ahead slid into the raft), so it's
   used at half speed with minterpolate. Rule for POV: never ask for walking
   steps; the body stays still, the world or the vehicle moves.
+- **Second Reel 11 fix (user: "shot 2 does not look like he is walking, it
+  looks like he is leaned back really far"):** legs running from the bottom
+  edge up to mid-frame read as sitting or leaning back. A standing person
+  looking down sees only the toes. Prompt that fixed it: "First-person POV
+  photograph taken by a person **standing upright and looking straight down
+  past their own chest**: **only the toes** of my white canvas sneakers are
+  visible at the very bottom edge of the frame, close to the camera and
+  strongly foreshortened, **the legs hidden behind my body, no knees**, a
+  hint of red raincoat at the bottom corners." Redone for the staircase,
+  raft and diving board (the swing stays seated). Motion that worked: raft =
+  "the view slowly tilts up from the toes to the path ahead" (no planks can
+  collide); diving board = "slowly lean forward to look over the edge".
+  Omni ignored "the staircase rotates like a carousel" (no rotation in 2
+  takes), so clip 1 gets a **digital push-in toward the island (1.0→1.12)
+  with a 3° twist** (PIL affine per frame; a masked rotation of only the
+  inner rings ghosted where the spiral crossed the blend circle).
+  Fix cost for Reel 11 in all: 144 credits.

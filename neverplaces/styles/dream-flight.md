@@ -70,3 +70,33 @@ people, no text, no watermarks." Picks (`reels/08/images/`, Flow names
 `df-1 autumn` … `df-4 snow`): autumn valley (sun-lit canyon in the opening)
 → desert vortex (turquoise cove) → jungle-waterfall tunnel (pink snowy
 peaks) → snowy spiral (red-gold autumn valley, which loops to world 1).
+
+## Reel 08 clips + preview (2026-12-09)
+
+User on the images: "pretty good but not what I had in mind, make this and
+then let's make another reel using this same template but more like
+dreamcode_films".
+- Clips: Omni 1.2 Flash, **Frames with Start = world N and End = world
+  N+1** (Start → search "df-1", End → search "df-2"; one click each), 9:16,
+  720p, 4 s, x1 = 12 credits each, **48 total**. Motion prompt: "Smooth
+  continuous FPV drone flight straight forward through [world N] toward the
+  bright opening at the centre, gently accelerating; [details] stream past
+  on all sides; the camera flies through the opening and emerges into
+  [world N+1]. One unbroken shot, no cuts, no fades, no crossfade, no
+  shaking." All four flew through (no crossfade).
+- **Fault found by measuring motion** (mean frame difference per 0.25 s):
+  every clip accelerates, goes through the opening at **2.67–3.0 s**, then
+  nearly freezes on the end image for the last ~1 s. Using whole clips
+  would stop-start at every cut. Fix: use 0..arrival only, slowed to fill
+  the 3.62 s section so the fly-through lands on the bass hit, with motion
+  interpolation (24 fps × ~0.8 speed would stutter):
+
+      ffmpeg -i clip.mp4 -vf "trim=end=ARRIVAL,setpts=(PTS-STARTPTS)*((SECTION+0.12)/ARRIVAL),minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1" -an -c:v libx264 -crf 14 clips/retimed/clip.mp4
+
+  Arrival = the frame after the last one with mean diff > 6 (90x160 gray).
+  Interpolation looked clean even in the fast part.
+- Build: `edit.json` uses `"song": "../../endlessplace/sounds/main.m4a"`
+  (build_cuts resolves songs under neverplaces/sounds/), gain −1.1, no
+  fades (it loops). preview.mp4 14.5 s. The desert→jungle cut jumps from
+  "jungle seen through the rock rim" to the full jungle image: reads as a
+  punch-in on the hit. Loop seam (14.4 → 0.0) matches.

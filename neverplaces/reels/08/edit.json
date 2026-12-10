@@ -1,0 +1,16 @@
+{
+  "_about": "Reel 08 'Dream flight' (2026-12-09), first Reel on the dream-flight template (styles/dream-flight.md): The Endless Place's 'main' song with its user-approved cuts (start 0.012; 3.622, 7.245, 10.879; end 14.5), one continuous flight through 4 bent worlds. Each Flow clip (Frames: world N start, world N+1 end, 4 s) accelerates and flies through the centre opening at 2.67-3.0 s, then nearly freezes; so only 0..arrival is used, slowed to fill the section with motion interpolation (clips/retimed/, ffmpeg minterpolate mci, see the style file) so the fly-through lands on each bass hit. The last clip arrives back in world 1: the Reel loops. Gain -1.1 dB = The Endless Place's approved level for this song.",
+  "song": "../../endlessplace/sounds/main.m4a",
+  "song_start": 0.012,
+  "gain_db": -1.1,
+  "fade_in": 0.0,
+  "fade_out": 0.0,
+  "out": "preview.mp4",
+  "cuts": [0.012, 3.622, 7.245, 10.879, 14.5],
+  "sections": [
+    {"clip": "clips/retimed/1-autumn-desert.mp4", "start": 0.0},
+    {"clip": "clips/retimed/2-desert-lagoon.mp4", "start": 0.0},
+    {"clip": "clips/retimed/3-lagoon-snow.mp4", "start": 0.0},
+    {"clip": "clips/retimed/4-snow-autumn.mp4", "start": 0.0}
+  ]
+}

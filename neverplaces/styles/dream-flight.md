@@ -192,6 +192,33 @@ still (`"video"` on the level + top-level `"loop_seconds"`).
 - Check every new clip the same way (drift and alignment) before rendering:
   a moving camera would slide the opening off its cut-out.
 
+**Timing fix (v6, 2026-12-09):** user on v5: "the transition needs to
+happen a bit earlier … I can hear the beat change and then the transition
+happens". Each next world fills the frame exactly on the cut, but the old
+wall keeps fading for ~0.6 s after (rim_fade), so the eye sees the change
+late. Fix: `"visual_lead": 0.45` (the whole flight runs 0.45 s ahead of
+the music; the fade's midpoint now lands ~0.1 s before the hit). The loop
+stays seamless (the flight is periodic).
+**Per Reel, not a template rule** (user, 2026-12-09: "the timing fix might
+not be what it is for every type of this template, but at least for this
+one it needs to change"): set `visual_lead` in each Reel's own zoom.json;
+start at 0, watch with sound, and shift until the change you see sits on
+the beat you hear (it depends on the openings' shapes and rim_fade).
+
+**Clip length (user, 2026-12-09: "why are we doing an 8 second clip?
+Shouldn't it only be like 2 seconds"):** a world here is on screen far
+longer than its 3.6 s slot: it fills the previous world's opening for that
+whole section, then its own, then its wall flies out (~8 s in all), and the
+Flow minimum is 3 s anyway. Cheaper than 8 s: a **4 s clip (12 credits)
+played at half speed** with motion interpolation (calm clouds/mist look
+natural slowed; tested on autumn's first 4 s, no smearing):
+
+    ffmpeg -i clip-4s.mp4 -vf "trim=end=3.92,setpts=(PTS-STARTPTS)*2.0,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1" -an -c:v libx264 -crf 14 clips/live/N-half.mp4
+
+That gives 187 frames (7.79 s): enough for the 7.25 s loop with a 0.5 s
+crossfade (set `"crossfade": 0.5` on the level). Autumn was already made
+at 8 s (24 credits) before this.
+
 **For later Reels on this template**: every world needs a clear opening
 with a solid edge (rock, snow, cliff) roughly in the middle; the bigger
 the opening, the less the picture gets blown up. What the opening shows

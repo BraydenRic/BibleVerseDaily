@@ -40,6 +40,8 @@ Reads <folder>/zoom.json:
              "loop_seconds" (top level; half the Reel works) with a
              "crossfade" (seconds, default 0.6) from the clip's end into its
              start. The clip must line up with the image (same framing).
+  "visual_lead"  (optional, seconds) run the flight this much ahead of the
+             music, so the change you see lands on the beat you hear.
   "motion_blur"  (optional) {"samples": n, "shutter": 0.5}: each frame is the
              average of n renders spread over that part of a frame interval.
   "seconds_per_3x"  zoom speed: time for a 3x zoom (constant all the way, so
@@ -507,8 +509,14 @@ def depth_schedule(spec: dict, levels: list[Level], frames: int, fps: int):
     bumps = [(means[k] - (bounds[k] + bounds[(k + 1) % m]) / 2) * math.pi / 2 for k in range(m)]
     surge = amp * sum(logs) / sum(durs)
 
+    # "visual_lead" (seconds): show the flight this much earlier than the music.
+    # A level's child fills the frame on the cut, but the wall around it fades
+    # for a moment after (rim_fade), so the eye sees the change late; the user
+    # heard "the beat change and then the transition" (2026-12-09).
+    lead = float(spec.get("visual_lead", 0.0))
+
     def depth(n: float) -> float:
-        t = (n / fps) % (frames / fps)
+        t = (n / fps + lead) % (frames / fps)
         k = int(np.searchsorted(starts, t, side="right")) - 1
         tau = (t - starts[k]) / durs[k]
         b0, b1, c = bounds[k], bounds[(k + 1) % m], bumps[k]

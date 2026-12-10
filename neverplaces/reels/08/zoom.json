@@ -70,11 +70,12 @@
     1920
   ],
   "fps": 30,
-  "out": "reel-v5.mp4",
+  "out": "reel-v6.mp4",
   "song": "../../endlessplace/sounds/main.m4a",
   "song_start": 0.012,
   "gain_db": -1.1,
   "loop_crossfade": 0.0,
   "rim_fade": 0.18,
-  "loop_seconds": 7.25
+  "loop_seconds": 7.25,
+  "visual_lead": 0.45
 }

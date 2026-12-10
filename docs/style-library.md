@@ -538,3 +538,13 @@ before searching for a new song.
   "Golden Hour": baked into our MP4 it may be muted on copyright, so prefer
   picking it from Instagram's own audio library when posting, or check
   before use.
+- **"Cornfield Chase", Hans Zimmer (Interstellar soundtrack)**
+  (youtube.com/watch?v=JuSsvM8B4Jc). User, 2026-12-10: "should be saved for
+  like futuristic architecture." **Good for:** futuristic / sci-fi
+  architecture Reels: space-age homes, glass-and-steel megastructures,
+  houses on other planets or in orbit, a futuristic city tour. A steady
+  pulsing organ that builds, so it suits a tour that grows bigger toward
+  the last shot ("wait till you see the end"). Not for the moody jungle
+  villa or cozy scenes. Heavily used in edits (familiar, but less unique).
+  Copyrighted film score: check how it's posted (Instagram's audio library
+  vs. baked into the MP4) before use.

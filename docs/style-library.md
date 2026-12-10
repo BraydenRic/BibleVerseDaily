@@ -447,3 +447,21 @@ contemplative sound (meditation / philosophy voice) instead of a pop song.
 Fits never.places as a calm "meaning" Reel, and the sendable direction (a
 line people send to someone). Note: the user disliked our single-shot sky
 whales; the difference here is fast FPV motion + a loop + a message.
+
+## "Drift" style (saved by the user, 2026-12-09): film-photo journeys
+
+User: "I actually do like this style but this isn't really the
+dreamcode_films style … we should save this style … keep these in our
+back pocket in case we don't get any better ones and remember this style".
+- **Look:** 35mm film photograph (Kodak Portra), hard natural light from one
+  side, deep shadows, muted colours, grain; a believable foreground; the
+  impossible scale behind it (walls "ten times taller than any real cliff"
+  that close overhead, a giant terraced bowl, a glacier curling like a
+  frozen wave), a cloud bank inside for scale, one window of sky.
+- **Story:** one character doing one action across 4 worlds (Reel 11: the
+  red-raincoat wanderer rowing a small wooden boat), morning → dusk.
+- **Backup set:** `endlessplace/reels/11/world1-gorge, world2-chalk-dome,
+  world3-autumn-bowl, world4-glacier-wave` (Nano Banana 3, prompt recipe
+  in `docs/dreamcore-account.md` → "First images in the new look").
+- Not the dreamcode_films look itself (see that doc for the differences);
+  use it when a calmer, landscape-photography journey fits.

@@ -391,3 +391,18 @@ left in almost every image: vary its side in the prompt.
   towering bright white cumulus cloud pours down from the opening along the
   [LEFT/RIGHT/CENTRE]". Best: vineyard-overhead (upside-down farmhouses and
   roads), rice-overhead (sunbeam), swing, coast runner, fjord dive.
+- **User (2026-12-09): round 1 (dark land-walls) beat round 3 (hollow /
+  land overhead).** Deeper study of their Reels ("Dreamcities 💭☁️" 365K,
+  DezPR9UgQPD; plus the 7.6M) shows one fixed layout, top to bottom:
+  1. bottom quarter: sunlit grassy slope on a diagonal, tall grass at the
+     lens, tiny figure walking;
+  2. second band, far below: a real lived-in place (village of tiled roofs
+     among cherry trees, white buildings, wind turbines, a lake) crossed by
+     a long horizontal line: **a train on a viaduct**, a bridge;
+  3. a long bright cumulus bank lying **horizontally** across the middle;
+  4. top half: beyond the clouds the land **folds straight up**: fields,
+     forest and giant white concrete architecture rise as walls on both
+     sides and **recede upward like a canyon** to a small strip of sky at
+     the top centre. Warm natural late light, not dark overall.
+  "Minecraft Jump ☁️💭" (524K, allcore.ai sound) is a different lane: fast
+  POV dives with real camera motion (Seedance-type).

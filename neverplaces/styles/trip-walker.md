@@ -581,3 +581,7 @@ Reel 04 (self-check: nothing below is in Reel 04):
 - **Uploading a frame** (the continuation's start) opens Flow's "Rights to
   use this image" agreement: Claude may not accept it; ask the user to
   click "I agree" (2026-12-09: they did).
+- **TikTok scheduling (Reel 08, 2026-12-09):** the first batch's final
+  "Schedule" click went to /content but the post never appeared (checked
+  for 10 min). Re-running the whole batch worked (one copy, Dec 14 12:00).
+  Always confirm the caption shows up in the content list after scheduling.

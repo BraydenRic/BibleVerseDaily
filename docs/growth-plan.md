@@ -109,6 +109,28 @@ for recommendation problems.
     day Flow answered "You've reached your usage limit" (0 credits charged);
     the sea-stack house, mountain car garage and slide-into-pool prompts
     are still to run. Waiting for the user's pick of direction.
+    **User, 2026-12-10:** "ultra realistic insane architecture"; unsure
+    between one building/vehicle per Reel or all different things. My
+    recommendation (given): **one building per Reel as a house tour**
+    (outside → entrance → 3-4 rooms → the craziest feature), vehicles the
+    same way later. **Example tour made:**
+    `architecture/explore/2026-12-10-house-tour-waterfall-villa/` (outside,
+    entrance bridge, living room behind the water curtain, bedroom, stone
+    bathtub, pool deck). Method: make the outside first, rename it in Flow
+    (`villa-ext`), then attach it as the ingredient for every room with
+    "Use the reference image only for the house's materials (…), the jungle
+    around it and its waterfall; this photo is taken in another part of the
+    same house." The ingredient **drops off after every submit**: re-attach
+    it each time (Add ingredients → search → click the option once; check
+    one img in the prompt bar). Realism words that worked: "real estate
+    listing photo of a real house … slight lens distortion … real materials
+    with small imperfections (water stains, moss), lived-in, not glossy, not
+    a 3D render … looks like a real photo of a real house that went viral" +
+    lived-in props (open book, mug, crumpled throw, towel). Made with
+    **Nano Banana Pro** because Nano Banana 3 hit its daily limit (Pro is
+    still in the menu, "Leaving Dec 22", separate limit; outputs 768×1376,
+    so upscale to 2K on download for real use). Redo in Nano Banana 3 if
+    the user approves the format.
 
 ## Account 4: multi-theme, **never.places** (started 2026-12-07)
 

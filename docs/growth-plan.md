@@ -136,6 +136,10 @@ for recommendation problems.
     clip is a locked-off tripod shot where only real motion moves (water,
     mist, leaves, curtains, ripples), cut on the beat between rooms. Song
     still open: research the big house-tour accounts' audio first.
+    **User, 2026-12-10:** the moody waterfall-villa images "are amazing":
+    keep that dark, misty, overcast look for the first template and find a
+    song that fits it. "golden hour" (piano instrumental) is loved but only
+    for a later, brighter golden-hour version of the format (not started).
 
 ## Account 4: multi-theme, **never.places** (started 2026-12-07)
 

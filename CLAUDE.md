@@ -40,7 +40,8 @@ Standing rules from the user:
 - **Proven never.places templates** (exact recipe at the top of each): trip walker
   (`neverplaces/styles/trip-walker.md`), Runaway worlds (`neverplaces/styles/runaway-worlds.md`,
   2026-12-09), Snowman's journey (`neverplaces/styles/snowman-journey.md`), infinite zoom
-  (`neverplaces/styles/infinite-zoom.md`).
+  (`neverplaces/styles/infinite-zoom.md`), house tour (`neverplaces/styles/house-tour.md`,
+  2026-12-10: one impossible house, still camera, "snowfall").
 - **Generate each clip only as long as its slot needs** (user, 2026-12-09:
   "we shouldn't waste credits by generating too long of videos … all
   templates require different seconds"): read the slot length off the

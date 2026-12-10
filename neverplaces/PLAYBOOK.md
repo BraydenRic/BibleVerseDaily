@@ -181,6 +181,11 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
 - **Look rule (user, 2026-12-09):** the land-curled-overhead vortex (top of
   the frame mirrors the bottom) is for dream flight only; default to one
   believable world with a normal horizon (`docs/style-library.md`).
+- **Dream flight shelved too** (user, 2026-12-09, after v7: "honestly this
+  is just a mid reel … maybe just go next") → `experiments/08-dream-flight/`,
+  Reel 09's dreamcode images → `experiments/09-dreamcode-images/`; lessons
+  in `styles/dream-flight.md` → Status. **Reel 08 (Mon Dec 14) still open:
+  next one goes on a proven template.**
 
 - **End of 2026-12-09 (second PC):** queue 04 Thu Dec 10 (trip walker) →
   05 Fri Dec 11 (Snowman) → 06 Sat Dec 12 (Runaway) → **07 Sun Dec 13

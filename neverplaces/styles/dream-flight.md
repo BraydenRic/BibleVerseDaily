@@ -60,6 +60,25 @@ N+1, described in full]. One unbroken shot, no cuts, no fades, no shaking."
 2026-12-09: brief written; first Reel to be built after the Two Worlds
 template (Reel 08).
 
+**2026-12-09, shelved (not posted):** after v7 (all four worlds live,
+transitions on the beat) the user: "honestly this is just a mid reel and we
+are on v7, maybe just go next". Files moved to
+`experiments/08-dream-flight/` (render: `python -m neverplaces.zoomloop
+neverplaces/experiments/08-dream-flight`); Reel 09's dreamcode images
+(made for this template, no openings, curled-overhead look) to
+`experiments/09-dreamcode-images/`. Credits spent: 48 (v1 Flow morph
+clips) + 60 (live worlds). Lessons, in order of cost:
+1. Flow Frames start→end clips morph instead of flying and stop dead at
+   each cut (v1).
+2. A 2-D zoom through photos looks like zooming into photos, however well
+   the openings are cut (v2–v4); live worlds help but don't make it a
+   flight (v5–v7).
+3. The curled-overhead vortex look itself is part of what reads as "AI"
+   (user's look rule, `docs/style-library.md`).
+Reusable from it: `zoomloop.py` "hole" levels + `tools/holemask.py`
+(GrabCut cut-outs), live-world clips (locked-off camera prompt, half-speed
+4 s clips), `visual_lead`, `loop_seam`.
+
 ## Reel 08 images (2026-12-09), shown to the user before any video (new-template rule)
 
 Nano Banana 3, 9:16, 2K, x2, text only, one prompt per world (all four in
@@ -71,7 +90,7 @@ exact center of the frame, at the far end of the spiral, a bright round
 opening [glows with / shows] [the NEXT world's colors and landmark] beyond.
 [light details]; a tiny [farmhouse / camel caravan / sailboat / cabin] far
 below for scale. Real-world photographic detail, no illustration. No
-people, no text, no watermarks." Picks (`reels/08/images/`, Flow names
+people, no text, no watermarks." Picks (`experiments/08-dream-flight/images/`, Flow names
 `df-1 autumn` … `df-4 snow`): autumn valley (sun-lit canyon in the opening)
 → desert vortex (turquoise cove) → jungle-waterfall tunnel (pink snowy
 peaks) → snowy spiral (red-gold autumn valley, which loops to world 1).
@@ -154,14 +173,14 @@ fixes (all in `zoomloop.py` + `tools/holemask.py`):
 5. Lower zoom per level = less up-scaling = sharper (v2's 3.4 everywhere
    blew the 2K images up ~2.4x at the end of each level).
 
-Current settings (`reels/08/zoom.json`, v4): masks `masks/1-autumn.png`
+Current settings (`experiments/08-dream-flight/zoom.json`, v4): masks `masks/1-autumn.png`
 etc., `level_seconds` = the template's cut intervals `[3.61, 3.623, 3.634,
 3.621]` (each next world fills the frame exactly on a bass hit), ramp
 0.3 / peak 0.9, rim_fade 0.18, blur 3 x 0.35, song
 `../../endlessplace/sounds/main.m4a` start 0.012, gain −1.1,
 `loop_crossfade` 0.
 
-Render: `python -m neverplaces.zoomloop neverplaces/reels/08` (~12 min;
+Render: `python -m neverplaces.zoomloop neverplaces/experiments/08-dream-flight` (~12 min;
 `--frames 0,100` for quick checks; needs `opencv-python-headless` only for
 holemask). Output `reel-v4.mp4` (gitignored, rebuild from zoom.json).
 
@@ -188,7 +207,7 @@ still (`"video"` on the level + top-level `"loop_seconds"`).
   0,0 at every checked frame), frame 0 aligned with the still (0,0), clouds
   and mist moving (mean frame diff ~1.1). Download **1080p Upscaled**
   (free; **4K costs 50 credits a clip** on this account). Saved as
-  `reels/08/clips/live/1-autumn.mp4` (committed, 13 MB).
+  `experiments/08-dream-flight/clips/live/1-autumn.mp4` (committed, 13 MB).
 - Check every new clip the same way (drift and alignment) before rendering:
   a moving camera would slide the opening off its cut-out.
 
@@ -259,7 +278,7 @@ changed against Reel 08's look, from our Dec 7 notes on their hits:
   never the red raincoat, which is The Endless Place's) + a small sky
   window **off centre**, clouds inside the fold at mid height.
 - Mood words: "peaceful and eerie at the same time".
-Worlds (all usable first try; `reels/09/images/`, Flow `dc-1 moor` …
+Worlds (all usable first try; `experiments/09-dreamcode-images/images/`, Flow `dc-1 moor` …
 `dc-4 iceland`): Scottish moor with a hiker → Norwegian fjord with a
 sailboat → rice terraces with a farmer → Icelandic black sand and moss with
 the glacial river running up into the ceiling → (loops to the moor).

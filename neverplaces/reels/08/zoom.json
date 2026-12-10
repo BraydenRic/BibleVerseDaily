@@ -12,7 +12,9 @@
         ],
         "mask": "masks/1-autumn.png"
       },
-      "video": "clips/live/1-autumn.mp4"
+      "video": "clips/live/1-autumn.mp4",
+      "crossfade": 0.6,
+      "loop_seam": 3.8
     },
     {
       "image": "images/2-desert.jpg",
@@ -24,7 +26,10 @@
           158
         ],
         "mask": "masks/2-desert.png"
-      }
+      },
+      "video": "clips/live/2-desert-half.mp4",
+      "crossfade": 0.45,
+      "loop_seam": 7.4
     },
     {
       "image": "images/3-lagoon.jpg",
@@ -36,7 +41,10 @@
           170
         ],
         "mask": "masks/3-lagoon.png"
-      }
+      },
+      "video": "clips/live/3-lagoon-half.mp4",
+      "crossfade": 0.45,
+      "loop_seam": 11.0
     },
     {
       "image": "images/4-snow.jpg",
@@ -48,7 +56,10 @@
           195
         ],
         "mask": "masks/4-snow.png"
-      }
+      },
+      "video": "clips/live/4-snow-half.mp4",
+      "crossfade": 0.45,
+      "loop_seam": 0.1
     }
   ],
   "level_seconds": [
@@ -70,7 +81,7 @@
     1920
   ],
   "fps": 30,
-  "out": "reel-v6.mp4",
+  "out": "reel-v7.mp4",
   "song": "../../endlessplace/sounds/main.m4a",
   "song_start": 0.012,
   "gain_db": -1.1,

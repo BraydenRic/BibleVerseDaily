@@ -40,6 +40,8 @@ Reads <folder>/zoom.json:
              "loop_seconds" (top level; half the Reel works) with a
              "crossfade" (seconds, default 0.6) from the clip's end into its
              start. The clip must line up with the image (same framing).
+             "loop_seam" (seconds of the Reel) puts the loop's restart where
+             it is hardest to see, e.g. while that world's wall flies out.
   "visual_lead"  (optional, seconds) run the flight this much ahead of the
              music, so the change you see lands on the beat you hear.
   "motion_blur"  (optional) {"samples": n, "shutter": 0.5}: each frame is the
@@ -279,7 +281,8 @@ def load_levels(folder: Path, spec: dict) -> list[Level]:
             w0, h0 = boxes[idx][4:] if idx in boxes else im.size
             box = boxes[idx][:4] if idx in boxes else (0, 0, w0, h0)
             level.clip = LoopClip(folder / entry["video"], (w0, h0), box, im.size,
-                                  float(spec["loop_seconds"]), float(entry.get("crossfade", 0.6)))
+                                  float(spec["loop_seconds"]), float(entry.get("crossfade", 0.6)),
+                                  float(entry.get("loop_seam", 0.0)))
         levels.append(level)
     return levels
 
@@ -294,8 +297,8 @@ class LoopClip:
     so the mask and the child's rectangle still fit.
     """
 
-    def __init__(self, path: Path, orig_size, box, size, period: float, crossfade: float):
-        self.path, self.box, self.size = path, box, size
+    def __init__(self, path: Path, orig_size, box, size, period: float, crossfade: float, seam: float = 0.0):
+        self.path, self.box, self.size, self.seam = path, box, size, seam
         probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                                 "stream=width,height,r_frame_rate,nb_frames", "-of", "csv=p=0", str(path)],
                                capture_output=True, text=True, check=True).stdout.strip().split(",")
@@ -325,7 +328,7 @@ class LoopClip:
         return self.frames[i].astype(np.float32)
 
     def at(self, t: float) -> Image.Image:
-        u = t % self.period
+        u = (t - self.seam) % self.period
         key = round(u * self.fps)
         if key not in self.cache:
             pic = self._frame(u)

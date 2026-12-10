@@ -219,6 +219,21 @@ That gives 187 frames (7.79 s): enough for the 7.25 s loop with a 0.5 s
 crossfade (set `"crossfade": 0.5` on the level). Autumn was already made
 at 8 s (24 credits) before this.
 
+**All four live (v7, 2026-12-09, user: "go ahead"):** desert, jungle,
+snow as 4 s clips (12 credits each, 36 total; Reel 08's live worlds came to
+60 credits in all). Same locked-camera prompt with each world's own motion
+(desert: sand blowing off crests, heat haze; jungle: waterfalls, spray,
+mist, small waves, "the tiny sailboat stays in place"; snow: snow wisps
+off ridges, clouds through the spiral). All three: drift 0,0 and aligned
+with the stills. Half speed comes out at **185 frames (7.71 s)**, so the
+crossfade is 0.45 s. Files: `clips/live/N-4s.mp4` (Flow) and
+`N-half.mp4` (used). Faults: the camels walk a few metres (a moving thing
+ghosts at the loop's crossfade), so each level gets `"loop_seam"` = the
+Reel time when its own wall is flying out of frame (next level's start
+− visual_lead + ~0.6 s: autumn 3.8, desert 7.4, jungle 11.0, snow 0.1);
+the loop's other restart, 7.25 s away, falls while the world is still
+small inside the previous opening.
+
 **For later Reels on this template**: every world needs a clear opening
 with a solid edge (rock, snow, cliff) roughly in the middle; the bigger
 the opening, the less the picture gets blown up. What the opening shows

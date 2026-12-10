@@ -293,3 +293,46 @@ angle3-up, angle4-walk .jpg; clip1–4.mp4; reel-main.mp4, reel-heavens.mp4).
 Name/handle, soundtrack (ambient or slowed track?), on-screen text or none,
 posting frequency, and whether it posts to Instagram, Facebook and TikTok
 like Soft Spots.
+
+## dreamcode_films, watched properly (2026-12-09, from the never.places Instagram login)
+
+User: "look at their reels and tell me why we can't get something like
+that". Account: 72.8K followers, 119 posts, "@higgsfield.ai Creative
+Partner", a Skool course. Watched (paused frames in the browser, nothing
+downloaded): untitled 7.6M (De4OOqmICY1, 15.8 s), "Infinite Dream 💭☁️"
+2.6M (Df8YNTjRyDI, 14.5 s), "Escape 💭☁️" 1.7M (DgGIIOZRhxO, 14.5 s); all on
+anotherworldcore "Original audio" = **our "main" song**. The 16.9M one is
+the real-politician skit lane (not ours).
+
+What they actually do (and what we got wrong):
+1. **Each cut is a different world**, not 4 angles of one world: a green
+   valley, a red-autumn valley, a turquoise lagoon, a desert dune, an ice
+   lake, a glacier crevasse, a mossy gorge. 4 scenes on the 4 bass sections.
+2. **The camera barely moves.** Frames 3 s apart inside a scene are almost
+   identical: only clouds billow and the person moves (the climber climbs
+   down, the swimmer swims). So Omni 1.2 Flash *can* do their motion; the
+   gap is not the video model.
+3. **The person does something:** swims in a pool, walks a dune ridge,
+   swims in an icy lake, abseils down an ice wall / a green cliff (Escape:
+   the same red-helmet climber in every scene = a tiny story). Placed off
+   centre, often close to the camera, never just standing and staring.
+4. **Photograph, not render:** a normal, believable foreground (sunlit
+   grass slope, beach, dune with ripples, real lake, small white buildings)
+   in hard natural sunlight with deep shadow; the impossible part is the
+   **background**: miles-high dark walls / terraced bowls curving up **in
+   shadow**, a towering cumulus bank pouring down one side like a
+   waterfall, a small window of sky. Muted film colours, grain, strong
+   diagonals, asymmetric. The overhead part is **a different, darker
+   material**, not the ground mirrored to the top (our fault: symmetric,
+   evenly lit, saturated, the land copied overhead, the wanderer dead
+   centre).
+5. Captions: a one- or two-word title + 💭☁️ ("Escape 💭☁️", "Infinite
+   Dream 💭☁️"), "Created with @higgsfield.ai"; comments: "I feel something
+   but I can't explain", "magical, yet scary", "dreams in 2012".
+
+Plan for The Endless Place from Reel 11 (user's ask: "more unique than the
+rest we have scheduled"): same song + cuts, **4 different worlds per Reel**,
+the red-raincoat wanderer **doing one continuous action** across them (a
+mini journey), photographic prompts in the style above, locked-off camera
+clips where only clouds and the wanderer move. New look = stop after the
+images and show the user (new-template rule).

@@ -87,6 +87,13 @@ for recommendation problems.
     look like and which audio they use), pick one lane or a rotation, and
     give it its own folder + recipe like the others. Images are free in
     Flow, so a still-image or light-motion format would be cheap.
+    **User, 2026-12-09: wants this next, as its own new account** ("AI
+    insane buildings and cars … maybe an AI house tour"), after never.places
+    and The Endless Place are scheduled through Dec 23. Format idea to test
+    first: the **AI house tour** (walk-through, room after room on the
+    beat, impossible features per room); research the big house-tour and
+    supercar AI accounts before the first brief. The user creates the
+    account (never linked to the personal Instagram).
 
 ## Account 4: multi-theme, **never.places** (started 2026-12-07)
 

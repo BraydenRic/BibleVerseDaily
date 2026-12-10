@@ -397,3 +397,39 @@ impossible natural scale next to completely ordinary, familiar homes (the
 eye reads the size instantly), calm slow camera, cool colours, no people,
 no text. Twist vs our Endless Place (concrete megastructures): giant
 *nature* over normal towns.
+
+## @coolacloy (user's find, 2026-12-09)
+
+Big, established account: **766K followers**, 471 posts, "Digital creator"
+(Aiden Faherty; also 620K on TikTok; sells concert visuals). Highlights:
+Concert visuals, Alan Watts, Science, Exurb1a, Jim Carrey, Joe Rogan,
+Trippy art: **spiritual/philosophical "trippy" visuals**.
+Top Reels (views): 10.2M "The way life goes" (2021), 6.7M "Going back to
+source" (2023), 5.7M a parallel-universe/dark-matter text (2023), **3.8M
+"One light appearing as countless reflections" (Aug 2026)**, 1M (Sep 2026, a
+Robert Monroe quote), 829K, 640K, 472K…; recent ones (Nov–Dec 2026) 58–92K.
+Caption formula: **one short philosophical line** ("Beyond the physical.",
+"Visible push from an invisible pull", "We mistake the familiar for the
+absolute, forgetting how little of infinity we have seen.") + 5 tags
+(#digitalart #unrealengine5 #dreamworld #renderlovers #motiongraphics).
+Made in **Unreal Engine 5** (renders, not AI video).
+**Watched (screenshots):**
+- 3.8M "One light…" (DbqmklfubGK): 1080x1920, **12.0 s, one continuous
+  shot**: a fast, low FPV glide through a dark meadow (poppies, grass,
+  motion blur) past rows of **glowing white human silhouettes**, under a
+  fixed turquoise nebula sky with floating rocks and a bright star; the end
+  matches the start (seamless loop). 291K likes, **44K sends**, 18K reposts.
+  Sound: original audio @themonroeinstitute (Monroe Institute:
+  consciousness/meditation audio; 54 Reels).
+- 10.2M "The way life goes" (CVIq4bigWns, 2021): 720x1280, **5.7 s loop**:
+  real footage of a waterfall (Seljalandsfoss-like) re-graded blue/teal
+  with a huge planet and moon composited into the sky. Sound: original
+  audio 1256844608117219.
+**What we can learn:** short seamless loops (5–12 s) rewatch many times;
+one meaningful line of text in the caption gives people a reason to send
+it ("one light appearing as countless reflections" = we're all one: 44K
+sends); cosmic sky over a familiar earthly place; the cool teal palette; a
+contemplative sound (meditation / philosophy voice) instead of a pop song.
+Fits never.places as a calm "meaning" Reel, and the sendable direction (a
+line people send to someone). Note: the user disliked our single-shot sky
+whales; the difference here is fast FPV motion + a loop + a message.

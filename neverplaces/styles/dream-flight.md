@@ -54,3 +54,19 @@ N+1, described in full]. One unbroken shot, no cuts, no fades, no shaking."
 
 2026-12-09: brief written; first Reel to be built after the Two Worlds
 template (Reel 08).
+
+## Reel 08 images (2026-12-09), shown to the user before any video (new-template rule)
+
+Nano Banana 3, 9:16, 2K, x2, text only, one prompt per world (all four in
+the first try). Prompt pattern: "Photorealistic cinematic drone photograph,
+vertical, [light], epic impossible scale. A real [landscape] bent
+impossibly: [walls] curl up on all sides and overhead into a colossal
+spiral … around the camera. Enormous cumulus clouds float inside … At the
+exact center of the frame, at the far end of the spiral, a bright round
+opening [glows with / shows] [the NEXT world's colors and landmark] beyond.
+[light details]; a tiny [farmhouse / camel caravan / sailboat / cabin] far
+below for scale. Real-world photographic detail, no illustration. No
+people, no text, no watermarks." Picks (`reels/08/images/`, Flow names
+`df-1 autumn` … `df-4 snow`): autumn valley (sun-lit canyon in the opening)
+→ desert vortex (turquoise cove) → jungle-waterfall tunnel (pink snowy
+peaks) → snowy spiral (red-gold autumn valley, which loops to world 1).

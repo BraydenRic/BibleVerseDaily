@@ -214,3 +214,21 @@ before", "dreams in 2012", "I feel something but I can't explain").
   Flow silently skipped 3 of ~20 prompts: check the newest tile's label
   after each submit and re-run the missing ones.
   Picks: `reels/13-16/shot1-4-*.jpg`.
+- **v2 (user: "why are there clouds indoors and the edges have a faint
+  tint, make it better"):** the tint was my own "light leak at the edge"
+  wording: replaced by **"Even colour across the whole frame: no light leak,
+  no vignette, no colour cast at the edges."** Indoor clouds looked silly:
+  new impossible things (hallway ends in a sunlit meadow, classroom's back
+  wall open to the sea, attic window shows the Milky Way in daytime, mall
+  escalator rising through the skylight into the stars, porch with a river
+  of fireflies instead of another moon). Flow skipped 5 of 22 prompts again;
+  a tile check right after submit can read the *previous* pending tile, so
+  count the finished tiles per subject instead.
+- **"Endless suburbia" set (user: "different ones with that nostalgic
+  feeling … all the houses next to each other, the dystopian feel"):**
+  identical houses to the horizon, a cul-de-sac amphitheatre rising into
+  clouds, a street walled in by stacked houses, lawns floating above clouds,
+  a fogged night street of identical lit windows, a flooded suburb.
+  `endlessplace/explore/2026-12-10-endless-suburbia/`. Prompt tail: "Quiet,
+  eerie, dystopian and nostalgic at the same time, like a half-remembered
+  dream of where I grew up."

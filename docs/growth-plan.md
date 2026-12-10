@@ -161,3 +161,29 @@ first post with each new song: a label-fingerprinted track can be muted.
   wasn't. Use the same method with a popular "Original audio" re-upload of
   it, post one test Reel, and check it plays with sound (and has no
   copyright notice) before building a queue.
+
+## Idea 13 (2026-12-10): Marvin Blend-style "marble music machine" Reels
+
+User: "look at marvinblend … I sort of want to try to create videos like
+this … I assume he uses Blender". **@marvinblend**: 675K followers, "3D
+content creator" (Brazil), Reels at 23.3M / 12.7M / 7.4M / 4.2M / 4M views.
+What they are (watched 2026-12-10 from the never.places login):
+- **Blender** scenes: a glass marble rolls along thin metal tracks and
+  bounces off glowing note blocks, chimes, piano keys, microphones; every
+  hit plays one note, so the machine "plays" a famous melody or sound. One
+  continuous camera follows the marble; soft studio light, white/lavender
+  backgrounds, very clean.
+- **Quiz framing** on top: "Guess the song in 1 note" (15 rounds with dots),
+  "Top 5 sounds everyone has heard", "Backrooms or Dreamcore?" (songs
+  from each side, vote). Comments play along ("15/15 you gave me
+  nostalgia"). 30-61 s. Sponsored partner: "Play these songs on the Kartier
+  Piano @dj_kartier".
+- How it's made (standard technique): a MIDI file of the melody → note
+  times → place one hit object per note along a path so the marble's arc
+  reaches it exactly at that time (rigid-body sim or keyframed ballistic
+  arcs) → render (Eevee/Cycles) → sound = the note samples at those hits.
+  We could script all of it with Blender's Python API from a MIDI file.
+- Open questions before building: install Blender on this PC (headless
+  render from Python); melodies of famous songs are copyrighted
+  compositions (his are "Original audio"), so start with public-domain or
+  original melodies, or trending sounds used through Instagram's library.

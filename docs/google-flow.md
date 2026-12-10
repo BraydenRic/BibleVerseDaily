@@ -46,7 +46,7 @@ estimating from what was spent (the estimate said ~12; it was 121).
 
 ## Models (checked 2026-12-06)
 
-- **Images:** Nano Banana 2.1 (default; Imagen is no longer offered). x1–x4
+- **Images:** **Nano Banana 3 is the default for everything (user, 2026-12-09: always the newest model; A/B any older model a recipe names, then update the recipe).** Nano Banana 2.1 (old default; Imagen is no longer offered). x1–x4
   images per prompt, all free.
 - **Nano Banana 3 (launched 2026-12-08, checked live the same evening):**
   in the model menu as "Nano Banana 2 Lite / Nano Banana 2.1 / **Nano

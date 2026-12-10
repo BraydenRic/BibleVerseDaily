@@ -66,7 +66,17 @@ the middle, **warm and bright for the last one** (the finale). Outfits: **no
 green, no yellow** (the despill turns yellow orange), no hats except world 1,
 light colour on her matching her world.
 
-### 2. Images (Google Flow, Nano Banana 2.1, 9:16, **x2** per prompt, 0 credits)
+### 2. Images (Google Flow, **Nano Banana 3**, 9:16, **2K**, **x2** per prompt, 0 credits)
+
+> **Model: always the newest (user, 2026-12-09: "we shouldn't make this
+> mistake again, lock in").** Reel 04 used 2.1 only because Pro was
+> rate-limited that day. A/B on Reel 08's walkers (same prompts): Nano
+> Banana 3 = 1530×2720 vs 768×1376, half the semi-transparent edge pixels
+> after keying (~1.2% vs ~2.2%), 0 green left on him, the same man in every
+> image → NB3 for worlds AND walkers. Images download at full size by
+> fetching the tile's `img.src` with `=s512-rw` → `=s0` in the page (the
+> grid's DOM order isn't stable, so pick by media id, not by tile index).
+> When a newer model appears, A/B it again and update this line.
 - **World:** "Tall vertical cinematic photograph, 9:16, no people. A long
   straight [path] runs from the bottom center of the frame to a vanishing
   point in the exact middle, [world]. [Big light source] directly ahead at
@@ -497,3 +507,49 @@ cloth orange). Cuts: … 14.81 (lanterns), **15.38 (sunflowers)**, end
 - v6: 13.70 s, −15.9 LUFS, `reels/04/preview-v6.mp4`; cut check: 13 cuts
   in the video, each within 0.05 s of a big hit, ending as the 15.95 hit
   lands. Credits on Reel 04: 141 + 9 = 150.
+
+## Reel 08 brief (2026-12-09): "Japan dream trip" (Mon Dec 14)
+
+Proven template → straight to the preview (user rule). What changes vs
+Reel 04 (self-check: nothing below is in Reel 04):
+- **Theme for the whole set:** an impossible trip through Japan (the user
+  loves Japanese looks; one normal horizon per world, no curled-overhead
+  land, per the look rule). Reel 04's cherry-blossom pagoda path and
+  lantern lake are not reused.
+- **Traveller:** a young **man** with short tousled black hair (Reel 04 =
+  a woman with long wavy brown hair), seen from behind, waist up.
+- **Intro:** he faces the camera on a misty mountain top at dusk in front of
+  a giant glowing vermilion **torii gate** (Reel 04 = stone doorway on a
+  cliff), holds up a train ticket, smiles, turns and walks through into the
+  golden world 1 seen inside the gate.
+- **Colour arc:** golden sunrise → bright day → red autumn → violet dusk →
+  blue snowy night → lantern night → **finale warm golden sunset**.
+- **Worlds and outfits** (no green, no yellow, no hats but world 1, no
+  outfit from Reel 04):
+  1. stone stairs climbing through red torii above a sea of clouds at
+     sunrise — cream cable-knit sweater + a wide-brim tan hat
+  2. giant bamboo forest corridor with shafts of light — white linen shirt
+  3. wooden bridge with giant koi swimming through the bright sky —
+     light-blue denim shirt
+  4. stone stairs under a tunnel of red maple leaves to a temple —
+     burgundy bomber jacket
+  5. path of stepping stones across a mirror lake of floating torii at
+     violet dusk — indigo yukata
+  6. wisteria tunnel, violet light — white T-shirt
+  7. snowy hot-spring village street at night, steam, warm windows —
+     charcoal wool overcoat
+  8. endless corridor of glowing vermilion torii at night — black haori
+     jacket
+  9. snowy shrine path under stars with a huge volcano and the Milky Way —
+     navy down parka
+  10. path between rice terraces as thousands of paper lanterns float up —
+      grey hoodie
+  11. stone-lantern path to a castle on a cliff under a giant full moon —
+      dark-red flannel shirt
+  12. misty mountain ridge path at dawn, huge pale-pink sun — light-grey
+      knit cardigan
+  13. finale: path through a field of pink cosmos flowers to a huge golden
+      sunset behind a snow-capped volcano — beige linen jacket
+- **Caption hook (new):** "which stop would you get off at? 🚃" (not "how
+  was your trip?").
+- Credits: 13 walk clips × 9 = 117 + new intro 24 = **141**.

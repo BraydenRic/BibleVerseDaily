@@ -173,3 +173,24 @@ bending or warping. Calm, dreamy, unhurried. No text, no watermarks."
 - **Profile-picture lesson:** a tiny subject looks "low quality" at icon size.
 - **Timing:** cut where the deep bass hits (that's what "main" and "heavens"
   use). Cutting on the loudest full-range onsets put the sped-up version off.
+
+## Reels 13-16 brief (2026-12-10): "I've been here before"
+
+User: "make the next endless reels for dec 19-22 … start with unique images
+first and follow the style of these other people … the unreal nostalgic
+feeling is huge, we want people to be like I've seen this in a dream or I've
+been there before" (dreamcode_films' comments: "Maybe… I've been here
+before", "dreams in 2012", "I feel something but I can't explain").
+- **Subject:** places everyone remembers from childhood, made impossibly
+  vast, empty and quiet: the place is familiar, the scale and the clouds are
+  not.
+- **Look:** cinematic film still, soft focus, haze, warm faded colours like
+  an old photo from ~2006, fine grain, washed-out highlights, not HDR; giant
+  soft cumulus clouds; the tiny red-raincoat wanderer (our signature) small
+  in each shot; no people otherwise.
+- **One memory theme per Reel, 4 places:** 13 "Summer '07" (backyard pool,
+  sprinkler lawn, water slide, playground) · 14 "After school" (hallway,
+  classroom, bus stop, our street) · 15 "Grandma's house" (living room with
+  the old TV, porch, attic, kitchen) · 16 "Night drive" (back-seat window,
+  empty mall, carnival, motel pool).
+- New look → images first, shown to the user before any video.

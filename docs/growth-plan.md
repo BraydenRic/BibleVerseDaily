@@ -160,6 +160,24 @@ for recommendation problems.
     had switched to Ingredients x2 (24 credits) after using a reference
     image: set Frames + x1 before generating. Waiting for the user's song
     pick.
+    **User: snowfall is "a bit better"** (both good). **Fault the user
+    caught: "flowing water indoors on the ground"** in the living room: my
+    image prompt asked for "soft watery daylight rippling across the room",
+    which drew caustic ripples on a shiny floor, and the video animated them
+    as water. Fix (v2): new image with "a thick cream wool rug on a dry
+    matte grey concrete floor … soft even grey daylight. Everything inside
+    the room is completely dry: no water, puddles, reflections or light
+    ripples on the floor, rug or furniture." + video prompt "Inside, the
+    room is completely still and dry … no water, no reflections and no
+    light ripples inside the room." Measured: floor motion 0.34 vs 4.16 in
+    the window. **Rule for this account: water only outside the glass;
+    never "rippling light", "wet" or "reflective" floors indoors.** The
+    clip was made at **3 s (9 credits)**: snowfall's slots are 2.52 s +
+    0.15 s offset. Flow quirks: the video settings jump back to Ingredients
+    after any image made with a reference (set Frames again); clicking the
+    Length slider jumped it to 8 s (fix with ArrowLeft until "3 Sec, 9
+    credits"). The Peace build still uses the old living-room clip (3 s clip
+    is too short for Peace's 3.39 s slot).
 
 ## Account 4: multi-theme, **never.places** (started 2026-12-07)
 

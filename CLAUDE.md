@@ -109,8 +109,10 @@ queued for Dec 9, 04 (trip walker, now a proven template:
 **Update (2026-12-10):** never.places **Reel 08 "Japan dream trip"** (trip
 walker) scheduled Mon Dec 14 on all three; the dream flight was shelved
 (`neverplaces/experiments/08-dream-flight/`). **The Endless Place Reels 11-12**
-(new "POV dreams" style) scheduled Dec 17-18 on all three; **next empty days:
-never.places Dec 15, The Endless Place Dec 19.** Chrome's TikTok is logged in
+(new "POV dreams" style) scheduled Dec 17-18 and **Reels 13-16** ("I've been
+here before" nostalgic places) Dec 19-22 on all three, so **The Endless Place
+is done through Dec 22; next empty days: never.places Dec 15, The Endless
+Place Dec 23.** Chrome's TikTok is logged in
 as **the.endless.place** now (how to switch: `endlessplace/PLAYBOOK.md` →
 Status). Use the newest image model (Nano Banana 3) everywhere.
 

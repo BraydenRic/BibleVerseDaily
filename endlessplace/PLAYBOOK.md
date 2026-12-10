@@ -8,16 +8,19 @@ this file whenever something is learned or decided** (the user asked for it,
 ## Status (update every session)
 
 **2026-12-10 afternoon:** Reels **13-16** ("I've been here before":
-13 Summer '07, 14 After school, 15 Grandma's house, 16 Night drive) are
-built, checked and shown to the user; **waiting for the OK** before
-post.json (Dec 19-22 12:00) and TikTok scheduling.
+13 Summer '07, 14 After school, 15 Grandma's house, 16 Night drive)
+approved and scheduled **Dec 19-22 12:00** on Instagram/Facebook (post.json)
+and TikTok (AI label on, checks clear, each confirmed once in the content
+list; the list can lag a few seconds after Schedule, so reload before
+retrying). **The Endless Place is now queued through Dec 22 (the Soft Spots
+end date). Next empty day: Dec 23.**
 
 **2026-12-10 update:** Reels **11 "Dreamwalk" and 12 "Let go"** (new
 "POV dreams" style: first-person, red raincoat, pastel floating worlds;
 `docs/style-library.md`) approved and scheduled **Dec 17 and Dec 18 12:00**
 on Instagram/Facebook (post.json) and TikTok (AI label on, both checks
 clear, each confirmed once in the content list). **Next empty day: Dec 19**
-(Reels 13-16 for Dec 19-22). Look research for the next ones:
+(now filled through Dec 22, see above). Look research for the next ones:
 `docs/dreamcore-account.md` (dreamcode_films study) and the saved styles
 "Drift" and "POV dreams". **Chrome's TikTok is now on the.endless.place**
 (switch: TikTok has no account switcher on the web, only Log out; log out,

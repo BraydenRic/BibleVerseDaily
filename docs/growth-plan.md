@@ -271,3 +271,11 @@ What they are (watched 2026-12-10 from the never.places login):
   render from Python); melodies of famous songs are copyrighted
   compositions (his are "Original audio"), so start with public-domain or
   original melodies, or trending sounds used through Instagram's library.
+
+## Idea 14 (user, 2026-12-10, by voice): insane cars / vehicles with "aura edits"
+
+"crazy looking freaking cars that just look insane, or any cars, vehicles,
+anything like that … with some aura edits around it." Same per-Reel idea as
+the house tour (one vehicle per Reel: outside, interior, the crazy feature),
+cut with an "aura" style edit (glow, flashes, beat-synced effects). Not
+started; research the big AI car / aura-edit accounts first.

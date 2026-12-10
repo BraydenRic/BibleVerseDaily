@@ -242,6 +242,21 @@ before", "dreams in 2012", "I feel something but I can't explain").
   `endlessplace/explore/2026-12-10-endless-suburbia/`. Prompt tail: "Quiet,
   eerie, dystopian and nostalgic at the same time, like a half-remembered
   dream of where I grew up."
+- **"Uniform dreamcore" (2026-12-10, user by voice):** the viral look is
+  "gigantic trees in a straight line … completely uniform … the same houses
+  just different colours in a line … all one green colour for the grass …
+  that weird nostalgic feeling" (@arcade_ai1 style). Why we missed it: we
+  kept prompting for real film photos, imperfection, haze and moody drama
+  (plus the red raincoat); their weirdness is **impossible order and
+  cleanliness**, not scale. Header used: "Uncanny dreamcore landscape …
+  Everything is too perfect, too clean and too uniform … perfectly smooth
+  flat lawns of one single bright green with no texture variation, a vivid
+  deep blue sky with a few round white clouds, crisp even daylight … very
+  slightly stylised like a pristine 3D render or a miniature model, sharp
+  and clean, no grain, no haze, no people, no text." 10 subjects × 2 on
+  Nano Banana Pro (NB3 still at its daily limit). Best of each kept in
+  `explore/2026-12-10-uniform-dreamcore/` (prompts.json there). Shown to
+  the user; waiting for feedback.
 - **"Dystopian suburbia" v2 (2026-12-10, user: "get the image down of the
   dystopian style stuff"):** shown to the user, not yet approved for
   video. What makes it work: **ordinary, identical tract houses (beige

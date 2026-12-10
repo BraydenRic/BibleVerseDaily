@@ -1,0 +1,4 @@
+{"song": "../../../neverplaces/sounds/26-snowfall-oneheart.m4a", "song_start": 11.935,
+ "cuts": [14.454, 16.974, 19.505, 22.036, 24.555], "song_end": 27.098,
+ "clips": ["clip1.mp4", "clip2.mp4", "clip3.mp4", "clip4.mp4", "clip5.mp4", "clip6.mp4"],
+ "out": "reel-snowfall.mp4", "clip_offset": 0.15}

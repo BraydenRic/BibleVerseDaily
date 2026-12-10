@@ -1,0 +1,4 @@
+{"song": "../../../neverplaces/sounds/predmet-peace.m4a", "song_start": 0.383,
+ "cuts": [2.334, 5.724, 9.149], "song_end": 11.05,
+ "clips": ["clip1.mp4", "clip3.mp4", "clip5.mp4", "clip6.mp4"],
+ "out": "reel-peace.mp4", "clip_offset": 0.15}

@@ -140,6 +140,26 @@ for recommendation problems.
     keep that dark, misty, overcast look for the first template and find a
     song that fits it. "golden hour" (piano instrumental) is loved but only
     for a later, brighter golden-hour version of the format (not started).
+    **First house-tour video (2026-12-10):** user shortlisted "snowfall"
+    (Øneheart) or "Peace" (predmet_ai) from the saved sounds; both versions
+    built in `architecture/tours/01-waterfall-villa/` with
+    `python architecture/build_tour.py <tour.json>` (clips cut on the song's
+    hits, song levelled to -16.5 LUFS, 0.4 s fade). snowfall: drop at
+    11.935 s, then a deep hit every ~2.52 s (4 beats at 94 BPM) → **6 rooms,
+    15.2 s** (cuts 14.454/16.974/19.505/22.036/24.555, end 27.098). Peace:
+    hits 2.334/5.724/9.149 → **4 rooms, 10.7 s** (outside, living, bath,
+    deck). Longest slot 3.43 s → **4 s clips** (Omni 1.2 Flash, Frames,
+    720p, x1, 12 credits each, 72 for 6). Prompt: "Locked-off tripod shot:
+    the camera does not move at all, no zoom, no pan, no drift." + only the
+    natural motion + "The house, furniture and walls stay perfectly still
+    and solid. Realistic, real-time speed …". **Result: zero measured camera
+    drift in all 6 clips** (phase correlation first vs last frame); only
+    water, mist, ferns move. Faults: Flow's 1080p upscale again returned
+    the 720p for all 6 (requested and left running; swap in later if
+    cached), so the previews use 720p upscaled with lanczos. Video settings
+    had switched to Ingredients x2 (24 credits) after using a reference
+    image: set Frames + x1 before generating. Waiting for the user's song
+    pick.
 
 ## Account 4: multi-theme, **never.places** (started 2026-12-07)
 

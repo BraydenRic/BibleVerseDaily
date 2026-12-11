@@ -44,15 +44,40 @@ style: never.places 12 / 14 / 16 (`neverplaces/reels/`).
   phone app only (web logins as a brand-new account get blocked, and the
   Page's "Connect Instagram" popup offers whatever Instagram is logged into
   Chrome, which is the personal account: never connect that).
-- **TikTok @the.same.street**: being made by the user in the app; nickname
-  "the same street".
+- **2026-12-11: bio and Page link done by Claude from the website** after
+  the user logged Chrome's Instagram into the.same.street (instagram.com
+  in a normal tab; no approval prompt this time):
+  - Bio: instagram.com/accounts/edit → Bio → Submit (verified after reload).
+    Left the new "AI-generated profile" switch off.
+  - Page link: Facebook, acting as the Page (profile menu → Switch Now on
+    the Page) → facebook.com/settings/?tab=linked_instagram → Connect
+    account → Connect → "Choose Instagram message settings" Continue →
+    a popup tab "Log in as the.same.street" (**check the name: it offers
+    whatever Instagram Chrome is logged into**). A normal click there does
+    nothing; a JS `.click()` on the "Log in as …" element finishes it. Then
+    "Adding this Instagram profile to your business portfolio" → Add (a
+    portfolio named the.same.street, only the user has access). The page
+    then shows "Connected Instagram: @the.same.street".
+- **Posting access (2026-12-11):** Graph API Explorer → Generate Access
+  Token → "Edit settings" (popup tab; buttons need JS `.click()`): ticked
+  The Same Street (Page 1431007036773761) and the.same.street
+  (17841453812043208) with every other Page and Instagram account left
+  ticked (4 + 4) → Save. Then `FB_USER_TOKEN` copied from `softspots/.env`
+  (the only `.env` on this PC) into `samestreet/.env`, `connect` (Page token
+  never expires), `push-secrets` (SAMESTREET_* set), three lines added to
+  `.github/workflows/reels.yml`. Checked afterwards that the token still
+  finds all four Pages (softspots3, the.endless.place, never.places,
+  the.same.street).
+- **TikTok @the.same.street** made by the user in the app; nickname "the
+  same street". Picture and bio set by Claude from the website (Edit
+  profile → Choose File → Apply, then Bio → Save). The logged-in profile
+  kept showing "No bio yet." for a while; the logged-out page
+  (`"signature"` in the HTML) showed the bio was saved.
 - Profile everywhere: name `the same street`, bio `nothing ever changes
   here`, picture `brand/profile.jpg` (the endless street with the giant
   tree line, 1080×1080 from the 1080p frame of never.places 12's first clip).
-- Still to do: Instagram bio and the Page
-  link (Edit profile → Profile information → Page) in the phone app; then
-  `samestreet/.env` (copy `FB_USER_TOKEN` from another account's `.env`),
-  `python -m reelpost samestreet connect`, `push-secrets`, three secret lines
-  in `.github/workflows/reels.yml` (`reelpost/README.md` → "Adding the next
-  account"). `account.json` stays `"enabled": false` until the first post is
-  checked.
+- **Chrome is now logged into the.same.street on both Instagram and
+  TikTok** (2026-12-11).
+- Next: its own song, then the first week of Reels (images shown to the
+  user first). `account.json` stays `"enabled": false` until the first post
+  is checked.

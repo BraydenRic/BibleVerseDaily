@@ -94,6 +94,9 @@ jobs:
           NEVERPLACES_IG_USER_ID: ${{ secrets.NEVERPLACES_IG_USER_ID }}
           NEVERPLACES_FB_PAGE_ID: ${{ secrets.NEVERPLACES_FB_PAGE_ID }}
           NEVERPLACES_FB_PAGE_TOKEN: ${{ secrets.NEVERPLACES_FB_PAGE_TOKEN }}
+          SAMESTREET_IG_USER_ID: ${{ secrets.SAMESTREET_IG_USER_ID }}
+          SAMESTREET_FB_PAGE_ID: ${{ secrets.SAMESTREET_FB_PAGE_ID }}
+          SAMESTREET_FB_PAGE_TOKEN: ${{ secrets.SAMESTREET_FB_PAGE_TOKEN }}
           ACCOUNTS: ${{ steps.due.outputs.accounts }}
           MODE: ${{ inputs.mode || 'scheduled' }}
         run: |

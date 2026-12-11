@@ -161,6 +161,24 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
 
 ## Status
 
+- **2026-12-11: never.places is full through Dec 22 on all three platforms,
+  all in true 1080p.** 12/14/16 uniform dreamcore (fully animated, Endless
+  "main" song) queued Dec 18/20/22 noon with covers (first frame of clip 1)
+  after the user's OK. The user then found the Reels soft ("other people's
+  reels look like 4K"): every clip so far had been the 720p original. Fix:
+  re-downloaded all 42 clips (12 dreamcore + 30 tour) as Flow's free
+  **1080p Upscaled**, one clip per page with a 45 s wait (method:
+  `endlessplace/PLAYBOOK.md` → uniform dreamcore), and rebuilt 09-16 with
+  identical timing. 41 of 42 came through; villa clip 6 (pool deck) came
+  back 720p on three tries, so it was upscaled locally (lanczos + unsharp).
+  Some 1080p requests return the 720p file (no `_1080p` in the name);
+  retrying that clip alone usually works.
+  **Replacing a scheduled TikTok** (user approved, 2026-12-11): TikTok has
+  no "replace video", so upload the new version for the same date first,
+  then delete the old one: in Posts, the row's last button (the "…"
+  actions) → Delete → "Delete post?" → Delete. Find the row by its video
+  id (`a[href*="/video/<id>"]`), since both copies share the caption.
+  Write down the old ids before uploading.
 - **2026-12-10 (user approved by voice): tours queued Dec 16 (10 cliff
   house), Dec 17 (11 sleeper train), Dec 19 (13 redwood treehouse), Dec 21
   (15 fjord yacht)**, all on snowfall's house-tour cuts, noon, with covers.

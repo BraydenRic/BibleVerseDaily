@@ -13,9 +13,10 @@ this file whenever something is learned or decided**, with dates.
   Dec 24 12:00.**
 - Beat-cut timing is final: the tapped template in `beats/04-template`
   (a test with extra drop cuts + rounded frames was rejected, 2026-12-11).
-- **Next (user, 2026-12-11): a "nightmare" version of the same uniform
-  look**: same perfect rows, round trees, pastel houses, but dark, gloomy,
-  a little scary. Images first, show the user, then animate.
+- **Nightmare version in progress (user, 2026-12-11)**: 14 of 24 scenes
+  made and shown (`explore/2026-12-12-nightmare/`, section "Nightmare
+  uniform" below). Remaining 10 + remakes of 06/07 wait for NB3's daily
+  limit to reset. Waiting for the user's picks before any video.
 - Image library for the next beat cuts: `explore/2026-12-11-round3/<theme>/`
   (160 images; 20 round-3 prompts still unmade: impossible homes 04-11,
   balloon day, lantern night, christmas delivery). **Don't reuse images
@@ -403,3 +404,37 @@ timing might be a bit off, 13 same, a tiny bit off; besides that all good."
   (`beats/04-template`, floor to the frame at or before each note, no drop
   cuts) stays THE beat-cut timing.** `build_beats.py` keeps an opt-in
   `"frame_mode": "round"` but the default is unchanged.
+
+## Nightmare uniform (started 2026-12-11)
+
+User: "something that was dark, gloomy, or induced a little bit of fear …
+same exact style … nightmare-ish". Same rows / round trees / pastel houses /
+picket fences, but night, red or green storm skies, one light source. No
+people, creatures or gore: the fear comes from order that is slightly
+wrong (one red window, every door open onto black, a moon that is only in
+the pond, one dark square in a lit grid, footprints to one door).
+
+- Prompts: `explore/2026-12-12-nightmare/prompts.json` (header + per-scene
+  "Lighting:" + "Scene:" + the u-style tail). NB3, 2k, High, x2, u-style
+  ingredient attached, 0 credits.
+- **Fault v1:** the plain night prompt came out like daytime turned down
+  (evenly lit bright-green lawns, open doors grey). **Fix (works):** a
+  LOW-KEY LIGHTING paragraph in the header ("most of the frame in deep
+  black-blue shadow, lit ONLY by the named light sources, hard pools of
+  light, grass dark not bright green, mood of dread") and the tail tells
+  the reference not to pass on "its bright daylight, its bright green grass".
+- Results (2026-12-11): strong = 01 red window, 02 open doors, 03 red-sky
+  tree line, 05 moon only in the pond, 09 hedge corridor, 10 dark square,
+  11 lit house, 13 empty ferris wheel, 14 footprints; decent = 04, 08, 12;
+  **missed** = 06 swings (never frozen mid-air) and 07 curtains (no
+  curtains visible) → rewritten as 06 tricycles tipped over on every lawn
+  and 07 a close view along the upstairs windows.
+- **Limit hit:** Flow's **NB3 daily usage limit** ("You've reached your
+  usage limit. Please try again later … not charged") after about 130 NB3
+  prompts that day (round 3 + this set). The anti-automation check did NOT
+  fire at 1 prompt per ~45 s. **Nano Banana Pro is still free but only
+  768x1376** (no 2k option), so don't use it for this account; wait for
+  NB3 to reset. Failed tiles: their own "delete_forever" button removes
+  them; finished tiles: More options → Move to trash.
+- To do next run: n-15 … n-24, n-04 (v2 lighting), n-06-tricycles,
+  n-07-curtains.

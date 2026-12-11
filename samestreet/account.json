@@ -11,10 +11,11 @@
     "schedule": {
       "timezone": "America/Los_Angeles",
       "post_times": [
-        "12:00"
+        "12:00",
+        "18:00"
       ],
       "min_hours_between_posts": 3,
-      "note": "Noon Pacific like the other video accounts: GitHub starts this repo's scheduled runs only a few times a day and the run that waits for noon posts every account, so a different time would risk missed days. TikTok times are set separately in TikTok Studio."
+      "note": "Noon and 6 pm Pacific (user, 2026-12-11: two posts a day on this account after Reel 01 out-performed the other accounts). Noon = animated Reel, 6 pm = beat-cut. GitHub starts scheduled runs only a few times a day, so the 6 pm slot can go out late (user: late is fine). TikTok times are set in TikTok Studio."
     }
   }
 }

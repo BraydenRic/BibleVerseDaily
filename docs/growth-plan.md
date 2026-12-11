@@ -291,3 +291,16 @@ blue sky, round white clouds), recipe and the user's ratings in
 `endlessplace/explore/2026-12-10-uniform-dreamcore/`. Song: The Endless
 Place's "main". The user creates the account (never linked to the personal
 Instagram). Not started; never.places' Dec 16-22 Reels come first.
+
+Names checked 2026-12-11 (logged out: `curl` the profile page; Instagram
+shows an `og:title` only for a real profile, TikTok's page carries
+`statusCode":0` for a real account and `10221` for none; the sign-up form
+has the final word). Free on both: `the.same.street` (recommended),
+`pastel.nowhere`, `everything.matches`, `nowhere.suburb`,
+`the.quiet.street`, `the.perfect.suburb`, `pastel.suburbia`,
+`dream.suburbs`, `forever.suburb`, `the.pastel.street`, `same.houses`,
+`the.matching.houses`, `too.clean.places`, `the.tidy.world`,
+`too.perfect.places`. Taken on Instagram: `uniform.dreams`,
+`perfect.nowhere`, `green.forever`, `pastel.dreamcore`; taken on TikTok:
+`uniformcore`, `green.forever`, `pastel.dreamcore`. Leave "place(s)" out so
+it doesn't read as a sibling of never.places / the.endless.place.

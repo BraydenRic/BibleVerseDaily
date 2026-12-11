@@ -21,6 +21,27 @@ from pathlib import Path
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 
 
+def clip_seconds(path: Path) -> float:
+    """Length of a video file in seconds (ffprobe)."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                          "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True)
+    return float(out.stdout.strip())
+
+
+def stretched_copy(clip: Path, offset: float, slot: float, stretch: float) -> Path:
+    """Slow `clip` by `stretch` with motion interpolation; at least slot + 0.2 s long."""
+    out = clip.with_name(clip.stem + ".stretched.mp4")
+    frames = int((slot + 0.2) * FPS) + 1
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(offset), "-i", str(clip), "-vf",
+                    f"setpts=PTS*{stretch:.4f},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
+                    f"tpad=stop_mode=clone:stop_duration=0.5",
+                    "-frames:v", str(frames), "-c:v", "libx264", "-crf", "12", "-preset", "fast", "-an", str(out)],
+                   check=True)
+    if clip_seconds(out) < slot:
+        raise SystemExit(f"{out.name} is shorter than its {slot:.3f}s slot")
+    return out
+
+
 def build(spec_path: Path) -> Path:
     spec = json.loads(spec_path.read_text())
     base = spec_path.parent
@@ -35,10 +56,26 @@ def build(spec_path: Path) -> Path:
     inputs, chains = [], []
     for i, (clip, slot) in enumerate(zip(clips, slots)):
         inputs += ["-i", str(clip)]
-        # Clips are 24 fps from Flow; fps=30 repeats frames evenly. tpad holds
-        # the last frame in case a clip is shorter than offset + slot.
+        # A clip shorter than its slot (we buy the shortest Flow length, 3 s,
+        # to save credits) is slowed just enough to fill the slot instead of
+        # freezing on its last frame. minterpolate blends new in-between
+        # frames so slow scenes (drifting clouds, swaying trees) stay smooth.
+        usable = clip_seconds(clip) - offset - 0.05
+        stretch = max(1.0, slot / usable)
+        start = offset
+        if stretch > 1.0:
+            # Pre-render the slowed clip to a file with an exact frame count:
+            # inside one filter graph minterpolate drops a few frames per
+            # clip, which made every later cut land ~0.1 s early.
+            clip = stretched_copy(clip, offset, slot, stretch)
+            start = 0
+        print(f"  {clip.name}: slot {slot:.3f}s, stretch x{stretch:.2f}")
+        inputs[-2:] = ["-i", str(clip)]
+        # Clips are 24 fps from Flow (stretched copies 30); fps=30 evens them out.
+        timing = f"trim=start={start}:duration={slot},setpts=PTS-STARTPTS,fps={FPS}"
+        # tpad holds the last frame for any rounding gap at the end.
         chains.append(
-            f"[{i}:v]trim=start={offset}:duration={slot},setpts=PTS-STARTPTS,fps={FPS},"
+            f"[{i}:v]{timing},"
             f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase:flags=lanczos,crop={WIDTH}:{HEIGHT},"
             f"tpad=stop_mode=clone:stop_duration=1,trim=duration={slot},setsar=1[v{i}]"
         )

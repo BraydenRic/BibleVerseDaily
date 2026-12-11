@@ -1,0 +1,4 @@
+{"song": "../../../endlessplace/sounds/main.m4a", "song_start": 0.012,
+ "cuts": [3.622, 7.245, 10.879], "song_end": 14.5,
+ "clips": ["clip1.mp4", "clip2.mp4", "clip3.mp4", "clip4.mp4"],
+ "out": "reel.mp4", "clip_offset": 0.1}

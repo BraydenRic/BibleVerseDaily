@@ -273,6 +273,18 @@ before", "dreams in 2012", "I feel something but I can't explain").
   … Do NOT copy its composition: completely new camera position, no road in
   the middle of the frame." Without that last line the reference copied
   its street layout into every new image.
+  **Video (never.places 12/14/16, 2026-12-10):** user: "make the clips,
+  minimize credit cost, and put the Endless Place song on". Song "main"
+  (cuts 3.622/7.245/10.879, end 14.5, 4 shots). To save credits the clips
+  are **3 s (9 credits) instead of 4 s**, slowed x1.25 with motion
+  interpolation to fill the 3.6 s slots (`architecture/build_tour.py` does
+  it automatically when a clip is shorter than its slot): 12 clips = 108
+  credits instead of 144. Prompt: locked-off camera; clouds drift, trees
+  sway very gently, pond ripples; "the houses, roads and the round shapes of
+  the trees do not change". Drift ≤ 1 px. **Fault:** minterpolate inside
+  the main filter graph dropped ~2 frames per clip, so later cuts landed
+  0.1–0.25 s early (427 instead of 435 frames); fix = render each slowed
+  clip to its own file with an exact frame count first.
 - **"Dystopian suburbia" v2 (2026-12-10, user: "get the image down of the
   dystopian style stuff"):** shown to the user, not yet approved for
   video. What makes it work: **ordinary, identical tract houses (beige

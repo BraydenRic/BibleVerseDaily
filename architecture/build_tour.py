@@ -28,10 +28,26 @@ def clip_seconds(path: Path) -> float:
     return float(out.stdout.strip())
 
 
-def stretched_copy(clip: Path, offset: float, slot: float, stretch: float) -> Path:
-    """Slow `clip` by `stretch` with motion interpolation; at least slot + 0.2 s long."""
+RIFE_PYTHON = Path.home() / "rifeenv" / "bin" / "python"
+RIFE_SCRIPT = Path(__file__).with_name("rife_slowmo.py")
+
+
+def stretched_copy(clip: Path, offset: float, slot: float, stretch: float, rife: bool) -> Path:
+    """Slow `clip` by `stretch` with frame interpolation; at least slot + 0.2 s long.
+
+    rife=True ("interp": "rife" in tour.json) uses RIFE on the GPU (crisp
+    in-between frames; needs ~/rifeenv, see rife_slowmo.py). Otherwise
+    ffmpeg's minterpolate, which softens the in-between frames a little.
+    """
     out = clip.with_name(clip.stem + ".stretched.mp4")
     frames = int((slot + 0.2) * FPS) + 1
+    if rife:
+        subprocess.run([str(RIFE_PYTHON), str(RIFE_SCRIPT), str(clip), str(out),
+                        "--offset", str(offset), "--stretch", f"{stretch:.4f}",
+                        "--frames", str(frames), "--fps", str(FPS)], check=True)
+        if clip_seconds(out) < slot:
+            raise SystemExit(f"{out.name} is shorter than its {slot:.3f}s slot")
+        return out
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(offset), "-i", str(clip), "-vf",
                     f"setpts=PTS*{stretch:.4f},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
                     f"tpad=stop_mode=clone:stop_duration=0.5",
@@ -67,7 +83,7 @@ def build(spec_path: Path) -> Path:
             # Pre-render the slowed clip to a file with an exact frame count:
             # inside one filter graph minterpolate drops a few frames per
             # clip, which made every later cut land ~0.1 s early.
-            clip = stretched_copy(clip, offset, slot, stretch)
+            clip = stretched_copy(clip, offset, slot, stretch, spec.get("interp") == "rife")
             start = 0
         print(f"  {clip.name}: slot {slot:.3f}s, stretch x{stretch:.2f}")
         inputs[-2:] = ["-i", str(clip)]

@@ -133,7 +133,7 @@ slides slowly past", and the camera still stays locked. 4 outside views x2,
 then 20 rooms x2 with the outside view as the ingredient (Nano Banana Pro,
 NB3 at its limit), every image passed. **24 clips × 3 s = 216 credits** (all
 720p "Original size" downloads: quicker than waiting for 1080p, which kept
-failing); measured drift ≤ 0.9 px in every clip. Built on snowfall's cuts as
+failing) **(2026-12-10: don't repeat this; download 1080p Upscaled one clip per page with a 45 s wait, which worked 12/12. The user found the 720p-based Reels soft. See `endlessplace/PLAYBOOK.md` → uniform dreamcore.)**; measured drift ≤ 0.9 px in every clip. Built on snowfall's cuts as
 placeholders; the songs are to be picked with the user. Renaming tiles: match
 picks by image file size (`fetch(img.src → =s0)`), then rename on the edit
 page. Prompts: `architecture/tours/exteriors-02-05.json`,

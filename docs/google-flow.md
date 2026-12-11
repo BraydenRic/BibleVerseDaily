@@ -17,7 +17,11 @@ changes.**
   - Images: Download media → **2K Upscaled** (1536×2752 for 9:16). 1K is the
     original size; 4K needs a higher plan.
   - Videos: generate at **720p**, then download upscaled to **1080p** for
-    free. 4K needs a higher plan.
+    free. 4K needs a higher plan. **Always use the 1080p download for
+    anything posted** (2026-12-10: the user saw the 720p-based Reels as "low
+    definition"). It works one clip at a time: stay on the clip's page 45 s
+    after clicking "1080p Upscaled" (method: `endlessplace/PLAYBOOK.md` →
+    uniform dreamcore).
 
 ## Buying more credits (checked 2026-12-07, US prices)
 

@@ -298,6 +298,23 @@ before", "dreams in 2012", "I feel something but I can't explain").
   appears or disappears." Remade 12 clips at 3 s (108 credits); the slowed
   camera moves (x1.25, minterpolate) stay smooth. Still versions kept
   locally in `still-v1/` (not committed).
+  **Always download clips as 1080p Upscaled (user, 2026-12-10: "they just
+  seem like a little low definition … other people's reels look like
+  4K").** The first build used the 720p originals blown up to 1080×1920,
+  and it showed. The 1080p upscale is free and worked **12/12** this way:
+  open one clip's page, Download media → **1080p Upscaled**, stay on that
+  page **45 s**, then `back` to the project and do the next (one job at a
+  time; tiles are clicked by name, `getByRole('group', { name: '…' })`).
+  The file lands as `<Title>_<id>_1080p.mp4`; match it to its slot by first
+  and middle frame. Detail measured on the same shot (Laplacian variance at
+  1080×1920): **~800 vs ~90** for the 720p version. Old 720p clips kept
+  locally in `720p-v2/` (not committed).
+  Optional next step, **not approved yet**: RIFE AI slow motion on the GPU
+  instead of minterpolate (which softens the made-up in-between frames by
+  ~15–20%). `architecture/rife_slowmo.py` + `"interp": "rife"` in
+  tour.json; needs `~/rifeenv` (PyTorch, installed on this PC) and the
+  RIFE v4.25 weights from a third-party mirror, so ask the user before
+  running it.
 - **"Dystopian suburbia" v2 (2026-12-10, user: "get the image down of the
   dystopian style stuff"):** shown to the user, not yet approved for
   video. What makes it work: **ordinary, identical tract houses (beige

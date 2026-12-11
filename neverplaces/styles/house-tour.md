@@ -120,6 +120,25 @@ python architecture/build_tour.py architecture/tours/<NN-name>/tour-snowfall.jso
 "would you live here? 💧" + `#architecture #dreamhome #waterfall #housetour
 #aiart`. Change the emoji and the third tag to the house's feature.
 
+## Batch 2 (2026-12-10): 4 more tours for never.places Dec 16-21
+
+User: "these sets are honestly really clean … make me all these four reels and
+then we can look into songs after that … use the minimum number of seconds."
+Cliff house (`architecture/tours/02-cliff-house/`), **vehicle tours** sleeper
+train (`03-sleeper-train/`) and fjord yacht (`05-fjord-yacht/`), redwood
+treehouse (`04-redwood-treehouse/`). Vehicles use the same method with the
+header "Real travel photograph of a real luxury vehicle …"; for the train the
+clip prompt says "The train is moving: outside the windows the snowy landscape
+slides slowly past", and the camera still stays locked. 4 outside views x2,
+then 20 rooms x2 with the outside view as the ingredient (Nano Banana Pro,
+NB3 at its limit), every image passed. **24 clips × 3 s = 216 credits** (all
+720p "Original size" downloads: quicker than waiting for 1080p, which kept
+failing); measured drift ≤ 0.9 px in every clip. Built on snowfall's cuts as
+placeholders; the songs are to be picked with the user. Renaming tiles: match
+picks by image file size (`fetch(img.src → =s0)`), then rename on the edit
+page. Prompts: `architecture/tours/exteriors-02-05.json`,
+`rooms-02-05.json`, `video-prompts-02-05.json`.
+
 ## Ideas for the next houses (new content, same song and cuts)
 
 The cliff house with a pool waterfall, the treehouse mansion in the

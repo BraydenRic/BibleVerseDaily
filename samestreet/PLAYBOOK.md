@@ -238,3 +238,15 @@ on the RTX 4070 Ti Super in `~/rifeenv` (PyTorch cu128).
 - Reel 01 final: 1440x2560, 435 frames, cuts 3.60/7.23/10.87 on the hits,
   -16.1 LUFS. Caption "who ordered the moon? 🌙☁️" + 5 dreamcore tags;
   cover = the ladder image.
+
+## Posted
+
+- **2026-12-11 ~12:15 PT: Reel 01 "who ordered the moon? 🌙☁️"** (moon
+  night, 1440p pipeline) posted by hand after the user's OK:
+  Instagram https://www.instagram.com/reel/Dg0hYKPuHZl/ , Facebook
+  https://www.facebook.com/reel/1379571200817352/ (`reelpost samestreet
+  next`, after a `next --check` dry run), TikTok via Studio "Post now"
+  (cover, AI label on, both checks clear; shows "Content under review, Only
+  me" right after posting, normal for a new account). `account.json`
+  stays `"enabled": false` until the user has checked the post on the
+  phone and the next Reels exist.

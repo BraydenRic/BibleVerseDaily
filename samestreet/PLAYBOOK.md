@@ -262,3 +262,26 @@ on the frame at or just before each note; writes `cuts.json`.
 `beats/02-on-the-notes/`: 44 cuts (0.19-0.68 s apart, mean 0.32), 45
 images in a day → sunset → dusk → glow → snow/moon arc ending on the
 ladder, 1440x2560, every cut 0-33 ms before its note (never late).
+
+## Beat cuts v3: the user's own beats (2026-12-11) = THE beat-cut template for "main"
+
+v2 (every detected note, 44 cuts) was also wrong: user, "it's the song's
+main notes, the main loudest sounds you cut on … look at other accounts".
+Other Reels on this sound couldn't be measured (Instagram serves blob
+video; the one measurable Reel was a single scene; the tab is throttled in
+the background) and the waveform has no clean pattern (one boomy drop that
+decays). **What worked:** a tap page (`tap the beat.html`, the song
+embedded, tap pad/space bar, saves `beat-taps.json` to Downloads); the user
+tapped once ("not perfect but it's those beats, lock them in"). Their taps
+(`beats/03-tapped/taps-user-2026-12-11.json`) were within ±45 ms of real
+note onsets, so each was snapped to the nearest detected onset (threshold
+0.12, within 60 ms). Pattern: sections 1-2 hit about every 0.45 s for 5
+hits after each drop, then hold; sections 3-4 change to +0.2, +0.55, +1.0,
++1.45, then a quick double at +1.7/+1.9. The user did NOT tap the drops of
+sections 3-4 (kept as tapped).
+**Template cuts (start 0.012, end 14.5):** 0.673, 1.01, 1.428, 1.823,
+3.628, 4.093, 4.563, 5.01, 5.451, 7.448, 7.779, 8.233, 8.667, 8.945,
+9.149, 11.105, 11.337, 11.842, 12.307, 12.492, 12.788 (21 cuts, 22 images;
+the last image holds 1.7 s, a good spot for the strongest shot).
+`beats/03-tapped/beats.json` has them as "cuts" (overrides detection).
+Built at 1440x2560, 435 frames.

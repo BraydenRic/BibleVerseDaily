@@ -358,3 +358,20 @@ christmas delivery). Same style core + u-style reference; NB3 2k High x2.
 - Weaker ones: summer-days 07 (kites read as a flat red mass), 08 (plain
   picnic blanket), winter 08 (plain swing). Strongest sets: poolrooms,
   blue hour, christmas lights, water world.
+
+## User review of Reels 02-13 (2026-12-11)
+
+"02 good, 03 good, 04 decent but reuses the same images as another one, 05
+really good, 06 good, 07 fine, 08 good, 09/10/11 good, 12 good but the
+timing might be a bit off, 13 same, a tiny bit off; besides that all good."
+- **Rule: never reuse an image across Reels** (04's grass-tower house etc.
+  were also in the 02 mix). Animated Reels and beat-cuts get separate
+  images from now on.
+- **Timing check:** all beat-cuts share one template and measure the same:
+  every cut is 0-33 ms before its melody note (one frame at 30 fps), none
+  late. What can read as "off": the song's two biggest booms (7.245 s,
+  10.879 s) have no cut; the user's tapped cut comes ~0.2 s after each.
+  Offered: add cuts on those two drops (23 cuts / 24 images).
+- **New idea (user): a dark, gloomy, nightmare-ish version of the same
+  uniform style** ("same exact style, just instead of happy, almost scary").
+  To make next, at a slow pace in Flow.

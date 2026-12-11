@@ -282,6 +282,9 @@ started; research the big AI car / aura-edit accounts first.
 
 ## Idea 15 (user, 2026-12-10, by voice): a new account for "uniform dreamcore"
 
+**Started 2026-12-11: @the.same.street** (user's pick). Status and setup:
+`samestreet/PLAYBOOK.md`.
+
 "this is what I was looking for this entire time … we should even make just
 another account and just focus it on exactly this style." The look: too
 perfect, too clean, too uniform (giant trees in a dead-straight line,

@@ -1,0 +1,20 @@
+{
+  "_about": "Posting settings for @the.same.street (name chosen by the user 2026-12-11), the uniform-dreamcore account: too perfect, too clean, too uniform pastel streets, giant tree lines and endless green fields (recipe: samestreet/PLAYBOOK.md). Read by reelpost (python -m reelpost samestreet …). Reels are samestreet/reels/NN/ folders, posted in name order. Secrets: SAMESTREET_IG_USER_ID, SAMESTREET_FB_PAGE_ID, SAMESTREET_FB_PAGE_TOKEN (locally samestreet/.env).",
+  "posting": {
+    "instagram_username": "the.same.street",
+    "secret_prefix": "SAMESTREET_",
+    "reels_folder": "reels",
+    "video": "reel.mp4",
+    "caption": "the same street 💭",
+    "facebook": true,
+    "enabled": false,
+    "schedule": {
+      "timezone": "America/Los_Angeles",
+      "post_times": [
+        "12:00"
+      ],
+      "min_hours_between_posts": 3,
+      "note": "Noon Pacific like the other video accounts: GitHub starts this repo's scheduled runs only a few times a day and the run that waits for noon posts every account, so a different time would risk missed days. TikTok times are set separately in TikTok Studio."
+    }
+  }
+}

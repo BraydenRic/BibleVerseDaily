@@ -241,6 +241,27 @@ on the RTX 4070 Ti Super in `~/rifeenv` (PyTorch cu128).
 
 ## Posted
 
+- **2026-12-11: two posts a day** (user: "switch to two a day on this one"; noon = animated, 6 pm = beat-cut), `account.json` post_times 12:00 + 18:00. **Queued on Instagram/Facebook (post.json) and scheduled in TikTok Studio, each confirmed once in the content list:**
+  | # | When (PT) | Format | Theme | Caption |
+  |---|---|---|---|---|
+  | 02 | Dec 12 12:00 | beat-cut | template (mix) | pick one to live in forever ☁️💭 |
+  | 03 | Dec 12 18:00 | beat-cut | poolrooms | would you swim here? 🫧 |
+  | 04 | Dec 13 12:00 | animated | someone lives here | who lives up there? 🏠☁️ |
+  | 05 | Dec 13 18:00 | beat-cut | blue hour | the hour everything feels like a memory 🌙 |
+  | 06 | Dec 14 12:00 | animated | cloud harvest | cloud season 🌾☁️ |
+  | 07 | Dec 14 18:00 | beat-cut | water world | the water is always this calm here 💧 |
+  | 08 | Dec 15 12:00 | animated | glow garden | the garden only glows at night ✨ |
+  | 09 | Dec 15 18:00 | beat-cut | winter wonder | it never stops snowing here ❄️ |
+  | 10 | Dec 16 12:00 | animated | sunset street | this street at 7:42pm 🌅 |
+  | 11 | Dec 16 18:00 | beat-cut | pastel sky | wake me up here ☁️💗 |
+  | 12 | Dec 17 12:00 | beat-cut | summer days (kites/picnic swapped for impossible homes) | summer that never ends ☀️ |
+  | 13 | Dec 24 18:00 | beat-cut | christmas lights | every house, the same christmas 🎄 |
+  **Next empty slot: Dec 17 18:00** (then Dec 18-24 except Dec 24 18:00).
+- Beat-cut image order: the 11 a-takes in scene order, then the b-takes in the order 6,1,8,3,10,5,2,9,4,11,7 (no scene twice in a row), the strongest image last (the 1.7 s hold). Builds in `beats/<theme>/` (reel.mp4 there is git-ignored; the copy in reels/NN is posted).
+- Animated: start frames uploaded straight from the local picks (Start → Upload media → the file → Add to prompt), so the exact image is used; 16 clips x 9 = 144 credits (8,421 left before); queued at ~1 per 40 s with no "unusual activity" trouble; 720p originals downloaded; built with the default pipeline (Real-ESRGAN 1440p + RIFE). Encode cap lowered to 18 Mbps in build_tour.py (24.6 Mbps peaks at 22M were too close to Instagram's 25); final peaks 19.7-20.5.
+- TikTok: Dec 16's first upload hung on "Music copyright check" (switch came up off; turning it on left it checking for 2+ min); Discard → beforeunload dialog → accept → fresh upload, then a real click on the music switch → both checks clear in ~25 s.
+- Old week-1 image folders moved from reels/01-07 to `explore/2026-12-11-week1/` (they were taking post numbers).
+
 - **Reel 02 "pick one to live in forever ☁️💭"** (beat-cut template, 22 images) queued **Sat Dec 12 12:00** on Instagram/Facebook (post.json; account `"enabled": true` since 2026-12-11, the user checked Reel 01 on the phone) and scheduled in TikTok Studio (cover, AI label, both checks clear). Encode fix: the beat cut peaked at 25.9 Mbps (fast cuts burst); `build_beats.py` now caps `-maxrate 18M -bufsize 9M` (peak 21.0).
 
 - **2026-12-11 ~12:15 PT: Reel 01 "who ordered the moon? 🌙☁️"** (moon

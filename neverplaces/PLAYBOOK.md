@@ -161,6 +161,12 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
 
 ## Status
 
+- **2026-12-10 (user approved by voice): tours queued Dec 16 (10 cliff
+  house), Dec 17 (11 sleeper train), Dec 19 (13 redwood treehouse), Dec 21
+  (15 fjord yacht)**, all on snowfall's house-tour cuts, noon, with covers.
+  Dec 18 / 20 / 22 (12, 14, 16) are kept for three **uniform-dreamcore**
+  Reels (user: "prove that we can make videos that are good in this style"),
+  so the tours aren't back to back.
 - **2026-12-10: Reel 09 "would you live here? 💧" = the first house tour**
   (moody jungle waterfall villa, 6 rooms, still camera, "snowfall"),
   approved and scheduled by the user for **Tue Dec 15 12:00** (post.json +

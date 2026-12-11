@@ -117,3 +117,13 @@ page, `fetch(img.src.split('=s512-rw').join('=s0'), {credentials:'include'})`
 and an `<a download>` per pick (a regex written inside the Browser MCP
 eval string lost its backslash and fetched 20 KB thumbnails instead).
 Contact sheets per Reel: canvas of the 8 tiles, numbered, one download.
+
+**User feedback on week 1 (2026-12-11, voice):**
+- **Post as soon as possible, ideally today, then daily** ("it's a new
+  account"); not from Dec 23. The table's dates are void.
+- Images "not horrible, not anything special". Summer forever and
+  Christmas Eve "not bad"; **the night street = "a very good idea"**, but
+  the dark look can be improved. Wants **extremely high quality and high
+  definition** pictures and videos.
+- **Not always houses lined up:** "different events, just in that similar
+  style". Be more creative; **research more accounts first**.

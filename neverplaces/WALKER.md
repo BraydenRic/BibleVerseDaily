@@ -77,8 +77,7 @@ Enter (Video mode sticks and costs credits).
    watermarks." (All six in `reels/01/prompts.json` and the PLAYBOOK.)
 4. Several clips can be queued back to back (the Start slot empties after
    Enter); they render in parallel in ~1–2 min.
-5. Download **1080p Upscaled** one at a time (Flow upscales one job at a
-   time; stay on the page ~70 s). Save as `reels/NN/clips/0N-name.mp4`.
+5. Download **720p Original size** (superseded 2026-12-11: Flow's 1080p upscale adds a wormy texture; `build_tour.py` upscales the 720p original with Real-ESRGAN to 1440x2560 itself, see `docs/google-flow.md`). Save as `reels/NN/clips/0N-name.mp4`.
 6. Check each clip: frames sheet + leg close-ups. It must be a real tracking
    shot (ground moves fastest, far background slowest: parallax), not a
    moonwalk on a frozen background, and he must stay centered.

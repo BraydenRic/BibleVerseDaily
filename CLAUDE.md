@@ -124,8 +124,9 @@ walker) scheduled Mon Dec 14 on all three; the dream flight was shelved
 (new "POV dreams" style) scheduled Dec 17-18 and **Reels 13-16** ("I've been
 here before" nostalgic places) Dec 19-22 on all three, so **The Endless Place
 is done through Dec 22; never.places is also full through Dec 22** (09-16
-on all three, rebuilt from 1080p clips on 2026-12-11; **always download
-Flow clips as 1080p Upscaled**, see `docs/google-flow.md`). Chrome's TikTok **and Instagram** are logged in
+on all three, rebuilt from 1080p clips on 2026-12-11; **since 2026-12-11 download
+Flow clips as 720p Original size**, Real-ESRGAN does the upscale, see the
+max-quality rule above). Chrome's TikTok **and Instagram** are logged in
 as **the.same.street** now (2026-12-11) (how to switch: `endlessplace/PLAYBOOK.md` →
 Status). Use the newest image model (Nano Banana 3) everywhere.
 

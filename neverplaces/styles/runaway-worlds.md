@@ -39,9 +39,7 @@ cities, one colour per world. Vary time of day and palette.
    steady. [living things: petals drift, lantern flames flicker, mist /
    clouds roll, water flows]. Everything else stays solid and in place:
    [main objects] keep their exact shape, no new objects appear. No people,
-   no text, no cuts." Download **1080p Upscaled** (free; one at a time,
-   wait for the "Upscaling your video" notice; files arrive as
-   `<Title>_<id>_1080p.mp4`) → `reels/NN/clips/`.
+   no text, no cuts." Download **720p Original size** (superseded 2026-12-11: Flow's 1080p upscale adds a wormy texture; `build_tour.py` upscales the 720p original with Real-ESRGAN to 1440x2560 itself, see `docs/google-flow.md`) → `reels/NN/clips/`.
 3. **Edit:** copy `reels/06/edit.json` (v5): `"song":
    "runaway-agiaayush.m4a"`, `"cuts": [7.43, 9.93, 12.4, 14.89, 16.95]`,
    `"fade_in": 7.43`, `"fade_from_db": -14`, `"gain_db": -2.1`, one section

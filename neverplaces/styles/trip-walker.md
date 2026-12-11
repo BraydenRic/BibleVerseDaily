@@ -113,7 +113,7 @@ behind her at exactly the same distance, a smooth tracking shot, so she
 stays the same size in the exact center of the frame the whole time. The
 background stays perfectly flat, uniform pure green (#00FF00) the whole
 time: no floor, no shadows, no objects, no light changes. No cuts.
-Photoreal." Download **1080p Upscaled** → `clips/NN.mp4`. All 13 of Reel
+Photoreal." Download **720p Original size** (superseded 2026-12-11: Flow's 1080p upscale adds a wormy texture; `build_tour.py` upscales the 720p original with Real-ESRGAN to 1440x2560 itself, see `docs/google-flow.md`) → `clips/NN.mp4`. All 13 of Reel
 04's worked first time.
 
 **Portal intro** (only for a new one): image "Vertical cinematic

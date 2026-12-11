@@ -298,7 +298,9 @@ before", "dreams in 2012", "I feel something but I can't explain").
   appears or disappears." Remade 12 clips at 3 s (108 credits); the slowed
   camera moves (x1.25, minterpolate) stay smooth. Still versions kept
   locally in `still-v1/` (not committed).
-  **Always download clips as 1080p Upscaled (user, 2026-12-10: "they just
+  **(Superseded 2026-12-11: download the 720p Original and let
+  Real-ESRGAN upscale it, see `docs/google-flow.md`.)** Earlier rule:
+  **always download clips as 1080p Upscaled (user, 2026-12-10: "they just
   seem like a little low definition … other people's reels look like
   4K").** The first build used the 720p originals blown up to 1080×1920,
   and it showed. The 1080p upscale is free and worked **12/12** this way:

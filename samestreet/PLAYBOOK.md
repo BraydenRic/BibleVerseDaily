@@ -3,6 +3,26 @@
 The uniform-dreamcore account (idea 15 in `docs/growth-plan.md`). **Update
 this file whenever something is learned or decided**, with dates.
 
+## Status (update every session)
+
+- **2026-12-11 end of day:** Reel 01 posted. **02-13 queued on all three**
+  (Instagram/Facebook through `post.json` + `.github/workflows/reels.yml`,
+  which runs every 30 min and posts at 12:00 and 18:00; TikTok scheduled in
+  Studio). Two a day: noon = animated, 6 pm = beat-cut (table under
+  "Two posts a day"). **Next empty slots: Dec 17 18:00, Dec 18-23 (both),
+  Dec 24 12:00.**
+- Beat-cut timing is final: the tapped template in `beats/04-template`
+  (a test with extra drop cuts + rounded frames was rejected, 2026-12-11).
+- **Next (user, 2026-12-11): a "nightmare" version of the same uniform
+  look**: same perfect rows, round trees, pastel houses, but dark, gloomy,
+  a little scary. Images first, show the user, then animate.
+- Image library for the next beat cuts: `explore/2026-12-11-round3/<theme>/`
+  (160 images; 20 round-3 prompts still unmade: impossible homes 04-11,
+  balloon day, lantern night, christmas delivery). **Don't reuse images
+  too much across Reels** (user, 2026-12-11: fine as it is, but avoid it
+  from now on).
+- Chrome's TikTok and Instagram are logged into the.same.street.
+
 ## The look (user, 2026-12-10: "this is what I was looking for this entire time")
 
 Too perfect, too clean, too uniform: giant round trees in a dead-straight
@@ -16,8 +36,9 @@ style: never.places 12 / 14 / 16 (`neverplaces/reels/`).
 - Video: one slow camera move per shot plus everything that would move
   (clouds, trees, water, doors). Not the house-tour still camera.
 - Clips: Flow Omni 1.2 Flash, Frames, 720p, **3 s** (cheapest) slowed to
-  fit by `architecture/build_tour.py`; **download every clip as 1080p
-  Upscaled** (`docs/google-flow.md`).
+  fit by `architecture/build_tour.py` (RIFE v4.26); **download every clip
+  as 720p Original size** and let the build upscale it with Real-ESRGAN
+  to 1440x2560 (default since 2026-12-11, "Best-quality pipeline" below).
 - Song: **The Endless Place's "main"** (user, 2026-12-11: "main sounds good
   to me"). It's the trend sound for this exact look (13K Reels, the 7.6M
   one), so sharing it doesn't tie our accounts together; matching visuals

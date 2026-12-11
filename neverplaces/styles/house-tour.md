@@ -94,9 +94,9 @@ User decisions (2026-12-10):
   no reflections and no light ripples inside the room."
 - Result for the villa: **zero camera drift in all clips** (phase correlation
   of the first vs. last frame: 0.0 px).
-- Download: Download media → 1080p Upscaled. For all 7 villa clips Flow
+- Download: Download media → **720p Original size** (superseded 2026-12-11: Flow's 1080p upscale adds a wormy texture; `build_tour.py` upscales the 720p original with Real-ESRGAN to 1440x2560 itself, see `docs/google-flow.md`). (Before that: For all 7 villa clips Flow
   delivered the 720p original (the upscale never finished). The build scales
-  720p to 1080×1920 with lanczos, and it looks fine on a phone.
+  720p to 1080×1920 with lanczos, and it looks fine on a phone.)
 
 ### 4. Build and check
 

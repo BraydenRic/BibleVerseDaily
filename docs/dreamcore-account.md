@@ -271,8 +271,7 @@ angle3-up, angle4-walk .jpg; clip1–4.mp4; reel-main.mp4, reel-heavens.mp4).
 2. **Angles** (free): ledge looking down, worm's-eye looking up, walking in
    profile. See docs/google-flow.md "Making several angles" for what worked.
 3. **Clips** (Omni 1.2 Flash, 9:16, 720p, 5 s, **x1 = 15 credits each**, start
-   frame = the angle image; then Download → **1080p Upscaled**, which takes
-   ~1 minute of "Upscaling" before the file arrives):
+   frame = the angle image; then Download → **720p Original size** (superseded 2026-12-11: Flow's 1080p upscale adds a wormy texture; `build_tour.py` upscales the 720p original with Real-ESRGAN to 1440x2560 itself, see `docs/google-flow.md`)):
    - clip1 (master): locked camera + foreground wind + walk. Omni still added
      a slow smooth push-in (good); wanderer mostly sways in place.
    - clip2 (ledge): "very slow, smooth camera orbit … arcs to the right …

@@ -214,3 +214,27 @@ beat".
   + fixed crop; a shrinking crop does nothing in ffmpeg). Order tells a
   day → sunset → dusk → glowing night → moon story, ending on the ladder.
   0 credits. 435 frames, 31 cuts, each on a beat (to the frame).
+
+## Best-quality pipeline (2026-12-11, user: "research and find the best tools … make sure they are legit, then go ahead")
+
+Research (web, 2026): for slow-motion fill **RIFE** is the reliable
+default (GIMM-VFI scores higher in papers but makes artifacts on hard
+frames; FILM is slower); for upscaling **Real-ESRGAN** is the safe standard
+(SeedVR2 is the quality leader but very heavy). Both MIT/BSD, run locally
+on the RTX 4070 Ti Super in `~/rifeenv` (PyTorch cu128).
+- **RIFE v4.26** from the author's own Hugging Face (hzwer/RIFE), sha256
+  checked; code identical to what was reviewed; weights loaded
+  weights_only. On the ladder clip: in-between frames keep 89% of the
+  source sharpness (minterpolate 84%), worst frame 72% (vs 64%).
+- **Real-ESRGAN realesr-general-x4v3** from the author's GitHub release
+  (xinntao v0.2.5.0, sha256 8dc7edb9…), compact net re-declared in
+  `architecture/sr_upscale.py` (no basicsr), x4 then area-downscale.
+- **Key finding:** Flow's own "1080p Upscaled" adds a wormy texture on
+  roads/grass/moon; **720p original → Real-ESRGAN → 1440x2560** is clean
+  and smooth. So: download "720p Original size" (instant), keep in
+  `reels/NN/src720/`, tour.json `"interp": "rife", "sr": true, "size":
+  [1440, 2560]`. Build ~2.5 min. Encode capped `-maxrate 22M -bufsize 11M`
+  (Reel 01 peak 20.6 Mbps < Instagram's 25).
+- Reel 01 final: 1440x2560, 435 frames, cuts 3.60/7.23/10.87 on the hits,
+  -16.1 LUFS. Caption "who ordered the moon? 🌙☁️" + 5 dreamcore tags;
+  cover = the ladder image.

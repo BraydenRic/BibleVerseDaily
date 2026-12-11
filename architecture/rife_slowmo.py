@@ -11,8 +11,12 @@ Setup (once per PC, see docs/google-flow.md -> "Slow motion"):
   ~/rifeenv/bin/pip install torch numpy --index-url https://download.pytorch.org/whl/cu128 \
       --extra-index-url https://pypi.org/simple
   git clone --depth 1 https://github.com/hzwer/Practical-RIFE.git ~/rife/repo
-  RIFE v4.25 weights + train_log code -> ~/rife/repo/train_log/
-  (zip mirror: huggingface.co/Bash2X/RIFE-Models, RIFE_v4.25.zip)
+  RIFE v4.26 weights + train_log code -> ~/rife/repo/train_log/, from the
+  AUTHOR's own Hugging Face repo (verified 2026-12-11):
+  https://huggingface.co/hzwer/RIFE/resolve/main/RIFEv4.26_0921.zip
+  sha256 1fa9b9cda3d9b8c3e301359e2595960902f97bf926c08598b0e9957a3f3f760e
+  (matches the LFS id Hugging Face lists; code identical to the reviewed
+  copy; MIT). Don't use third-party mirrors.
 
 Usage (the builder calls this; run it with the venv's python):
   ~/rifeenv/bin/python architecture/rife_slowmo.py IN OUT --offset 0.1 \

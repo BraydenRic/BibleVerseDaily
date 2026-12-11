@@ -30,6 +30,16 @@ def clip_seconds(path: Path) -> float:
 
 RIFE_PYTHON = Path.home() / "rifeenv" / "bin" / "python"
 RIFE_SCRIPT = Path(__file__).with_name("rife_slowmo.py")
+SR_SCRIPT = Path(__file__).with_name("sr_upscale.py")
+
+
+def upscaled_copy(clip: Path, width: int, height: int) -> Path:
+    """Real-ESRGAN copy of `clip` at width x height (cached next to it)."""
+    out = clip.with_name(f"{clip.stem}.sr{height}.mp4")
+    if not out.exists() or out.stat().st_mtime < clip.stat().st_mtime:
+        subprocess.run([str(RIFE_PYTHON), str(SR_SCRIPT), str(clip), str(out), "--size", f"{width}x{height}"],
+                       check=True)
+    return out
 
 
 def stretched_copy(clip: Path, offset: float, slot: float, stretch: float, rife: bool) -> Path:
@@ -68,6 +78,12 @@ def build(spec_path: Path) -> Path:
     slots = [round(b - a, 3) for a, b in zip(bounds, bounds[1:])]
     offset = spec.get("clip_offset", 0.15)
     total = round(sum(slots), 3)
+    # "size": [1440, 2560] builds at Instagram's top size (it keeps 1440p);
+    # "sr": true upscales each Flow clip with Real-ESRGAN first (sharper than
+    # a plain resize). Default stays 1080x1920.
+    width, height = spec.get("size", [WIDTH, HEIGHT])
+    if spec.get("sr"):
+        clips = [upscaled_copy(clip, width, height) for clip in clips]
 
     inputs, chains = [], []
     for i, (clip, slot) in enumerate(zip(clips, slots)):
@@ -92,7 +108,7 @@ def build(spec_path: Path) -> Path:
         # tpad holds the last frame for any rounding gap at the end.
         chains.append(
             f"[{i}:v]{timing},"
-            f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase:flags=lanczos,crop={WIDTH}:{HEIGHT},"
+            f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,crop={width}:{height},"
             f"tpad=stop_mode=clone:stop_duration=1,trim=duration={slot},setsar=1[v{i}]"
         )
     concat = "".join(f"[v{i}]" for i in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[vout]"
@@ -104,6 +120,8 @@ def build(spec_path: Path) -> Path:
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex",
                     ";".join(chains + [concat, audio]), "-map", "[vout]", "-map", "[aout]",
                     "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
+                    # Instagram re-encodes anything over 25 Mbps (reelpost/README.md)
+                    "-maxrate", "22M", "-bufsize", "11M",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
     print(out, f"{total:.2f}s", "slots:", slots)
     return out

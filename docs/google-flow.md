@@ -22,6 +22,14 @@ changes.**
     definition"). It works one clip at a time: stay on the clip's page 45 s
     after clicking "1080p Upscaled" (method: `endlessplace/PLAYBOOK.md` →
     uniform dreamcore).
+    **Better still (2026-12-11, tested on the.same.street Reel 01): download
+    the 720p ORIGINAL and upscale it ourselves with Real-ESRGAN to
+    1440x2560** (`architecture/sr_upscale.py`; tour.json `"sr": true,
+    "size": [1440, 2560]`). Flow's own 1080p upscaler adds a wormy,
+    fingerprint-like texture to roads, grass and the moon; Real-ESRGAN on
+    the 720p original gives clean, smooth surfaces and sharp edges, and the
+    720p download is instant (the 1080p one often fails). Instagram keeps
+    up to 1440p.
 
 ## Buying more credits (checked 2026-12-07, US prices)
 

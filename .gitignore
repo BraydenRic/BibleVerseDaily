@@ -17,3 +17,6 @@ neverplaces/reels/*/canvas/
 neverplaces/reels/*/still-v1/
 neverplaces/reels/*/720p-v2/
 *.stretched.mp4
+*.sr2560.mp4
+*.sr1920.mp4
+samestreet/reels/*/src720/

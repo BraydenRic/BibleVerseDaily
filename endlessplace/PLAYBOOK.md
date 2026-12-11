@@ -264,6 +264,15 @@ before", "dreams in 2012", "I feel something but I can't explain").
   pond good**; 10 cloud pillars not rated. Song for it: **The Endless
   Place's song ("main")**. The user wants **a new account just for this
   style** (see `docs/growth-plan.md` idea 15); keep it in mind, not started.
+  **Consistency (user, 2026-12-10, on the never.places 12/14/16 set):**
+  keep every image like the street under giant trees: smooth dreamcore but
+  "a tiny bit of texture" in trees and grass; the flat toy-like ones (plain
+  white houses on a bare road, blue-roof terraces) "look like a different
+  theme". Fix that worked: rename the best image (`u-style`) and attach it
+  as an ingredient with "Use the reference image ONLY for its visual style
+  … Do NOT copy its composition: completely new camera position, no road in
+  the middle of the frame." Without that last line the reference copied
+  its street layout into every new image.
 - **"Dystopian suburbia" v2 (2026-12-10, user: "get the image down of the
   dystopian style stuff"):** shown to the user, not yet approved for
   video. What makes it work: **ordinary, identical tract houses (beige

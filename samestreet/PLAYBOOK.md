@@ -127,3 +127,47 @@ Contact sheets per Reel: canvas of the 8 tiles, numbered, one download.
   definition** pictures and videos.
 - **Not always houses lined up:** "different events, just in that similar
   style". Be more creative; **research more accounts first**.
+
+## Research: top #dreamcore posts (2026-12-11)
+
+Instagram's #dreamcore keyword search (logged in as the.same.street; logged
+out, `curl https://www.instagram.com/p/<id>/` gives `og:image` and the
+likes/caption in `og:description`). Top 24 by the grid, likes:
+- **anotherworldcore** 6M "Someone chose to live here 🏠" (a tiny house on
+  top of a colossal grass cliff), 2M "Liminal dreams 🌝" (a glowing phone
+  booth in a flower field at sunset). Same account as our "main" song.
+- **Everyday events in a dream** do numbers: gaby_tomato 1M "Cloud Service
+  Center | Now Open" (people boxing harvested clouds), uncanny_dreams 246K
+  (clouds pegged on a washing line), lingrid336 224K "Who pan-fried
+  tonight's moon?", bugugugugu_aigc 2M (retro woman mailing butterflies).
+- **Nostalgic pink sunsets on ordinary places:** calituresdream 2M / 1M /
+  123K (empty desert road, rainy suburb street, lone farmhouse).
+- **Dark done right:** starry/milky-way skies over glowing flower fields
+  (caelum.waves 392K, ft_bhv), a tree tunnel opening onto a blue night
+  valley (parallelcoreheaven 849K): rich blue night + something lit.
+- Bright Windows-XP green hills + deep blue sky + cumulus (heavens__artcore
+  212K door on a hill, dreamcorer4lity).
+- Captions are short and emotional ("the sky is remembering ☁️", "Trying
+  to reach somewhere I can't", "Share this to the person who loves
+  dreamcore 👀💗☁️").
+
+## Round 2 images (2026-12-11)
+
+Built on that research, in our uniform style: one **event/idea** per Reel,
+4 shots. Prompts: `explore/2026-12-11-round2/prompts.json` (style core now
+adds "ultra-detailed and crisp high-definition image, every leaf, blade of
+grass and window sharp"; u-style reference as before; NB3 2k High, x2).
+Picks (best of 2) in the same folder:
+- **cloud harvest** (light): clouds growing in rows with a red tractor,
+  clouds in crates, clouds on washing lines, a truck delivering a cloud.
+- **moon night** (dark): the moon on a flatbed truck in the street, a
+  crane hanging the moon, the moon in every identical pool, a ladder to
+  the moon.
+- **glow garden** (dark): glowing flower rows under the milky way,
+  glowing front lawns with firefly rows, glowing round trees, a ring of
+  glowing lily pads.
+- **someone lives here** (light): a house on a colossal grass tower, in a
+  round grass crater, on a ridge above the clouds, in a shallow sea.
+- **sunset street** (warm): rain-wet street at pink sunset, a phone booth
+  on a lawn, a pink ice cream truck on an endless road (shot 4, bicycles,
+  is the weakest: the bikes barely show).

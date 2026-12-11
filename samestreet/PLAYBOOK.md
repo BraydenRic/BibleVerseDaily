@@ -18,8 +18,12 @@ style: never.places 12 / 14 / 16 (`neverplaces/reels/`).
 - Clips: Flow Omni 1.2 Flash, Frames, 720p, **3 s** (cheapest) slowed to
   fit by `architecture/build_tour.py`; **download every clip as 1080p
   Upscaled** (`docs/google-flow.md`).
-- Song: **its own song, still to pick** (2026-12-11 advice: don't reuse The
-  Endless Place's "main", so the two accounts don't look like one group).
+- Song: **The Endless Place's "main"** (user, 2026-12-11: "main sounds good
+  to me"). It's the trend sound for this exact look (13K Reels, the 7.6M
+  one), so sharing it doesn't tie our accounts together; matching visuals
+  and times would. Cuts 3.622 / 7.245 / 10.879, end 14.5 (4 shots).
+  Options played to the user (heavens, music box lullaby, snowfall, two
+  different worlds) are kept for variety later.
 - Keep it apart from The Endless Place (megastructures, POV dreams,
   "I've been here before" nostalgia) and never.places (multi-theme).
 
@@ -81,3 +85,35 @@ style: never.places 12 / 14 / 16 (`neverplaces/reels/`).
 - Next: its own song, then the first week of Reels (images shown to the
   user first). `account.json` stays `"enabled": false` until the first post
   is checked.
+
+## Week 1 (Dec 23-29), images done 2026-12-11
+
+User (2026-12-11, voice): "make them in that same style, but some a little
+darker themed, some a little lighter … as much uniqueness in this same
+exact style as the people making Reels that go viral … create the images
+for now, I'll let you know if we want videos" (saving Flow credits).
+**Images only until the user says to animate.**
+
+| Reel | Date | Theme | Mood |
+|---|---|---|---|
+| 01 | Dec 23 | summer forever (canal street, playground under giant trees, lawn pool, fenced grid) | light |
+| 02 | Dec 24 | christmas eve (lit identical houses in snow, giant cone tree, lit grid from above, lamppost road) | dark |
+| 03 | Dec 25 | snow day (snowy pastel street, snowman army, frozen round pond, snowy tree line) | light |
+| 04 | Dec 26 | the night street (moonlit street, lone lamp + bench, glowing round pool, lamp road to the moon) | dark |
+| 05 | Dec 27 | cotton clouds (clouds on the lawn, floating lawns, stair into clouds, road over clouds) | light |
+| 06 | Dec 28 | pastel morning (sunrise street, hill + pink sun, topiary rows, pier on a pink lake) | light |
+| 07 | Dec 29 | last light (dusk cul-de-sac, lone lit door, bus stop, lit terraces) | dark |
+
+Method: prompts in `reels/NN/image-prompts.json` = a shared style core +
+a per-theme lighting block + the scene + the reference line. Every prompt
+had the **`u-style` image attached** (Flow project never.places) with "Use
+the reference image ONLY for its visual style … Do NOT copy its
+composition, its street or its time of day"; with that, night, dusk,
+sunrise and snow scenes kept the same rendering and none copied the
+street. Nano Banana 3, 2k, x2, 0 credits; 28 prompts queued back to back
+(no usage limit hit). Picks (best of 2) saved as `reels/NN/shot1-4.jpg`
+(1530×2720). Fast full-size download without opening each tile: in the
+page, `fetch(img.src.split('=s512-rw').join('=s0'), {credentials:'include'})`
+and an `<a download>` per pick (a regex written inside the Browser MCP
+eval string lost its backslash and fetched 20 KB thumbnails instead).
+Contact sheets per Reel: canvas of the 8 tiles, numbered, one download.

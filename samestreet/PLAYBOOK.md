@@ -171,3 +171,18 @@ Picks (best of 2) in the same folder:
 - **sunset street** (warm): rain-wet street at pink sunset, a phone booth
   on a lawn, a pink ice cream truck on an endless road (shot 4, bicycles,
   is the weakest: the bikes barely show).
+
+**Round 2 fixes (2026-12-11, user: "the moon one is a decent concept but
+the execution is wrong, especially the ladder: it looks like a ladder on
+the ground in front of the moon, and the moon is up in the sky"; the rest
+"pretty good").** Fix that worked: put the impossible object **on the
+ground and physically touching** the props, and say so: "a gigantic glowing
+full moon rests on the flat lawn just beyond the last house … a long white
+ladder leans against the moon's surface with its feet planted in the
+grass, clearly touching the moon and casting a shadow on it. Realistic
+scale and perspective." Crane: "taut steel cables holding a giant glowing
+full moon wrapped in a heavy rope cargo net just above the rooftops". Also
+redid the phone booth (now glowing onto the grass) and the bicycles (now a
+pink bike at every fence). Prompts `r2b-*` in prompts.json; picks replaced
+`r2-moon-night-2/4`, `r2-sunset-street-2/4`. Final set sheet shown to the
+user.

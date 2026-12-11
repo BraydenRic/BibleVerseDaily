@@ -56,6 +56,16 @@ Standing rules from the user:
   go straight through to the preview.
 - **Queue target (user, 2026-12-09): never.places and The Endless Place
   scheduled through the same last day as Soft Spots (Dec 22 now).**
+- **Max quality is the default for every video account** (user, 2026-12-11:
+  "if the tools are free and legit and make it better, make them the default
+  so we get the maximum quality in every post"): download Flow clips as
+  **720p Original size** (Flow's own 1080p upscale adds a wormy texture),
+  then `architecture/build_tour.py` upscales them with **Real-ESRGAN to
+  1440x2560** (Instagram keeps 1440p) and slows them with **RIFE v4.26**
+  automatically when `~/rifeenv` exists (setup: `architecture/rife_slowmo.py`,
+  `architecture/sr_upscale.py`; both models from their authors, sha256
+  checked, MIT/BSD, free, local on the GPU). Stills (beat cuts) render at
+  1440x2560 too. Details: `samestreet/PLAYBOOK.md` → "Best-quality pipeline".
 - **A template = the same song + the same cut points** (user, 2026-12-09:
   "a template is almost always a type of video with the same audio … we don't
   want to have to line up the new audio every time"). A new Reel from a

@@ -31,6 +31,7 @@ def clip_seconds(path: Path) -> float:
 RIFE_PYTHON = Path.home() / "rifeenv" / "bin" / "python"
 RIFE_SCRIPT = Path(__file__).with_name("rife_slowmo.py")
 SR_SCRIPT = Path(__file__).with_name("sr_upscale.py")
+SR_WEIGHTS = Path.home() / "rife" / "esrgan-w" / "realesr-general-x4v3.pth"
 
 
 def upscaled_copy(clip: Path, width: int, height: int) -> Path:
@@ -81,8 +82,16 @@ def build(spec_path: Path) -> Path:
     # "size": [1440, 2560] builds at Instagram's top size (it keeps 1440p);
     # "sr": true upscales each Flow clip with Real-ESRGAN first (sharper than
     # a plain resize). Default stays 1080x1920.
-    width, height = spec.get("size", [WIDTH, HEIGHT])
-    if spec.get("sr"):
+    # Max quality is the DEFAULT (user, 2026-12-11: "make them the default so
+    # we get the maximum quality in every post"): when ~/rifeenv and the
+    # Real-ESRGAN weights are installed, clips are upscaled to 1440x2560 and
+    # slowed with RIFE. A spec can still opt out ("sr": false,
+    # "interp": "minterpolate", "size": [1080, 1920]).
+    tools = RIFE_PYTHON.exists() and SR_WEIGHTS.exists()
+    use_sr = spec.get("sr", tools)
+    width, height = spec.get("size", [1440, 2560] if use_sr else [WIDTH, HEIGHT])
+    interp = spec.get("interp", "rife" if tools else "minterpolate")
+    if use_sr:
         clips = [upscaled_copy(clip, width, height) for clip in clips]
 
     inputs, chains = [], []
@@ -99,7 +108,7 @@ def build(spec_path: Path) -> Path:
             # Pre-render the slowed clip to a file with an exact frame count:
             # inside one filter graph minterpolate drops a few frames per
             # clip, which made every later cut land ~0.1 s early.
-            clip = stretched_copy(clip, offset, slot, stretch, spec.get("interp") == "rife")
+            clip = stretched_copy(clip, offset, slot, stretch, interp == "rife")
             start = 0
         print(f"  {clip.name}: slot {slot:.3f}s, stretch x{stretch:.2f}")
         inputs[-2:] = ["-i", str(clip)]

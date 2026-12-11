@@ -250,3 +250,15 @@ on the RTX 4070 Ti Super in `~/rifeenv` (PyTorch cu128).
   me" right after posting, normal for a new account). `account.json`
   stays `"enabled": false` until the user has checked the post on the
   phone and the next Reels exist.
+
+## Beat cuts, redone on the notes (2026-12-11)
+
+User on the first (fixed 0.451 s grid) version: "mid … not on the correct
+beats … the beats change, bum bum bum bum bum, it has to be matched up on
+the actual beat". Cause: main has bass only on its 4 drops; the rhythm is
+the melody notes, unevenly spaced. `build_beats.py` now detects the note
+onsets (spectral flux 30 Hz-3 kHz, threshold 0.45, min gap 0.18 s) and cuts
+on the frame at or just before each note; writes `cuts.json`.
+`beats/02-on-the-notes/`: 44 cuts (0.19-0.68 s apart, mean 0.32), 45
+images in a day → sunset → dusk → glow → snow/moon arc ending on the
+ladder, 1440x2560, every cut 0-33 ms before its note (never late).

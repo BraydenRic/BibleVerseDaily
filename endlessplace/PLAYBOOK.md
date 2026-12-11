@@ -285,6 +285,19 @@ before", "dreams in 2012", "I feel something but I can't explain").
   the main filter graph dropped ~2 frames per clip, so later cuts landed
   0.1–0.25 s early (427 instead of 435 frames); fix = render each slowed
   clip to its own file with an exact frame count first.
+  **User, 2026-12-10: "these type of reels could benefit from full
+  animation … the whole thing should be animated, everything that should
+  be."** The still camera is the **house-tour** rule only; uniform
+  dreamcore gets **one slow camera move per shot** (dolly down the street,
+  sideways track along the houses, orbit around the giant tree, drone glide
+  over the grid, push-in to the pond / bench, track along the hedge) **plus
+  everything that would move** (clouds, trees, water; the lone door swings
+  open with light pouring out). Prompt tail: "Everything else that would
+  move in a real place moves gently and naturally. The houses, roads,
+  hedges and trees keep their exact shapes: no morphing, no warping, nothing
+  appears or disappears." Remade 12 clips at 3 s (108 credits); the slowed
+  camera moves (x1.25, minterpolate) stay smooth. Still versions kept
+  locally in `still-v1/` (not committed).
 - **"Dystopian suburbia" v2 (2026-12-10, user: "get the image down of the
   dystopian style stuff"):** shown to the user, not yet approved for
   video. What makes it work: **ordinary, identical tract houses (beige

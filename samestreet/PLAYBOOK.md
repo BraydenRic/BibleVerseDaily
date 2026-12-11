@@ -285,3 +285,22 @@ sections 3-4 (kept as tapped).
 the last image holds 1.7 s, a good spot for the strongest shot).
 `beats/03-tapped/beats.json` has them as "cuts" (overrides detection).
 Built at 1440x2560, 435 frames.
+
+**v4, perfected (2026-12-11; user: "almost perfect … you should be able to
+see the type of beat I'm trying to click on").** What the taps hit: the
+**bright melody notes (500 Hz-4 kHz flux)**, not the sub-bass drops (the
+untapped section 3/4 drops are pure sub/bass). Song structure **A A B B**
+(spectral similarity sec1/sec2 0.89, sec3/sec4 0.95, across 0.82-0.86).
+Section 1 taps had slipped (the song started as the user pressed Play), so
+the template uses one rhythm per pair, snapped to melody onsets (≤38 ms):
+- A (sections 1-2, from 0.012 / 3.622): +0.006 (sec 2 only), +0.471,
+  +0.941, +1.388, +1.829
+- B (sections 3-4, from 7.245 / 10.879): +0.215, +0.496, +0.976, +1.425,
+  +1.657, +1.906
+- **Final cuts:** 0.493, 0.94, 1.376, 1.829, 3.628, 4.122, 4.563, 5.01,
+  5.451, 7.448, 7.726, 8.202, 8.667, 8.87, 9.143, 11.105, 11.401, 11.848,
+  12.307, 12.51, 12.823 (`beats/04-template/beats.json`, 22 images).
+Method for any new song: tap it once with `tap the beat.html` (kept as
+`samestreet/tools/tap-the-beat.html`), find the band the taps sit on,
+check section repeats, make each repeated section use one averaged
+rhythm, snap to that band's onsets.

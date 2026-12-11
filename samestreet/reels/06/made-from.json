@@ -1,0 +1,9 @@
+{
+ "images": [
+  "../../explore/2026-12-11-round2/r2-cloud-harvest-1.jpg",
+  "../../explore/2026-12-11-round2/r2-cloud-harvest-2.jpg",
+  "../../explore/2026-12-11-round2/r2-cloud-harvest-3.jpg",
+  "../../explore/2026-12-11-round2/r2-cloud-harvest-4.jpg"
+ ],
+ "format": "animated (4 x 3 s Omni 1.2 Flash, 720p originals -> Real-ESRGAN 1440p + RIFE)"
+}

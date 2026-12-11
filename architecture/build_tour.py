@@ -130,7 +130,7 @@ def build(spec_path: Path) -> Path:
                     ";".join(chains + [concat, audio]), "-map", "[vout]", "-map", "[aout]",
                     "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
                     # Instagram re-encodes anything over 25 Mbps (reelpost/README.md)
-                    "-maxrate", "22M", "-bufsize", "11M",
+                    "-maxrate", "18M", "-bufsize", "9M",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
     print(out, f"{total:.2f}s", "slots:", slots)
     return out

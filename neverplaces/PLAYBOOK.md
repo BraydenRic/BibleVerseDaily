@@ -166,7 +166,14 @@ Mrs. Snow) is the first. Rules + idea bank: `docs/style-library.md` →
   (15 fjord yacht)**, all on snowfall's house-tour cuts, noon, with covers.
   Dec 18 / 20 / 22 (12, 14, 16) are kept for three **uniform-dreamcore**
   Reels (user: "prove that we can make videos that are good in this style"),
-  so the tours aren't back to back.
+  so the tours aren't back to back. **TikTok: all four scheduled the same
+  day** (cover, AI label, both checks clear, each once in the content list).
+  Fault: the first upload of 10 sat on "Content check lite: Checking in
+  progress … about 10 minutes" for 25+ minutes (not the daily-limit
+  message); Discard → fresh upload cleared both checks in 25 s.
+  Uniform-dreamcore images for 12/14/16 are in their folders; waiting for
+  the user's OK before video (song: The Endless Place "main", 4 shots of
+  3.62 s → 4 s clips, 12 credits each).
 - **2026-12-10: Reel 09 "would you live here? 💧" = the first house tour**
   (moody jungle waterfall villa, 6 rooms, still camera, "snowfall"),
   approved and scheduled by the user for **Tue Dec 15 12:00** (post.json +

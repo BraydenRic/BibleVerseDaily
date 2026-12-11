@@ -375,3 +375,10 @@ timing might be a bit off, 13 same, a tiny bit off; besides that all good."
 - **New idea (user): a dark, gloomy, nightmare-ish version of the same
   uniform style** ("same exact style, just instead of happy, almost scary").
   To make next, at a slow pace in Flow.
+- **Timing test rejected (2026-12-11):** Reel 12 rebuilt with cuts added on
+  the two big drops (7.245/10.879) and every cut rounded to the nearest
+  frame instead of the frame before. User: "this is just not good, it's a
+  lot worse … keep what we had, it's good enough." **The tapped template
+  (`beats/04-template`, floor to the frame at or before each note, no drop
+  cuts) stays THE beat-cut timing.** `build_beats.py` keeps an opt-in
+  `"frame_mode": "round"` but the default is unchanged.

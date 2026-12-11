@@ -87,7 +87,10 @@ def build(spec_path: Path) -> Path:
                                              spec.get("min_gap", 0.18))
     (base / "cuts.json").write_text(json.dumps({"cuts": cuts}, indent=1))
     # frame of each cut (at or just before the note), from the start
-    cut_frames = [0] + [math.floor((c - start) * FPS) for c in cuts] + [round((end - start) * FPS)]
+    # "frame_mode": "floor" (default) = the frame at or before each note
+    # (up to 33 ms early); "round" = the nearest frame (within ~17 ms).
+    snap = round if spec.get("frame_mode") == "round" else math.floor
+    cut_frames = [0] + [snap((c - start) * FPS) for c in cuts] + [round((end - start) * FPS)]
     images = [base / p for p in spec["images"]]
     segments = len(cut_frames) - 1
     if len(images) < segments:

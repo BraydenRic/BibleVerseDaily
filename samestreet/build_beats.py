@@ -116,7 +116,7 @@ def build(spec_path: Path) -> Path:
                         "-map", "0:v", "-map", "1:a",
                         "-af", f"loudnorm=I=-16.5:TP=-1.5:LRA=11,afade=t=out:st={total - 0.4:.3f}:d=0.4",
                         "-c:v", "libx264", "-crf", "17", "-preset", "slow", "-pix_fmt", "yuv420p",
-                        "-maxrate", "22M", "-bufsize", "11M",
+                        "-maxrate", "18M", "-bufsize", "9M",
                         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(out)], check=True)
     gaps = np.diff([start, *cuts, end])
     print(f"{out} {total:.2f}s, {segments} images, cuts {len(cuts)} "

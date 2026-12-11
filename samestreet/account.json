@@ -7,7 +7,7 @@
     "video": "reel.mp4",
     "caption": "the same street 💭",
     "facebook": true,
-    "enabled": false,
+    "enabled": true,
     "schedule": {
       "timezone": "America/Los_Angeles",
       "post_times": [

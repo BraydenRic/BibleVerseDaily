@@ -241,6 +241,8 @@ on the RTX 4070 Ti Super in `~/rifeenv` (PyTorch cu128).
 
 ## Posted
 
+- **Reel 02 "pick one to live in forever ☁️💭"** (beat-cut template, 22 images) queued **Sat Dec 12 12:00** on Instagram/Facebook (post.json; account `"enabled": true` since 2026-12-11, the user checked Reel 01 on the phone) and scheduled in TikTok Studio (cover, AI label, both checks clear). Encode fix: the beat cut peaked at 25.9 Mbps (fast cuts burst); `build_beats.py` now caps `-maxrate 18M -bufsize 9M` (peak 21.0).
+
 - **2026-12-11 ~12:15 PT: Reel 01 "who ordered the moon? 🌙☁️"** (moon
   night, 1440p pipeline) posted by hand after the user's OK:
   Instagram https://www.instagram.com/reel/Dg0hYKPuHZl/ , Facebook

@@ -186,3 +186,31 @@ redid the phone booth (now glowing onto the grass) and the bicycles (now a
 pink bike at every fence). Prompts `r2b-*` in prompts.json; picks replaced
 `r2-moon-night-2/4`, `r2-sunset-street-2/4`. Final set sheet shown to the
 user.
+
+## First videos (2026-12-11)
+
+User (voice): "clean, crisp, smooth animation that makes sense … animate
+one", plus a new idea: **a second format on the same song that cuts on
+every beat**, "not sure animating is even necessary since you're changing
+through them so much … put all the images together and sync them to every
+beat".
+
+- **Reel 01 "moon night" (animated)**, `reels/01/`: the 4 round-2 moon
+  images (Flow assets renamed `ss-moon1..4`) → Omni 1.2 Flash, Frames,
+  720p, **3 s, x1 = 9 credits each (36)**; prompts in
+  `reels/01/video-prompts.json`: the truck rolls toward the camera, the
+  camera tilts up with the crane, a drone glide over the pools, a push-in
+  on the moon + ladder; tail "Smooth, steady, cinematic motion with no
+  cuts … no morphing, no warping, nothing appears or disappears". All four
+  came out clean. 1080p Upscaled downloads: 1 of 4 the first time, the
+  other 3 on a retry with a 70 s wait. Built with
+  `architecture/build_tour.py` (main song, slowed x1.25 to fill 3.6 s):
+  435 frames, cuts 3.60/7.23/10.87 on the hits.
+- **Beat-cut format**, `samestreet/build_beats.py` +
+  `beats/01-the-same-street/beats.json`: 32 stills, one per beat. Beat
+  grid = each of main's 4 sections (0.012 / 3.622 / 7.245 / 10.879 / 14.5)
+  split into 8 equal slots (0.451 s), checked against the song's onset
+  envelope (within ~0.03 s). Gentle 5% push-in per still (per-frame scale
+  + fixed crop; a shrinking crop does nothing in ffmpeg). Order tells a
+  day → sunset → dusk → glowing night → moon story, ending on the ladder.
+  0 credits. 435 frames, 31 cuts, each on a beat (to the frame).

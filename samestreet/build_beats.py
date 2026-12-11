@@ -100,7 +100,14 @@ def build(spec_path: Path) -> Path:
         parts = []
         for i, (img, f0, f1) in enumerate(zip(images, cut_frames, cut_frames[1:])):
             part = tmp / f"{i:03d}.mp4"
-            render_still(img, f1 - f0, spec.get("zoom", 0.05), size, part)
+            # Constant push-in SPEED (user, 2026-12-11: a fixed 5% per image was
+            # "too overpowering": on 0.2 s cuts it zoomed fast). zoom_per_second
+            # times the image's duration, capped at zoom_max.
+            if "zoom_per_second" in spec:
+                zoom = min(spec["zoom_per_second"] * (f1 - f0) / FPS, spec.get("zoom_max", 0.025))
+            else:
+                zoom = spec.get("zoom", 0.05)
+            render_still(img, f1 - f0, zoom, size, part)
             parts.append(part)
         (tmp / "list.txt").write_text("".join(f"file '{p}'\n" for p in parts))
         total = cut_frames[-1] / FPS

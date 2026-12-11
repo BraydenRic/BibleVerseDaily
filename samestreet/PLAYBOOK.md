@@ -304,3 +304,5 @@ Method for any new song: tap it once with `tap the beat.html` (kept as
 `samestreet/tools/tap-the-beat.html`), find the band the taps sit on,
 check section repeats, make each repeated section use one averaged
 rhythm, snap to that band's onsets.
+
+**Push-in (2026-12-11, user: "the zoom in is a bit too overpowering"):** was a fixed 5% per image, so 0.2 s cuts zoomed fast. Now a constant speed: `"zoom_per_second": 0.015, "zoom_max": 0.025` in beats.json (quick cuts barely move, long holds drift gently).

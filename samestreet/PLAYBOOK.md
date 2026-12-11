@@ -35,12 +35,21 @@ style: never.places 12 / 14 / 16 (`neverplaces/reels/`).
   here", handle the.same.street, profile picture `brand/profile.jpg`.
   Friend invites skipped; marketing emails and "Page notifications on your
   profile" turned off.
+- **2026-12-11: Instagram switched to Creator by the user.** Name "the same
+  street" and profile picture set by Claude from **Accounts Center on the
+  web** (accountscenter.facebook.com/account_overview → the.same.street,
+  Accounts Center id 17841453812043208 → Name / Profile picture; the
+  account sits in the user's Meta account with the others). Verified on the
+  logged-out profile page. Bio and the Page link aren't in Accounts Center:
+  phone app only (web logins as a brand-new account get blocked, and the
+  Page's "Connect Instagram" popup offers whatever Instagram is logged into
+  Chrome, which is the personal account: never connect that).
 - **TikTok @the.same.street**: being made by the user in the app; nickname
   "the same street".
 - Profile everywhere: name `the same street`, bio `nothing ever changes
   here`, picture `brand/profile.jpg` (the endless street with the giant
   tree line, 1080×1080 from the 1080p frame of never.places 12's first clip).
-- Still to do: Instagram switched to Creator, bio, picture, and the Page
+- Still to do: Instagram bio and the Page
   link (Edit profile → Profile information → Page) in the phone app; then
   `samestreet/.env` (copy `FB_USER_TOKEN` from another account's `.env`),
   `python -m reelpost samestreet connect`, `push-secrets`, three secret lines

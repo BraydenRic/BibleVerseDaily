@@ -85,4 +85,4 @@ for wi, w in enumerate(words):
 json.dump({"notes": notes, "words": words}, open(out, "w"), indent=1)
 print(f"{len(notes)} notes, {len(words)} words")
 for n in notes:
-    print(f"{n['t']:6.2f} {n['dur']:5.2f} {librosa.midi_to_note(n['midi']):>4}  {n.get('word') or ''} / {n.get('syl') or ''}")
+    print(f"{n['t']:6.2f} {n['dur']:5.2f} {librosa.midi_to_note(n['midi']):>4}")   # no lyric text in logs

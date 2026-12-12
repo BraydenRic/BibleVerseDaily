@@ -6,8 +6,11 @@ import sys
 
 import bpy
 
-out = sys.argv[sys.argv.index("--") + 1]
+args = sys.argv[sys.argv.index("--") + 1:]
+out = args[0]
 scene = bpy.context.scene
+if len(args) > 1:                      # quick tests: e.g. 75 renders a 1440p course at 1080p
+    scene.render.resolution_percentage = int(args[1])
 seq = scene.sequence_editor
 print("sound strips:", [(s.name, s.frame_start) for s in (seq.strips_all if seq else [])])
 r = scene.render

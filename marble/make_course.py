@@ -14,6 +14,8 @@ import bpy
 argv = sys.argv[sys.argv.index("--") + 1:]
 song_dir = argv[0]
 fps_id = argv[1] if len(argv) > 1 else "FPS_30"
+GRAVITY = float(argv[2]) if len(argv) > 2 else None      # slower songs: lower gravity = keys closer together
+CAM_DISTANCE = float(argv[3]) if len(argv) > 3 else None
 
 # empty scene: drop the default cube / light, keep the scene itself
 for ob in list(bpy.data.objects):
@@ -26,9 +28,13 @@ r.resolution_x, r.resolution_y, r.resolution_percentage = 1440, 2560, 100
 scene.mms.frame_rate = fps_id          # its update callback sets the scene fps and records the choice
 print("fps:", r.fps, r.fps_base)
 
+if GRAVITY:
+    scene.mms.gravity = GRAVITY
 midi = os.path.join(song_dir, "melody.mid")
 res = bpy.ops.mms.generate_course(filepath=midi)
 print("generate:", res, "frames", scene.frame_start, scene.frame_end)
+if CAM_DISTANCE:
+    scene.mms.cam_distance = CAM_DISTANCE
 # --- look: pastel wall + candy keys (free edition: wall colour, key colours by hand)
 WALL = (0.93, 0.86, 1.00, 1.0)            # bright lilac (the HDRI greys it, so start brighter)
 PALETTE = [(1.00, 0.22, 0.40), (0.18, 0.55, 1.00), (1.00, 0.62, 0.08),
@@ -53,6 +59,7 @@ print("wall materials painted:", painted, "wall:", wall_ob and wall_ob.name, "ke
 ee = scene.eevee
 ee.taa_render_samples = 128
 r.use_motion_blur = True
+r.motion_blur_shutter = 0.2          # the moving camera smeared background details at 0.5
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.exposure = 0.45        # the HDRI wall reads dusty at 0
 try:

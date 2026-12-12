@@ -199,3 +199,20 @@ resolve the fbcdn host; download through Chrome by opening the src in its own
 tab (instagram.com itself blocks repeated downloads). Next: the user supplies
 the full track (e.g. a purchased copy) and we cut the popular part from it;
 Claude does not rip YouTube (YouTube's terms).
+
+## Plan A + twist (2026-12-12): proven format, the real song underneath
+
+User: back to the proven Marble Studio format; the twist = the real song plays
+(their videos rebuild the melody note by note with no vocals; the hits ARE the
+melody). User ear-checked the official IG library clip (first 30 s of the
+song) and is fine starting at the top.
+- `marble/official_hits.py notes clip out_dir`: one MIDI note per sung note
+  (Demucs vocal stem → vocal_notes.py), notes < 0.13 s apart merged → 67
+  hits; `melody.wav` = the official clip + a soft bell per hit (git-ignored).
+- `make_course.py <dir> FPS_30 10 7`: new optional args **gravity** (default
+  24; a slow song spread the keys so far apart the frame was empty sky, 10
+  keeps them close) and **camera distance** (default 10 → 7). Motion blur
+  shutter 0.2 (0.5 smeared the background snow into streaks).
+- `add_strike_fx.py` (hit glow) → `apply_background.py winter_night` →
+  `render_course.py OUT 75` (new optional resolution percentage for quick
+  1080p tests).

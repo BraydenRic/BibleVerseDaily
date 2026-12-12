@@ -333,6 +333,26 @@ studied (views from the Reels tab):
   5-melody nostalgia countdown (~50-60 s), a photoreal bright studio look
   with depth of field, an instrument set per song, and the round counter.
 
+**Tools for reverse-engineering reference Reels (looked into 2026-12-12, user
+saw "REA-Video" on Instagram):**
+- **rea-video** (github.com/JuneYaooo/rea-video, Apache-2.0, Python 3.10 +
+  ffmpeg, Claude Code plugin or `pip install "rea-video[ocr] @ git+…"`): splits
+  a local video into shots (HSV histogram + pixel difference), labels each shot
+  (live action / AI video / 3D / screen capture …), contact sheets + first/last
+  frames, captions → SRT/ASS, editing rhythm, and audio at beat/section level
+  (BPM from onset autocorrelation, key, section changes, share of cuts on the
+  beat, voice/music/effects split). Offline, no key needed; optional Gemini
+  key for a vision model, otherwise the agent reviews uncertain shots itself.
+  Downloads UVR MDX-Net / BandIt v2 separation models on first use. Does NOT
+  do note-level music transcription or render anything.
+- **claude-video `/watch`** (bradautomates): yt-dlp + ffmpeg frames + Whisper
+  transcript for Claude to look at. Less useful here (we already pull frames
+  and transcripts ourselves).
+- Catch for both: they need the video FILE. Instagram serves Reels as
+  streamed blobs and blocks repeated downloads; the user can save reference
+  videos to Downloads (or use the creator's YouTube uploads).
+- Not installed yet (third-party code: read its SKILL.md first).
+
 ## Idea 14 (user, 2026-12-10, by voice): insane cars / vehicles with "aura edits"
 
 "crazy looking freaking cars that just look insane, or any cars, vehicles,

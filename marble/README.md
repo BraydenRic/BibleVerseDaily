@@ -355,3 +355,19 @@ Faults hit (all fixed):
   (the camera tracks the ball), 48 samples left blotches in the glass.
 - Marble Studio's marble swirl + air bubbles turned into grimy white flecks →
   replaced with clear glass.
+
+## Snowman v4 = v3 + polish (2026-12-12 evening)
+
+User: "if we can make it better then make it better" + "this isn't hurting my
+GPU or CPU right?" → **GPU check:** stills at 94% load peaked at **57 °C,
+178 W** (RTX 4070 Ti Super; fine). A full render logs `nvidia-smi` every 60 s.
+- **Piano key presses down:** the marble always lands at the instrument's
+  centre, so the kit's middle white key is its own mesh (`Inst2_PianoKeyMid`);
+  `add_instruments.py` parents it to each piano, `add_strike_fx.py` dips it
+  3.5 cm on the hit (back up in 0.2 s) and glows it with the piano.
+- **Snowfall** (`photoreal.py`): three layers (in front 139 flakes, behind 527 +
+  503), 0.85 / 0.6 / 0.4 units/s with a slow noise sway; light emission so they
+  read against the night.
+- **128 samples** (cleaner glass), and `render_course.py OUT hq` writes a
+  near-lossless master (PERC_LOSSLESS) → x264 crf 16 for upload (Blender's
+  HIGH was ~9.6 Mbps, thin for dark gradients).

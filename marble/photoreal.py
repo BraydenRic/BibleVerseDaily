@@ -26,7 +26,7 @@ from mathutils import Vector
 
 args = sys.argv[sys.argv.index("--") + 1:]
 OUT = args[0]
-SAMPLES = int(args[1]) if len(args) > 1 else 96   # 48 left denoiser blotches in the glass
+SAMPLES = int(args[1]) if len(args) > 1 else 128  # 48 left denoiser blotches in the glass; 128 = clean
 # Non-physical f-stop on purpose: at Marble Studio's camera distance a real f/2.8
 # blurred the background lights ~4 px (they read as sharp stars, test 2026-12-12).
 FSTOP = float(args[2]) if len(args) > 2 else 1.0   # 0.5 softened keys right next to the marble
@@ -180,6 +180,56 @@ fairy.visible_diffuse = False      # they read as distant lights, not as lamps l
 fairy.visible_shadow = False
 sc.collection.objects.link(fairy)
 print(f"backdrop x {x0:.1f}..{x1:.1f} z {z0:.1f}..{z1:.1f}, {count} fairy lights")
+
+# ---- gentle snowfall (Snowman): layers of small flakes in front of and behind the
+# course, each layer falling at its own speed with a slow sideways sway. Depth of
+# field blurs the near ones into soft discs, so they add depth without hiding keys.
+fps = sc.render.fps / sc.render.fps_base
+dur = (sc.frame_end - sc.frame_start) / fps
+snow_mat = bpy.data.materials.new("Snow")
+snow_mat.use_nodes = True
+sb = snow_mat.node_tree.nodes["Principled BSDF"]
+sb.inputs["Base Color"].default_value = (0.95, 0.97, 1.0, 1)
+sb.inputs["Roughness"].default_value = 0.6
+sb.inputs["Emission Color"].default_value = (0.9, 0.95, 1.0, 1)
+sb.inputs["Emission Strength"].default_value = 0.35      # stays readable against the night
+LAYERS = (  # y range (- = toward camera), density per unit^2, radius range, fall speed u/s
+    ((-2.6, -1.2), 0.025, (0.018, 0.03), 0.85),
+    ((0.8, 3.0), 0.10, (0.012, 0.022), 0.6),
+    ((3.0, 7.0), 0.10, (0.015, 0.028), 0.4),
+)
+for li, ((ya, yb), dens, (ra, rb), speed) in enumerate(LAYERS):
+    fall = speed * dur + 2
+    sx0, sx1, sz0, sz1 = x0 - 5, x1 + 5, z0 - 6, z1 + 6 + fall
+    bm = bmesh.new()
+    n_flakes = int((sx1 - sx0) * (sz1 - sz0) * dens)
+    for _ in range(n_flakes):
+        g = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=random.uniform(ra, rb))
+        c = Vector((random.uniform(sx0, sx1), random.uniform(ya, yb), random.uniform(sz0, sz1)))
+        for v in g["verts"]:
+            v.co += c
+    me = bpy.data.meshes.new(f"Snow {li}")
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    ob = bpy.data.objects.new(f"Snow {li}", me)
+    ob.data.materials.append(snow_mat)
+    ob.visible_shadow = False
+    sc.collection.objects.link(ob)
+    ob.location = (0, 0, 0)
+    ob.keyframe_insert("location", index=2, frame=sc.frame_start)
+    ob.location = (0, 0, -speed * dur)
+    ob.keyframe_insert("location", index=2, frame=sc.frame_end)
+    ob.location = (0, 0, 0)
+    ob.keyframe_insert("location", index=0, frame=sc.frame_start)
+    fc_z = next(f for f in ob.animation_data.action.fcurves if f.data_path == "location" and f.array_index == 2)
+    for kp in fc_z.keyframe_points:
+        kp.interpolation = "LINEAR"
+    fc_x = next(f for f in ob.animation_data.action.fcurves if f.data_path == "location" and f.array_index == 0)
+    sway = fc_x.modifiers.new("NOISE")
+    sway.scale, sway.strength, sway.phase = 90.0, 0.5, li * 13.0
+    print(f"snow layer {li}: {n_flakes} flakes, y {ya}..{yb}, {speed} u/s")
 
 # ---- camera: depth of field focused on the marble
 cam = sc.camera

@@ -318,7 +318,7 @@ def piano():
     parts = []
     w, gap = 0.18, 0.012
     x0 = -2 * w
-    for i in range(5):
+    for i in (0, 1, 3, 4):        # the middle key (i = 2, x = 0) is its own object: piano_mid_key()
         parts.append(box("Piano_white", w - gap, 0.62, 0.09, loc=(x0 + i * w, -0.05, -0.045),
                          bevel=0.012, mat=IVORY))
     for i in (0, 1, 3):                                   # black keys sit behind the marble's contact line
@@ -331,6 +331,13 @@ def piano():
     parts.append(box("Piano_felt", 0.9, 0.02, 0.025, loc=(0, 0.262, -0.025), bevel=0.004, mat=FELT_RED))
     parts.append(box("Piano_stripe", 0.88, 0.004, 0.008, loc=(0, 0.268, 0.02), bevel=0.0, mat=BRASS))
     return join(parts, "Inst2_Piano")
+
+
+def piano_mid_key():
+    """The white key under the strike point (the marble always lands at x = 0).
+    Separate so add_strike_fx.py can press it down on the hit (v2 only glowed)."""
+    k = box("Piano_white_mid", 0.18 - 0.012, 0.62, 0.09, loc=(0, -0.05, -0.045), bevel=0.012, mat=IVORY)
+    return join([k], "Inst2_PianoKeyMid")
 
 
 def steel_pan():
@@ -474,6 +481,7 @@ def check_envelope(kit):
 
 clear_scene()
 kit = [glockenspiel(), marimba(), piano(), steel_pan(), music_box(), crystal_bar()]
+mid_key = piano_mid_key()
 # Front-to-back depth capped at +-MAX_Y: the camera looks down 28 degrees, so depth
 # projects onto the screen; 0.9-deep steel pans stacked in a drop overlapped ON
 # SCREEN although they were clear in the course plane (course test 2026-12-12).
@@ -485,6 +493,11 @@ for ob in kit:
         k = MAX_Y / half
         for v in ob.data.vertices:
             v.co.y *= k
+        if ob.name == "Inst2_Piano":          # same squeeze for its separate middle key
+            for v in mid_key.data.vertices:
+                v.co.y *= k
+mid_key["MMS_Instrument"] = mid_key.name
+mid_key.parent = kit[2]                        # rides with the piano in the showcase
 kit[0].color = (0.2, 0.55, 1.0, 1.0)          # preview colour; add_instruments sets one per note
 for ob in kit:
     ob["MMS_Instrument"] = ob.name

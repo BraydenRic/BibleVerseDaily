@@ -39,6 +39,15 @@ for k in keys:
         keyframe_prop(inst, f - 1, 0.0)
         keyframe_prop(inst, f, 1.0)
         keyframe_prop(inst, f + GLOW_FRAMES * fps, 0.0)
+    for inst in [c for c in k.children if "MMS_InstOf" in c.keys()]:   # piano: the struck key goes down
+        for pk in [c for c in inst.children if c.get("MMS_PressKey")]:
+            keyframe_prop(pk, f - 1, 0.0)                 # glows with its piano
+            keyframe_prop(pk, f, 1.0)
+            keyframe_prop(pk, f + GLOW_FRAMES * fps, 0.0)
+            for df, dz in ((-1, 0.0), (0, -0.035), (0.06 * fps, -0.03), (0.2 * fps, 0.0)):
+                pk.location.z = dz
+                pk.keyframe_insert(data_path="location", index=2, frame=f + df)
+            pk.location.z = 0.0
     base = tuple(k.scale)
     for df, s in ((-1, 1.0), (0, 1.0 - SQUASH), (SQUASH_FRAMES * fps * 0.5, 1.0 + SQUASH * 0.4),
                   (SQUASH_FRAMES * fps, 1.0)):

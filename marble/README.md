@@ -189,3 +189,13 @@ not a go, we gotta rethink."** Lessons:
   as "horrible" at full length; the PoC's rough edges didn't get fixed by
   length. Don't scale a look up before the user likes the look itself.
 - The project is paused pending a rethink; nothing here is queued or posted.
+
+**Audio, second try (2026-12-12):** the user rejected the six original-sound
+uploads ("these are just Snowman edits") and wants the real song's popular
+part. The official library track page (instagram.com/reels/audio/1784395118303524,
+"Sia · Snowman", 1.5M reels) gives a progressive AAC, but **only the first 30 s
+of the song** (intro + the first sung line), not the famous middle. WSL can't
+resolve the fbcdn host; download through Chrome by opening the src in its own
+tab (instagram.com itself blocks repeated downloads). Next: the user supplies
+the full track (e.g. a purchased copy) and we cut the popular part from it;
+Claude does not rip YouTube (YouTube's terms).

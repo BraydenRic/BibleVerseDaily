@@ -434,7 +434,11 @@ the pond, one dark square in a lit grid, footprints to one door).
   prompts that day (round 3 + this set). The anti-automation check did NOT
   fire at 1 prompt per ~45 s. **Nano Banana Pro is still free but only
   768x1376** (no 2k option), so don't use it for this account; wait for
-  NB3 to reset. Failed tiles: their own "delete_forever" button removes
+  NB3 to reset. **Nano Banana 2.1 also still works when NB3 is limited**
+  (separate quota, as on 2026-12-08), tested on n-15/n-17: good mood, but
+  **also only 768x1376** and plainer, more CG detail than NB3's native
+  1530x2720. Usable in a pinch (Real-ESRGAN to 1440x2560), but NB3 is the
+  quality pick. Failed tiles: their own "delete_forever" button removes
   them; finished tiles: More options → Move to trash.
 - To do next run: n-15 … n-24, n-04 (v2 lighting), n-06-tricycles,
   n-07-curtains.

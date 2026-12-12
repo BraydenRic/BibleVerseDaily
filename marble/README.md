@@ -44,3 +44,11 @@ think twice before an account is built on them.
 Look of the free edition (first stills): glass marble, coloured bars on posts
 (orange / red / pink / slate), beige wall, camera following top-down-ish.
 Clean but plainer than satisfy3dverse (their keys are themed objects).
+
+## Test 1 result (2026-12-11): "Me Rehúso"
+
+Rendered in 3.5 min: 1080x1920, 531 frames, 17.7 s, H.264 + AAC (the
+`MMS_Song` strip sits at frame 37 = the first note). **Sync checked**: at
+every note time the marble is on a key, between notes it is in the air.
+Copy for the user: Downloads "MARBLE TEST - me rehuso.mp4" (delete after
+review). Waiting for the user's verdict.

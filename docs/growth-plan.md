@@ -373,6 +373,34 @@ saw "REA-Video" on Instagram):**
   tempo/sections/cut-on-beat %, voice/music stems, caption timing. Not a
   source of truth for AI-vs-3D-vs-real without the visual review. Still
   needs the video file (user saves references to Downloads).
+- **Other video skills compared (2026-12-12, user: "don't just look at this
+  one, look at a couple"; READMEs/SKILL.md read, not run):**
+  - **simcraft `reverse-engineer-video`** (github.com/dotslashsimran/simcraft,
+    MIT, Python + numpy + ffmpeg, optional OpenCV/tesseract/Whisper, no keys,
+    no network calls in its scripts): cuts + dissolves, per-shot camera
+    numbers (pan/tilt %/s, zoom, shake, push-in vs zoom from parallax), beats
+    and whether cuts land on them (with the chance rate), on-screen text,
+    contact sheet + timeline. The part rea-video lacks: **`compare.py`**
+    renders our remake next to the reference (`--mode side|stack|blend`,
+    stills at the same timestamps) so we can check a remake against a
+    reference by eye, frame by frame. Best second tool for "copy a proven
+    format" work (marble vs satisfy3dverse/73box, a template vs its trend).
+    Cloned to `~/tools/simcraft` (scripts read: subprocess only for
+    ffmpeg/tesseract). Running it was blocked by Claude Code's auto-mode
+    check (new third-party code), so it waits for the user's OK.
+  - **claude-watch** (alexlarcheveque, MIT, bash + yt-dlp + ffmpeg): `/watch`
+    with hook / retention / library presets; dense frames in the first
+    15-30 s. No audio or beat analysis; for our music-only Reels it is just a
+    frame grabber with a hook prompt. Skip.
+  - **claude-video `/watch`** (bradautomates, MIT): scene-change frames with
+    dedupe, transcript; optional Gemini engine (needs a key) that hears the
+    track. No beat analysis. Skip (we already pull frames).
+  - **head-of-content `video-content-analyzer`** (bradautomates, MIT): sends
+    the video to Gemini for hooks/structure; ships as a packaged .skill,
+    macOS/Cowork, needs Gemini + Apify keys. Skip.
+  - **Pick:** rea-video (installed) for the breakdown, plus simcraft's
+    `compare.py` for remake-vs-reference checks. None of them transcribes
+    notes or makes the video; they only measure.
 
 
 ## Idea 14 (user, 2026-12-10, by voice): insane cars / vehicles with "aura edits"

@@ -341,6 +341,9 @@ Pipeline (folder `snowman-inst3/`, same notes and audio as v2):
      ~4 px blur at this distance), shutter 0.15, softboxes reflection-only,
      roughness micro-variation on the kit, clean glass marble.
 3. `render_course.py` enables the GPU itself (`cycles_gpu.py`).
+4. **Result:** `snowman-inst3/snowman_v3.mp4` (git-ignored), 1440x2560 60 fps 31.2 s,
+   rendered in ~60 min; v2mix audio muxed on, 0 ms off Blender's track. Downloads
+   copy "MARBLE - snowman v3 photoreal.mp4" (v2 copy deleted).
 
 Faults hit (all fixed):
 - **Rendered on the CPU without saying so** (38 s/frame): the Cycles device is

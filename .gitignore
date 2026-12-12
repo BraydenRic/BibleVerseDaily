@@ -41,3 +41,5 @@ marble/**/*.local.json
 marble/snowman-official/melody.wav
 marble/snowman-official/*.blend
 marble/snowman-official/*.blend1
+marble/snowman-inst/*.blend
+marble/snowman-inst/*.blend1

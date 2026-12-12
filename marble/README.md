@@ -216,3 +216,28 @@ song) and is fine starting at the top.
 - `add_strike_fx.py` (hit glow) → `apply_background.py winter_night` →
   `render_course.py OUT 75` (new optional resolution percentage for quick
   1080p tests).
+
+**User (2026-12-12) on the real-song test: "this just doesn't work at all, let's
+go back to the no lyrics proven thing … the visuals need to be more clear, it
+almost looks foggy" + "I might want the different instrument things".**
+
+## Instruments version (2026-12-12): Snowman, no vocals, every hit an instrument
+
+- `marble/snowman/instrument_arrangement.py` → `marble/snowman-inst/`:
+  Hooktheory chorus beats 6-107 at dotted-quarter 66 (30.6 s), 90 hits; the
+  instrument changes every 12 hits (xylophone → glass bell (celesta) → hand
+  bell (tubular bells) → piano keys → trumpet → …) and each hit is rendered
+  with THAT instrument's GM sound, over a soft string pad (FluidR3_GM).
+  `instruments.json` = instrument per hit.
+- `marble/add_instruments.py course.blend instruments.json out.blend`: each
+  key gets its kit instrument as a child (shared mesh), long side ACROSS the
+  frame (key local X; along the key's Y they pointed at the camera end-on),
+  long ones 1.3 wide, round ones 0.95, top on the key's strike face; plank +
+  Key Base hidden; the key still drives timing, squash and glow.
+- `add_strike_fx.py` now glows the instruments too, glass gets a soft lilac
+  glow (white flash before), and **no compositor bloom** (it hazed the frame).
+- **Fog fix** (stills A/B): the glossy wall reflected blurry ghost keys + bloom
+  haze. winter_night is now a satin wall (rough 0.35, no coat), sky light 0.25,
+  sun 3.0.
+- `make_course.py <dir> FPS_30 12 7 20`: 5th arg = camera tilt in degrees
+  (looking down 20° shows instrument tops; the default -5° saw them edge-on).

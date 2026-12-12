@@ -16,6 +16,7 @@ song_dir = argv[0]
 fps_id = argv[1] if len(argv) > 1 else "FPS_30"
 GRAVITY = float(argv[2]) if len(argv) > 2 else None      # slower songs: lower gravity = keys closer together
 CAM_DISTANCE = float(argv[3]) if len(argv) > 3 else None
+CAM_TILT = float(argv[4]) if len(argv) > 4 else None     # degrees; looking down shows instrument tops
 
 # empty scene: drop the default cube / light, keep the scene itself
 for ob in list(bpy.data.objects):
@@ -35,6 +36,9 @@ res = bpy.ops.mms.generate_course(filepath=midi)
 print("generate:", res, "frames", scene.frame_start, scene.frame_end)
 if CAM_DISTANCE:
     scene.mms.cam_distance = CAM_DISTANCE
+if CAM_TILT is not None:
+    import math
+    scene.mms.cam_tilt = math.radians(CAM_TILT)
 # --- look: pastel wall + candy keys (free edition: wall colour, key colours by hand)
 WALL = (0.93, 0.86, 1.00, 1.0)            # bright lilac (the HDRI greys it, so start brighter)
 PALETTE = [(1.00, 0.22, 0.40), (0.18, 0.55, 1.00), (1.00, 0.62, 0.08),

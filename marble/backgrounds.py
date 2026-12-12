@@ -36,9 +36,11 @@ PRESETS = {
                          accent=("sparkle", (1.0, 0.95, 0.85), 1.6), vignette=0.4,
                          sky=(1.0, 0.86, 0.80), sky_strength=0.8, sun=2.0, exposure=-0.25),
     # winter night: deep blue gradient with drifting snow dots (Snowman)
-    "winter_night": dict(colours=((0.20, 0.30, 0.58), (0.03, 0.05, 0.16)), rough=0.08, coat=1.0,
+    # satin wall + darker sky light + stronger sun: the glossy version reflected blurry
+    # ghost keys and read as fog (user 2026-12-12)
+    "winter_night": dict(colours=((0.20, 0.30, 0.58), (0.03, 0.05, 0.16)), rough=0.35, coat=0.0,
                          accent=("snow", (0.95, 0.97, 1.0), 1.2), vignette=0.45,
-                         sky=(0.55, 0.65, 0.95), sky_strength=0.6, sun=1.8, exposure=0.0),
+                         sky=(0.55, 0.65, 0.95), sky_strength=0.25, sun=3.0, exposure=0.0),
     # mint to cream, satin, daytime and fresh
     "mint_cream": dict(colours=((0.98, 0.96, 0.88), (0.55, 0.85, 0.75)), rough=0.2, coat=0.6,
                        accent=("bokeh", (1.0, 1.0, 1.0), 0.14), vignette=0.25,

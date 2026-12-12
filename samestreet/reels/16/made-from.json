@@ -1,0 +1,9 @@
+{
+ "images": [
+  "../../explore/2026-12-12-round4/first-snow/1b.jpg",
+  "../../explore/2026-12-12-round4/first-snow/2a.jpg",
+  "../../explore/2026-12-12-round4/first-snow/3a.jpg",
+  "../../explore/2026-12-12-round4/first-snow/4b.jpg"
+ ],
+ "format": "animated (4 x 3 s Omni 1.2 Flash, 720p originals -> Real-ESRGAN 1440p + RIFE)"
+}

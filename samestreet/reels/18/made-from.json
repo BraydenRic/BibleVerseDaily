@@ -1,0 +1,9 @@
+{
+ "images": [
+  "../../explore/2026-12-12-round4/lantern-night/1a.jpg",
+  "../../explore/2026-12-12-round4/lantern-night/2b.jpg",
+  "../../explore/2026-12-12-round4/lantern-night/3a.jpg",
+  "../../explore/2026-12-12-round4/lantern-night/4b.jpg"
+ ],
+ "format": "animated (4 x 3 s Omni 1.2 Flash, 720p originals -> Real-ESRGAN 1440p + RIFE)"
+}

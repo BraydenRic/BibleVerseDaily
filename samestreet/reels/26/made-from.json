@@ -1,0 +1,9 @@
+{
+ "images": [
+  "../../explore/2026-12-12-round4/christmas-delivery/1a.jpg",
+  "../../explore/2026-12-12-round4/christmas-delivery/2a.jpg",
+  "../../explore/2026-12-12-round4/christmas-delivery/3b.jpg",
+  "../../explore/2026-12-12-round4/christmas-delivery/4a.jpg"
+ ],
+ "format": "animated (4 x 3 s Omni 1.2 Flash, 720p originals -> Real-ESRGAN 1440p + RIFE)"
+}

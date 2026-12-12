@@ -5,12 +5,38 @@ this file whenever something is learned or decided**, with dates.
 
 ## Status (update every session)
 
-- **2026-12-11 end of day:** Reel 01 posted. **02-13 queued on all three**
-  (Instagram/Facebook through `post.json` + `.github/workflows/reels.yml`,
-  which runs every 30 min and posts at 12:00 and 18:00; TikTok scheduled in
-  Studio). Two a day: noon = animated, 6 pm = beat-cut (table under
-  "Two posts a day"). **Next empty slots: Dec 17 18:00, Dec 18-23 (both),
-  Dec 24 12:00.**
+- **2026-12-11 night: the.same.street is queued through Dec 24, both slots.**
+  01 posted; 02-27 queued on Instagram/Facebook (post.json) and TikTok
+  (Studio). Folder 13 (christmas lights, Dec 24 18:00) was renamed to **27**
+  because the queue posts in folder order and stops at the first held Reel.
+  New tonight (all checked frame by frame before scheduling):
+
+  | # | when | type | theme | caption |
+  |---|---|---|---|---|
+  | 13 | Dec 17 18:00 | beat-cut | after the rain | the street right after it rains 🌧️✨ |
+  | 14 | Dec 18 12:00 | animated | balloon day | every house got the same balloon 🎈 |
+  | 15 | Dec 18 18:00 | beat-cut | sakura | spring never leaves this street 🌸 |
+  | 16 | Dec 19 12:00 | animated | first snow | the first snow, every year, exactly the same ❄️ |
+  | 17 | Dec 19 18:00 | beat-cut | nightmare | don't stay here after dark 🌑 |
+  | 18 | Dec 20 12:00 | animated | lantern night | one lantern for every house 🏮 |
+  | 19 | Dec 20 18:00 | beat-cut | golden hour | it's always 6:58pm here 🌇 |
+  | 20 | Dec 21 12:00 | animated | nightmare A (moons) | the moon here is wrong 🌕 |
+  | 21 | Dec 21 18:00 | beat-cut | autumn | the trees here never drop their leaves 🍂 |
+  | 22 | Dec 22 12:00 | animated | rainy night | this street when it rains at night 🌧️ |
+  | 23 | Dec 22 18:00 | beat-cut | bloom | every garden, one colour 🌷 |
+  | 24 | Dec 23 12:00 | animated | nightmare B | something is wrong on this street 🕯️ |
+  | 25 | Dec 23 18:00 | beat-cut | impossible homes 2 | which one would you live in? 🏠☁️ |
+  | 26 | Dec 24 12:00 | animated | christmas delivery | christmas gets delivered to the same street every year 🎁 |
+  | 27 | Dec 24 18:00 | beat-cut | christmas lights (was 13) | every house, the same christmas 🎄 |
+
+  **Next empty slot: Dec 25 12:00.** Animated: 28 clips x 9 credits = 252
+  (Omni 1.2 Flash, Frames, 720p, 3 s). Video download that works: tile
+  "More options" (eval click) → **hover** "Download" → click "Download" →
+  click "720p Original size" (clicking Download without the hover closes the
+  menu). Files arrive as `<Title>_<id>.mp4`; moved by download order.
+  Fault: Flow's video sub-mode flipped Frames → Ingredients once (after a
+  tile-menu test); the "Start" button vanishes, so batches stop safely.
+  Re-select Frames in the settings menu.
 - Beat-cut timing is final: the tapped template in `beats/04-template`
   (a test with extra drop cuts + rounded frames was rejected, 2026-12-11).
 - **Nightmare version in progress (user, 2026-12-11)**: 14 of 24 scenes

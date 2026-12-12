@@ -1,0 +1,9 @@
+{
+ "images": [
+  "../../explore/2026-12-12-nightmare/03a.jpg",
+  "../../explore/2026-12-12-nightmare/05a.jpg",
+  "../../explore/2026-12-12-nightmare/17a.jpg",
+  "../../explore/2026-12-12-nightmare/21a.jpg"
+ ],
+ "format": "animated (4 x 3 s Omni 1.2 Flash, 720p originals -> Real-ESRGAN 1440p + RIFE)"
+}

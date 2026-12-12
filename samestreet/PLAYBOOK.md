@@ -23,6 +23,10 @@ this file whenever something is learned or decided**, with dates.
   too much across Reels** (user, 2026-12-11: fine as it is, but avoid it
   from now on).
 - Chrome's TikTok and Instagram are logged into the.same.street.
+- **To study (user, 2026-12-11): Instagram @heavens_artcore**, "a similar
+  thing to the types of images and videos we are doing, except just
+  hyperrealistic"; user wants to try mimicking it (the technique, not the
+  content). Research its posts (look, motion, cuts, sounds, hooks) next.
 
 ## The look (user, 2026-12-10: "this is what I was looking for this entire time")
 

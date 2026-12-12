@@ -272,6 +272,37 @@ What they are (watched 2026-12-10 from the never.places login):
   compositions (his are "Original audio"), so start with public-domain or
   original melodies, or trending sounds used through Instagram's library.
 
+**Update (2026-12-11, user by voice): @satisfy3dverse** ("Satisfye3DVerse"),
+695K followers, 142 posts, "3D artist", bio links a piano-sample affiliate
+(producersupply). Same genre as @marvinblend: a ball (often themed: emoji,
+Doraemon) bounces down a scene of glossy objects on a soft pastel/grey
+backdrop (glass bells, rubber ducks, coloured note blocks, curved rails,
+chairs), every hit plays one note of a familiar melody; text is written into
+the 3D scene ("Guess these nostalgic melodies", "like & follow",
+"subscribe", the handle). ~29 s, 1080x1920, "Original audio". Story
+highlight "How I make it" only links a Reel (no real how-to).
+How these are made: Blender + a MIDI file. Ready-made Blender add-ons do
+exactly this (found 2026-12-11):
+- **Marble Studio Pro** (Qik3D, superhivemarket): MIDI in → looping course,
+  one key per note, solver places keys so the marble's (keyframed, not
+  simulated) arcs hit each on time; imports a same-named .wav/.mp3 aligned
+  to the notes. **Free edition** (no song-length cap); Pro $99 adds your own
+  models as keys (bells, drums), tracks, custom marble. Blender 4.2+. GPL.
+- **Marble Music Ball** (Rafeh3D, $25, GPL, **Windows only**, Blender
+  4.2-5.3): audio or MIDI in → marble run with bars, zigzag ladders, rails,
+  hanging bell tubes, custom objects as bars, two-marble duet, MP4 render
+  presets with sound.
+- Others: MIDI Music Visualizer Pro ($14), Music Ball ($5, beats tapped by
+  hand, no sound), MIDIAnimator / Pianimator (free MIDI → keyframes).
+- Or our own script with Blender's Python API (mido for the MIDI, ballistic
+  arcs between hit points, Eevee render on the RTX 4070 Ti Super, the note
+  samples mixed by ffmpeg at the hit times): free and fully controllable.
+This PC already has **Blender 4.5** (Windows). Plan if the user wants it:
+try Marble Studio Pro Free with a public-domain melody first (one test),
+then decide between Pro, Marble Music Ball, or our own script. Music rights:
+famous melodies are copyrighted compositions; use public-domain/original
+melodies or Instagram-library sounds.
+
 ## Idea 14 (user, 2026-12-10, by voice): insane cars / vehicles with "aura edits"
 
 "crazy looking freaking cars that just look insane, or any cars, vehicles,

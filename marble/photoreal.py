@@ -1,0 +1,246 @@
+"""Photoreal pass for a finished course (after add_strike_fx + apply_background):
+Cycles on the GPU, a real studio HDRI in the reflections, depth of field, and a
+night backdrop of out-of-focus fairy lights instead of the flat wall.
+
+Why (user, 2026-12-12, on Snowman v2): "the background just kind of looks a
+little bit bland and low definition … the notes could look more HD or like 4K
+… when I'm watching these videos it literally looks like it's too real to be
+true." EEVEE's raster look reads as "game"; path tracing gives real glass on
+the marble, real metal reflections and soft contact shadows. Bokeh lights give
+the background depth and detail without competing with the instruments.
+
+    blender.exe -b course_final.blend --python marble/photoreal.py -- <out.blend> [samples] [fstop]
+
+Needs ~/hdri/ph/studio_small_09_2k.exr (Poly Haven, CC0):
+    https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/studio_small_09_2k.exr
+"""
+import math
+import os
+import random
+import subprocess
+import sys
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+args = sys.argv[sys.argv.index("--") + 1:]
+OUT = args[0]
+SAMPLES = int(args[1]) if len(args) > 1 else 96   # 48 left denoiser blotches in the glass
+# Non-physical f-stop on purpose: at Marble Studio's camera distance a real f/2.8
+# blurred the background lights ~4 px (they read as sharp stars, test 2026-12-12).
+FSTOP = float(args[2]) if len(args) > 2 else 1.0   # 0.5 softened keys right next to the marble
+HDRI = subprocess.run(["wslpath", "-w", os.path.expanduser("~/hdri/ph/studio_small_09_2k.exr")],
+                      capture_output=True, text=True).stdout.strip() if os.name != "nt" else None
+if not HDRI:   # running in Windows Blender: build the WSL path by hand
+    HDRI = r"\\wsl.localhost\Ubuntu\home\lm1\hdri\ph\studio_small_09_2k.exr"
+sc = bpy.context.scene
+
+# ---- Cycles on the GPU (OptiX), adaptive sampling + OptiX denoiser
+sc.render.engine = "CYCLES"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cycles_gpu  # noqa: E402
+cycles_gpu.enable(sc)          # also called by render_course.py: the device is a per-session preference
+sc.cycles.samples = SAMPLES
+sc.cycles.use_adaptive_sampling = True
+sc.cycles.adaptive_threshold = 0.01
+sc.cycles.use_denoising = True
+sc.cycles.denoiser = "OPTIX"
+sc.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+sc.cycles.max_bounces = 6
+sc.cycles.glossy_bounces = 4
+sc.cycles.transmission_bounces = 8
+sc.cycles.caustics_reflective = False   # caustics cost time and only add fireflies here
+sc.cycles.caustics_refractive = False
+sc.cycles.blur_glossy = 0.5           # tames fireflies from the glass marble's caustics
+sc.cycles.sample_clamp_indirect = 8.0
+sc.render.use_persistent_data = True  # keeps the BVH between frames: much faster animation renders
+
+# ---- colour: AgX for photographic highlights (the glow + lights roll off softly)
+sc.view_settings.view_transform = "AgX"
+sc.view_settings.look = "AgX - Medium High Contrast"
+sc.view_settings.exposure = 0.0
+
+# ---- world: the HDRI lights + reflects; the camera never sees it (deep night colour instead)
+world = bpy.data.worlds.new("Photo World")
+world.use_nodes = True
+nt = world.node_tree
+N = nt.nodes
+for n in list(N):
+    if n.type != "OUTPUT_WORLD":
+        N.remove(n)
+out = next(n for n in N if n.type == "OUTPUT_WORLD")
+env = N.new("ShaderNodeTexEnvironment")
+env.image = bpy.data.images.load(HDRI)
+mapping = N.new("ShaderNodeMapping")
+mapping.inputs["Rotation"].default_value = (0, 0, math.radians(200))
+tc = N.new("ShaderNodeTexCoord")
+nt.links.new(tc.outputs["Generated"], mapping.inputs["Vector"])
+nt.links.new(mapping.outputs["Vector"], env.inputs["Vector"])
+studio = N.new("ShaderNodeBackground")
+studio.inputs["Strength"].default_value = 1.0
+nt.links.new(env.outputs["Color"], studio.inputs["Color"])
+# what the camera sees: a deep night gradient in SCREEN space (Window coords),
+# lighter navy near the top, near-black at the bottom, darker corners
+night = N.new("ShaderNodeBackground")
+night.inputs["Strength"].default_value = 1.0
+win = N.new("ShaderNodeTexCoord")
+sep = N.new("ShaderNodeSeparateXYZ")
+nt.links.new(win.outputs["Window"], sep.inputs["Vector"])
+grad = N.new("ShaderNodeValToRGB")
+grad.color_ramp.elements[0].color = (0.002, 0.003, 0.010, 1)
+grad.color_ramp.elements[1].color = (0.018, 0.030, 0.080, 1)
+nt.links.new(sep.outputs["Y"], grad.inputs["Fac"])
+dist = N.new("ShaderNodeVectorMath")
+dist.operation = "DISTANCE"
+dist.inputs[1].default_value = (0.5, 0.55, 0.0)
+nt.links.new(win.outputs["Window"], dist.inputs[0])
+vig = N.new("ShaderNodeMapRange")
+vig.inputs["From Min"].default_value = 0.25
+vig.inputs["From Max"].default_value = 0.8
+vig.inputs["To Min"].default_value = 1.0
+vig.inputs["To Max"].default_value = 0.35
+nt.links.new(dist.outputs["Value"], vig.inputs["Value"])
+shade = N.new("ShaderNodeMix")
+shade.data_type = "RGBA"
+shade.blend_type = "MULTIPLY"
+shade.inputs["Factor"].default_value = 1.0
+nt.links.new(grad.outputs["Color"], shade.inputs[6])
+nt.links.new(vig.outputs["Result"], shade.inputs[7])
+nt.links.new(shade.outputs[2], night.inputs["Color"])
+lp = N.new("ShaderNodeLightPath")
+mix = N.new("ShaderNodeMixShader")
+nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs["Fac"])
+nt.links.new(studio.outputs["Background"], mix.inputs[1])
+nt.links.new(night.outputs["Background"], mix.inputs[2])
+nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+sc.world = world
+
+# ---- lights: softboxes reflect only (Cycles: no diffuse ray visibility), the sun stays soft
+for ob in bpy.data.objects:
+    if ob.name.startswith("BG_Softbox"):
+        ob.visible_diffuse = False
+        ob.data.energy *= 0.6
+    if ob.name == "BG_Sun":
+        ob.data.energy = 3.5
+        ob.data.angle = math.radians(8)
+
+# ---- backdrop: hide the flat wall, put a deep night plane far behind + fairy lights
+wall = bpy.data.objects.get("MMS_Wall")
+if wall:
+    wall.hide_render = True
+keys = [o for o in bpy.data.objects if "MMS_T" in o.keys()]
+pts = [o.matrix_world.translation for o in keys]
+x0, x1 = min(p.x for p in pts) - 9, max(p.x for p in pts) + 9
+z0, z1 = min(p.z for p in pts) - 12, max(p.z for p in pts) + 10
+
+# (No backdrop plane: a lit plane read as a flat wall with a hard edge, test 2026-12-12.
+# The camera sees the world's night gradient instead.)
+
+random.seed(7)
+WARM = [(1.0, 0.72, 0.38), (1.0, 0.80, 0.50), (1.0, 0.62, 0.30), (1.0, 0.86, 0.66)]
+ACCENT = [(0.45, 0.65, 1.0), (1.0, 0.45, 0.45), (0.55, 1.0, 0.70)]
+light_mats = []
+# dim enough that each out-of-focus disc stays see-through (at 18 they clipped to
+# solid cream balls); three brightness tiers so the field has depth
+TIERS = (1.6, 3.2, 6.0)
+PALETTE = [(c, k) for c in WARM + ACCENT for k in TIERS]
+for i, (c, k) in enumerate(PALETTE):
+    m = bpy.data.materials.new(f"Fairy {i}")
+    m.use_nodes = True
+    m.node_tree.nodes.remove(m.node_tree.nodes["Principled BSDF"])
+    em = m.node_tree.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (*c, 1)
+    em.inputs["Strength"].default_value = k
+    m.node_tree.links.new(em.outputs["Emission"], m.node_tree.nodes["Material Output"].inputs["Surface"])
+    light_mats.append(m)
+bm = bmesh.new()
+# far behind (8-32) so depth of field turns them into soft bokeh discs; the
+# region widens with depth to fill the camera's view at that distance
+count = int((x1 - x0 + 24) * (z1 - z0 + 24) * 0.08)
+for _ in range(count):
+    y = random.uniform(8.0, 32.0)
+    grow = 4 + y * 0.45
+    r = random.uniform(0.05, 0.12) * (0.6 + y / 32)
+    centre = Vector((random.uniform(x0 - grow, x1 + grow), y, random.uniform(z0 - grow, z1 + grow)))
+    geom = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
+    for v in geom["verts"]:
+        v.co += centre
+    ci = random.randrange(len(WARM)) if random.random() < 0.85 else len(WARM) + random.randrange(len(ACCENT))
+    mi = ci * len(TIERS) + random.choices(range(len(TIERS)), weights=(5, 3, 1))[0]
+    for f in {f for v in geom["verts"] for f in v.link_faces}:
+        f.material_index = mi
+me = bpy.data.meshes.new("Fairy Lights")
+bm.to_mesh(me)
+bm.free()
+fairy = bpy.data.objects.new("Fairy Lights", me)
+for m in light_mats:
+    fairy.data.materials.append(m)
+fairy.visible_diffuse = False      # they read as distant lights, not as lamps lighting the keys
+fairy.visible_shadow = False
+sc.collection.objects.link(fairy)
+print(f"backdrop x {x0:.1f}..{x1:.1f} z {z0:.1f}..{z1:.1f}, {count} fairy lights")
+
+# ---- camera: depth of field focused on the marble
+cam = sc.camera
+marble = bpy.data.objects.get("Hero Marble")
+cam.data.dof.use_dof = True
+cam.data.dof.focus_object = marble
+cam.data.dof.aperture_fstop = FSTOP
+cam.data.dof.aperture_blades = 7
+cam.data.dof.aperture_rotation = math.radians(10)
+
+# ---- instruments: tiny surface imperfection so they read as real objects, not CG
+for m in bpy.data.materials:
+    if not m.use_nodes or not m.name.startswith("K2 "):
+        continue
+    b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if b is None or b.inputs["Roughness"].is_linked:
+        continue
+    nz = m.node_tree.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 40.0
+    nz.inputs["Detail"].default_value = 6.0
+    mr = m.node_tree.nodes.new("ShaderNodeMapRange")
+    base_r = b.inputs["Roughness"].default_value
+    mr.inputs["To Min"].default_value = max(0.0, base_r - 0.04)
+    mr.inputs["To Max"].default_value = base_r + 0.06
+    m.node_tree.links.new(nz.outputs["Fac"], mr.inputs["Value"])
+    m.node_tree.links.new(mr.outputs["Result"], b.inputs["Roughness"])
+
+# short shutter: the camera tracks the marble, so a long one smeared every key
+sc.render.use_motion_blur = True
+sc.render.motion_blur_shutter = 0.15
+
+# ---- the marble: clean clear glass with a candy-red ribbon (Marble Studio's own
+# swirl + air bubbles turned into grimy white flecks under path tracing)
+def _bsdf(name):
+    m = bpy.data.materials.get(name)
+    if not (m and m.use_nodes):
+        return None, None
+    return m, next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+
+
+def _replace_with_principled(name, **vals):
+    m = bpy.data.materials.get(name)
+    if m is None:
+        return
+    m.use_nodes = True
+    nt2 = m.node_tree
+    out2 = next(n for n in nt2.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output)
+    b = nt2.nodes.new("ShaderNodeBsdfPrincipled")
+    for k, v in vals.items():
+        b.inputs[k].default_value = v
+    nt2.links.new(b.outputs["BSDF"], out2.inputs["Surface"])
+    if out2.inputs["Volume"].is_linked:
+        for l in list(out2.inputs["Volume"].links):
+            nt2.links.remove(l)
+
+
+_replace_with_principled("MMS_Marble_Mat", **{"Base Color": (1, 1, 1, 1), "Roughness": 0.0,
+                                              "Transmission Weight": 1.0, "IOR": 1.52})
+_replace_with_principled("MMS_Marble_Ribbon_Mat", **{"Base Color": (0.85, 0.04, 0.08, 1), "Roughness": 0.2,
+                                                     "Coat Weight": 1.0, "Coat Roughness": 0.02})
+_replace_with_principled("MMS_Marble_Air_Mat", **{"Base Color": (1, 1, 1, 1), "Roughness": 0.0,
+                                                  "Transmission Weight": 1.0, "IOR": 1.0, "Alpha": 0.0})
+bpy.ops.wm.save_as_mainfile(filepath=OUT)
+print("photoreal ->", OUT)

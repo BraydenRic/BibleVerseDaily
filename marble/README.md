@@ -317,3 +317,38 @@ Fix, all repeatable:
    user: instruments small in frame (camera 7 could go ~6), steel pan a bit
    glassy, piano keys glow/squash but don't press down, CG-toy look (not 73box
    photoreal).
+
+## Snowman v3: photoreal (2026-12-12 evening)
+
+**User on v2: "not bad … it almost looks like it is 30 FPS … the background
+just kind of looks a little bit bland and low definition … the notes could look
+more HD or like 4K … these videos literally look too real to be true … re-render
+with all that in mind and any other improvements you can think of."**
+
+Pipeline (folder `snowman-inst3/`, same notes and audio as v2):
+1. `make_course.py snowman-inst3 FPS_60 12 6 28 0.5 0.1` (60 fps, camera 6
+   instead of 7 = bigger instruments) → `add_instruments.py … v2` (0 / 0
+   overlaps) → `add_strike_fx.py` → `apply_background.py winter_night`.
+2. **`photoreal.py course_final.blend -- course_photo.blend [samples 96] [fstop 1.0]`**:
+   - Cycles on the RTX 4070 Ti Super (OptiX), adaptive 0.01, OptiX denoiser,
+     no caustics, persistent data. **~2.7 s/frame at 1440x2560** (60 fps, 31 s
+     = 1873 frames ≈ 85 min).
+   - World: Poly Haven `studio_small_09_2k.exr` (CC0, `~/hdri/ph/`) lights and
+     reflects; the camera sees a screen-space night gradient with a vignette.
+   - Flat wall hidden; ~540 fairy lights 8-32 units behind, three dim
+     brightness tiers, out of focus = soft bokeh.
+   - DOF on the marble at f/1.0 (non-physical on purpose: real f/2.8 gave
+     ~4 px blur at this distance), shutter 0.15, softboxes reflection-only,
+     roughness micro-variation on the kit, clean glass marble.
+3. `render_course.py` enables the GPU itself (`cycles_gpu.py`).
+
+Faults hit (all fixed):
+- **Rendered on the CPU without saying so** (38 s/frame): the Cycles device is
+  a user preference, not saved in the .blend. Every render script calls
+  `cycles_gpu.enable()`.
+- A lit backdrop plane read as a flat wall with a hard edge → dropped.
+- Fairy lights at emission 18 clipped to solid cream balls → 1.6 / 3.2 / 6.0.
+- f/0.5 softened keys right beside the marble, shutter 0.35 smeared every key
+  (the camera tracks the ball), 48 samples left blotches in the glass.
+- Marble Studio's marble swirl + air bubbles turned into grimy white flecks →
+  replaced with clear glass.

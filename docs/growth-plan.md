@@ -303,6 +303,36 @@ then decide between Pro, Marble Music Ball, or our own script. Music rights:
 famous melodies are copyrighted compositions; use public-domain/original
 melodies or Instagram-library sounds.
 
+**Update (2026-12-12, user): @73boxofficial**, "another unique really good
+example". 1.8M followers, 496 posts, "Digital creator", YouTube @73box. Reels
+studied (views from the Reels tab):
+- 7.5M "Top Old Roblox Songs 🥺" (57 s; 767K likes, 163K shares), 6.1M
+  "Melodies you couldn't escape from 2017-2020" (65 s), 5.8M "TOP PHONK
+  Melodies You Can't Escape From EVERY ERA" (348 s, horizontal, links the
+  full YouTube video), 5.1M "Songs you couldn't get out of your head from
+  1999-2016" (62 s), 3.2M horizontal re-post of the Roblox one, 2.8M, 2.4M …
+  Flop for contrast: 27.6K "Top Iconic Video Game Songs" (35 s, horizontal,
+  3 days old). Typical spread 65K-7.5M; most 100K-1M.
+- **Format:** a MEDLEY, not one song: 5-6 instantly recognisable melodies,
+  ~10 s each, as a countdown (#5 → #1 with coloured round-counter dots) or
+  "Guess with 1 note?" rounds, or "Sounds everyone has heard". New melody
+  every ~10 s keeps attention; comments list the songs; nostalgia drives
+  shares ("Roblox ❎ YouTube 2016 ✅").
+- **Topics:** eras and childhood: old Roblox songs, "melodies you couldn't
+  escape from <years>", core-memory songs, phonk, game themes.
+- **Look:** photoreal studio set, not cartoon: bright white/grey wall, wooden
+  shelves, dark slate slabs, copper/chrome blocks, coloured acrylic tiles,
+  real instruments (saxophones, flutes, cymbals, chimes, music-box combs),
+  holes in the wall the marble disappears into and comes out of, a red-white
+  swirl marble, soft daylight and **shallow depth of field** (miniature /
+  macro feel). Top-centre bold text with stroke. 1080x1920.
+- **Audio:** "Original audio", melodies only (no vocals), credited "Audio
+  from @dj_kartier" (a Kartier piano sponsor: "play these sounds in real life
+  with the Kartier piano in my bio").
+- **For us:** the instrument-swap engine already fits; change the format to a
+  5-melody nostalgia countdown (~50-60 s), a photoreal bright studio look
+  with depth of field, an instrument set per song, and the round counter.
+
 ## Idea 14 (user, 2026-12-10, by voice): insane cars / vehicles with "aura edits"
 
 "crazy looking freaking cars that just look insane, or any cars, vehicles,

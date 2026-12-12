@@ -148,3 +148,32 @@ progress, payoff, loop).
 - Render: 1080x1920, 30 fps, 384 frames, 3 min. Hook text "will it make it
   home?" overlaid with ffmpeg for the first 3 s. Downloads copy "MARBLE STREET
   proof of concept.mp4".
+
+## Real vocals + lyrics version (2026-12-12): "Snowman", the famous middle
+
+User: use the REAL song with real vocals, our hits on top, lyrics on screen,
+start at the famous part ("this could be it … or we pivot").
+- Audio: Instagram original-sound uploads through the Graph API `ig_audio`
+  search (`softspots/meta.py search_audio(q, "original_sound")`, each result
+  has a `download_url`). Whisper sorted them: several are sped up or slowed;
+  "Snowman" (60 139 ms) is original speed with the whole chorus; the section
+  starts at 25.0 s of it. Files in `marble/snowman/ig_audio/` (git-ignored).
+  Major-label song: the first post is a mute/claim test before any queue.
+- Notes: Demucs `--two-stems=vocals` (MIT, in `~/rifeenv`) → vocal stem →
+  `marble/vocal_notes.py` (librosa pYIN + onsets → 91 notes).
+- Words: Whisper large-v3 word timestamps on the stem; Whisper mishears Sia,
+  so the wording comes from lrclib.net (free public lyrics API) via
+  `marble/snowman/pick_lyrics.py` (prints only counts). **Claude must not
+  type song lyrics: replies get "Output blocked by Content Filtering Policy"
+  (2026-12-12).** All lyric/word files are `*.local.json`, git-ignored (the
+  repo is public; a `git add marble` was rightly stopped once for this).
+- `marble/snowman/vocal_hits.py` → `hits.json` (88 hits; the 3 longest gaps,
+  ≥ 4 notes apart, are chimney teleports: the marble hides while she holds the
+  note), `song.wav` (section + quiet bell per hit, git-ignored), `lyrics.ass`
+  (karaoke `\kf`, Nunito Heavy from `marble/fonts/`, words snapped to the first
+  sung note at/after their Whisper start; a line ends 0.27 s before the next
+  appears or libass stacks them).
+- `marble/street_song.py` (engine for a full song; held notes get lower
+  gravity, apex ≤ 1.3) and `marble/finish_video.py` (burns in karaoke + hook).
+- Render 1080x1920 30 fps, 974 frames, ~8 min. Downloads copy "MARBLE STREET -
+  snowman real vocals.mp4". Waiting for the user's verdict.

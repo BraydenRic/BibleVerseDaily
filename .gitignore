@@ -37,3 +37,4 @@ marble/*/lyrics.ass
 marble/*/song.wav
 marble/*/street_song.blend
 marble/*/street_song.blend1
+marble/**/*.local.json

@@ -146,7 +146,7 @@ for li, line in enumerate(lines):
     n = len(line.split())
     starts = t0[i:i + n]
     nxt = t0[i + n] if i + n < len(t0) else starts[-1] + 1.6
-    line_end = min(nxt, starts[-1] + 2.2)
+    line_end = min(nxt - 0.27, starts[-1] + 2.2)      # gone before the next line fades in (no stacking)
     show_from = starts[0] - 0.25
     parts = []
     for k, word in enumerate(line.split()):

@@ -52,3 +52,28 @@ Rendered in 3.5 min: 1080x1920, 531 frames, 17.7 s, H.264 + AAC (the
 every note time the marble is on a key, between notes it is in the air.
 Copy for the user: Downloads "MARBLE TEST - me rehuso.mp4" (delete after
 review). Waiting for the user's verdict.
+
+## Test 2 (2026-12-11): all instruments, HD, smooth
+
+User on test 1: "not a bad start … a little bland … could be more HD and
+smooth … can we add other instruments … the trumpet … all the different
+instruments."
+- **Arrangement**: `marble/build_arrangement.py <dir> <chorus notes.json>`
+  builds `arrangement.mid` from Hooktheory's Intro (id yvmrLDazxOW: the hook
+  + tresillo chord stabs) and Chorus (kwxAQzrLxKG): intro beats 1-16 then
+  the chorus = 27.4 s. Tracks: trumpet lead (GM 56), electric-piano chord
+  stabs in the 3-3-2 rhythm (GM 4), synth bass on the same rhythm (GM 38),
+  dembow drums (kick every beat, snare/clap on the "a", soft hats).
+  `melody.mid` (what the marble plays) = the lead **plus the intro chord
+  stabs**, because the hook alone hits once per 2 beats (too sparse; the
+  first v2 stills looked empty). 107 hits.
+- **Sound**: FluidR3_GM soundfont (MIT; from Ubuntu's fluid-soundfont-gm
+  package via `apt-get download` + `dpkg-deb -x` into `~/sf2`, no sudo) +
+  fluidsynth from conda-forge (`~/fsenv`):
+  `~/fsenv/bin/fluidsynth -ni -g 0.7 -r 48000 -F mix_raw.wav ~/sf2/x/usr/share/sounds/sf2/FluidR3_GM.sf2 arrangement.mid`,
+  then `ffmpeg -af loudnorm=I=-14:TP=-1.5` → `melody.wav`.
+- **HD + smooth**: `make_course.py <dir> FPS_60` now renders 1440x2560,
+  60 fps, EEVEE 128 samples, motion blur, AgX "Punchy" look, exposure
+  +0.45; wall bright lilac, keys in a saturated candy palette (set through
+  each key's `MMS_KeyColor` + the wall material's Base Color). First pass
+  with soft pastels was washed out by the HDRI (wall read beige-grey).

@@ -18,7 +18,7 @@ fps = scene.render.fps / scene.render.fps_base
 keys = [o for o in bpy.data.objects if "MMS_T" in o.keys()]
 t0 = min(float(k["MMS_T"]) for k in keys)
 
-GLOW_PEAK = 3.0        # emission strength at the hit (6 washed the colour out to white)
+GLOW_PEAK = 1.6        # emission at the hit; 3+ clips to white under the Standard view
 GLOW_FRAMES = 0.30     # seconds for the glow to fade
 SQUASH = 0.10          # 10% dip and spring back
 SQUASH_FRAMES = 0.18   # seconds

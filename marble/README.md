@@ -93,3 +93,29 @@ by an OBJECT Attribute node into the key material's Emission Strength (×3,
 emission colour = the key colour), a 10% squash-and-spring on the hit, and a
 compositor Glare (Bloom, threshold 1) so only the lit key halos. Stills
 checked: works; peak 6 washed the keys to white, now 3.
+
+## Instrument kit + backgrounds (2026-12-12)
+
+- **Kit** (`marble/build_instruments.py` → `marble/kit/instruments.blend`, sheet
+  `kit/instruments_sheet.jpg`): trumpet, drum, xylophone bar, piano keys, hand
+  bell, cymbal, glass bell, sleigh bells, all procedural (bmesh lathe profiles,
+  bevelled curves, primitives), glossy materials (brass, chrome, gold, glass with
+  raytraced refraction, candy coat). Built at the origin, strike face +Z,
+  ~1.6 wide (a Marble Studio key's size). Showcase faults fixed on the way:
+  glass rendered grey until `surface_render_method="DITHERED"` +
+  `use_raytrace_refraction`; Standard view + 1200 W area lights blew out; the
+  framing offset had sin/cos swapped. Waiting for the user's OK before use.
+- **Backgrounds** (`marble/backgrounds.py`, `apply(scene, name)`; sheet
+  `backgrounds/backgrounds_v2_sheet.jpg`): navy_bokeh, lilac_mirror,
+  dusk_sparkle, winter_night (Snowman), mint_cream. Each = screen-space
+  gradient (Window coords; a wall-space gradient is never seen because the
+  camera follows the marble) + vignette + finish (low roughness + coat = keys
+  reflect) + wall-space Voronoi accent (soft bokeh discs / sparkles / snow,
+  lightly emissive, drifting past as the camera moves) + studio light
+  (solid-colour world + soft sun) replacing the add-on's glasshouse HDRI,
+  whose windows showed in glossy walls. User (2026-12-12): "decent … have a
+  few backgrounds to choose between depending on the song … make them better".
+- Hit glow peak lowered to 1.6 (3+ clips to white under the Standard view).
+- Testing at 30 fps or short clips, finals at 60 fps (user, 2026-12-12).
+- Video length target ~30 s (satisfy3dverse ~29 s).
+- The add-on zip is kept at `~/marble_studio_1.0.1.zip` (not in the repo).

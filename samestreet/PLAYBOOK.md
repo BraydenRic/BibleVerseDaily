@@ -36,6 +36,8 @@ this file whenever something is learned or decided**, with dates.
   after "Edit cover"), and on Reel 24 the music-check switch didn't take
   the scripted click; a real click on `[data-e2e=copyright_container]
   .Switch__thumb` fixed it.
+  **User review (2026-12-11, by voice): 13-26 "all fine"**, no changes;
+  Downloads review copies deleted.
   **Next empty slot: Dec 25 12:00.** Animated: 28 clips x 9 credits = 252
   (Omni 1.2 Flash, Frames, 720p, 3 s). Video download that works: tile
   "More options" (eval click) → **hover** "Download" → click "Download" →

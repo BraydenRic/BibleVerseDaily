@@ -295,3 +295,18 @@ Fix, all repeatable:
    `C:\Users\<you>\AppData\Local\Temp\x.mp4`), then move the file: an output
    path under `\\wsl.localhost\...` rendered every frame and wrote NO file, with
    no error (lost 34 min, 2026-12-12).
+7. **Better sounds** (`marble/mix_hits.py`, run with `~/rifeenv/bin/python`,
+   needs `mido`): `mix_hits.py snowman-inst2/arrangement.mid snowman-inst2/melody_v2mix.wav 1=glock 2=marimba`.
+   - Glockenspiel + marimba = **real recordings, VSCO 2 CE (CC0)**, in
+     `~/samples/vsco2ce/` (download list in the script's docstring). Every VSCO
+     file sounds **one octave above its name** (pYIN: "C4" marimba = 526 Hz).
+   - The rest from **MuseScore_General.sf2** (MIT, `~/sf2/msg/`, from
+     ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/): only its piano
+     is new (sampled Steinway); celesta, music box, glockenspiel, marimba and
+     steel drums there are still FluidR3 samples, so a soundfont swap alone
+     changes little.
+   - Each instrument is levelled by the median RMS of the first 150 ms after its
+     hits (whole-stem RMS left the marimba 5 dB quiet): all six land within
+     1.6 dB. Pad 20 dB under. Hits within 15 ms of the note times (onset check).
+   - The rendered video keeps its timing: mux the new wav over it with ffmpeg
+     (audio t=0 = first note = first video frame).

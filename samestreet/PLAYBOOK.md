@@ -442,3 +442,28 @@ the pond, one dark square in a lit grid, footprints to one door).
   them; finished tiles: More options → Move to trash.
 - To do next run: n-15 … n-24, n-04 (v2 lighting), n-06-tricycles,
   n-07-curtains.
+
+## Round 4 + second Google account (2026-12-11 evening)
+
+- **Second Flow account (user's idea, 2026-12-11):** when the Ultra
+  account's NB3 hit its daily limit, the user's other Google account
+  (Chrome **/u/0**) still had NB3 2k free. Project there: "the.same.street".
+  The style reference is uploaded as `u-style.jpg` (ingredient option name
+  "u-style.jpg Image"); the file is in the repo at `brand/u-style.jpg`.
+  Upload method: Add media menu → `upload getByRole('menuitem', { name:
+  /Upload/ }) <absolute WSL path>` (browsermcp sets the file chooser).
+  **That account's own NB3 limit came after only ~37 prompts** (vs ~125 on
+  the Ultra account), so it's a top-up, not a replacement.
+- Done there: nightmare n-15…n-24, n-04 v2, n-06 tricycles, n-07 curtains
+  (nightmare set complete: 24 scenes x2 = 48 images), and round 4
+  (`explore/2026-12-12-round4/`, prompts.json has 83): impossible homes
+  04-11, balloon day 1-4, lantern night 1-4, christmas delivery 1-4,
+  autumn 01-05. **Still to make (next NB3 run):** autumn 06-11, after the
+  rain, sakura, golden hour, bloom (11 each), first snow 1-4, rainy night 1-4.
+- Download trick used: after each batch of 5 prompts download tiles 2-11
+  (the newest prompt may still be rendering; it's picked up next batch).
+- **Coverage plan for the open slots (Dec 17 18:00 → Dec 24 12:00):**
+  noon animated x7 = balloon day, lantern night, christmas delivery
+  (Dec 24 noon), nightmare x2, impossible homes, first snow or rainy night;
+  6 pm beat-cuts x7 = nightmare, autumn, after the rain, sakura, golden
+  hour, bloom, + one more. Beat-cut images wait for tomorrow's NB3 run.

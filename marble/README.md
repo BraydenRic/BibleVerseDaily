@@ -310,3 +310,10 @@ Fix, all repeatable:
      1.6 dB. Pad 20 dB under. Hits within 15 ms of the note times (onset check).
    - The rendered video keeps its timing: mux the new wav over it with ffmpeg
      (audio t=0 = first note = first video frame).
+8. **Result (2026-12-12):** `snowman-inst2/snowman_v2.mp4` (git-ignored), 1440x2560
+   30 fps, 31.2 s; new audio vs Blender's own track 3 ms apart (onset
+   cross-correlation). Downloads copies for the user: "MARBLE - snowman v2.mp4",
+   "MARBLE instruments v2.jpg" (delete once reviewed). Still weaker, told the
+   user: instruments small in frame (camera 7 could go ~6), steel pan a bit
+   glassy, piano keys glow/squash but don't press down, CG-toy look (not 73box
+   photoreal).

@@ -29,6 +29,13 @@ this file whenever something is learned or decided**, with dates.
   | 26 | Dec 24 12:00 | animated | christmas delivery | christmas gets delivered to the same street every year 🎁 |
   | 27 | Dec 24 18:00 | beat-cut | christmas lights (was 13) | every house, the same christmas 🎄 |
 
+  **TikTok: all 14 scheduled the same night** (cover, AI label, both
+  checks clear, each confirmed once in the content list; ~21 uploads that
+  day without hitting TikTok's daily content-check limit). Two faults:
+  the cover editor sometimes takes >3 s to show "Upload cover" (wait 6 s
+  after "Edit cover"), and on Reel 24 the music-check switch didn't take
+  the scripted click; a real click on `[data-e2e=copyright_container]
+  .Switch__thumb` fixed it.
   **Next empty slot: Dec 25 12:00.** Animated: 28 clips x 9 credits = 252
   (Omni 1.2 Flash, Frames, 720p, 3 s). Video download that works: tile
   "More options" (eval click) → **hover** "Download" → click "Download" →
@@ -52,7 +59,14 @@ this file whenever something is learned or decided**, with dates.
 - **To study (user, 2026-12-11): Instagram @heavens_artcore**, "a similar
   thing to the types of images and videos we are doing, except just
   hyperrealistic"; user wants to try mimicking it (the technique, not the
-  content). Research its posts (look, motion, cuts, sounds, hooks) next.
+  content). First look (2026-12-11): a tiny account (4 Reels, 12 followers,
+  9-16 s each, "Original audio", backrooms/dreamcore hashtags) that
+  **reposts @dreamz.core** (its watermark is on the video). The look:
+  photoreal dreamcore, e.g. a car-window POV past a lone house in a snowy
+  field under a huge glowing sunset sky with cloud streaks. So the real
+  source to study is **@dreamz.core**. Not finished: Chrome blocked the
+  extra frame downloads from instagram.com after the first one (allow
+  "multiple downloads" for instagram.com or ask the user).
 
 ## The look (user, 2026-12-10: "this is what I was looking for this entire time")
 
@@ -468,7 +482,11 @@ the pond, one dark square in a lit grid, footprints to one door).
   (separate quota, as on 2026-12-08), tested on n-15/n-17: good mood, but
   **also only 768x1376** and plainer, more CG detail than NB3's native
   1530x2720. Usable in a pinch (Real-ESRGAN to 1440x2560), but NB3 is the
-  quality pick. Failed tiles: their own "delete_forever" button removes
+  quality pick. **User, 2026-12-11: "can't we just use Nano Banana 2.1? I
+  don't think it's that much worse"** → when NB3 is limited, use 2.1 and
+  run `architecture/sr_image.py` on the folder (x4 Real-ESRGAN, area down
+  to 2720 tall; keeps the 768 original as NAME.768.jpg, git-ignored).
+  2.1 had no limit for 60 prompts in a row that night. Failed tiles: their own "delete_forever" button removes
   them; finished tiles: More options → Move to trash.
 - To do next run: n-15 … n-24, n-04 (v2 lighting), n-06-tricycles,
   n-07-curtains.

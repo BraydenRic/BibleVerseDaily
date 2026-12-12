@@ -177,3 +177,15 @@ start at the famous part ("this could be it … or we pivot").
   gravity, apex ≤ 1.3) and `marble/finish_video.py` (burns in karaoke + hook).
 - Render 1080x1920 30 fps, 974 frames, ~8 min. Downloads copy "MARBLE STREET -
   snowman real vocals.mp4". Waiting for the user's verdict.
+
+**User verdict (2026-12-12): "completely horrible … it doesn't even sound like
+Sia singing it, it doesn't even sound like Snowman … it looks all horrible …
+not a go, we gotta rethink."** Lessons:
+- Claude cannot listen to audio. Picking the clip by Whisper text + speed
+  guesses chose an upload that is most likely a **cover / different singer**,
+  not Sia. Next time: **the user ear-checks the audio candidates first**,
+  before anything is built on them (send 3-4 short clips, labelled).
+- The street look (white snow roofs, frosted trees, muted pastels, dusk) read
+  as "horrible" at full length; the PoC's rough edges didn't get fixed by
+  length. Don't scale a look up before the user likes the look itself.
+- The project is paused pending a rethink; nothing here is queued or posted.

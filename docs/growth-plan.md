@@ -351,7 +351,29 @@ saw "REA-Video" on Instagram):**
 - Catch for both: they need the video FILE. Instagram serves Reels as
   streamed blobs and blocks repeated downloads; the user can save reference
   videos to Downloads (or use the creator's YouTube uploads).
-- Not installed yet (third-party code: read its SKILL.md first).
+- **Installed and tested 2026-12-12** (user: "go ahead, test it"): code read
+  first (no telemetry; only downloads open models from GitHub/ModelScope;
+  Gemini only if a key is set, we set none). Own venv:
+  `python3 -m venv ~/reaenv && ~/reaenv/bin/pip install "/home/lm1/tools/rea-video[ocr]"`
+  (repo cloned to `~/tools/rea-video`). Run:
+  `~/reaenv/bin/rea-video decompose <video> -o <out> --lang en` (~25 s for a
+  15 s Reel), then read `<out>/VIDEO.md`, `video/timeline.md`,
+  `video/rhythm.md`, `video/sound.md`, `storyboard.jpg`.
+- **Results on our own Reels (known answers):**
+  - the.same.street 05 (beat cut, 22 stills): all 21 cuts found, every one
+    within one frame (max 0.031 s); 21/22 shots correctly "still image +
+    pan/zoom" (one mislabelled live action); 140 BPM, section change, 38% of
+    cuts on a beat (true: ours follow melody notes, not the drum grid).
+  - never.places 12 (4 AI clips): all 4 cuts exact to the frame; without a
+    vision model the per-shot method labels are guesses (41-50%, one AI clip
+    called live action) → the final "how was it made" call needs eyes
+    (`rea-video review` + `apply-review`, Claude looks at the frames).
+- **Verdict: useful** for reference Reels: a frame-exact cut list (copy a
+  trend's timing into a template's `cuts`), a storyboard of every shot,
+  tempo/sections/cut-on-beat %, voice/music stems, caption timing. Not a
+  source of truth for AI-vs-3D-vs-real without the visual review. Still
+  needs the video file (user saves references to Downloads).
+
 
 ## Idea 14 (user, 2026-12-10, by voice): insane cars / vehicles with "aura edits"
 

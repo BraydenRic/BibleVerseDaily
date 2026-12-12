@@ -119,3 +119,32 @@ checked: works; peak 6 washed the keys to white, now 3.
 - Testing at 30 fps or short clips, finals at 60 fps (user, 2026-12-12).
 - Video length target ~30 s (satisfy3dverse ~29 s).
 - The add-on zip is kept at `~/marble_studio_1.0.1.zip` (not in the repo).
+
+## "Marble on the same street" proof of concept (2026-12-12)
+
+User liked the idea of setting marble music in the.same.street's uniform
+dreamcore world and asked for a 10 s proof of concept built around viewer
+psychology (curiosity gap, predictable hits + one impossible moment, visible
+progress, payoff, loop).
+- `marble/snowman/poc_audio.py`: Snowman chorus beats 6-43 (6/8, eighth =
+  60/210 s), music box melody (GM 10), piano broken chords, string pad →
+  `poc.wav` + `hits.json` (38 hits, last at 10.57 s).
+- `marble/street_poc.py` (own engine, no Marble Studio): dead-straight winter
+  street, houses both sides (ridge across the street so each roof is a peak),
+  frosted round trees, goal house glowing at the vanishing point, glowing
+  "snowball" marble dropping in from the sky (0.6 s pre-roll). Hops are exact
+  ballistic arcs between hit points in the note gaps (v0 = (ΔP − ½gΔt²)/Δt,
+  toy gravity 46); treetop contacts solved so the crown normal bisects the
+  in/out velocity. Every hit lights that house's windows (progress bar); note
+  19 drops into a chimney and the next note pops out of a chimney 3 houses on
+  (with a puff); the landing lights every window. Blue-hour sky gradient
+  (map the narrow horizon band 0-0.24), low warm sun from behind-left of the
+  camera (from behind the houses it turned them muddy), Standard view,
+  motion blur shutter 0.25, bloom.
+- Faults fixed on the way: tiny dark glass marble was impossible to follow
+  (now glowing white, r 0.2); white tree flash looked like a second marble
+  (now warm gold, low); camera too far / too low (now follows the marble's x
+  at 0.6, 4.8 behind, 3.7 up, lens 32).
+- Render: 1080x1920, 30 fps, 384 frames, 3 min. Hook text "will it make it
+  home?" overlaid with ffmpeg for the first 3 s. Downloads copy "MARBLE STREET
+  proof of concept.mp4".

@@ -386,8 +386,30 @@ saw "REA-Video" on Instagram):**
     reference by eye, frame by frame. Best second tool for "copy a proven
     format" work (marble vs satisfy3dverse/73box, a template vs its trend).
     Cloned to `~/tools/simcraft` (scripts read: subprocess only for
-    ffmpeg/tesseract). Running it was blocked by Claude Code's auto-mode
-    check (new third-party code), so it waits for the user's OK.
+    ffmpeg/tesseract). **Tested 2026-12-12 with the user's OK** ("if u think
+    that can help us then go ahead"). No install needed; run it with the
+    rea-video venv (has numpy + OpenCV):
+    `S=~/tools/simcraft/skills/video/reverse-engineer-video/scripts`
+    `~/reaenv/bin/python -I $S/analyze.py <video> -o <out>` (~5 s for a
+    15 s Reel; writes breakdown.md/json, contact_sheet.jpg, shots_detail_*.jpg,
+    timeline.png) and
+    `~/reaenv/bin/python -I $S/compare.py <ref> <ours> -o cmp.mp4 --mode side|stack|blend|diff --stills cmp.jpg --breakdown <out>/breakdown.json`
+    (~7 s). Results on known answers:
+    - the.same.street 05: 21/21 cuts, mean error 0.020 s, worst 0.031 s (one
+      frame, same as rea-video). Zoom measured 1.006 per 0.47 s shot and
+      1.024 on the 2 s shots = our real settings (0.015/s, cap 0.025); it
+      still labels them "static" (its threshold), so read the numbers, not
+      the label. 85.7% of cuts within 50 ms of an onset vs 56.5% by chance
+      (a fairer number than rea-video's 38% "on the beat": ours follow the
+      melody, not the drum grid).
+    - compare.py 05 vs 07 (same template, new content): 22 still pairs at
+      each shot's middle, correct; side-by-side video correct.
+    - Marble snowman instruments: one continuous shot (right), tempo 99 BPM
+      with clarity 0.79 (half of the 198 eighth-note pulse; fine).
+    Skipped without tesseract/Whisper (not needed for our music Reels).
+    **Use:** when the user saves a reference Reel, run analyze on it, build
+    ours, then `compare.py ref ours --mode stack` to check look, framing and
+    timing side by side before showing the user.
   - **claude-watch** (alexlarcheveque, MIT, bash + yt-dlp + ffmpeg): `/watch`
     with hook / retention / library presets; dense frames in the first
     15-30 s. No audio or beat analysis; for our music-only Reels it is just a

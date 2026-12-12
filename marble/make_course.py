@@ -31,6 +31,36 @@ print("fps:", r.fps, r.fps_base)
 
 if GRAVITY:
     scene.mms.gravity = GRAVITY
+# 6th/7th args: the key envelope the solver keeps clear (default 0.2 / 0.04 = Marble
+# Studio's own 0.4 x 0.08 plank). Kit v2 instruments are 1.0 wide x 0.2 thick, so
+# pass 0.5 0.1: then the solver itself keeps them from overlapping (v1 instruments
+# were stretched onto 0.4-spaced keys and collided, user 2026-12-12). The add-on
+# reads these as module constants / default args at call time, so patching them
+# before Generate is enough; nothing is written into the add-on's files.
+HALF_W = float(argv[5]) if len(argv) > 5 else None
+CAP_R = float(argv[6]) if len(argv) > 6 else None
+if HALF_W:
+    import importlib
+    pkg = next(m for m in sys.modules if m.endswith("marble_studio_qik3d"))
+    CT = importlib.import_module(pkg + ".course_tests")
+    KS = importlib.import_module(pkg + ".key_shape")
+    RG = importlib.import_module(pkg + ".ring")
+    SV = importlib.import_module(pkg + ".solver")
+    CT.HALF_W = KS.HALF_W = HALF_W
+    if CAP_R:
+        CT.CAP_R = KS.CAP_R = CAP_R
+    cr = CAP_R or 0.04
+    RG._key_capsule.__defaults__ = (cr, HALF_W)
+    RG.seam_min_gap.__defaults__ = (cr, HALF_W)
+    _init = SV.StyleParams.__init__
+
+    def _wide_init(self, **kw):
+        kw.setdefault("key_half_width", HALF_W)
+        kw.setdefault("key_capsule_r", cr)
+        kw.setdefault("min_key_sep", max(0.55, 2 * HALF_W + 0.15))
+        _init(self, **kw)
+    SV.StyleParams.__init__ = _wide_init
+    print(f"solver key envelope: half width {HALF_W}, capsule r {cr}")
 midi = os.path.join(song_dir, "melody.mid")
 res = bpy.ops.mms.generate_course(filepath=midi)
 print("generate:", res, "frames", scene.frame_start, scene.frame_end)

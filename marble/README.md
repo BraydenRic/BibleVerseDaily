@@ -241,3 +241,57 @@ almost looks foggy" + "I might want the different instrument things".**
   sun 3.0.
 - `make_course.py <dir> FPS_30 12 7 20`: 5th arg = camera tilt in degrees
   (looking down 20° shows instrument tops; the default -5° saw them edge-on).
+
+## Kit v2 + Snowman v2 (2026-12-12 evening)
+
+**User on "MARBLE - snowman instruments": "not horrible, but not the best … the
+instruments are kind of low quality, it does not look like that much effort is
+put into them … some of them overlap with each other and are placed kind of
+weirdly … the background noise is a little bit overpowering … needs to be a
+little quieter."**
+
+What was wrong (from the frames):
+- **Overlap:** Marble Studio's solver keeps keys clear for its own 0.4 x 0.08
+  plank (capsule `HALF_W 0.2`, `CAP_R 0.04` in `course_tests.py` / `key_shape.py`
+  / `ring.py` / `solver.StyleParams`). v1 stretched instruments to 1.3 wide on
+  keys spaced for 0.4.
+- **Odd placement:** bells, trumpets and glass domes look wrong once a key tilts
+  (keys turn to any angle) and are odd landing spots.
+- **Low effort look:** primitives with flat plastic materials.
+
+Fix, all repeatable:
+1. `build_instruments_v2.py -- marble/kit` → `kit/instruments_v2.blend` +
+   `kit/instruments_v2_sheet.jpg`. Six bar-shaped pieces, each inside ONE slab
+   (1.0 wide, 0.2 thick below the strike face, front-to-back capped at ±0.25):
+   rainbow glockenspiel (anodized, colour per note), rosewood marimba (arched
+   underside, red cord), piano (ivory + lacquer, black keys behind the contact
+   line), steel pan (hammered chrome, note domes, red skirt), walnut music box
+   (brass corners, inlay, keyhole), ice crystal bar (tinted glass, glowing core).
+   Procedural wood grain, bevels everywhere. The builder prints an envelope check.
+   - Fully metallic anodized and clear glass went navy / invisible against the
+     night wall: anodized is metallic 0.45 + full coat; glass is tinted, 75%
+     transmission.
+   - Depth is capped because the camera looks down 28°: 0.9-deep steel pans
+     stacked in a drop overlapped ON SCREEN although clear in the course plane.
+2. `backgrounds.py` adds three **camera-parented softbox area lights** with low
+   diffuse / full specular (`reflection_lights`): metal only looks like metal
+   when it reflects something bright. (EEVEE can't reflect emissive cards behind
+   the camera, but area-light highlights do show.)
+3. `make_course.py <dir> FPS_30 12 7 28 0.5 0.1`: args 6-7 widen the solver's
+   key envelope to the kit's slab (patches the add-on's module constants and
+   default args in memory before Generate; nothing in the add-on is edited).
+4. `add_instruments.py course.blend instruments.json out.blend v2`: places v2
+   pieces 1:1, sets the glockenspiel colour by pitch class, then prints two
+   checks: overlapping pairs in the course plane and on screen (projected along
+   the camera tilt). **Same kit on the old unpatched course: 6 overlapping
+   pairs; on the patched course: 0 and 0.**
+5. `snowman/instrument_arrangement.py v2` → `snowman-inst2/`: music box (GM 10) →
+   glockenspiel (9) → marimba (12) → piano (0) → steel drums (114) → celesta (8),
+   12 hits each; **pad velocity 46 → 20**: pad measures −41.6 LUFS against the
+   melody's −21.1 (20.5 dB under; checked by rendering each part alone).
+6. Then as before: `add_strike_fx.py`, `apply_background.py winter_night`,
+   `render_course.py` (~34 min for 936 frames at 1440x2560, 128 samples).
+   **Give render_course.py a Windows path** (e.g.
+   `C:\Users\<you>\AppData\Local\Temp\x.mp4`), then move the file: an output
+   path under `\\wsl.localhost\...` rendered every frame and wrote NO file, with
+   no error (lost 34 min, 2026-12-12).

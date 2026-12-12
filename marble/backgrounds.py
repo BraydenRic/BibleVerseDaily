@@ -70,6 +70,41 @@ def _studio_light(scene, p):
     scene.view_settings.view_transform = "Standard"
     scene.view_settings.look = "None"
     scene.view_settings.exposure = p["exposure"]
+    if scene.camera is not None:
+        reflection_lights(scene, scene.camera)
+
+
+# Softboxes that ride with the camera and light mostly SPECULAR highlights
+# (diffuse_factor low). Why: chrome, brass and anodized metal only look like
+# metal when they reflect something bright; against the dark world they
+# rendered navy (kit v2 test, 2026-12-12). EEVEE can't reflect emissive cards
+# behind the camera (screen-space), but area lights' own highlights do show.
+SOFTBOXES = (  # name, camera-local position, size, energy, diffuse share
+    ("BG_Softbox_Top", (0.0, 3.2, -1.5), (6.0, 2.0), 900.0, 0.12),
+    ("BG_Softbox_Left", (-3.6, 0.4, -1.0), (1.2, 5.0), 450.0, 0.08),
+    ("BG_Softbox_Right", (3.4, 1.2, -1.2), (1.0, 4.0), 250.0, 0.06),
+)
+
+
+def reflection_lights(scene, cam, target_dist=7.0):
+    from mathutils import Vector
+    target = Vector((0.0, 0.0, -target_dist))         # the course point the camera looks at, camera space
+    for name, pos, (sx, sy), energy, diffuse in SOFTBOXES:
+        ob = bpy.data.objects.get(name)
+        if ob is None:
+            light = bpy.data.lights.new(name, "AREA")
+            ob = bpy.data.objects.new(name, light)
+            scene.collection.objects.link(ob)
+        light = ob.data
+        light.shape = "RECTANGLE"
+        light.size, light.size_y = sx, sy
+        light.energy = energy
+        light.diffuse_factor = diffuse
+        light.specular_factor = 1.0
+        ob.parent = cam
+        ob.matrix_parent_inverse.identity()
+        ob.location = pos
+        ob.rotation_euler = (target - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
 
 
 def apply(scene, name):

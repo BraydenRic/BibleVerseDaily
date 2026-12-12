@@ -19,7 +19,9 @@ from pathlib import Path
 import mido
 
 HERE = Path(__file__).parent
-OUT = HERE.parent / "snowman-inst"
+import sys
+KIT = sys.argv[1] if len(sys.argv) > 1 else "v1"          # v2 = the detailed kit (2026-12-12 evening)
+OUT = HERE.parent / ("snowman-inst2" if KIT == "v2" else "snowman-inst")
 OUT.mkdir(exist_ok=True)
 SPEC = json.load(open(HERE / "hooktheory.json"))
 DOTTED_Q_BPM = 66                       # a touch slower than Hooktheory's 70: closer to the record
@@ -37,6 +39,23 @@ INSTR = {
     "trumpet": (4, 56, 0),
 }
 ORDER = ["xylophone", "glassbell", "handbell", "pianokeys", "trumpet", "xylophone", "glassbell", "handbell"]
+PAD_VEL = 46
+if KIT == "v2":
+    # v2 kit (build_instruments_v2.py): every piece is bar-shaped; gentle Christmas
+    # timbres for Snowman. GM: music box 10, glockenspiel 9, marimba 12, piano 0,
+    # steel drums 114, celesta 8.
+    INSTR = {
+        "musicbox": (0, 10, 12),
+        "glock": (1, 9, 12),
+        "marimba": (2, 12, 12),
+        "piano": (3, 0, 12),
+        "steelpan": (4, 114, 12),
+        "crystal": (6, 8, 12),           # channel 5 is the pad
+    }
+    ORDER = ["musicbox", "glock", "marimba", "piano", "steelpan", "crystal", "musicbox", "glock"]
+    # user (2026-12-12): "the background noise is a little bit overpowering … needs
+    # to be a little quieter" -> the pad drops from velocity 46 to 20 (about -9 dB more)
+    PAD_VEL = 20
 PHRASE = 12                             # hits per instrument before it changes
 SF2 = Path.home() / "sf2/x/usr/share/sounds/sf2/FluidR3_GM.sf2"
 FLUID = Path.home() / "fsenv/bin/fluidsynth"
@@ -64,7 +83,7 @@ for root, typ, beat, dur, inv, applied, adds in SPEC["chords_root_type_beat_dur_
     base = TONIC - 12 + pc
     a = round((beat - FIRST) * TICKS)
     for iv in triad:
-        events += [(a, "note_on", CH_PAD, base + iv, 46), (a + dur * TICKS - 4, "note_off", CH_PAD, base + iv, 0)]
+        events += [(a, "note_on", CH_PAD, base + iv, PAD_VEL), (a + dur * TICKS - 4, "note_off", CH_PAD, base + iv, 0)]
 
 
 def track(name, evs, programs):

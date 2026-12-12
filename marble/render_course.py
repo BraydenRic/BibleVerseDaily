@@ -1,0 +1,22 @@
+"""Run inside Blender (background) on a course.blend: render the loop to MP4
+with the song audio that Marble Studio placed in the sequencer.
+    blender.exe -b course.blend --python marble/render_course.py -- OUT.mp4
+"""
+import sys
+
+import bpy
+
+out = sys.argv[sys.argv.index("--") + 1]
+scene = bpy.context.scene
+seq = scene.sequence_editor
+print("sound strips:", [(s.name, s.frame_start) for s in (seq.strips_all if seq else [])])
+r = scene.render
+r.image_settings.file_format = "FFMPEG"
+r.ffmpeg.format = "MPEG4"
+r.ffmpeg.codec = "H264"
+r.ffmpeg.constant_rate_factor = "HIGH"
+r.ffmpeg.audio_codec = "AAC"
+r.ffmpeg.audio_bitrate = 256
+r.filepath = out
+print("frames", scene.frame_start, scene.frame_end, "fps", r.fps)
+bpy.ops.render.render(animation=True)

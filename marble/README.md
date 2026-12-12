@@ -77,3 +77,19 @@ instruments."
   +0.45; wall bright lilac, keys in a saturated candy palette (set through
   each key's `MMS_KeyColor` + the wall material's Base Color). First pass
   with soft pastels was washed out by the HDRI (wall read beige-grey).
+- Test 2 rendered (2026-12-12): 1440x2560, 60 fps, 1611 frames, 26.9 s,
+  ~30 min (EEVEE ~1.2 s/frame); sync checked in the chorus. Downloads copy
+  "MARBLE TEST 2 - me rehuso full band.mp4".
+- Note for waiting on renders: `pgrep -f "<output name>"` also matches the
+  waiting shell's own command line, so the loop never ends; wait on the
+  Blender PID or the log's "Blender quit" line instead.
+
+## Hit feedback (2026-12-12, for test 3)
+
+`blender.exe -b course.blend --python marble/add_strike_fx.py -- course_fx.blend`:
+each key gets keyframed custom prop `MMS_Glow` (0 → 1 at its strike frame →
+0 over 0.3 s, strike frame = frame_start + (MMS_T − first MMS_T) × fps) read
+by an OBJECT Attribute node into the key material's Emission Strength (×3,
+emission colour = the key colour), a 10% squash-and-spring on the hit, and a
+compositor Glare (Bloom, threshold 1) so only the lit key halos. Stills
+checked: works; peak 6 washed the keys to white, now 3.

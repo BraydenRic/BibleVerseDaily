@@ -97,6 +97,19 @@ user has heard the song and seen the stills.**
      overlaps 0/0). Stills at one hit per instrument checked + sent. Render
      queued behind the music box (waits for its end marker, then
      `render_frames.py` → Temp\lastchristmas_frames).
+   - **Overnight queue independent of the Claude session (user: "even if this
+     session goes cold"): `marble/overnight_queue.sh`**, started with
+     `setsid -f bash marble/overnight_queue.sh > marble/overnight_queue.log
+     2>&1 < /dev/null` (own session; survives VS Code/Claude closing, not a
+     Windows reboot). Waits while any blender.exe runs, resumes a stopped
+     render (deletes empty placeholder PNGs first, max 5 tries), then mixes +
+     encodes and copies to Downloads ("MUSIC BOX - Sweden FINAL.mp4", "MARBLE -
+     Last Christmas FINAL.mp4"); progress in `marble/overnight_status.txt`.
+     **Fault found by testing first:** in this WSL shell `tasklist.exe` /
+     `cmd.exe` are not on PATH and print nothing from a `\\wsl.localhost`
+     cwd, so "no blender running" was reported mid-render (would have started
+     a second render on top). Fix: full paths under /mnt/c/Windows/System32,
+     run from /mnt/c.
    - **User (2026-12-13): Pompeii on the back burner** ("hitting notes too
      quickly and there's too many notes"). Pick slower, melody-led songs.
 2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved

@@ -40,8 +40,9 @@ CH_BASS, BASS_PROGRAM, CH_DRUMS = 7, 38, 9
 # on the bed channel 7 + soft sleigh bells (GM drum key 83) in eighths on channel 9
 EPIANO, JINGLE = 4, 83
 # --bed=beat (user, 2026-12-13: "make the background like the underlying beat of the actual song and
-# make it less noticeable"): the song's 80s drum-machine groove, soft: kick 1+3, snare 2+4, closed
-# hi-hat + sleigh bells in eighths, synth bass on the chord root every beat
+# make it less noticeable"): an 80s drum-machine pulse in the song's style (Hooktheory has no drum
+# data, so not its exact programming): kick 1+3, soft snare 2+4, sleigh bells in eighths, synth
+# bass on the chord root every beat
 SNARE, HIHAT = 38, 42
 KICK, CLAP, LOW_TOM, MID_TOM = 36, 39, 41, 45
 MIN_GAP_S = 0.10            # closer notes merge into one. Was 0.13: that dropped 11 of Pompeii's 66
@@ -100,11 +101,12 @@ def main() -> None:
         beat = 0.0
         while beat < end_beat - t0:
             pos = beat % bar
-            notes_here = [(HIHAT, 50 if beat % 1 else 64), (JINGLE, 46 if beat % 1 else 70)]
+            # lighter (user on C: "a bit too overpowering"): no hi-hat, soft snare, bells + kick pulse
+            notes_here = [(JINGLE, 40 if beat % 1 else 62)]
             if pos in (0, 2):
-                notes_here.append((KICK, 100))
+                notes_here.append((KICK, 90))
             if pos in (1, 3):
-                notes_here.append((SNARE, 88))
+                notes_here.append((SNARE, 60))
             on = round(beat * TICKS)
             for note, velocity in notes_here:
                 band += [(on, "note_on", CH_DRUMS, note, velocity), (on + TICKS // 4, "note_off", CH_DRUMS, note, 0)]

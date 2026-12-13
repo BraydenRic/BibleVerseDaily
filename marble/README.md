@@ -79,6 +79,11 @@ user has heard the song and seen the stills.**
      1+3, snare 2+4, closed hi-hat + sleigh bells in eighths) + synth bass on
      the chord root each beat; `mix_hits.py … under7=16 under9=17`. Downloads
      "MARBLE - Last Christmas C (soft song beat).mp3".
+   - User on C: "a bit too overpowering, is that really the actual song's
+     background?" Told the truth: Hooktheory has only melody + chords, so the
+     beat is a generic 80s pattern in the song's style, not its programming.
+     D: no hi-hat, snare velocity 60, bells softer, `under7=22 under9=24`
+     (~7 dB down). Downloads "… D (much softer beat).mp3".
    - **User (2026-12-13): Pompeii on the back burner** ("hitting notes too
      quickly and there's too many notes"). Pick slower, melody-led songs.
 2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved

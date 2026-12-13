@@ -29,14 +29,38 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   (x 400-780, y 1065-1445 of 1440x2560), 256 samples, **motion blur off** (the
   video's shutter smeared the ribbon), 1520² → 1080². Master
   `brand/profile_1520.png`.
-- **Still to do:** bio + linking the Page on Instagram (needs Chrome's
-  Instagram logged in as 88chimes, or the phone app), posting access (Graph
-  API Explorer → Edit settings → tick 88 Chimes + 88chimes, then
-  `88chimes/.env`, `connect`, `push-secrets` with prefix `CHIMES88_`: env
-  names can't start with a digit), TikTok @88chimes (user makes it in the app).
+- **2026-12-12: bio + Page link done by Claude from the website** after the
+  user logged Chrome's Instagram into 88chimes:
+  - Bio `oddly satisfying 3D 🎐`: instagram.com/accounts/edit → Bio → Submit
+    (verified after reload). "AI-generated profile" switch left off.
+  - Page link: facebook.com/88chimes → Switch Now (act as the Page) →
+    facebook.com/settings/?tab=linked_instagram → Connect account → Connect →
+    messages switch left on → Continue → popup "Log in as 88chimes" (name
+    checked; JS `.click()` needed) → "Adding this Instagram profile to your
+    business portfolio" (portfolio "88chimes", only the user) → Add. Shows
+    "Connected Instagram" → 88chimes.
+- **2026-12-12: posting access.** Graph API Explorer (app Soft Spots Poser) →
+  Generate Access Token → popup → Edit settings → ticked 88 Chimes
+  (1470912802774574) and 88chimes (17841473121529216), the other 4 + 4 left
+  ticked → Continue ×2 → Save (all popup buttons via JS `.click()`).
+  **Fault:** with Facebook still acting as the Page, the popup opened on
+  "Switching accounts" and its Continue could not be clicked (no click, no JS
+  match). Fix: switch back to the personal profile in a normal tab first
+  (open accountscenter.facebook.com/profiles → Continue), then Generate.
+  Then `FB_USER_TOKEN` copied from `samestreet/.env` into `88chimes/.env`,
+  `python -m reelpost 88chimes connect` (Page token never expires),
+  `push-secrets` (CHIMES88_* set; env names can't start with a digit, hence
+  the prefix), workflow lines added. Checked: the token's grants still reach
+  all five Pages with their Instagram accounts (me/accounts comes back empty
+  for these newer Pages; `connect` reads the grants instead).
+- **Still to do:** TikTok @88chimes (the user is making it in the app, then
+  Claude sets picture + bio from the website), the first post.
 
 ## Posting defaults
 
 - Clean video, no burned-in text; hook in the caption ("guess the song").
 - First Reel: `marble/snowman-inst3/snowman_final_plain.mp4` (approved
   2026-12-12), cover = frame 780 (`marble/snowman-inst3/snowman_cover.jpg`).
+- Before upload, re-encode `reel.mp4` under Instagram's 25 Mbps peak cap
+  (`-maxrate 22M -bufsize 11M`, AAC 48 kHz; `reelpost/README.md` → Video
+  quality): the crf-16 master averages 11.4 Mbps but its peaks are not capped.

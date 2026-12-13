@@ -31,7 +31,7 @@ OUT, NOTES = args[0], args[1]
 WSL = r"\\wsl.localhost\Ubuntu\home\lm1"
 MODELS, TEX, HDRI = WSL + r"\models\ph", WSL + r"\textures\ph", WSL + r"\hdri\ph\combination_room_4k.exr"
 FPS = 60
-TABLE_TOP = 0.559                     # gothic_coffee_table height (measured)
+TABLE_TOP = 0.5255                    # tabletop surface, ray-cast (0.559 is the carved rim height: the box floated 3.4 cm)
 
 notes = json.load(open(NOTES))
 PITCHES = notes["pitches"]

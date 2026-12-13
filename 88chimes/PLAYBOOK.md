@@ -222,4 +222,14 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   frame. **Macro DOF: f/11 at 9 cm kept ~2 mm sharp (full-res still was all
   blur); f/22 at ~10 cm focused ON the contact line works.** Full quality
   ~9 s/frame → 1383 frames ≈ 3.5 h.
+- **User on stills v1: "not bad … wasn't really what I was expecting …
+  looks like the box is floating … can we make it better?"** Floating: the
+  table's 0.559 m is its carved rim; ray-cast tabletop = **0.5255 m** (box
+  and props hovered 3.4 cm) → fixed. "Not expected": the macro was a flat,
+  documentary close-up; the concept says GIANT → tested tiny-drone views
+  inside the box (camtest.py: wide 16-24 mm lenses 1-5 cm from the parts).
+  Best: C, low over the comb at 20 mm (teeth like steel beams, cylinder
+  curving away, the room's wallpaper and the open lid towering above, glass
+  hidden); E, straight down (graphic anatomy look). Stills v2 sent; asked
+  the user which direction and what they pictured.
 

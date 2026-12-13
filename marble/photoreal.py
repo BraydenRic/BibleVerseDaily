@@ -218,14 +218,22 @@ h_grad = hn.nodes.new("ShaderNodeTexGradient")
 h_grad.gradient_type = "SPHERICAL"
 h_tc = hn.nodes.new("ShaderNodeTexCoord")
 h_map = hn.nodes.new("ShaderNodeMapping")
-h_map.inputs["Scale"].default_value = (1 / 14, 1 / 14, 1 / 14)
+# softer, wider glow (user after Snowman, 2026-12-12: "a bit overpowering … maybe a tiny bit less
+# noticeable, maybe more spread out for future"): radius 14 -> 22, falloff power 2 -> 1.6, and
+# the emission scaled to 0.5 (HALO_GAIN)
+HALO_RADIUS, HALO_POWER, HALO_GAIN = 22.0, 1.6, 0.5
+h_map.inputs["Scale"].default_value = (1 / HALO_RADIUS,) * 3
 hn.links.new(h_tc.outputs["Object"], h_map.inputs["Vector"])
 hn.links.new(h_map.outputs["Vector"], h_grad.inputs["Vector"])
 h_pow = hn.nodes.new("ShaderNodeMath")
 h_pow.operation = "POWER"
-h_pow.inputs[1].default_value = 2.0
+h_pow.inputs[1].default_value = HALO_POWER
 hn.links.new(h_grad.outputs["Fac"], h_pow.inputs[0])
-hn.links.new(h_pow.outputs[0], h_em.inputs["Strength"])
+h_gain = hn.nodes.new("ShaderNodeMath")
+h_gain.operation = "MULTIPLY"
+h_gain.inputs[1].default_value = HALO_GAIN
+hn.links.new(h_pow.outputs[0], h_gain.inputs[0])
+hn.links.new(h_gain.outputs[0], h_em.inputs["Strength"])
 h_tr = hn.nodes.new("ShaderNodeBsdfTransparent")
 h_mix = hn.nodes.new("ShaderNodeMixShader")
 hn.links.new(h_pow.outputs[0], h_mix.inputs["Fac"])
@@ -233,7 +241,7 @@ hn.links.new(h_tr.outputs[0], h_mix.inputs[1])
 hn.links.new(h_em.outputs[0], h_mix.inputs[2])
 hn.links.new(h_mix.outputs[0], hn.nodes["Material Output"].inputs["Surface"])
 bm = bmesh.new()
-bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=28.0)
+bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=40.0)    # covers the wider halo
 me = bpy.data.meshes.new("Halo")
 bm.to_mesh(me)
 bm.free()

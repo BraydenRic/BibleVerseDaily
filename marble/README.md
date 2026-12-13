@@ -86,6 +86,17 @@ user has heard the song and seen the stills.**
      (~7 dB down). Downloads "… D (much softer beat).mp3".
    - User on D: doesn't like the "shaking instrument" (sleigh bells) → E: kick
      + soft snare + bass only. Downloads "… E (soft beat, no bells).mp3".
+   - User OK on E ("that's fine … as long as you're 100% sure that is the
+     background": told plainly it is NOT the original backing, a generic beat
+     in its style). Applied the Snowman notes: **halo softer + wider is now the
+     default** (`photoreal.py` HALO_RADIUS 22, POWER 1.6, GAIN 0.5; plane 40),
+     **Christmas glockenspiel** (`rebuild_course.sh <dir> xmas` → deep red /
+     emerald / gold), **camera a bit further out** (user: "zoomed out a tiny
+     bit": cam distance 6 → 6.7). Course `marble/lastchristmas-final/`
+     (`make_course … FPS_60 12 6.7 28 0.5 0.1`: 68 keys, frames 73-2121, 34 s;
+     overlaps 0/0). Stills at one hit per instrument checked + sent. Render
+     queued behind the music box (waits for its end marker, then
+     `render_frames.py` → Temp\lastchristmas_frames).
    - **User (2026-12-13): Pompeii on the back burner** ("hitting notes too
      quickly and there's too many notes"). Pick slower, melody-led songs.
 2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved

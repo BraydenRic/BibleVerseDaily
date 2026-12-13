@@ -44,6 +44,10 @@ RAINBOW = [(1.0, 0.16, 0.16), (1.0, 0.36, 0.12), (1.0, 0.55, 0.08), (1.0, 0.78, 
 JEWELS = [(0.55, 0.02, 0.05), (0.62, 0.10, 0.02), (0.75, 0.32, 0.02), (0.85, 0.55, 0.10), (0.70, 0.62, 0.08),
           (0.06, 0.40, 0.12), (0.02, 0.38, 0.30), (0.02, 0.30, 0.45), (0.04, 0.12, 0.60), (0.18, 0.06, 0.55),
           (0.38, 0.05, 0.50), (0.60, 0.08, 0.30)]          # ruby .. rose, by pitch class
+# Christmas glockenspiel (Last Christmas, 2026-12-13; user on Snowman: glock bars "kind of bland"):
+# deep red / emerald / gold by pitch class
+XMAS = [(0.55, 0.015, 0.035), (0.02, 0.30, 0.09), (0.80, 0.52, 0.10)] * 4
+GLOCK_PALETTE = XMAS if "xmas" in sys.argv[sys.argv.index("--") + 1:] else JEWELS
 NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 ENGRAVE = bpy.data.materials.new("K2 Engrave")
 ENGRAVE.use_nodes = True
@@ -86,7 +90,7 @@ for key in keys:
     inst["MMS_InstOf"] = key.name
     inst["MMS_Instrument"] = name
     if V2:
-        c = (JEWELS if name == "glock" else RAINBOW)[int(key.get("MMS_Pitch", 60)) % 12]
+        c = (GLOCK_PALETTE if name == "glock" else RAINBOW)[int(key.get("MMS_Pitch", 60)) % 12]
         inst.color = (*c, 1.0)
         if name == "glock":            # stamped note letter near one end, like a real glockenspiel bar
             letter = NOTE_NAMES[int(key.get("MMS_Pitch", 60)) % 12]

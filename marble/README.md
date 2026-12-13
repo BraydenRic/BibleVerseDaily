@@ -456,3 +456,18 @@ per the standing rule):
 - User (2026-12-12): "both of these are not bad … maybe we could use both of
   them depending on the type of song" → keep both palettes; pick per song (warm
   = cosy / Christmas / slow; navy = cool / modern / night).
+
+### Pro-modelled instruments (user: "the professional model instruments … could be extremely clean. Let's try", 2026-12-12)
+- **BlenderKit** (`/api/v1/search/`, public): free instrument models are thin
+  (most good ones are on the paid plan): "Kids Musical Instrument Set",
+  "KeyBoard Rainbow", "Steel-drum". Downloads go through the add-on.
+- **Sketchfab** (`api.sketchfab.com/v3/search?downloadable=true`, public search;
+  downloads need the user's free-account API token from
+  https://sketchfab.com/settings/password, kept in `~/.sketchfab_token`, never
+  in git or chat). Candidates, all **CC BY** (credit the creator in the caption):
+  glockenspiel "Metalófono Cromático 25 Notas" (ruzzek, f864735d…, 340k faces),
+  marimba (3DVault, f0829ad1…, 559k), piano close-up keys (shakiller,
+  aafcb756…). Skipped: NonCommercial licences, branded models (Casio,
+  Schoenhut), game fan-art. Nothing good for music box / steel pan.
+- Plan: extract ONE bar / a key section from each model, fit it to the
+  1.0 x 0.2 slab, keep its materials; check on stills before any render.

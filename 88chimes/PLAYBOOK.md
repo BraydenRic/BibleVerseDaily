@@ -108,4 +108,24 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   music machines (balls/hammers/gears play a song), chain reactions synced
   to music, satisfying physics (soft-body squish, slow-motion glass, sand
   cutting, paint pour), tiny perfect worlds (miniature scene in a glass orb).
+- **Research (2026-12-12, user: "look and find the knight accounts for
+  yourself"):** the fantasy-knight Reels are AI video. @knightversehqx
+  (TikTok, 42.7K followers, 943K likes, 342 videos, "cinematic dark fantasy"
+  POV series; posts in the trend credit Seedance 2.0), @pyros.ai (Kling AI
+  referral in bio). Real Blender knight scenes are one-off artist clips.
+  → Knights belong on a Flow (Veo) account, not 88chimes.
+- Viral Blender on TikTok = satisfying physics (soft-body/jelly/rubber,
+  cloth, loops, "cooking"; @3dblender_bmss clip 534K likes, @blendy3d).
+  No music-machine account at our quality found: an opening for 88chimes.
+- **User likes the music machine idea** ("I don't exactly know how we would
+  execute that"). Method: reuse the marble pipeline (Hooktheory notes →
+  arrangement.mid → mix_hits.py audio → per-note hit times) and keyframe the
+  machine parts analytically to land on each note (no physics randomness).
+  MIDI-to-Blender references: animidi (github heinz-sander/animidi), MIDI
+  Keyframes add-on (BlenderNation 2024-10). Proposed order: 1) giant music
+  box macro (pinned cylinder plucks the comb on every note; reuses the kit's
+  music-box mechanism), 2) ball launcher (calculated arcs onto bars),
+  3) chime tower (hammers on hanging chimes). Genre only; don't copy
+  Animusic's specific designs. New template → stills first, user OK before
+  any full render.
 

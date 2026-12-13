@@ -514,6 +514,16 @@ it doesn't read as a sibling of never.places / the.endless.place.
   `the.glossy.world`, `lumen.box`, `velvet.render`, `softrender`, `3d.candy`,
   `glossbox`, `render.cafe`, `rendered.dreams`, `tiny.renders`
   (`the.gloss.lab` 10202). Name still open.
+- User picked the **made-up brand word** style ("like satisfy3dverse or
+  73box … short and clean … be creative", 2026-12-12). Fourth round, **free on
+  both:** `plink3d`, `soothbox`, `88orbs`, `lulla3d`, `glimmr3d`, `velvorb`,
+  `7plinks`, `noteorb`, `zenbox3d`, `glassorb3d`. Taken on Instagram: `kloop`,
+  `orbli`. Taken on TikTok: `glimmo`, `velluto`, `plinkbox`, `marblo`,
+  `glimr`, `plinkverse`, `orbverse`, `mellowbox`, `noteverse`, `ploink`,
+  `plinq`, `rendo`, `kalm3d`, `tinkbox`, `orbloop`, `glimbox`, `softorb`,
+  `plinkly`, `dropli`, `glossmo`, `luminorb`, `orbello`, `plinkd`, `mellorb`,
+  `orbsy`, `plonq`, `kloopy`, `plinko.3d`, `marbl3`, `luvorb` (`glossi`,
+  `orbu`, `orbitly` 10222).
 - Same setup as the.same.street (`samestreet/PLAYBOOK.md`): the user makes the
   Instagram in the phone app (never linked to the personal account), Claude
   makes the Facebook Page and sets name/picture via Accounts Center.

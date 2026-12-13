@@ -135,6 +135,13 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   background, a gold snowflake on the lid velvet. **Fault:** `box()` bakes its loc into the mesh,
   so rotated pieces must be built at the origin and moved (the first snowflake came out scattered).
   New stills in Downloads "MUSIC BOX - Christmas demo stills.jpg".
+- User on demo 2 (2026-12-13): "too many beats … it doesn't even sound like the Christmas song
+  that much … the music box could maybe be Christmas theme colors". Audio: new
+  `preview_songs.py --sparse` = melody + one soft bass note per chord (calm's rolled chords added
+  196 notes under Carol's 87-note tune; now 136 plucked notes, 18 pitches, 36 teeth):
+  `carol --sparse --pad --notes`. Colours (xmas): case = `dark_wood` scan × (1.0, 0.10, 0.15)
+  under the lacquer coat (light oak × red read orange/toy-like under the warm light, 2 tries),
+  gold-leaf inlays, emerald velvet (0.006, 0.075, 0.030) under the gold snowflake.
 
 - **2026-12-13: Christmas-tree marble demo** (user idea: "a marble that drops down around a
   Christmas tree in a circle and hits the branches and that makes the notes … extremely high

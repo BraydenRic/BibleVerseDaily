@@ -295,6 +295,12 @@ BLUED = flat("MB Blued Steel", (0.10, 0.14, 0.32), metal=1.0, rough=0.25)   # go
 LEAD = flat("MB Lead Weight", (0.20, 0.20, 0.21), metal=0.8, rough=0.55)
 VELVET, vt, vb = principled("MB Velvet")
 set_in(vb, base=(0.18, 0.012, 0.02), rough=1.0, spec=0.2, sheen=1.0)
+if XMAS:
+    # Christmas colours (user, 2026-12-13: "the music box could maybe be Christmas theme colors"):
+    # red lacquer over a light wood (grain still shows), gold inlays, emerald velvet
+    WALNUT = scanned_wood("MB Christmas Red Lacquer", "dark_wood", scale=5.0, tint=(1.0, 0.10, 0.15))   # light oak x red read orange/toy-like under the warm light (2 tries)
+    ROSE = flat("MB Gold Leaf Inlay", (0.88, 0.64, 0.30), metal=1.0, rough=0.30)
+    set_in(vb, base=(0.006, 0.075, 0.030))
 GLASS = flat("MB Museum Glass", (1, 1, 1), rough=0.0, trans=1.0, ior=1.12)    # low IOR: mechanism shows through
 PAPER = flat("MB Tune Card", (0.86, 0.78, 0.62), rough=0.8)
 

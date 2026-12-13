@@ -7,7 +7,7 @@ chords, both GM program 10 "Music Box", the sound the user picked as "A"),
 renders it with fluidsynth + MuseScore_General.sf2 and levels it to -16 LUFS.
 
     ~/rifeenv/bin/python marble/musicbox/preview_songs.py sweden wethands december
-      [--calm | --rich [--light]] [--bells] [--pad] [--notes]  (fuller large-box arrangement; antique "bells in sight")
+      [--sparse | --calm | --rich [--light]] [--bells] [--pad] [--notes]  (fuller large-box arrangement; antique "bells in sight")
       -> marble/musicbox/<name>_musicbox[_rich][_bells].mp3  (git-ignored)
 
 Hooktheory melodies are user transcriptions; check them by ear (the user
@@ -125,7 +125,8 @@ def chord_at(song: dict, beat: float):
     return None
 
 
-def arrange(song: dict, rich: bool, bells: bool, pad: bool = False, light: bool = False, calm: bool = False) -> list[dict]:
+def arrange(song: dict, rich: bool, bells: bool, pad: bool = False, light: bool = False, calm: bool = False,
+            sparse: bool = False) -> list[dict]:
     """Parts as {channel, program, notes: [(start, dur, midi, velocity)]}.
 
     plain: melody + root/fifth bass (an 18-note box). rich (user, 2026-12-12:
@@ -141,7 +142,14 @@ def arrange(song: dict, rich: bool, bells: bool, pad: bool = False, light: bool 
            {"bass": 64, "broken": 46, "harmony": 66, "repeat": 72, "repeat_floor": 46, "bell": 58})
     melody = [(s, d, n, 100) for s, d, n in song["melody"]]
     parts = [{"channel": 0, "program": MUSIC_BOX, "notes": melody}]
-    if calm:
+    if sparse:
+        # sparse (user, 2026-12-13, Carol of the Bells demo: "too many beats … it doesn't even sound
+        # like the Christmas song"): calm's rolled chord on every chord change added 196 notes under
+        # Carol's 87-note eighth-note tune. Just the melody and one soft bass note per chord.
+        parts.append({"channel": 1, "program": MUSIC_BOX,
+                      "notes": [(start, min(dur, 3.0), max(in_range(tones[0], 45, 59)), 50)
+                                for start, dur, tones in song["chords"]]})
+    elif calm:
         # calm (user, 2026-12-12, on 1e: "not that noticeable that it's a Minecraft song … some of
         # the notes that are hitting faster"): no fast notes at all. Melody, a soft bass note and a
         # gently rolled chord (40 ms between notes) on each chord change, like the original's
@@ -227,11 +235,11 @@ def write_midi(song: dict, parts: list[dict], path: Path) -> None:
 
 
 def render(name: str, rich: bool = False, bells: bool = False, pad: bool = False, light: bool = False,
-           calm: bool = False, write_notes: bool = False) -> Path:
+           calm: bool = False, write_notes: bool = False, sparse: bool = False) -> Path:
     song = load(name)
-    suffix = ("_calm" if calm else "") + ("_rich" if rich else "") + ("_light" if light else "") + ("_bells" if bells else "") + ("_pad" if pad else "")
+    suffix = ("_sparse" if sparse else "") + ("_calm" if calm and not sparse else "") + ("_rich" if rich else "") + ("_light" if light else "") + ("_bells" if bells else "") + ("_pad" if pad else "")
     out = HERE / f"{name}_musicbox{suffix}.mp3"
-    parts = arrange(song, rich, bells, pad, light, calm)
+    parts = arrange(song, rich, bells, pad, light, calm, sparse)
     with tempfile.TemporaryDirectory() as tmp:
         mid, wav = Path(tmp) / "song.mid", Path(tmp) / "song.wav"
         write_midi(song, parts, mid)
@@ -258,4 +266,4 @@ if __name__ == "__main__":
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
     for song_name in [a for a in sys.argv[1:] if not a.startswith("--")]:
         render(song_name, rich="--rich" in flags, bells="--bells" in flags, pad="--pad" in flags, light="--light" in flags,
-               calm="--calm" in flags, write_notes="--notes" in flags)
+               calm="--calm" in flags, write_notes="--notes" in flags, sparse="--sparse" in flags)

@@ -34,6 +34,19 @@ HDRI = subprocess.run(["wslpath", "-w", os.path.expanduser("~/hdri/ph/studio_sma
                       capture_output=True, text=True).stdout.strip() if os.name != "nt" else None
 if not HDRI:   # running in Windows Blender: build the WSL path by hand
     HDRI = r"\\wsl.localhost\Ubuntu\home\lm1\hdri\ph\studio_small_09_2k.exr"
+# 4th arg: LIGHT = "xmas" (default since v8) lights + reflects with Poly Haven's
+# christmas_photo_studio_01_4k.exr (CC0): a real warm room with a tree and a
+# fireplace. The instruments look photographed in it ("is this really the best we
+# could do?", stills 2026-12-12); the plain studio HDRI looked like a render.
+# 5th arg: PALETTE for what the camera sees: "warm" (dark amber + golden halo,
+# matches the room light) or "navy" (the v5-v7 look).
+LIGHT = args[3] if len(args) > 3 else "xmas"
+PALETTE = args[4] if len(args) > 4 else "warm"
+if LIGHT == "xmas":
+    HDRI = r"\\wsl.localhost\Ubuntu\home\lm1\hdri\ph\christmas_photo_studio_01_4k.exr"
+PALETTES = {"navy": ((0.002, 0.003, 0.010), (0.018, 0.030, 0.080), (0.35, 0.5, 1.0)),
+            "warm": ((0.004, 0.002, 0.001), (0.045, 0.022, 0.010), (1.0, 0.62, 0.30))}
+BG0, BG1, HALO_RGB = PALETTES[PALETTE]
 sc = bpy.context.scene
 
 # ---- Cycles on the GPU (OptiX), adaptive sampling + OptiX denoiser
@@ -73,7 +86,7 @@ out = next(n for n in N if n.type == "OUTPUT_WORLD")
 env = N.new("ShaderNodeTexEnvironment")
 env.image = bpy.data.images.load(HDRI)
 mapping = N.new("ShaderNodeMapping")
-mapping.inputs["Rotation"].default_value = (0, 0, math.radians(200))
+mapping.inputs["Rotation"].default_value = (0, 0, math.radians(180 if LIGHT == "xmas" else 200))
 tc = N.new("ShaderNodeTexCoord")
 nt.links.new(tc.outputs["Generated"], mapping.inputs["Vector"])
 nt.links.new(mapping.outputs["Vector"], env.inputs["Vector"])
@@ -88,8 +101,8 @@ win = N.new("ShaderNodeTexCoord")
 sep = N.new("ShaderNodeSeparateXYZ")
 nt.links.new(win.outputs["Window"], sep.inputs["Vector"])
 grad = N.new("ShaderNodeValToRGB")
-grad.color_ramp.elements[0].color = (0.002, 0.003, 0.010, 1)
-grad.color_ramp.elements[1].color = (0.018, 0.030, 0.080, 1)
+grad.color_ramp.elements[0].color = (*BG0, 1)
+grad.color_ramp.elements[1].color = (*BG1, 1)
 nt.links.new(sep.outputs["Y"], grad.inputs["Fac"])
 dist = N.new("ShaderNodeVectorMath")
 dist.operation = "DISTANCE"
@@ -120,9 +133,9 @@ sc.world = world
 for ob in bpy.data.objects:
     if ob.name.startswith("BG_Softbox"):
         ob.visible_diffuse = False
-        ob.data.energy *= 0.6
+        ob.data.energy *= 0.6 * (0.5 if LIGHT == "xmas" else 1.0)
     if ob.name == "BG_Sun":
-        ob.data.energy = 3.5
+        ob.data.energy = 3.5 * (0.5 if LIGHT == "xmas" else 1.0)
         ob.data.angle = math.radians(8)
 
 # ---- backdrop: hide the flat wall, put a deep night plane far behind + fairy lights
@@ -191,7 +204,7 @@ halo_mat.use_nodes = True
 hn = halo_mat.node_tree
 hn.nodes.remove(hn.nodes["Principled BSDF"])
 h_em = hn.nodes.new("ShaderNodeEmission")
-h_em.inputs["Color"].default_value = (0.35, 0.5, 1.0, 1)
+h_em.inputs["Color"].default_value = (*HALO_RGB, 1)
 h_grad = hn.nodes.new("ShaderNodeTexGradient")
 h_grad.gradient_type = "SPHERICAL"
 h_tc = hn.nodes.new("ShaderNodeTexCoord")

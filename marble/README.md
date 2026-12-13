@@ -438,3 +438,18 @@ per the standing rule):
   in add_instruments.py; the pastel rainbow read as a toy).
 - Known: a metal bar whose top faces straight up reflects the bright overhead
   part of the studio HDRI and looks lighter (the F bar).
+
+### v8 stills (2026-12-12 night): "is this really the best we could do?"
+- **Real room light:** `photoreal.py` now lights + reflects with Poly Haven
+  `christmas_photo_studio_01_4k.exr` (CC0; warm room, tree, fireplace;
+  `~/hdri/ph/`), rotation 180°, softboxes + sun at half. Biggest realism jump
+  since Cycles: metal, glass and wood now reflect a real room.
+- Tried the room as the visible background too (pre-blurred with a disc kernel
+  so its lights become bokeh, `bokeh_blur.py` idea, tilted so the tree sits behind
+  the course): muddy dark brown, its few small lights make no real bokeh →
+  rejected. The camera sees the gradient + halo; palettes `warm` (default, dark
+  amber + golden halo, matches the room) and `navy`. Args: `photoreal.py -- out
+  [samples] [fstop] [xmas|studio] [warm|navy]`.
+- Cost: stills went from ~3.5 s to ~11-12 s at 128 samples (the room's many
+  bright lights keep adaptive sampling busy) → a full render would be ~5-6 h.
+  To try before the final: 2k HDRI for lighting, threshold 0.02 / 96 samples.

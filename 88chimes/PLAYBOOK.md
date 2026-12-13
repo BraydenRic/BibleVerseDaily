@@ -141,4 +141,10 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   1.2 Flash) was #1 in Artificial Analysis Aug 2026 (Seedance 2.0 third;
   Pixazo: statistical tie). Seedance's edge: character consistency across
   shots and action. For a knight account: test Omni first.
+- Song for the music box (2026-12-12): user wants "extremely nostalgic",
+  unsure Pompeii fits (likes Pompeii). Proposed: Pompeii stays on the marble
+  template; music box candidates: Minecraft "Sweden"/"Wet Hands" (C418,
+  recommended), "Once Upon a December" (literally a music box song),
+  "Married Life" (Up), "Hedwig's Theme". Waiting for the user's pick. No
+  Seedance subscription (user: "ideally not").
 

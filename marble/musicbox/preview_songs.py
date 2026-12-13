@@ -7,7 +7,7 @@ chords, both GM program 10 "Music Box", the sound the user picked as "A"),
 renders it with fluidsynth + MuseScore_General.sf2 and levels it to -16 LUFS.
 
     ~/rifeenv/bin/python marble/musicbox/preview_songs.py sweden wethands december
-      [--rich] [--bells]  (fuller large-box arrangement; antique "bells in sight")
+      [--rich] [--bells] [--pad]  (fuller large-box arrangement; antique "bells in sight")
       -> marble/musicbox/<name>_musicbox[_rich][_bells].mp3  (git-ignored)
 
 Hooktheory melodies are user transcriptions; check them by ear (the user
@@ -110,6 +110,8 @@ def load(name: str) -> dict:
 
 
 TINKLE_BELL = 112                   # GM "Tinkle Bell": stands in for antique "bells in sight"
+WARM_PAD = 89                       # GM "Pad 2 (warm)": the soft bed under the box (like Snowman's pad)
+PAD_VELOCITY = 20                   # measured: velocity 34 sat only 8.6 dB under the box; 20 -> 17.4 dB under (Snowman: 20 dB)
 
 
 def in_range(pitch_class: int, low: int, high: int) -> list[int]:
@@ -123,7 +125,7 @@ def chord_at(song: dict, beat: float):
     return None
 
 
-def arrange(song: dict, rich: bool, bells: bool) -> list[dict]:
+def arrange(song: dict, rich: bool, bells: bool, pad: bool = False) -> list[dict]:
     """Parts as {channel, program, notes: [(start, dur, midi, velocity)]}.
 
     plain: melody + root/fifth bass (an 18-note box). rich (user, 2026-12-12:
@@ -170,6 +172,10 @@ def arrange(song: dict, rich: bool, bells: bool) -> list[dict]:
         rings = [(start, 1.5, min(in_range(tones[0], 84, 95)), 58)
                  for start, dur, tones in song["chords"] if abs(start / bar - round(start / bar)) < 1e-6]
         parts.append({"channel": 3, "program": TINKLE_BELL, "notes": rings})
+    if pad:                                                # user 2026-12-12: "a background like we do with Snowman"
+        held = [(start, dur, n, PAD_VELOCITY) for start, dur, tones in song["chords"]
+                for n in (min(in_range(tones[0], 48, 59)), min(in_range(tones[1], 55, 66)), min(in_range(tones[2], 55, 66)))]
+        parts.append({"channel": 4, "program": WARM_PAD, "notes": held})
     return parts
 
 
@@ -194,11 +200,11 @@ def write_midi(song: dict, parts: list[dict], path: Path) -> None:
     mid.save(path)
 
 
-def render(name: str, rich: bool = False, bells: bool = False) -> Path:
+def render(name: str, rich: bool = False, bells: bool = False, pad: bool = False) -> Path:
     song = load(name)
-    suffix = ("_rich" if rich else "") + ("_bells" if bells else "")
+    suffix = ("_rich" if rich else "") + ("_bells" if bells else "") + ("_pad" if pad else "")
     out = HERE / f"{name}_musicbox{suffix}.mp3"
-    parts = arrange(song, rich, bells)
+    parts = arrange(song, rich, bells, pad)
     with tempfile.TemporaryDirectory() as tmp:
         mid, wav = Path(tmp) / "song.mid", Path(tmp) / "song.wav"
         write_midi(song, parts, mid)
@@ -214,4 +220,4 @@ def render(name: str, rich: bool = False, bells: bool = False) -> Path:
 if __name__ == "__main__":
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
     for song_name in [a for a in sys.argv[1:] if not a.startswith("--")]:
-        render(song_name, rich="--rich" in flags, bells="--bells" in flags)
+        render(song_name, rich="--rich" in flags, bells="--bells" in flags, pad="--pad" in flags)

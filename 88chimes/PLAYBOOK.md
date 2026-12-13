@@ -169,4 +169,12 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   for antique "bells in sight" (visible bells struck by bee-shaped hammers),
   a mechanism to show in the macro shot if the user likes it. Downloads
   "MUSIC BOX 1b/1c/2b/3b …" for the A/B.
+- **Background / more instruments (user asked, 2026-12-12):** recommended a
+  soft warm pad (yes) but no extra visible-less instruments: the concept's
+  pull is that every sound comes from a pin you can see. `--pad` = GM Pad 2
+  (warm) holding the chord; velocity 34 measured only 8.6 dB under the box,
+  velocity 20 = 17.4 dB under (Snowman's pad: 20 dB). Plan for the video:
+  room ambience in the opening shot (ticking clock, fireplace crackle, maybe
+  rain) under the muffled box, the pad swelling a little as the camera
+  enters. Downloads "MUSIC BOX 1d …".
 

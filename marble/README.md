@@ -527,3 +527,25 @@ per the standing rule):
   away); now a thin outline outside. Lid glass IOR 1.12 ("museum glass", weak
   reflections). The brass cylinder, pins, comb and velvet show through the lid.
   Music-box frames render slower (~20 s); full render estimate ~4-5 h.
+
+### v10 sound (2026-12-12): real recordings for the last three instruments
+- User: "if it will make it look better we should do it, right?" → do the small
+  leftovers too. The "pale bar" turned out to be the hit glow (same bar deep
+  emerald one frame before the hit), already toned down.
+- New samples (download once, outside the repo; `sample_roots.py` writes each
+  folder's measured `roots.json`):
+  - **steel drum**: jlearman.SteelDrum (Unlicense / public domain, hand-made
+    Trinidad drum), velocity layer 4, `~/samples/steeldrum/` (names correct).
+  - **music box → Tanzanian kalimba** (plucked metal tines like a music-box
+    comb), VCSL (CC0), `~/samples/vcsl/kalimba/`: traditional tuning between
+    Western notes → measured roots, only samples whose name and measurement agree.
+  - **crystal → hand chimes**, VCSL (CC0), `~/samples/vcsl/handchimes/`: files
+    sound one octave above their names.
+  - `_fine_tune()` shifts every named root by its measured cents.
+- Tuning check (each note rendered alone, pYIN): median 3 c for music box,
+  marimba, steel pan, crystal; glock 13 c (worst 23). Measuring inside the full
+  mix gave nonsense (ringing notes overlap) — always check notes in isolation.
+- `mix_hits.py arrangement.mid out.wav 0=musicbox 1=glock 2=marimba 4=steelpan 6=crystal`
+  → `snowman-inst3/melody_v10.wav`. Piano stays MuseScore's sampled Steinway.
+- A/B for the user's ears (memory rule: I can't hear): Downloads "MARBLE sound A
+  vs B.mp3" = music box A/B, steel pan A/B, crystal A/B.

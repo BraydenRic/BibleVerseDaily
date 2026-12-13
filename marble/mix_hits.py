@@ -19,6 +19,7 @@ Sample files (download once, outside the repo):
 NOTE: every VSCO file sounds ONE OCTAVE ABOVE its name (measured with pYIN:
 "C4" marimba = 526 Hz = C5), so the maps below add 12.
 """
+import json
 import subprocess
 import sys
 import tempfile
@@ -49,8 +50,69 @@ SAMPLERS = {
     "marimba": {midi_of(n): VS / f"Marimba_hit_Outrigger_{n}_loud_01.wav"
                 for n in ("F1", "C2", "G2", "B2", "F3", "C4", "G4", "B4", "F5", "C6")},
 }
-TRANSPOSE = {"glock": 12, "marimba": 0}   # glock an octave up: real glockenspiels sound high
-RING_S = {"glock": 2.2, "marimba": 1.6}   # let each hit ring this long, then a short fade
+TRANSPOSE = {"glock": 12, "marimba": 0, "steelpan": -12, "musicbox": 0, "crystal": 0}
+RING_S = {"glock": 2.2, "marimba": 1.6, "steelpan": 1.6, "musicbox": 1.4, "crystal": 2.4}
+
+# v10 (2026-12-12, user: "if it will make it look better we should do it"): real
+# recordings for the last three soundfont instruments. Roots: steel drum names are
+# right; hand chimes sound one octave ABOVE their names; the Tanzanian kalimba is
+# tuned between Western notes, so it uses the MEASURED pitch (roots.json from
+# sample_roots.py) and only samples whose name and measurement agree (pYIN octave
+# errors and odd overtones otherwise).
+NAME_PC = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7,
+           "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11}
+
+
+def _name_midi(token):
+    import re
+    m = re.match(r"([A-G](?:#|b)?)(-?\d)", token)
+    return 12 * (int(m.group(2)) + 1) + NAME_PC[m.group(1)]
+
+
+def _bank_from_names(folder, pattern, octave_fix=0):
+    import re
+    bank = {}
+    for f in sorted(Path(folder).glob("*")):
+        m = re.search(pattern, f.name)
+        if m:
+            bank[_name_midi(m.group(1)) + octave_fix] = f
+    return bank
+
+
+def _bank_from_measured(folder, pattern):
+    import re
+    roots = json.load(open(Path(folder) / "roots.json"))
+    bank = {}
+    for name, measured in roots.items():
+        m = re.search(pattern, name)
+        if not m:
+            continue
+        named = _name_midi(m.group(1))
+        off = (measured - named) % 12
+        if min(off, 12 - off) < 0.8:                 # name and measurement agree (any octave)
+            bank[measured] = Path(folder) / name
+    return bank
+
+
+def _fine_tune(bank):
+    """Shift each named root by the sample's measured offset (fraction of a semitone,
+    octave ignored), so slightly sharp/flat recordings land in tune."""
+    out = {}
+    for root, path in bank.items():
+        rj = Path(path).parent / "roots.json"
+        meas = json.load(open(rj)).get(Path(path).name) if rj.exists() else None
+        frac = 0.0 if meas is None else (meas - root + 6) % 12 - 6
+        out[root + (frac if abs(frac) < 0.5 else 0.0)] = path
+    return out
+
+
+SAMPLERS["glock"] = _fine_tune(SAMPLERS["glock"])
+SAMPLERS["marimba"] = _fine_tune(SAMPLERS["marimba"])
+SAMPLERS["steelpan"] = _bank_from_names(HOME / "samples/steeldrum", r"SteelDrum_\d+_+([A-G]b?\d)_4\.flac")
+SAMPLERS["crystal"] = _bank_from_names(HOME / "samples/vcsl/handchimes", r"sus_([A-G]#?\d)_", octave_fix=12)
+SAMPLERS["steelpan"] = _fine_tune(SAMPLERS["steelpan"])
+SAMPLERS["crystal"] = _fine_tune(SAMPLERS["crystal"])
+SAMPLERS["musicbox"] = _bank_from_measured(HOME / "samples/vcsl/kalimba", r"Main_([A-G]#?\d)_")
 
 
 def notes_by_channel(mid):

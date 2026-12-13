@@ -1,5 +1,14 @@
 # Marble music (test, started 2026-12-11)
 
+
+> **Standing rule (user, 2026-12-12): get it perfect on stills BEFORE the full
+> render.** "We did not need to render the entire video to see the problem … we
+> just needed to see the different keys and the background … get it perfect
+> before actually rendering the final cut. And that goes for future videos as
+> well." Workflow: close-up stills of every instrument + 3-5 course frames +
+> background check + measured audio → show the user → ONE full render (the
+> final cut, ~80 min photoreal).
+
 Reels like @satisfy3dverse / @marvinblend: a marble bounces from key to key and
 every hit plays one note of a melody. Research and why: `docs/growth-plan.md`
 → Idea 13. User asked for a first test on **"Me Rehúso" (Danny Ocean)**

@@ -40,12 +40,12 @@ TREE_H = 2.1                     # metres, a living-room Christmas tree
 MARBLE_R = 0.02                  # a 4 cm glass marble: heavy enough to bend a twig visibly
 G = 4.5                          # m/s^2: real gravity makes 0.5-1 s gaps metre-high hops; this reads
                                  # as gentle slow motion (the branch springs are timed to match)
-DIP = 0.028                      # how far a branch dips under the marble (m)
+DIP = 0.050                      # how far a branch dips under the marble (m); 2.8 cm read too subtle in the first demo
 Z_TOP, Z_BOTTOM = 1.80, 0.85     # first and last landing heights
 ANGLE_STEP = math.radians(-38)   # around the tree per landing (clockwise seen from above)
 
 notes = json.load(open(NOTES))["notes"]
-T_END = notes[-1]["t"] + 1.6
+T_END = notes[-1]["t"] + 2.4    # room for the closing pull-back to the whole tree
 FRAMES = int(T_END * FPS)
 rng = random.Random(1225)
 
@@ -377,7 +377,7 @@ for k, (t, p) in enumerate(hits):
     w = tree.modifiers.new(f"Dip {k}", "WARP")
     w.object_from, w.object_to = src, dst_e
     w.falloff_type = "SMOOTH"
-    w.falloff_radius = 0.16
+    w.falloff_radius = 0.22
     w.use_volume_preserve = False
 
 # ---------------------------------------------------------------- Christmas dressing
@@ -448,22 +448,52 @@ kl.parent = cam
 kl.location = (0.12, 0.10, 0.0)                         # just beside the lens, aimed with it
 kl.visible_camera = False
 cam_data.dof.use_dof = True
-cam_data.dof.focus_object = marble
+focus = link(bpy.data.objects.new("Focus", None))   # follows the marble, then the tree (focus_object can't be keyed)
+cam_data.dof.focus_object = focus
 cam_data.dof.aperture_fstop = 2.8
 cam_data.clip_start = 0.01
 times = np.arange(FRAMES) / FPS
-pos = np.array([marble_pos(t)[:] for t in times])
+T_FIRST, T_LAST = hits[0][0], hits[-1][0]
+first_spot = hits[0][1] + Vector((0, 0, 0.10))
+
+
+def followed(t):
+    """What the camera follows: the first landing (with the star above) until the marble arrives,
+    then the marble; the first demo opened on a marble floating in empty air."""
+    return first_spot if t < T_FIRST - 0.15 else marble_pos(t)
+
+
+pos = np.array([followed(t)[:] for t in times])
 win = int(0.45 * FPS)                                   # smooth the follow so hops read as motion
 ker = np.ones(win) / win
 smooth = np.stack([np.convolve(np.pad(pos[:, i], (win // 2, win - win // 2 - 1), mode="edge"), ker, "valid")
                    for i in range(3)], axis=1)
+# ending: a medium shot of the glowing upper tree (the full-tree wide shot in demo 2 showed how
+# sparse this natural fir is: thin trunk, clumped ornaments, bright window)
+WIDE_LOC, WIDE_LOOK = Vector((0.55, -1.45, 1.30)), Vector((0, 0, 1.22))
+PULL0, PULL1 = T_LAST + 0.35, T_LAST + 1.9
 for f in range(1, FRAMES + 1):
+    t = (f - 1) / FPS
     m = Vector(smooth[f - 1])
     ang = math.atan2(m.y, m.x) + 0.30                  # a little ahead of the ball around the tree
     R = radius_at(m.z)
     dist = R + 0.55
-    cam.location = (dist * math.cos(ang), dist * math.sin(ang), m.z + 0.16)
-    look.location = (m.x * 0.85, m.y * 0.85, m.z - 0.02)
+    loc = Vector((dist * math.cos(ang), dist * math.sin(ang), m.z + 0.16))
+    tgt = Vector((m.x * 0.85, m.y * 0.85, m.z - 0.02))
+    if t > PULL0:                                       # ending: ease back to reveal the lit tree
+        u = min(1.0, (t - PULL0) / (PULL1 - PULL0))
+        u = u * u * (3 - 2 * u)
+        if not hasattr(sys, "_held"):
+            sys._held = (loc.copy(), tgt.copy())
+        loc = sys._held[0].lerp(WIDE_LOC, u)
+        tgt = sys._held[1].lerp(WIDE_LOOK, u)
+        cam_data.dof.aperture_fstop = 2.8 + 1.2 * u    # a little more of the tree sharp
+        cam_data.dof.keyframe_insert("aperture_fstop", frame=f)
+    fpt = followed(t) if t <= PULL0 else marble_pos(PULL0).lerp(WIDE_LOOK, u)   # demo 2: focusing the
+    # still-unseen marble high above blurred the whole opening; followed() = the first landing
+    focus.location = fpt
+    focus.keyframe_insert("location", frame=f)
+    cam.location, look.location = loc, tgt
     cam.keyframe_insert("location", frame=f)
     look.keyframe_insert("location", frame=f)
 

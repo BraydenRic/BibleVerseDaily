@@ -415,3 +415,15 @@ per the standing rule):
 - **Rim light:** 8x3 area light behind the course, aimed back at the camera.
 - Tools: `marble/rebuild_course.sh <dir>` (kit → fx → background → photoreal,
   ~1 min) and `marble/closeup_stills.py -- <out> name:frame …` (~3.5 s/still).
+
+### v6 stills (2026-12-12 night): "make the notes literally perfect … background more shiny?"
+- Glockenspiel: **stamped note letter** per bar (text object child, `K2 Engrave`,
+  from MMS_Pitch, at x = -0.17); anisotropy removed (no UV tangents → a radial
+  swirl on the bars; streaks come from the bump); felt deep red (0.30, 0.012,
+  0.02; the brighter red read as pink plastic); steel-pan skirt deep lacquer red;
+  ivory warmer and glossier.
+- "Shiny" background tests on one frame: a **glossy lacquer wall** behind the
+  course reflects the bright studio HDRI → grey wall + visible instrument
+  shadows: rejected. A **soft blue glow behind the marble** (camera-parented
+  transparent emission plane with a spherical gradient, 45 units back) = S2,
+  offered to the user next to B.

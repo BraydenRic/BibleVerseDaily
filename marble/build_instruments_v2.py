@@ -157,7 +157,7 @@ def object_colour_metal(name):
     # Cycles + the studio HDRI (photoreal pass): real metal now reads as metal. At
     # metallic 0.45 the bars looked like flat pastel plastic in the close-ups
     # (2026-12-12); 0.9 + brushed streaks + clear coat = anodized aluminium.
-    set_in(b, metal=0.9, rough=0.22, aniso=0.75, coat=0.8, coat_rough=0.03)
+    set_in(b, metal=0.9, rough=0.22, aniso=0.0, coat=0.8, coat_rough=0.03)   # anisotropy made a radial swirl (no UV tangents); streaks come from the bump
     tc = nt.nodes.new("ShaderNodeTexCoord")
     mp = nt.nodes.new("ShaderNodeMapping")
     mp.inputs["Scale"].default_value = (2.0, 300.0, 300.0)      # streaks along the bar
@@ -328,17 +328,17 @@ def join(parts, name):
 # -------------------------------------------------------------- materials --
 CHROME = flat_mat("K2 Chrome", (0.93, 0.93, 0.96), metal=1.0, rough=0.05)
 BRASS = flat_mat("K2 Brass", (1.0, 0.74, 0.36), metal=1.0, rough=0.14)
-FELT_RED = flat_mat("K2 Red Felt", (0.62, 0.05, 0.07), rough=0.9, spec=0.2)
+FELT_RED = flat_mat("K2 Red Felt", (0.30, 0.012, 0.02), rough=0.95, spec=0.15)   # deep red; brighter read as pink plastic
 CORD = flat_mat("K2 Cord", (0.85, 0.12, 0.10), rough=0.6)
 ROSEWOOD = scanned_wood("K2 Rosewood", "rosewood_veneer1", scale=2.0)
 WALNUT = scanned_wood("K2 Walnut", "dark_wood", scale=1.6)
 OAK = scanned_wood("K2 Oak", "oak_veneer_01", scale=2.5, coat=0.4)
 ANODIZED = object_colour_metal("K2 Anodized")
 LACQUER = flat_mat("K2 Black Lacquer", (0.012, 0.012, 0.016), rough=0.08, coat=1.0, coat_rough=0.02)
-IVORY = flat_mat("K2 Ivory", (0.96, 0.95, 0.91), rough=0.15, coat=0.7, coat_rough=0.04, sss=0.1)
+IVORY = flat_mat("K2 Ivory", (0.98, 0.96, 0.91), rough=0.1, coat=0.8, coat_rough=0.03, sss=0.12)
 EBONY = flat_mat("K2 Ebony", (0.008, 0.008, 0.01), rough=0.12, coat=1.0, coat_rough=0.03)
 HAMMERED = hammered_chrome("K2 Hammered Chrome")
-CANDY_RED = flat_mat("K2 Candy Red", (0.85, 0.06, 0.12), rough=0.2, coat=1.0, coat_rough=0.03)
+CANDY_RED = flat_mat("K2 Candy Red", (0.42, 0.01, 0.03), rough=0.25, coat=1.0, coat_rough=0.03)   # deep lacquer red (0.85 read pink)
 GLASS = glass_mat("K2 Glass")
 CORE = glow_mat("K2 Crystal Core", (0.55, 0.78, 1.0), 5.0)
 DARK = flat_mat("K2 Dark Gap", (0.02, 0.015, 0.01), rough=0.6)

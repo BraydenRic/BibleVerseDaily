@@ -40,6 +40,13 @@ if V2:
 RAINBOW = [(1.0, 0.16, 0.16), (1.0, 0.36, 0.12), (1.0, 0.55, 0.08), (1.0, 0.78, 0.10), (0.95, 0.92, 0.15),
            (0.35, 0.85, 0.25), (0.15, 0.80, 0.55), (0.12, 0.70, 0.95), (0.20, 0.45, 1.0), (0.40, 0.30, 1.0),
            (0.62, 0.28, 1.0), (0.90, 0.30, 0.85)]          # by pitch class, C .. B
+NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+ENGRAVE = bpy.data.materials.new("K2 Engrave")
+ENGRAVE.use_nodes = True
+_eb = ENGRAVE.node_tree.nodes["Principled BSDF"]
+_eb.inputs["Base Color"].default_value = (0.03, 0.03, 0.035, 1)
+_eb.inputs["Metallic"].default_value = 0.6
+_eb.inputs["Roughness"].default_value = 0.45
 with bpy.data.libraries.load(KIT, link=False) as (src, dst):
     dst.objects = [n for n in src.objects if n in NAMES.values() or n == "Inst2_PianoKeyMid"]
 kit = {o.name: o for o in dst.objects if o is not None}
@@ -77,6 +84,19 @@ for key in keys:
     if V2:
         c = RAINBOW[int(key.get("MMS_Pitch", 60)) % 12]
         inst.color = (*c, 1.0)
+        if name == "glock":            # stamped note letter near one end, like a real glockenspiel bar
+            letter = NOTE_NAMES[int(key.get("MMS_Pitch", 60)) % 12]
+            cu = bpy.data.curves.new(f"{key.name}_letter", "FONT")
+            cu.body = letter
+            cu.size = 0.075
+            cu.align_x, cu.align_y = "CENTER", "CENTER"
+            cu.extrude = 0.0015
+            txt = bpy.data.objects.new(f"{key.name}_letter", cu)
+            key.users_collection[0].objects.link(txt)
+            txt.parent = inst
+            txt.matrix_parent_inverse = Matrix.Identity(4)
+            txt.location = (-0.17, 0.0, 0.0012)
+            cu.materials.append(ENGRAVE)
         if name == "piano" and "Inst2_PianoKeyMid" in kit:     # the key the marble presses
             mk = bpy.data.objects.new(f"{key.name}_pianokey", kit["Inst2_PianoKeyMid"].data)
             key.users_collection[0].objects.link(mk)

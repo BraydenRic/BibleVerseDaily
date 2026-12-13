@@ -251,4 +251,15 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   overhead view removed. Audio clear-up re-timed to 8.0-9.6 s. Downloads
   "MUSIC BOX - ROUGH preview 2 (calmer camera).mp4". To check at full
   quality before the final: the nearest comb teeth blur in the drone shot.
+- **User: "the loudness of the song needs to change more based on our
+  distance … more muffled at the start and then grow louder."** Now driven
+  by the scene: `scene/export_listener.py` writes per-frame camera-to-
+  mechanism distance + lid openness (`listener.csv`); `scene/distance_mix.py`
+  applies -16 dB per decade of distance from the inside shot (0.095 m) and
+  -5 dB while the lid is shut, plus a gliding low-pass (450 Hz shut; open:
+  1.2 kHz at 1.1 m → 9 kHz at 0.12 m, log; none inside) made by crossfading
+  12 zero-phase Butterworth copies. Measured: -22 dB / 450 Hz at the start,
+  -7.5 dB / 4.2 kHz at 8 s, 0 dB clear from 10 s. Downloads "MUSIC BOX -
+  ROUGH preview 3 (sound follows distance).mp4". Also fixed: drone camera
+  raised to 2.9 cm over the comb at f/22 (whole comb sharp).
 

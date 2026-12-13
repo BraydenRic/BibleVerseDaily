@@ -42,6 +42,17 @@ user has heard the song and seen the stills.**
    - **Put the WAV in Downloads and let the user listen. Wait for the OK.**
      (Memory rule: I can't hear; the user confirms by ear.) Any fix here costs
      seconds.
+   - **Generic arrangement (2026-12-12): `marble/song_arrangement.py <song_dir>
+     [first last]`** replaces copying the Snowman script: reads
+     `<song_dir>/<name>.raw.json` (TheoryTab, old or new format), spreads the
+     six v2 instruments evenly (ceil(hits/6) each; a fixed 12 left Pompeii's
+     crystal silent), merges only notes < 0.10 s apart (0.13 dropped 11 of
+     Pompeii's 66 sixteenth pickups and broke the melody), pad velocity 20 on
+     channel 5. Then `mix_hits.py … 1=glock 2=marimba`. First use: Pompeii
+     chorus (TheoryTab `AQodBrEXgDl`, only the chorus has note data; 66 hits,
+     23.5 s, 127 bpm) → Downloads "MARBLE - Pompeii audio preview.mp3" for
+     the user's ear check. Its 0.118 s gaps need quick double bounces in the
+     course (untested).
 2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved
    mix) + `instruments.json` into `<song>-final/`, then
    `make_course.py <dir> FPS_60 12 6 28 0.5 0.1` (60 fps, gravity 12, camera 6,

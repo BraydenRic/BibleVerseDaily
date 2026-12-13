@@ -181,4 +181,10 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   Proposed working track: Sweden 1d (rich + bells + pad), waiting for the
   user's OK; before the final, A/B a real recorded music box (free licence)
   against the soundfont, then build the full soundtrack with the video.
+- **Sweden backing measured (user: "too many instruments in the background
+  with 1d?"):** everything but the melody was only 1.4 dB under Sweden's
+  20-note tune (bells alone ~1 dB under). `--light`: broken chords half as
+  often (quarters), repeats only on notes ≥2.5 beats, softer harmony/bells →
+  backing 7.1 dB under. **Current final: 1e = `sweden --rich --light --bells
+  --pad`** (Downloads "MUSIC BOX 1e - Sweden FINAL (lighter).mp3").
 

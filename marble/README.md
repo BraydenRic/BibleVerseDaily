@@ -9,6 +9,65 @@
 > background check + measured audio → show the user → ONE full render (the
 > final cut, ~80 min photoreal).
 
+## NEW SONG: the exact recipe (the approved Snowman method, 2026-12-12)
+
+Everything below the recipe is the history of how it was tuned (v1-v10);
+this is the current method. Approved result: `snowman-inst3/snowman_final_plain.mp4`
+(user: "really beautiful … I'm impressed"). The checks are ordered so that a
+problem is caught at the cheapest step: **nothing gets a full render until the
+user has heard the song and seen the stills.**
+
+| # | Step | Cost | Catches |
+|---|---|---|---|
+| 1 | Notes + soundtrack WAV, **user ear-checks it** | seconds, no render | "doesn't sound like the song", wrong notes, tempo, instrument sounds, mix |
+| 2 | Course + rough preview (labelled ROUGH) | ~5 min | ball path, spacing, overlaps, camera |
+| 3 | Photoreal close-up stills | ~5 min | look of every instrument, background |
+| 4 | Final render (resumable) + encode + checks | ~2-2.5 h | nothing new if 1-3 passed |
+
+1. **Notes → MIDI → WAV (the whole soundtrack exists before any render).**
+   - Melody from Hooktheory TheoryTab (human-transcribed, note by note; JSON
+     URL in "Steps" below) → `<song>/hooktheory.json`. Not on Hooktheory →
+     `official_hits.py`/`vocal_notes.py` (Demucs + pYIN: less exact, so the
+     ear check matters even more).
+   - Copy `snowman/instrument_arrangement.py` to `<song>/` and change only the
+     song block: `SPEC` file, tempo (`DOTTED_Q_BPM` or the song's beat),
+     `FIRST, LAST` beats (the famous ~30 s), `TONIC` (MIDI note of the key),
+     instrument `ORDER` (Snowman v2: music box → glock → marimba → piano →
+     steel drums → celesta, `PHRASE = 12` hits each), pad velocity 20. Run
+     with `v2` → `arrangement.mid`, `melody.mid`, `instruments.json`.
+   - Notes closer than ~0.13 s can't each get their own bounce: pick a section
+     with a singable melody, or merge them.
+   - Sounds: `~/rifeenv/bin/python mix_hits.py <song>/arrangement.mid <song>/melody_v2mix.wav 1=glock 2=marimba`
+     (real VSCO glock/marimba, Steinway piano, soundfont rest; user's pick).
+   - **Put the WAV in Downloads and let the user listen. Wait for the OK.**
+     (Memory rule: I can't hear; the user confirms by ear.) Any fix here costs
+     seconds.
+2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved
+   mix) + `instruments.json` into `<song>-final/`, then
+   `make_course.py <dir> FPS_60 12 6 28 0.5 0.1` (60 fps, gravity 12, camera 6,
+   tilt 28°, solver envelope widened to the kit) → `marble/rebuild_course.sh <dir>`
+   (kit v2 + hit FX + background + photoreal → `course_photo.blend`). Must
+   print overlap checks **0 and 0**. Rough preview of the whole run:
+   `render_course.py` on `course_final.blend` (EEVEE) at a low resolution
+   percentage; tell the user it is ROUGH (a 32-spp test clip once looked like
+   "static" to the user).
+3. **Stills.** `closeup_stills.py -- <out> name:frame …` on `course_photo.blend`:
+   one hit frame per instrument + 3-5 course frames, full 1440x2560 quality.
+   Show the user; fix on stills (`rebuild_course.sh` takes ~1 min).
+4. **Final.** `render_frames.py` (resumable PNGs; pause = kill that
+   blender.exe by PID, resume = same command; ~4.2 s/frame) →
+   `encode_frames.sh <frames> <song>/melody_v2mix.wav 60 out.mp4` (refuses if a
+   frame is missing; the song strip starts on the first frame, no offset) →
+   checks: note onsets vs hit times (librosa in `~/rifeenv`), per-frame luma
+   jumps, contact sheet. Copy to Downloads, delete the PNGs after sign-off.
+   Commands and numbers: "Final Snowman render: done" at the bottom.
+- **Look defaults (user-approved):** warm palette (navy for colder songs), the
+  faint warm glow behind the marble ("I really do like the faint background",
+  2026-12-12), floating instruments, subtle hits, no bokeh dots, no snow.
+- **Post defaults:** no burned-in text, clean cover frame, hook in the caption
+  ("guess the song"). `hook_overlay.py` only if a song needs text.
+- **Known weak spot to improve next:** glock bars "kind of bland".
+
 Reels like @satisfy3dverse / @marvinblend: a marble bounces from key to key and
 every hit plays one note of a melody. Research and why: `docs/growth-plan.md`
 → Idea 13. User asked for a first test on **"Me Rehúso" (Danny Ocean)**

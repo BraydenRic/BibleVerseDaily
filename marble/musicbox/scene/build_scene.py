@@ -452,8 +452,10 @@ shots = [   # (seconds, camera location, look-at, lens, f-stop)
     (LID_OPEN_T1, (0.09, -0.97, z0 + 0.37), (0.0, 0.0, z0 + 0.095), 50, 2.8),  # tiny drift while it opens
     (7.0, (0.03, -0.40, z0 + 0.29), (0.0, 0.01, z0 + 0.07), 42, 4.0),
     (PASS_T, (-0.02, -0.068, GZ + 0.002), (CX - 0.025, tip_y + 0.004, tip_z), 30, 10.0),
-    (MACRO_T, (-0.075, -0.040, z0 + 0.0765), (-0.020, 0.010, z0 + 0.0685), 22, 16.0),
-    (END_T, (-0.020, -0.038, z0 + 0.0775), (0.035, 0.010, z0 + 0.0685), 22, 16.0),
+    # 2.9 cm over the comb tips, f/22: the whole comb stays sharp (at 0.8 cm over it, f/16, the
+    # nearest teeth filled half the frame with blur; full-quality test 2026-12-13)
+    (MACRO_T, (-0.070, -0.050, z0 + 0.105), (-0.017, tip_y, tip_z - 0.002), 22, 22.0),
+    (END_T, (-0.020, -0.048, z0 + 0.106), (0.033, tip_y, tip_z - 0.002), 22, 22.0),
 ]
 DRONE_END_T = END_T
 for t, loc, look, lens, fstop in shots:

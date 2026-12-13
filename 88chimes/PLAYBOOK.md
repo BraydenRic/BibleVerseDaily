@@ -244,4 +244,11 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   (crossfades by `volume='if(...)':eval=frame`), 1.65 s fade at the end.
   Sent: Downloads "MUSIC BOX - ROUGH motion preview (low quality).mp4".
   Seen on its frames: the drone glide barely moves (7.5 cm in 6 s).
+- User on preview 1: "the camera might move a bit too fast and too much".
+  Preview 2: near-still room shot while the lid opens (tiny drift), ONE
+  eased push (lens 50 → 42 → 30 → 22 spread over the push, glass crossed at
+  9.2 s), then a slow drift along the comb to the end; the rise to the
+  overhead view removed. Audio clear-up re-timed to 8.0-9.6 s. Downloads
+  "MUSIC BOX - ROUGH preview 2 (calmer camera).mp4". To check at full
+  quality before the final: the nearest comb teeth blur in the drone shot.
 

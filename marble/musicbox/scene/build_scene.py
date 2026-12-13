@@ -442,20 +442,20 @@ track.target, track.track_axis, track.up_axis = target, "TRACK_NEGATIVE_Z", "UP_
 cam_data.dof.use_dof = True
 cam_data.dof.focus_object = target
 cam_data.clip_start = 0.002
-PASS_T, MACRO_T = 8.7, 9.8
-DRONE_END_T = 16.0
+# user on the rough preview (2026-12-13): "the camera might move a bit too fast and too much" ->
+# fewer, slower moves: a near-still room shot while the lid opens, ONE eased push into the box
+# (the lens widens gradually over the whole push instead of in steps), then a slow drift along
+# the comb to the end (the rise to the overhead view is gone)
+PASS_T, MACRO_T = 9.2, 10.5
 shots = [   # (seconds, camera location, look-at, lens, f-stop)
-    (0.0, (0.10, -1.05, z0 + 0.38), (0.0, 0.0, z0 + 0.09), 50, 2.8),       # closed box in the room
-    (LID_OPEN_T1, (0.08, -0.80, z0 + 0.36), (0.0, 0.0, z0 + 0.10), 50, 2.8),  # lid finishes opening
-    (6.4, (0.03, -0.36, z0 + 0.30), (0.0, 0.01, z0 + 0.07), 50, 4.0),
-    (PASS_T - 0.3, (-0.01, -0.07, GZ + 0.012), (CX - 0.02, tip_y + 0.004, tip_z), 40, 8.0),
-    (PASS_T + 0.3, (-0.03, -0.06, GZ - 0.006), (CX - 0.03, tip_y + 0.004, tip_z), 30, 11.0),
-    # tiny drone inside: wide lens low over the comb, the room and lid towering above (stills v2 "C")
-    (MACRO_T, (-0.095, -0.035, z0 + 0.0745), (-0.035, 0.010, z0 + 0.0685), 20, 16.0),
-    (DRONE_END_T, (-0.020, -0.035, z0 + 0.0745), (0.040, 0.010, z0 + 0.0685), 20, 16.0),
-    # slow rise to the straight-down view of the whole mechanism for the ending (stills v2 "E")
-    (END_T, (-0.020, -0.030, z0 + 0.1345), (-0.020, 0.010, z0 + 0.0645), 18, 11.0),
+    (0.0, (0.10, -1.05, z0 + 0.38), (0.0, 0.0, z0 + 0.09), 50, 2.8),        # closed box in the room
+    (LID_OPEN_T1, (0.09, -0.97, z0 + 0.37), (0.0, 0.0, z0 + 0.095), 50, 2.8),  # tiny drift while it opens
+    (7.0, (0.03, -0.40, z0 + 0.29), (0.0, 0.01, z0 + 0.07), 42, 4.0),
+    (PASS_T, (-0.02, -0.068, GZ + 0.002), (CX - 0.025, tip_y + 0.004, tip_z), 30, 10.0),
+    (MACRO_T, (-0.075, -0.040, z0 + 0.0765), (-0.020, 0.010, z0 + 0.0685), 22, 16.0),
+    (END_T, (-0.020, -0.038, z0 + 0.0775), (0.035, 0.010, z0 + 0.0685), 22, 16.0),
 ]
+DRONE_END_T = END_T
 for t, loc, look, lens, fstop in shots:
     f = 1 + t * FPS
     key(cam, "location", f, Vector(loc))
@@ -472,7 +472,7 @@ for ob in (cam, target):                   # the drone glide along the comb is s
                 kp.interpolation = "LINEAR"
 
 # the glass pane disappears once the camera is through it (and casts no shadow then)
-for f, hidden in ((1 + PASS_T * FPS, False), (2 + PASS_T * FPS, True)):    # camera is edge-on to the pane here
+for f, hidden in ((1 + PASS_T * FPS, False), (2 + PASS_T * FPS, True)):  # camera is at the pane's plane here
     pane.hide_render = hidden
     pane.keyframe_insert("hide_render", frame=f)
 

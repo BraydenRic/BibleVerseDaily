@@ -116,6 +116,28 @@ def from_bm(name, bm, mat=None, smooth=False):
     return ob
 
 
+def sphere(name, r, loc, mat=None, seg=16):
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=seg // 2 + 2, radius=r)
+    ob = from_bm(name, bm, mat, smooth=True)
+    ob.location = loc
+    return ob
+
+
+def flat_shape(name, outline, depth, mat=None):
+    """A flat polygon (outline in its local XY plane) given a thickness along Z."""
+    bm = bmesh.new()
+    bottom = [bm.verts.new((x, y, -depth / 2)) for x, y in outline]
+    top = [bm.verts.new((x, y, depth / 2)) for x, y in outline]
+    bm.faces.new(top)
+    bm.faces.new(list(reversed(bottom)))
+    n = len(outline)
+    for i in range(n):
+        bm.faces.new((bottom[i], bottom[(i + 1) % n], top[(i + 1) % n], top[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return from_bm(name, bm, mat)
+
+
 def box(name, size, loc, mat=None, bevel=0.0015, segs=2):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
@@ -381,6 +403,74 @@ if XMAS:
         sag = 0.12 * math.sin(math.pi * ((u * 3) % 1.0))
         bulb((x, 1.75, 1.30 - sag))
 
+    # user on the demo (2026-12-13): "not horrible … even more Christmas themed" ->
+    # ornaments + a glowing star on the tree, snow falling outside, holly on the table,
+    # fairy lights behind the box for the macro shots, a gold snowflake inside the lid (below)
+    RED_GLASS, _, rb = principled("MB Ornament Red")
+    set_in(rb, base=(0.55, 0.015, 0.02), metal=0.7, rough=0.12)
+    GOLD_GLASS, _, gb = principled("MB Ornament Gold")
+    set_in(gb, base=(0.85, 0.60, 0.22), metal=1.0, rough=0.18)
+    SILVER_GLASS, _, sb = principled("MB Ornament Silver")
+    set_in(sb, base=(0.90, 0.90, 0.92), metal=1.0, rough=0.10)
+    for k in range(64):
+        u = fr.uniform(0.06, 0.86)
+        ang = fr.uniform(0, 2 * math.pi)
+        r = TREE_R * (1 - u) + 0.022
+        rad = 0.022 + 0.012 * (1 - u)
+        sphere("Ornament", rad, (TREE_X + r * math.cos(ang), TREE_Y + r * math.sin(ang), 0.05 + u * TREE_H),
+               fr.choice([RED_GLASS, RED_GLASS, GOLD_GLASS, SILVER_GLASS]))
+    star_pts = [((0.075 if i % 2 == 0 else 0.032) * math.sin(i * math.pi / 5),
+                 (0.075 if i % 2 == 0 else 0.032) * math.cos(i * math.pi / 5)) for i in range(10)]
+    star = flat_shape("Tree Star", star_pts, 0.018, glow_mat("MB Star", (1.0, 0.70, 0.30), 25.0))
+    star.rotation_euler = (math.radians(90), 0, 0)          # face the room
+    star.location = (TREE_X, TREE_Y, 0.05 + TREE_H + 0.05)
+
+    # snow outside: slow flakes in a slab beyond the garland, each falling on a loop (it jumps back
+    # to the top below the table line, out of sight); a little noise sway
+    SNOW = glow_mat("MB Snow", (0.85, 0.90, 1.0), 1.2)
+    for k in range(520):
+        x, y = fr.uniform(-1.7, 1.7), fr.uniform(2.1, 3.0)
+        flake = sphere("Snowflake", fr.uniform(0.004, 0.008), (x, y, 2.8), SNOW, 8)
+        period = 2.8 / fr.uniform(0.12, 0.24) * FPS
+        a = fr.uniform(-period, 0)
+        for f, z in ((a, 2.8), (a + period, 0.0)):
+            flake.location.z = z
+            flake.keyframe_insert("location", index=2, frame=f)
+        fc = flake.animation_data.action.fcurves.find("location", index=2)
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+        fc.modifiers.new("CYCLES")
+        flake.keyframe_insert("location", index=0, frame=1)
+        sway = flake.animation_data.action.fcurves.find("location", index=0).modifiers.new("NOISE")
+        sway.scale, sway.strength, sway.phase = 90.0, 0.05, fr.uniform(0, 100)
+
+    # holly sprig on the table, front right of the box (glossy dark leaves, red berries)
+    HOLLY, _, hb = principled("MB Holly Leaf")
+    set_in(hb, base=(0.01, 0.07, 0.025), rough=0.25)
+    BERRY, _, bb = principled("MB Holly Berry")
+    set_in(bb, base=(0.55, 0.01, 0.015), rough=0.15)
+    leaf_pts = []
+    for i in range(25):                        # a spiky holly leaf, 5 cm long, tip at +x
+        u = i / 24
+        w = 0.011 * math.sin(math.pi * u) * (1.3 if i % 4 == 2 else 0.85)
+        leaf_pts.append((0.05 * u, w))
+    leaf_pts += [(x, -y) for x, y in reversed(leaf_pts[1:-1])]
+    HX, HY = 0.205, -0.17
+    for k, (yaw, tilt) in enumerate(((-20, 8), (35, 12), (95, 6), (150, 10), (210, 9))):
+        leaf = flat_shape("Holly Leaf", leaf_pts, 0.0012, HOLLY)
+        leaf.location = (HX, HY, TABLE_TOP + 0.004 + 0.002 * k)
+        leaf.rotation_euler = (math.radians(tilt), math.radians(-6), math.radians(yaw))
+    for k in range(6):
+        ang = k * 1.1
+        sphere("Holly Berry", 0.0055, (HX + 0.007 * math.cos(ang), HY + 0.007 * math.sin(ang),
+                                       TABLE_TOP + 0.013 + 0.003 * (k % 2)), BERRY, 12)
+
+    # fairy lights the macro camera sees past the box (it looks along -x): a garland out at x=-1.3
+    for k in range(48):
+        u = k / 47
+        sag = 0.10 * math.sin(math.pi * ((u * 2) % 1.0))
+        bulb((-1.3, -0.8 + 1.6 * u, 0.98 - sag))
+
 # ---------------------------------------------------------------- the music box
 W, D, H = 0.30, 0.20, 0.13             # case outside; tall enough that the macro camera can look DOWN at the comb under the glass
 WALL = 0.012
@@ -411,6 +501,29 @@ for part in (lid, lid_inlay, card, card_rim):
     part.parent = lid_pivot
 # user 2026-12-13: "the music box would open up and then we go inside": closed while the camera
 # sits in the room (melody muffled), swings open 1.8-3.8 s, then the push-in begins
+if XMAS:
+    FLAKE_GOLD = flat("MB Snowflake Gold", (0.95, 0.72, 0.36), metal=1.0, rough=0.32)   # rougher: catches the warm light instead of mirroring the dark room
+    z_under = -0.0016 - 0.0005                 # just under the lid velvet
+    parts = [cyl("Snowflake Hub", 0.0065, 0.0012, (0, -D / 2, z_under), "Z", 24, FLAKE_GOLD)]
+    for k in range(6):
+        a = k * math.pi / 3
+        # box() bakes its loc into the mesh, so build at the origin and move the object (else the
+        # rotation swings each piece around the lid corner: first try came out scattered)
+        arm = box("Snowflake Arm", (0.0040, 0.064, 0.0012), (0, 0, 0), FLAKE_GOLD, 0.0003, 1)
+        arm.location = (0.032 * math.sin(a), -D / 2 + 0.032 * math.cos(a), z_under)
+        arm.rotation_euler = (0, 0, -a)
+        parts.append(arm)
+        for side in (-1, 1):
+            for rr, ln in ((0.038, 0.017), (0.054, 0.011)):
+                b = box("Snowflake Branch", (0.0030, ln, 0.0012), (0, 0, 0), FLAKE_GOLD, 0.0002, 1)
+                ba = a + side * math.radians(45)
+                cx, cy = rr * math.sin(a) + ln / 2 * math.sin(ba), rr * math.cos(a) + ln / 2 * math.cos(ba)
+                b.location = (cx, -D / 2 + cy, z_under)
+                b.rotation_euler = (0, 0, -ba)
+                parts.append(b)
+    for part in parts:
+        part.parent = lid_pivot
+
 LID_OPEN_T0, LID_OPEN_T1 = 1.8, 3.8
 lid_pivot.rotation_mode = "XYZ"
 key(lid_pivot, "rotation_euler", 1, 0.0, 0)

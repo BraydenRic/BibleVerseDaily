@@ -128,6 +128,13 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   teeth. Rough preview (34 %, 16 spp, every 2nd frame, ~13 min) → Downloads
   "MUSIC BOX - Christmas demo ROUGH (Carol of the Bells).mp4" + "… demo stills.jpg".
   Waiting for the user's verdict before any final render.
+- User on the demo: "not horrible … even more Christmas themed". Added (xmas flag): 64 red /
+  gold / silver ornaments + an emissive gold star on the tree, 520 snowflakes falling outside
+  (looping keyframes + noise sway, beyond the garland), a holly sprig with berries on the table,
+  a 48-light garland at x=-1.3 so the macro shots (looking along -x) keep fairy lights in the
+  background, a gold snowflake on the lid velvet. **Fault:** `box()` bakes its loc into the mesh,
+  so rotated pieces must be built at the origin and moved (the first snowflake came out scattered).
+  New stills in Downloads "MUSIC BOX - Christmas demo stills.jpg".
 
 ## Posting defaults
 

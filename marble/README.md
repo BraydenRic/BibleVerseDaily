@@ -453,3 +453,6 @@ per the standing rule):
 - Cost: stills went from ~3.5 s to ~11-12 s at 128 samples (the room's many
   bright lights keep adaptive sampling busy) → a full render would be ~5-6 h.
   To try before the final: 2k HDRI for lighting, threshold 0.02 / 96 samples.
+- User (2026-12-12): "both of these are not bad … maybe we could use both of
+  them depending on the type of song" → keep both palettes; pick per song (warm
+  = cosy / Christmas / slow; navy = cool / modern / night).

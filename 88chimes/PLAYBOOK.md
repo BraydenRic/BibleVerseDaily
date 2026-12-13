@@ -147,4 +147,15 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   recommended), "Once Upon a December" (literally a music box song),
   "Married Life" (Up), "Hedwig's Theme". Waiting for the user's pick. No
   Seedance subscription (user: "ideally not").
+- **Music-box previews for the user's ear (2026-12-12):**
+  `marble/musicbox/preview_songs.py` (Hooktheory JSON, old + new formats,
+  key changes; melody centred by octaves on ~G5, a root/fifth bass folded
+  into A2-B3; GM Music Box from MuseScore_General.sf2; -16 LUFS).
+  TheoryTab ids: Sweden `Ag-QwDBwagl`, Wet Hands `ROmNeQwQoNw`, Once Upon a
+  December `AgQblYkAExy` (new format). Hedwig's Theme `NgqQrKBlEgr` is a
+  repetitive later section, not the famous opening: dropped. "Married
+  Life" has no TheoryTab at /michael-giacchino/married-life (404).
+  Faults: first render put the bass in the melody's octave (tonic-12 + up
+  to a 7th + fifth) → folded into A2-B3. Downloads: "MUSIC BOX 1-3 …mp3"
+  (temporary; delete after the pick).
 

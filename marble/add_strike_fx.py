@@ -18,13 +18,13 @@ fps = scene.render.fps / scene.render.fps_base
 keys = [o for o in bpy.data.objects if "MMS_T" in o.keys()]
 t0 = min(float(k["MMS_T"]) for k in keys)
 
-GLOW_PEAK = 1.6        # emission at the hit; 3+ clips to white under the Standard view
-GLOW_FRAMES = 0.30     # seconds for the glow to fade
-SQUASH = 0.10          # 10% dip and spring back
+GLOW_PEAK = 0.65       # emission at the hit (v9 used 1.6: user "the effect when the ball hits is a little too much"; bars flashed pale)
+GLOW_FRAMES = 0.45     # seconds for the glow to fade (softer, longer tail)
+SQUASH = 0.05          # 5% dip and spring back (10% read as too much)
 SQUASH_FRAMES = 0.18   # seconds
-WOBBLE_DEG = 2.5       # peak rock of the struck instrument
+WOBBLE_DEG = 1.2       # peak rock of the struck instrument (2.5 read as too much)
 WOBBLE_HZ = 7.0
-WOBBLE_TAU = 0.18      # seconds to fall to 1/e
+WOBBLE_TAU = 0.14      # seconds to fall to 1/e
 WOBBLE_S = 0.6
 
 

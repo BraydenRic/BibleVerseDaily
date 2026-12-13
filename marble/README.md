@@ -499,3 +499,6 @@ per the standing rule):
   axis, 2.5° peak, 7 Hz, τ 0.18 s, 0.6 s (keyframed per frame).
 - Motion check without a full render: `clip.py`-style render of frames 330-450 at
   50 % / 32 samples = 2 min (Downloads "MARBLE v9 wobble test (low-res).mp4").
+- User on v9 clip: "the effect when the ball actually hits the thing is a little
+  bit too much" → glow 1.6 → 0.65 with a longer 0.45 s fade, squash 10 → 5 %,
+  wobble 2.5° → 1.2° (τ 0.14 s). Before/after clip of frames 330-450 sent.

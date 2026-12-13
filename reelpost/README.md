@@ -79,6 +79,16 @@ On GitHub: `gh workflow run reels.yml` (posts if a slot is due),
 
 ## Video quality
 
+**TikTok serves our Reels at 720p (measured 2026-12-12).** The served
+renditions are in the video page's `__UNIVERSAL_DATA_FOR_REHYDRATION__` JSON
+(`bitrateInfo`): 88chimes 01 (1440p, 11 Mbps upload) → only `normal_720_0`,
+720x1280 at 0.99 Mbps; never.places and the.endless.place Reels days later →
+720p at 1.8-3.0 Mbps plus 540p. The upload itself was byte for byte; TikTok
+re-encodes. Fine detail (glass, wood, 60 fps) suffers most. Next test (not
+done yet): a TikTok-only 1080x1920 Lanczos downscale at 30 fps vs 60 fps,
+judged on the user's phone. Instagram keeps far more (1440p).
+
+
 The upload sends the Reel file byte for byte (no re-encode here), so make
 the file right: up to 1440x2560 (Instagram keeps 1440p), H.264, **under
 25 Mbps at every moment** (cap with `-maxrate 22M -bufsize 11M`), AAC 48 kHz,

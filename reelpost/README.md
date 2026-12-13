@@ -51,6 +51,16 @@ captions: the batch types them as-is (`ensure_ascii=False`); escaped
 On GitHub: `gh workflow run reels.yml` (posts if a slot is due),
 `-f mode=now -f account=endlessplace` (post now), `-f mode=check` (test only).
 
+**Dec 13 2026: a Facebook "does not exist" right after upload.** The 05:37
+run posted the.same.street 03 to Instagram, then failed while waiting for
+Facebook: `GET <video id>` answered code 100 "does not exist", yet the Reel
+was live on the Page a second later. Before retrying a Facebook failure,
+look at the Page's `video_reels` first (it may be up already); here the link
+was recorded with `record_extra` instead of re-posting. `meta.py` now treats
+code 100 during the wait as "still processing" (tests cover it). The same
+day GitHub skipped the noon cron again: `gh workflow run reels.yml -f
+mode=scheduled` at 12:02 posted all four accounts.
+
 ## Adding the next account
 
 1. Make the folder (`<name>/`) with `account.json` → `"posting"` (copy

@@ -199,4 +199,27 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   music box exists in VCSL (CC0; kalimbas/mbiras only), so the soundfont
   Music Box (the user's earlier pick "A") stays. Next: stills of the scene
   (old room → push-in → macro mechanism) for the user's OK.
+- **Music box scene v1 (2026-12-13 ~00:50), stills shown:**
+  `marble/musicbox/scene/build_scene.py -- <out.blend> sweden_notes.json`
+  (notes from `preview_songs.py`, Sweden 1f, t incl. the 1-beat lead-in).
+  Poly Haven CC0: combination_room 4k HDRI (Victorian wallpaper, curtains,
+  window), gothic_coffee_table (top 0.559 m), mantel_clock_01 (skip `wdg_*`
+  widget meshes; re-parent keeping the pose), brass_candleholders; scanned
+  woods. Case 0.30×0.20×0.13 walnut + rosewood inlay, outer lid open 105°
+  with velvet panel + brass rim, inner museum glass (IOR 1.12). Mechanism:
+  brass cylinder r 21 mm × 152 mm turning front-up (θ=-ωt, tune on 82% of a
+  turn, 14.9°/s), 44 teeth = **2 per pitch** (notes alternate; one per
+  pitch looked like a chunky kalimba), lead weights under bass teeth, 60
+  playing pins placed to reach their tooth tip at t + 540 "other tune" pins
+  in the lanes between teeth (real multi-tune cylinders; the bare cylinder
+  looked fake), governor fly 5 turns/s, spring barrel, great wheel. Tooth
+  pluck: lift 2.2° over 6 frames, release at t, 3-step ring-out.
+  Camera: room (1.28 m away, f/2.8) → push over the lid (f/5.6-8) → crosses
+  the glass plane edge-on at 8.7 s where the pane is hidden → macro glide
+  along the comb. Faults fixed on quick stills: push went into the front
+  wall; macro above the glass and f/2 = all blur; blank white tune card;
+  inner light blew out the cylinder (4 → 0.9 W); props outside the 9:16
+  frame. **Macro DOF: f/11 at 9 cm kept ~2 mm sharp (full-res still was all
+  blur); f/22 at ~10 cm focused ON the contact line works.** Full quality
+  ~9 s/frame → 1383 frames ≈ 3.5 h.
 

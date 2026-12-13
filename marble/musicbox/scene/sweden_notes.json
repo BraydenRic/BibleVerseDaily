@@ -1,0 +1,391 @@
+{
+ "song": "Sweden (C418), calm music-box arrangement 1f",
+ "bpm": 88,
+ "lead_in_s": 0.6818181818181818,
+ "notes": [
+  {
+   "t": 0.6818,
+   "midi": 78,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 0.6818,
+   "midi": 59,
+   "vel": 56,
+   "melody": false
+  },
+  {
+   "t": 0.6818,
+   "midi": 66,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 0.6818,
+   "midi": 74,
+   "vel": 42,
+   "melody": false
+  },
+  {
+   "t": 0.7218,
+   "midi": 71,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 0.7618,
+   "midi": 62,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 2.7273,
+   "midi": 83,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 3.0682,
+   "midi": 81,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 3.4091,
+   "midi": 80,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 3.4091,
+   "midi": 52,
+   "vel": 56,
+   "melody": false
+  },
+  {
+   "t": 3.4091,
+   "midi": 59,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 3.4091,
+   "midi": 76,
+   "vel": 42,
+   "melody": false
+  },
+  {
+   "t": 3.4491,
+   "midi": 64,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 3.4891,
+   "midi": 68,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 4.7727,
+   "midi": 76,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 5.4545,
+   "midi": 74,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 6.1364,
+   "midi": 73,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 6.1364,
+   "midi": 57,
+   "vel": 56,
+   "melody": false
+  },
+  {
+   "t": 6.1364,
+   "midi": 64,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 6.1364,
+   "midi": 69,
+   "vel": 42,
+   "melody": false
+  },
+  {
+   "t": 6.1764,
+   "midi": 69,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 6.2164,
+   "midi": 61,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 8.1818,
+   "midi": 74,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 8.5227,
+   "midi": 76,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 8.8636,
+   "midi": 71,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 8.8636,
+   "midi": 56,
+   "vel": 56,
+   "melody": false
+  },
+  {
+   "t": 8.8636,
+   "midi": 62,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 8.8636,
+   "midi": 68,
+   "vel": 42,
+   "melody": false
+  },
+  {
+   "t": 8.9036,
+   "midi": 68,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 8.9436,
+   "midi": 71,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 11.5909,
+   "midi": 86,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 11.5909,
+   "midi": 59,
+   "vel": 56,
+   "melody": false
+  },
+  {
+   "t": 11.5909,
+   "midi": 66,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 11.5909,
+   "midi": 83,
+   "vel": 42,
+   "melody": false
+  },
+  {
+   "t": 11.6309,
+   "midi": 71,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 11.6709,
+   "midi": 62,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 13.6364,
+   "midi": 83,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 13.9773,
+   "midi": 81,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 14.3182,
+   "midi": 83,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 14.3182,
+   "midi": 52,
+   "vel": 56,
+   "melody": false
+  },
+  {
+   "t": 14.3182,
+   "midi": 59,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 14.3182,
+   "midi": 80,
+   "vel": 42,
+   "melody": false
+  },
+  {
+   "t": 14.3582,
+   "midi": 64,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 14.3982,
+   "midi": 68,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 15.6818,
+   "midi": 76,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 16.3636,
+   "midi": 88,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 17.0455,
+   "midi": 85,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 17.0455,
+   "midi": 57,
+   "vel": 56,
+   "melody": false
+  },
+  {
+   "t": 17.0455,
+   "midi": 64,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 17.0455,
+   "midi": 81,
+   "vel": 42,
+   "melody": false
+  },
+  {
+   "t": 17.0855,
+   "midi": 69,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 17.1255,
+   "midi": 61,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 18.4091,
+   "midi": 86,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 19.0909,
+   "midi": 90,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 19.7727,
+   "midi": 83,
+   "vel": 100,
+   "melody": true
+  },
+  {
+   "t": 19.7727,
+   "midi": 56,
+   "vel": 56,
+   "melody": false
+  },
+  {
+   "t": 19.7727,
+   "midi": 62,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 19.7727,
+   "midi": 80,
+   "vel": 42,
+   "melody": false
+  },
+  {
+   "t": 19.8127,
+   "midi": 68,
+   "vel": 38,
+   "melody": false
+  },
+  {
+   "t": 19.8527,
+   "midi": 71,
+   "vel": 38,
+   "melody": false
+  }
+ ],
+ "pitches": [
+  52,
+  56,
+  57,
+  59,
+  61,
+  62,
+  64,
+  66,
+  68,
+  69,
+  71,
+  73,
+  74,
+  76,
+  78,
+  80,
+  81,
+  83,
+  85,
+  86,
+  88,
+  90
+ ]
+}

@@ -110,6 +110,18 @@ user has heard the song and seen the stills.**
      cwd, so "no blender running" was reported mid-render (would have started
      a second render on top). Fix: full paths under /mnt/c/Windows/System32,
      run from /mnt/c.
+   - **Overnight result (2026-12-13): it worked with no help.** Sweden finished
+     03:23 → mixed + encoded + Downloads 03:24 → Last Christmas started 03:24
+     (~1.6 s/frame, much faster than the music box) → done 04:56 → encoded
+     04:57 → "overnight queue finished". Last Christmas checks: 2049 frames,
+     1440x2560 60 fps, 34.15 s; 68/68 notes have an onset within 40 ms (median
+     +23 ms, the same +23 ms is in the source wav itself = detector/sample
+     attack, so the encode added nothing); max luma step 1.37; contact sheet
+     shows the Christmas glock palette + softer halo. **Fault: the course ends
+     0.54 s after the last note, so the note was still ringing at -29 dB when
+     the video stops (click risk).** Fix without re-render: re-mux with
+     `-c:v copy -af afade=t=out:st=<dur-0.22>:d=0.2` (now -45 dB at the end).
+     Do this for every course whose last note is under ~1 s from the end.
    - **User (2026-12-13): Pompeii on the back burner** ("hitting notes too
      quickly and there's too many notes"). Pick slower, melody-led songs.
 2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved

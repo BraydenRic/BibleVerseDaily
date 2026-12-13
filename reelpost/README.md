@@ -86,11 +86,23 @@ renditions are in the video page's `__UNIVERSAL_DATA_FOR_REHYDRATION__` JSON
 720p at 1.8-3.0 Mbps plus 540p. The upload itself was byte for byte; TikTok
 re-encodes. Fine detail (glass, wood, 60 fps) suffers most. Next test (not
 done yet): a TikTok-only 1080x1920 Lanczos downscale at 30 fps vs 60 fps,
-judged on the user's phone. Instagram keeps far more (1440p).
+judged on the user's phone.
+
+**Instagram (measured 2026-12-12 from the Reel page's `dash_manifest`, the
+`FBQualityLabel`/`frameRate` of each Representation):** a brand-new Reel
+(88chimes 01, 1440p60 upload) streams only **720p at 30 fps, ~1.27 Mbps**
+at first; the.same.street 01 (posted Dec 11) now also has **1080p**, so
+Instagram adds 1080p later. Every rendition is **30 fps** (60 fps uploads get
+frames dropped). The Graph API `media_url` is the 720p30 progressive file.
+So: upload 1440p (best source for its later 1080p encode), but make the
+social version 30 fps ourselves by blending frame pairs of a 60 fps render
+(`tmix=frames=2`, keeps the motion blur) instead of letting Instagram drop
+frames. Not tested on the phone yet (2026-12-12). Even 1080p streams at
+~1.4 Mbps, so visuals with big subjects and clean backgrounds survive best.
 
 
 The upload sends the Reel file byte for byte (no re-encode here), so make
-the file right: up to 1440x2560 (Instagram keeps 1440p), H.264, **under
+the file right: up to 1440x2560 (best source; Instagram streams up to 1080p30, ~1.4 Mbps), H.264, **under
 25 Mbps at every moment** (cap with `-maxrate 22M -bufsize 11M`), AAC 48 kHz,
 under 300 MB. `neverplaces/build_walker.py` does this (2026-12-07).
 

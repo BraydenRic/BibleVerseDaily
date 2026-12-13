@@ -62,7 +62,7 @@ Standing rules from the user:
   so we get the maximum quality in every post"): download Flow clips as
   **720p Original size** (Flow's own 1080p upscale adds a wormy texture),
   then `architecture/build_tour.py` upscales them with **Real-ESRGAN to
-  1440x2560** (Instagram keeps 1440p) and slows them with **RIFE v4.26**
+  1440x2560** (best source; Instagram streams 1080p30 at most, measured 2026-12-12) and slows them with **RIFE v4.26**
   automatically when `~/rifeenv` exists (setup: `architecture/rife_slowmo.py`,
   `architecture/sr_upscale.py`; both models from their authors, sha256
   checked, MIT/BSD, free, local on the GPU). Stills (beat cuts) render at

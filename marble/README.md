@@ -389,3 +389,29 @@ GPU or CPU right?" → **GPU check:** stills at 94% load peaked at **57 °C,
   (Poly Haven wood/brass/chrome) = biggest jump; rim lights + grade + light
   sharpening; render at 4K and downscale to 1440x2560 (~2.25x time). A faster
   GPU only makes it faster, not better.
+
+## v5 look, checked on stills only (2026-12-12 night)
+
+User on v4: "it does look a little bit low quality … the background like snow …
+just looks fuzzy" and "the actual instruments are kind of low quality and low
+effort, especially the piano keys". Fixed and checked on stills (no full render,
+per the standing rule):
+- **Background "B"** (A/B/C stills on one frame): ~50 big soft lights 22-40
+  units back, snow off (`SNOW = False`). Hundreds of small soft dots read as
+  grain and compress badly on Instagram.
+- **Real scanned wood** (Poly Haven CC0 2k: `rosewood_veneer1` marimba,
+  `dark_wood` music box, `oak_veneer_01` rails; in `~/textures/ph/`, packed into
+  `kit/instruments_v2.blend`), box-projected (no UVs), lacquer coat.
+- **Piano rebuilt:** 9 slim keys (pitch 0.105, 6 mm gaps), 6 tapered ebony keys
+  C# D# F# G# A# C# kept behind y = 0.105 (marble clearance), key slip, rounded
+  cheeks, fallboard + felt + brass line; key 4 (x = 0) = the pressed key.
+- **Glockenspiel:** metallic 0.9 + brushed streaks + coat (0.45 looked like
+  pastel plastic under Cycles).
+- **Hit glow:** chrome/brass get a soft warm glow ×0.2, glass ×0.12 (a white
+  emission flattened the steel pan into a white blob).
+- **Marble:** Marble Studio's marble materials have separate Cycles and EEVEE
+  outputs; wire every output (only EEVEE got the new glass at first). Candy-red
+  ribbon with a faint glow (rendered grey without it).
+- **Rim light:** 8x3 area light behind the course, aimed back at the camera.
+- Tools: `marble/rebuild_course.sh <dir>` (kit → fx → background → photoreal,
+  ~1 min) and `marble/closeup_stills.py -- <out> name:frame …` (~3.5 s/still).

@@ -71,9 +71,16 @@ for m in mats:
     mul.inputs[1].default_value = GLOW_PEAK
     nt.links.new(attr.outputs["Fac"], mul.inputs[0])
     nt.links.new(mul.outputs[0], bsdf.inputs["Emission Strength"])
-    if bsdf.inputs["Transmission Weight"].default_value > 0.5:      # glass: a soft lilac glow, not a white flash
-        mul.inputs[1].default_value = GLOW_PEAK * 0.3
+    if bsdf.inputs["Transmission Weight"].default_value > 0.5:      # glass: a faint lilac glow, not a white flash
+        mul.inputs[1].default_value = GLOW_PEAK * 0.12
         bsdf.inputs["Emission Color"].default_value = (0.75, 0.62, 1.0, 1.0)
+        continue
+    if (not bsdf.inputs["Metallic"].is_linked and bsdf.inputs["Metallic"].default_value > 0.95
+            and not bsdf.inputs["Base Color"].is_linked):
+        # chrome / brass: a white emission flattened the reflections into a white blob
+        # (steel pan close-up, 2026-12-12) -> a soft warm glow that keeps the metal visible
+        mul.inputs[1].default_value = GLOW_PEAK * 0.2
+        bsdf.inputs["Emission Color"].default_value = (1.0, 0.82, 0.55, 1.0)
         continue
     base_link = next((l for l in nt.links if l.to_socket == bsdf.inputs["Base Color"]), None)
     if base_link is not None:

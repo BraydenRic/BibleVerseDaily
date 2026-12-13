@@ -107,14 +107,70 @@ def wood_mat(name, dark, light, grain_scale=9.0):
     return m
 
 
+TEX_DIR = r"\\wsl.localhost\Ubuntu\home\lm1\textures\ph"   # Poly Haven 2k jpgs (CC0), packed into the .blend
+
+
+def scanned_wood(name, asset, scale=2.5, tint=None, coat=1.0):
+    """Real scanned wood (Poly Haven, CC0): colour + roughness + normal, box-projected
+    in object space (the meshes have no UVs), under a clear lacquer coat.
+    Why: the procedural grain read as "low effort" next to real references (user, 2026-12-12)."""
+    m, nt, b = principled(name)
+    N = nt.nodes
+    tc = N.new("ShaderNodeTexCoord")
+    mp = N.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale, scale, scale)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+
+    def tex(kind, colorspace):
+        t = N.new("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(os.path.join(TEX_DIR, f"{asset}_{kind}_2k.jpg"), check_existing=True)
+        t.image.colorspace_settings.name = colorspace
+        t.projection = "BOX"
+        t.projection_blend = 0.3
+        nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
+        return t
+    diff, rough, nor = tex("diff", "sRGB"), tex("rough", "Non-Color"), tex("nor_gl", "Non-Color")
+    if tint:
+        mix = N.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["Factor"].default_value = 1.0
+        mix.inputs[7].default_value = (*tint, 1)
+        nt.links.new(diff.outputs["Color"], mix.inputs[6])
+        nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    else:
+        nt.links.new(diff.outputs["Color"], b.inputs["Base Color"])
+    nt.links.new(rough.outputs["Color"], b.inputs["Roughness"])
+    nm = N.new("ShaderNodeNormalMap")
+    nm.inputs["Strength"].default_value = 0.6
+    nt.links.new(nor.outputs["Color"], nm.inputs["Color"])
+    nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
+    set_in(b, coat=coat, coat_rough=0.03)
+    return m
+
+
 def object_colour_metal(name):
     """Anodized brushed metal; the colour comes from each object's Color (set per note)."""
     m, nt, b = principled(name)
     oi = nt.nodes.new("ShaderNodeObjectInfo")
     nt.links.new(oi.outputs["Color"], b.inputs["Base Color"])
-    # half metal + full clear coat: the colour stays candy-bright (fully metallic
-    # went navy-dark reflecting the night world in the first v2 test)
-    set_in(b, metal=0.45, rough=0.24, aniso=0.6, coat=1.0, coat_rough=0.03)
+    # Cycles + the studio HDRI (photoreal pass): real metal now reads as metal. At
+    # metallic 0.45 the bars looked like flat pastel plastic in the close-ups
+    # (2026-12-12); 0.9 + brushed streaks + clear coat = anodized aluminium.
+    set_in(b, metal=0.9, rough=0.22, aniso=0.75, coat=0.8, coat_rough=0.03)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (2.0, 300.0, 300.0)      # streaks along the bar
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 1.0
+    nz.inputs["Detail"].default_value = 4.0
+    nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.15
+    bump.inputs["Distance"].default_value = 0.001
+    nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     return m
 
 
@@ -274,11 +330,13 @@ CHROME = flat_mat("K2 Chrome", (0.93, 0.93, 0.96), metal=1.0, rough=0.05)
 BRASS = flat_mat("K2 Brass", (1.0, 0.74, 0.36), metal=1.0, rough=0.14)
 FELT_RED = flat_mat("K2 Red Felt", (0.62, 0.05, 0.07), rough=0.9, spec=0.2)
 CORD = flat_mat("K2 Cord", (0.85, 0.12, 0.10), rough=0.6)
-ROSEWOOD = wood_mat("K2 Rosewood", (0.20, 0.055, 0.025), (0.50, 0.19, 0.08))
-WALNUT = wood_mat("K2 Walnut", (0.16, 0.08, 0.035), (0.46, 0.27, 0.13), grain_scale=6.0)
+ROSEWOOD = scanned_wood("K2 Rosewood", "rosewood_veneer1", scale=2.0)
+WALNUT = scanned_wood("K2 Walnut", "dark_wood", scale=1.6)
+OAK = scanned_wood("K2 Oak", "oak_veneer_01", scale=2.5, coat=0.4)
 ANODIZED = object_colour_metal("K2 Anodized")
 LACQUER = flat_mat("K2 Black Lacquer", (0.012, 0.012, 0.016), rough=0.08, coat=1.0, coat_rough=0.02)
-IVORY = flat_mat("K2 Ivory", (0.99, 0.97, 0.92), rough=0.22, coat=0.6, coat_rough=0.05, sss=0.08)
+IVORY = flat_mat("K2 Ivory", (0.96, 0.95, 0.91), rough=0.15, coat=0.7, coat_rough=0.04, sss=0.1)
+EBONY = flat_mat("K2 Ebony", (0.008, 0.008, 0.01), rough=0.12, coat=1.0, coat_rough=0.03)
 HAMMERED = hammered_chrome("K2 Hammered Chrome")
 CANDY_RED = flat_mat("K2 Candy Red", (0.85, 0.06, 0.12), rough=0.2, coat=1.0, coat_rough=0.03)
 GLASS = glass_mat("K2 Glass")
@@ -294,7 +352,7 @@ def glockenspiel():
     for x in (-0.3, 0.3):                                  # rivets at the nodes
         parts.append(sphere("Glock_rivet", 0.028, (x, 0, -0.004), scale=(1, 1, 0.45), mat=CHROME))
         parts.append(box("Glock_felt", 0.09, 0.40, 0.05, loc=(x, 0, -0.09), bevel=0.008, mat=FELT_RED))
-        parts.append(box("Glock_rail", 0.11, 0.46, 0.06, loc=(x, 0, -0.145), bevel=0.01, mat=WALNUT))
+        parts.append(box("Glock_rail", 0.11, 0.46, 0.06, loc=(x, 0, -0.145), bevel=0.01, mat=OAK))
     return join(parts, "Inst2_Glock")
 
 
@@ -308,36 +366,62 @@ def marimba():
         parts.append(cyl("Marimba_cord", 0.018, 0.5, loc=(x, 0, -0.055), axis="Y", verts=24, mat=CORD))
         parts.append(box("Marimba_post", 0.05, 0.05, 0.08, loc=(x, -0.22, -0.13), bevel=0.01, mat=CHROME))
         parts.append(box("Marimba_post", 0.05, 0.05, 0.08, loc=(x, 0.22, -0.13), bevel=0.01, mat=CHROME))
-        parts.append(box("Marimba_rail", 0.09, 0.5, 0.03, loc=(x, 0, -0.18), bevel=0.008, mat=WALNUT))
+        parts.append(box("Marimba_rail", 0.09, 0.5, 0.03, loc=(x, 0, -0.18), bevel=0.008, mat=OAK))
     return join(parts, "Inst2_Marimba")
 
 
+def tapered_key(name, x, y0, y1, z0, z1, w_bottom, w_top, mat):
+    """A black key: narrower on top than at the base, like a real one."""
+    bm = bmesh.new()
+    vs = []
+    for z, w in ((z0, w_bottom), (z1, w_top)):
+        for yy in (y0, y1):
+            for sx in (-1, 1):
+                vs.append(bm.verts.new((x + sx * w / 2, yy, z)))
+    bmesh.ops.convex_hull(bm, input=vs)
+    ob = mesh_from_bm(name, bm)
+    mod = ob.modifiers.new("Bevel", "BEVEL")
+    mod.width, mod.segments, mod.limit_method = 0.006, 3, "ANGLE"
+    ob.data.materials.append(mat)
+    return ob
+
+
+PIANO_W = 0.105                     # white key pitch: 9 keys = 0.945 + two 0.0275 cheeks = 1.0
+PIANO_Y0, PIANO_Y1 = -0.24, 0.215   # white key front / back
+
+
+def white_key(name, i):
+    x = (i - 4) * PIANO_W           # key 4 (G) sits at x = 0, under the strike point
+    return box(name, PIANO_W - 0.006, PIANO_Y1 - PIANO_Y0, 0.07,
+               loc=(x, (PIANO_Y0 + PIANO_Y1) / 2, -0.035), bevel=0.004, segs=3, mat=IVORY)
+
+
 def piano():
-    """Five ivory keys (C-G) with C#, D#, F# behind the strike line, black lacquer
-    cheek blocks, red felt strip and a brass pin-stripe along the back rail."""
-    parts = []
-    w, gap = 0.18, 0.012
-    x0 = -2 * w
-    for i in (0, 1, 3, 4):        # the middle key (i = 2, x = 0) is its own object: piano_mid_key()
-        parts.append(box("Piano_white", w - gap, 0.62, 0.09, loc=(x0 + i * w, -0.05, -0.045),
-                         bevel=0.012, mat=IVORY))
-    for i in (0, 1, 3):                                   # black keys sit behind the marble's contact line
-        x = x0 + (i + 0.5) * w
-        parts.append(box("Piano_black", 0.1, 0.2, 0.06, loc=(x, 0.17, 0.02), bevel=0.012, mat=LACQUER))
-    parts.append(box("Piano_bed", 0.94, 0.68, 0.1, loc=(0, -0.02, -0.14), bevel=0.02, mat=LACQUER))
-    for s in (-1, 1):
-        parts.append(box("Piano_cheek", 0.05, 0.68, 0.17, loc=(s * 0.475, -0.02, -0.08), bevel=0.018, mat=LACQUER))
-    parts.append(box("Piano_rail", 0.9, 0.06, 0.08, loc=(0, 0.3, 0.0), bevel=0.015, mat=LACQUER))
-    parts.append(box("Piano_felt", 0.9, 0.02, 0.025, loc=(0, 0.262, -0.025), bevel=0.004, mat=FELT_RED))
-    parts.append(box("Piano_stripe", 0.88, 0.004, 0.008, loc=(0, 0.268, 0.02), bevel=0.0, mat=BRASS))
+    """A real-proportioned keyboard section (user 2026-12-12: the chunky 5-key piano
+    looked "low quality and low effort"): nine slim ivory keys C..D with 6 mm gaps,
+    six tapered ebony keys in the right pattern (C# D# F# G# A# C#), a black key
+    slip under the front edge, rounded lacquer cheek blocks, fallboard with red
+    felt and a brass pin-stripe. Black keys stay behind y = 0.105 so the marble
+    (radius 0.2, centred at y = 0) never touches them."""
+    parts = [white_key("Piano_white", i) for i in range(9) if i != 4]   # key 4 = piano_mid_key()
+    for i in (0, 1, 3, 4, 5, 7):
+        x = (i - 4) * PIANO_W + PIANO_W / 2
+        parts.append(tapered_key("Piano_black", x, 0.105, PIANO_Y1 - 0.005, -0.03, 0.033, 0.064, 0.05, EBONY))
+    parts.append(box("Piano_bed", 0.945, 0.49, 0.12, loc=(0, -0.005, -0.13), bevel=0.01, mat=LACQUER))
+    parts.append(box("Piano_slip", 0.945, 0.018, 0.075, loc=(0, -0.249, -0.095), bevel=0.006, mat=LACQUER))
+    for sx in (-1, 1):
+        parts.append(box("Piano_cheek", 0.0275, 0.5, 0.2, loc=(sx * 0.48625, 0.0, -0.08), bevel=0.012, segs=4,
+                         mat=LACQUER))
+    parts.append(box("Piano_fall", 0.945, 0.035, 0.12, loc=(0, 0.2325, -0.005), bevel=0.01, mat=LACQUER))
+    parts.append(box("Piano_felt", 0.945, 0.008, 0.012, loc=(0, 0.2155, -0.001), bevel=0.002, mat=FELT_RED))
+    parts.append(box("Piano_stripe", 0.9, 0.003, 0.006, loc=(0, 0.2145, 0.035), bevel=0.0, mat=BRASS))
     return join(parts, "Inst2_Piano")
 
 
 def piano_mid_key():
     """The white key under the strike point (the marble always lands at x = 0).
-    Separate so add_strike_fx.py can press it down on the hit (v2 only glowed)."""
-    k = box("Piano_white_mid", 0.18 - 0.012, 0.62, 0.09, loc=(0, -0.05, -0.045), bevel=0.012, mat=IVORY)
-    return join([k], "Inst2_PianoKeyMid")
+    Separate so add_strike_fx.py can press it down on the hit."""
+    return join([white_key("Piano_white_mid", 4)], "Inst2_PianoKeyMid")
 
 
 def steel_pan():
@@ -502,6 +586,7 @@ kit[0].color = (0.2, 0.55, 1.0, 1.0)          # preview colour; add_instruments 
 for ob in kit:
     ob["MMS_Instrument"] = ob.name
 check_envelope(kit)
+bpy.ops.file.pack_all()           # the scanned textures travel inside the kit file
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "instruments_v2.blend"))
 showcase(kit)
 print("kit v2:", [o.name for o in kit])

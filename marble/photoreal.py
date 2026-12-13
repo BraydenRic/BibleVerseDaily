@@ -157,13 +157,14 @@ for i, (c, k) in enumerate(PALETTE):
 bm = bmesh.new()
 # far behind (8-32) so depth of field turns them into soft bokeh discs; the
 # region widens with depth to fill the camera's view at that distance
-count = int((x1 - x0 + 24) * (z1 - z0 + 24) * 0.08)
+# Background "B" (user + A/B stills, 2026-12-12): a FEW big soft lights far back.
+# Hundreds of small soft dots (+ snow) read as grain/dust and made the whole
+# frame look low quality ("the background … just looks fuzzy").
+count = int((x1 - x0 + 10) * (z1 - z0 + 6) * 0.012)
 for _ in range(count):
-    y = random.uniform(8.0, 32.0)
-    grow = 4 + y * 0.45
-    r = random.uniform(0.05, 0.12) * (0.6 + y / 32)
-    centre = Vector((random.uniform(x0 - grow, x1 + grow), y, random.uniform(z0 - grow, z1 + grow)))
-    geom = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
+    y = random.uniform(22.0, 40.0)
+    centre = Vector((random.uniform(x0 - 5, x1 + 5), y, random.uniform(z0 - 4, z1 + 4)))
+    geom = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=random.uniform(0.25, 0.45))
     for v in geom["verts"]:
         v.co += centre
     ci = random.randrange(len(WARM)) if random.random() < 0.85 else len(WARM) + random.randrange(len(ACCENT))
@@ -193,7 +194,8 @@ sb.inputs["Base Color"].default_value = (0.95, 0.97, 1.0, 1)
 sb.inputs["Roughness"].default_value = 0.6
 sb.inputs["Emission Color"].default_value = (0.9, 0.95, 1.0, 1)
 sb.inputs["Emission Strength"].default_value = 0.35      # stays readable against the night
-LAYERS = (  # y range (- = toward camera), density per unit^2, radius range, fall speed u/s
+SNOW = False   # v4 snow: dropped with the small bokeh (read as fuzz). Kept for a future try.
+LAYERS = () if not SNOW else (  # y range (- = toward camera), density per unit^2, radius range, fall speed u/s
     ((-2.6, -1.2), 0.025, (0.018, 0.03), 0.85),
     ((0.8, 3.0), 0.10, (0.012, 0.022), 0.6),
     ((3.0, 7.0), 0.10, (0.015, 0.028), 0.4),
@@ -230,6 +232,20 @@ for li, ((ya, yb), dens, (ra, rb), speed) in enumerate(LAYERS):
     sway = fc_x.modifiers.new("NOISE")
     sway.scale, sway.strength, sway.phase = 90.0, 0.5, li * 13.0
     print(f"snow layer {li}: {n_flakes} flakes, y {ya}..{yb}, {speed} u/s")
+
+# ---- rim light: a soft box BEHIND the course aimed back at the camera, so every
+# instrument gets a bright outline against the night (product-shot lighting)
+rim = bpy.data.objects.new("Rim Light", bpy.data.lights.new("Rim Light", "AREA"))
+rim.data.shape = "RECTANGLE"
+rim.data.size, rim.data.size_y = 8.0, 3.0
+rim.data.energy = 900.0
+rim.data.color = (0.85, 0.9, 1.0)
+rim.visible_camera = False
+sc.collection.objects.link(rim)
+rim.parent = sc.camera
+rim.matrix_parent_inverse.identity()
+rim.location = (0.0, 3.5, -11.0)                    # camera space: above and behind the course plane
+rim.rotation_euler = (Vector((0, 0, -6.0)) - Vector(rim.location)).to_track_quat("-Z", "Y").to_euler()   # area lights shine along -Z
 
 # ---- camera: depth of field focused on the marble
 cam = sc.camera
@@ -276,20 +292,25 @@ def _replace_with_principled(name, **vals):
         return
     m.use_nodes = True
     nt2 = m.node_tree
-    out2 = next(n for n in nt2.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output)
     b = nt2.nodes.new("ShaderNodeBsdfPrincipled")
     for k, v in vals.items():
         b.inputs[k].default_value = v
-    nt2.links.new(b.outputs["BSDF"], out2.inputs["Surface"])
-    if out2.inputs["Volume"].is_linked:
+    # Marble Studio's marble has SEPARATE Cycles and EEVEE outputs: wire every one
+    # (only the active EEVEE output got the new glass at first, Cycles kept the swirl)
+    for out2 in [n for n in nt2.nodes if n.type == "OUTPUT_MATERIAL"]:
+        nt2.links.new(b.outputs["BSDF"], out2.inputs["Surface"])
         for l in list(out2.inputs["Volume"].links):
             nt2.links.remove(l)
 
 
 _replace_with_principled("MMS_Marble_Mat", **{"Base Color": (1, 1, 1, 1), "Roughness": 0.0,
                                               "Transmission Weight": 1.0, "IOR": 1.52})
+# candy-red ribbon; a faint self-glow so it stays red through the glass in the
+# dark scene (without it the ribbon rendered grey, stills 2026-12-12)
 _replace_with_principled("MMS_Marble_Ribbon_Mat", **{"Base Color": (0.85, 0.04, 0.08, 1), "Roughness": 0.2,
-                                                     "Coat Weight": 1.0, "Coat Roughness": 0.02})
+                                                     "Coat Weight": 1.0, "Coat Roughness": 0.02,
+                                                     "Emission Color": (0.9, 0.05, 0.08, 1),
+                                                     "Emission Strength": 0.6})
 _replace_with_principled("MMS_Marble_Air_Mat", **{"Base Color": (1, 1, 1, 1), "Roughness": 0.0,
                                                   "Transmission Weight": 1.0, "IOR": 1.0, "Alpha": 0.0})
 bpy.ops.wm.save_as_mainfile(filepath=OUT)

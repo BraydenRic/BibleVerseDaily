@@ -58,8 +58,17 @@ sc.cycles.samples = SAMPLES
 sc.cycles.use_adaptive_sampling = True
 sc.cycles.adaptive_threshold = 0.01
 sc.cycles.use_denoising = True
-sc.cycles.denoiser = "OPTIX"
+# OpenImageDenoise, ACCURATE prefilter, HIGH quality, on the GPU: the OptiX
+# denoiser left a sandy speckle on rough metal that shimmered in motion ("the
+# keys look like they have static", user 2026-12-12). Measured on a glockenspiel
+# crop (high-pass std): OptiX 128 spp 4.57, OptiX 512 spp 3.10, OIDN 128 spp 2.94
+# at ~1 s more per frame. Grain was render noise, not texture.
+sc.cycles.denoiser = "OPENIMAGEDENOISE"
 sc.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+sc.cycles.denoising_prefilter = "ACCURATE"
+sc.cycles.denoising_quality = "HIGH"
+if hasattr(sc.cycles, "denoising_use_gpu"):
+    sc.cycles.denoising_use_gpu = True
 sc.cycles.max_bounces = 6
 sc.cycles.glossy_bounces = 4
 sc.cycles.transmission_bounces = 8

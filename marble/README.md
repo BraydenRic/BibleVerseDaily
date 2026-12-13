@@ -509,3 +509,8 @@ per the standing rule):
   bump (smooth polished bars), scratches off (smudges stay: large scale, no
   flicker), hammered bump 0.12. **Lesson: no fine high-frequency detail in
   roughness/bump on moving objects; judge grain only at final samples (128).**
+- **"Static" root cause found:** after removing the fine textures the sandy
+  speckle stayed → render noise. Tests on one glockenspiel crop (high-pass std):
+  OptiX 128 spp 4.57; softer lighting HDRI 4.43; halo/LEDs off ~4.6 (not them);
+  OptiX 512 spp 3.10 (14.5 s/frame); **OpenImageDenoise ACCURATE/HIGH on GPU at
+  128 spp 2.94 (4.4 s)** → now the default in `photoreal.py`.

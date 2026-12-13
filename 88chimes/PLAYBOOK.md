@@ -136,6 +136,26 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   so rotated pieces must be built at the origin and moved (the first snowflake came out scattered).
   New stills in Downloads "MUSIC BOX - Christmas demo stills.jpg".
 
+- **2026-12-13: Christmas-tree marble demo** (user idea: "a marble that drops down around a
+  Christmas tree in a circle and hits the branches and that makes the notes … extremely high
+  definition tree, where the branches move down and it looks like a completely real ball").
+  `marble/xmastree/make_song.py jingle` → `jingle_notes.json` + `jingle.wav` ("Jingle Bells"
+  chorus line 1, public domain, 120 bpm, celesta + soft glock an octave up, fluidsynth).
+  `marble/xmastree/build_tree.py <out.blend> jingle_notes.json`: Poly Haven `fir_sapling_medium`
+  (CC0, 4k, in `~/models/ph/fir_sapling_medium/`; variant **b** has clear branch tiers) scaled to
+  2.1 m in the dusk Christmas room. Landing spots: ray cast down onto the tree (BVH), skipping
+  hits on transparent parts of the needle cards (twig alpha texture sampled at the hit's UV; the
+  asset stores UVs as a FLOAT_VECTOR corner attribute "UVMap", not a UV layer), outer part of the
+  branches first, a 6-ray footprint check for the 4 cm marble. Ballistic arcs between landings at
+  G = 4.5 m/s² (real gravity turns 0.5-1 s gaps into metre-high hops), 3-frame contact riding the
+  branch down; each landing = a Warp modifier (radius 0.16 m, smooth) whose target empty dips
+  2.8 cm and rings out (overshoot 38 %, 16 %, 6 %, ~0.9 s). Glass marble with a red/white
+  candy-cane swirl (slightly self-lit), rolling spin from its travel; 320 fairy lights + 34
+  ornaments on the outer foliage away from the path, gold star; follow camera 50 mm f/2.8
+  outside the foliage (+ a soft light riding with it). **Faults:** a clear marble read as a black
+  ball in the dark room (fixed by the swirl + camera light); landings near the trunk hid the
+  marble behind outer branches; a big flat emissive star blew out. Half-res 48 spp stills ~14 s each.
+
 ## Posting defaults
 
 - Clean video, no burned-in text; hook in the caption ("guess the song").

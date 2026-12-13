@@ -586,5 +586,15 @@ little VRAM).
   780 (marble on the piano), 🎄 goes in the caption (drawtext/PIL can't colour
   emoji).
 - Masters (git-ignored mp4): `snowman-inst3/snowman_final_plain.mp4`,
-  `snowman_final_hook.mp4`; cover `snowman-inst3/snowman_cover.jpg`. PNG
-  frames stay in Temp until the user signs off, then delete (~6.4 GB).
+  `snowman_final_hook.mp4`; cover `snowman-inst3/snowman_cover.jpg` (frame
+  780, no text). PNG frames deleted after sign-off.
+- **User verdict (2026-12-12): "really beautiful … I'm impressed … maybe this
+  is just perfect for now."** Music boxes "extremely beautiful"; glock bars
+  "pretty good, kind of bland" (the one thing to lift on the next song: richer
+  bar finish/colour); marimba and pianos "pretty damn good".
+- **User picked the PLAIN version (no hook text): "keep it more clean".**
+  Caption idea from the user: "guess the song" (so the cover/caption must not
+  name the song). Default for marble Reels from now on: no burned-in text,
+  clean cover frame, the hook goes in the caption. `hook_overlay.py` stays
+  for when a song needs it.
+- Not posted yet: which account it goes on is still open.

@@ -13,6 +13,9 @@ account.json has a "posting" section:
       "caption": "…",                        default caption (a folder's caption.txt wins)
       "facebook": true,                      also post to the linked Facebook Page
       "enabled": false,                      the schedule posts only when true
+      "ai_generated": true,                  TikTok's "AI-generated content" label (default
+                                             true: the Flow accounts are AI video; false for
+                                             accounts made without AI, e.g. 88chimes' Blender renders)
       "schedule": {"timezone": "America/Los_Angeles", "post_times": ["15:00"],
                    "min_hours_between_posts": 3}
     }
@@ -77,6 +80,9 @@ class Account:
     facebook: bool
     enabled: bool = False
     schedule: dict = field(default_factory=dict)
+    # TikTok's AI-generated label must match how the videos are made: on for
+    # the Flow (AI video) accounts, off for real 3D renders (88chimes).
+    ai_generated: bool = True
 
     @property
     def state_path(self) -> Path:
@@ -116,6 +122,7 @@ def load_account(name: str, root: Path = REPO_ROOT) -> Account:
         facebook=bool(posting.get("facebook", True)),
         # Off unless switched on, so a new account never starts posting by surprise.
         enabled=posting.get("enabled") is True,
+        ai_generated=posting.get("ai_generated", True) is not False,
         schedule={"timezone": schedule.get("timezone", "America/Los_Angeles"),
                   "post_times": schedule.get("post_times", ["12:00"]),
                   "min_hours_between_posts": schedule.get("min_hours_between_posts", 3)},

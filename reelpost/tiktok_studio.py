@@ -84,14 +84,10 @@ eval "() => {{ const el=[...document.querySelectorAll('button')].find(x=>x.offse
 wait 2500
 eval "() => {{ if([...document.querySelectorAll('button')].some(b=>b.offsetParent && b.innerText.trim()==='Save')) throw new Error('cover editor still open'); return 'cover saved'; }}"
 """ if cover.is_file() else "")
-    # The fetch runs in the background on the page: a 27 MB Reel took over a
-    # minute through WSL's localhost, past Browser MCP's 30 s limit for one step.
-    upload = f"""goto {UPLOAD_URL}
-wait 6000
-eval "() => {{ window.__attach='fetching'; fetch('http://localhost:{PORT}/{file_path}').then(r=>r.blob()).then(b=>{{ const f=new File([b], '{reel.video.name}', {{type: 'video/mp4'}}); const dt=new DataTransfer(); dt.items.add(f); const i=document.querySelector('input[type=file]'); i.files=dt.files; i.dispatchEvent(new Event('change', {{bubbles: true}})); window.__attach='attached '+b.size; }}).catch(e=>{{ window.__attach='failed: '+e.message; }}); return 'fetch started'; }}"
-wait --text "Uploaded"
-eval "() => {{ for (const name of ['Turn on','Got it']) {{ const b=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()===name && x.offsetParent); if(b) b.click(); }} return 'first-time popups cleared'; }}"
-{cover_steps}eval "() => {{ const m=[...document.querySelectorAll('span')].find(e=>e.innerText.trim()==='Show more' && e.offsetParent); if(m) m.click(); const c=document.querySelector('[data-e2e=aigc_container]'); if(c) c.scrollIntoView({{block:'center'}}); const s=c && c.querySelector('[role=switch]'); return s ? (s.checked ? 'AI label already on' : 'AI label off: turning on') : 'no AI label switch found'; }}"
+    # TikTok's "AI-generated content" label: switched on for the AI-video
+    # accounts; accounts that set "ai_generated": false (real 3D renders) get
+    # an explicit check that it stays off instead (2026-12-12, 88chimes).
+    ai_steps = (f"""eval "() => {{ const m=[...document.querySelectorAll('span')].find(e=>e.innerText.trim()==='Show more' && e.offsetParent); if(m) m.click(); const c=document.querySelector('[data-e2e=aigc_container]'); if(c) c.scrollIntoView({{block:'center'}}); const s=c && c.querySelector('[role=switch]'); return s ? (s.checked ? 'AI label already on' : 'AI label off: turning on') : 'no AI label switch found'; }}"
 wait 800
 eval "() => {{ const s=document.querySelector('[data-e2e=aigc_container] [role=switch]'); return s && s.checked ? 'already on' : 'needs the click'; }}"
 click "[data-e2e=aigc_container] .Switch__thumb"
@@ -100,7 +96,18 @@ eval "() => {{ const d=[...document.querySelectorAll('[role=dialog]')].filter(e=
 wait 1200
 eval "() => {{ const d=[...document.querySelectorAll('[role=dialog]')].filter(e=>e.offsetParent).map(e=>e.innerText.slice(0,200)); const s=document.querySelector('[data-e2e=aigc_container] [role=switch]'); if(!s || !s.checked) throw new Error('AI label not on; dialogs: '+d.join(' / ')); return 'AI label on'; }}"
 wait 1000
-click div[contenteditable='true']
+""" if account.ai_generated else
+                """eval "() => { const m=[...document.querySelectorAll('span')].find(e=>e.innerText.trim()==='Show more' && e.offsetParent); if(m) m.click(); const s=document.querySelector('[data-e2e=aigc_container] [role=switch]'); if(s && s.checked) throw new Error('AI label is on but this account is not AI-made'); return 'AI label off (not AI-made)'; }"
+wait 1000
+""")
+    # The fetch runs in the background on the page: a 27 MB Reel took over a
+    # minute through WSL's localhost, past Browser MCP's 30 s limit for one step.
+    upload = f"""goto {UPLOAD_URL}
+wait 6000
+eval "() => {{ window.__attach='fetching'; fetch('http://localhost:{PORT}/{file_path}').then(r=>r.blob()).then(b=>{{ const f=new File([b], '{reel.video.name}', {{type: 'video/mp4'}}); const dt=new DataTransfer(); dt.items.add(f); const i=document.querySelector('input[type=file]'); i.files=dt.files; i.dispatchEvent(new Event('change', {{bubbles: true}})); window.__attach='attached '+b.size; }}).catch(e=>{{ window.__attach='failed: '+e.message; }}); return 'fetch started'; }}"
+wait --text "Uploaded"
+eval "() => {{ for (const name of ['Turn on','Got it']) {{ const b=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()===name && x.offsetParent); if(b) b.click(); }} return 'first-time popups cleared'; }}"
+{cover_steps}{ai_steps}click div[contenteditable='true']
 press Control+a
 press Backspace
 type {json.dumps(caption, ensure_ascii=False)}

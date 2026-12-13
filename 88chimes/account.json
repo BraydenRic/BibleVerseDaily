@@ -8,9 +8,12 @@
     "caption": "guess the song 🎐",
     "facebook": true,
     "enabled": false,
+    "ai_generated": false,
     "schedule": {
       "timezone": "America/Los_Angeles",
-      "post_times": ["12:00"],
+      "post_times": [
+        "12:00"
+      ],
       "min_hours_between_posts": 3,
       "note": "Placeholder: posting time not decided yet."
     }

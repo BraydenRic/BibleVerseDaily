@@ -46,6 +46,17 @@ def test_accounts_are_off_unless_enabled_is_true(tmp_path):
     assert load_account("dreamy", tmp_path).enabled is False
 
 
+@pytest.mark.parametrize("ai_generated", [True, False])
+def test_tiktok_ai_label_follows_the_account(tmp_path, ai_generated):
+    from reelpost import tiktok_studio
+    folder = make_account(tmp_path, ai_generated=ai_generated)
+    add_reel(folder, "01")
+    batch = tiktok_studio.commands(load_account("dreamy", tmp_path), "01", None)
+    clicks_the_label = any(line.startswith("click") and "aigc" in line for line in batch.splitlines())
+    assert clicks_the_label is ai_generated
+    assert ("AI label off (not AI-made)" in batch) is not ai_generated
+
+
 def test_missing_settings_are_named(tmp_path):
     make_account(tmp_path, caption="")
     with pytest.raises(AccountError, match="caption"):

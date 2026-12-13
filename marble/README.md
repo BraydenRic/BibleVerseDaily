@@ -564,3 +564,27 @@ frame is missing/empty). **Pause** = kill that blender.exe by PID (check
 touched); **resume** = same command. Measured ~5 s/frame → ~2.5-3 h for 1873
 frames. Gaming at the same time works but both slow down (render uses ~95 % GPU,
 little VRAM).
+
+### Final Snowman render: done (2026-12-12)
+- 1873 frames, 19:55 → 22:06 (2 h 11 min, ~4.2 s/frame on the 4070 Ti Super,
+  OptiX device + OIDN denoise). GPU peak 65 °C. User gamed during it.
+- Audio alignment: the scene's sound strip `MMS_Song` starts at frame 73 = the
+  first PNG, so `encode_frames.sh` needs no offset (check with a strips dump if
+  a course's range ever changes). Encode took 50 s → 1440x2560, 60 fps, 31.2 s,
+  44 MB.
+- Checks: 90/90 note onsets (librosa, `~/rifeenv`) match a hit, median +9 ms /
+  max 26 ms (detector latency; under 2 frames). Per-frame luma scan: largest
+  frame-to-frame jump 0.84/255 (no flicker, no black/missing frames). Contact
+  sheet + full-res crops clean.
+- **Hook + cover without re-rendering: `hook_overlay.py IN OUT "line 1|line 2"
+  [cover_frame] [seconds]`.** Nunito Heavy at 5.8 % of width, warm white, thin
+  dark edge + soft shadow (without the edge, an instrument passing behind made
+  the end of a line hard to read), top at 17 % (clears the Reels header and the
+  4:5 grid crop), 3.0 s then 0.5 s fade, audio copied. Fault: `-shortest` with a
+  looped PNG cut 3 frames; use `overlay=…:shortest=1` instead.
+  Snowman: "Snowman, but every note|is a different instrument", cover = frame
+  780 (marble on the piano), 🎄 goes in the caption (drawtext/PIL can't colour
+  emoji).
+- Masters (git-ignored mp4): `snowman-inst3/snowman_final_plain.mp4`,
+  `snowman_final_hook.mp4`; cover `snowman-inst3/snowman_cover.jpg`. PNG
+  frames stay in Temp until the user signs off, then delete (~6.4 GB).

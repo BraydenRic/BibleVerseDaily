@@ -74,6 +74,11 @@ user has heard the song and seen the stills.**
      `mix_hits.py … under7=13 under9=16` (per-song bed levels). A/B sent:
      Downloads "MARBLE - Last Christmas A (no background).mp3" / "B (keys +
      sleigh bells).mp3".
+   - User: "make the background like the underlying beat of the actual song and
+     make it less noticeable". `--bed=beat`: soft 80s drum-machine groove (kick
+     1+3, snare 2+4, closed hi-hat + sleigh bells in eighths) + synth bass on
+     the chord root each beat; `mix_hits.py … under7=16 under9=17`. Downloads
+     "MARBLE - Last Christmas C (soft song beat).mp3".
    - **User (2026-12-13): Pompeii on the back burner** ("hitting notes too
      quickly and there's too many notes"). Pick slower, melody-led songs.
 2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved

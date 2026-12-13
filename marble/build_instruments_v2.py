@@ -158,19 +158,8 @@ def object_colour_metal(name):
     # metallic 0.45 the bars looked like flat pastel plastic in the close-ups
     # (2026-12-12); 0.9 + brushed streaks + clear coat = anodized aluminium.
     set_in(b, metal=0.9, rough=0.22, aniso=0.0, coat=0.8, coat_rough=0.03)   # anisotropy made a radial swirl (no UV tangents); streaks come from the bump
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (2.0, 300.0, 300.0)      # streaks along the bar
-    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
-    nz = nt.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value = 1.0
-    nz.inputs["Detail"].default_value = 4.0
-    nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.15
-    bump.inputs["Distance"].default_value = 0.001
-    nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    # (no brushed-streak bump: at that fine scale it sparkled frame to frame and read
+    #  as "static" on the keys, user 2026-12-12; the bars stay smooth polished metal)
     return m
 
 
@@ -179,7 +168,7 @@ def hammered_chrome(name):
     vor = nt.nodes.new("ShaderNodeTexVoronoi")
     vor.inputs["Scale"].default_value = 26.0
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.25
+    bump.inputs["Strength"].default_value = 0.12        # was 0.25: the hammered sparkle shimmered in motion
     bump.inputs["Distance"].default_value = 0.003
     nt.links.new(vor.outputs["Distance"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])

@@ -502,3 +502,10 @@ per the standing rule):
 - User on v9 clip: "the effect when the ball actually hits the thing is a little
   bit too much" → glow 1.6 → 0.65 with a longer 0.45 s fade, squash 10 → 5 %,
   wobble 2.5° → 1.2° (τ 0.14 s). Before/after clip of frames 330-450 sent.
+- User: the keys "look like they have static". Causes (all ours): the brushed-
+  streak bump on the glockenspiel (noise scaled 300 along the bar) sparkled frame
+  to frame, the v9 micro-scratch lines flickered, the hammered bump on the pan
+  (0.25) shimmered; plus test clips at 32 samples add grain. Fix: no brushed
+  bump (smooth polished bars), scratches off (smudges stay: large scale, no
+  flicker), hammered bump 0.12. **Lesson: no fine high-frequency detail in
+  roughness/bump on moving objects; judge grain only at final samples (128).**

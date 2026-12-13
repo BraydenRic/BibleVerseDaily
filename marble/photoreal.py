@@ -345,7 +345,8 @@ def _wear(m, b):
     scm = N.new("ShaderNodeMath"); scm.operation = "MULTIPLY"
     nt.links.new(sc_.outputs["Result"], scm.inputs[0]); nt.links.new(mk.outputs["Result"], scm.inputs[1])
     add1 = N.new("ShaderNodeMath"); add1.operation = "ADD"
-    nt.links.new(sm.outputs["Result"], add1.inputs[0]); nt.links.new(scm.outputs[0], add1.inputs[1])
+    nt.links.new(sm.outputs["Result"], add1.inputs[0])
+    add1.inputs[1].default_value = 0.0   # micro-scratches OFF: thin lines flickered as "static" in motion (user 2026-12-12)
     add2 = N.new("ShaderNodeMath"); add2.operation = "ADD"; add2.inputs[1].default_value = base_r
     add2.use_clamp = True
     nt.links.new(add1.outputs[0], add2.inputs[0])

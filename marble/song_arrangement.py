@@ -12,7 +12,7 @@ Then render the sound the user approved for Snowman (real glock + marimba,
 soundfont rest, levelled) with:
     ~/rifeenv/bin/python marble/mix_hits.py <song_dir>/arrangement.mid <song_dir>/melody_mix.wav 1=glock 2=marimba
 
-    ~/rifeenv/bin/python marble/song_arrangement.py marble/pompeii [first_beat last_beat] [--groove]
+    ~/rifeenv/bin/python marble/song_arrangement.py marble/pompeii [first_beat last_beat] [--groove] [--repeat=N]
 """
 import json
 import sys
@@ -49,6 +49,13 @@ def main() -> None:
     last = float(args[1]) if len(args) > 1 else None
     song = load_from(song_dir)
     beat_s = 60 / song["bpm"]
+    repeat = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--repeat=")), 1))
+    if repeat > 1:                                       # e.g. a 16 s chorus played twice for a ~31 s Reel
+        bar = song["beats_per_bar"]
+        end = max(s + d for s, d, _ in song["melody"])
+        length = bar * -(-end // bar)                    # round the section up to whole bars
+        song["melody"] = [(s + k * length, d, n) for k in range(repeat) for s, d, n in song["melody"]]
+        song["chords"] = [(s + k * length, d, t) for k in range(repeat) for s, d, t in song["chords"]]
 
     notes = [n for n in song["melody"] if (first is None or n[0] >= first) and (last is None or n[0] <= last)]
     hits = []

@@ -62,6 +62,12 @@ user has heard the song and seen the stills.**
      eighths), `mix_hits.py` levels them like the pad (`BED_UNDER_DB` bass 12
      dB, drums 10 dB under the hits). Downloads "MARBLE - Pompeii with drums +
      bass.mp3". Lesson for picking marble songs: melody-led songs fit best.
+   - **Last Christmas (user's pick, 2026-12-13, "a marble video that's super
+     Christmas themed"):** TheoryTab `Wegl_EaamrY` (chorus, 34 notes, 108 bpm,
+     15.8 s, shortest gap 0.28 s = no fast notes), `song_arrangement.py
+     lastchristmas --repeat=2` (new option: section rounded up to whole bars,
+     melody + chords repeated) → 68 hits, 33.6 s → `mix_hits.py`. Downloads
+     "MARBLE - Last Christmas audio preview.mp3" for the ear check.
    - **User (2026-12-13): Pompeii on the back burner** ("hitting notes too
      quickly and there's too many notes"). Pick slower, melody-led songs.
 2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved

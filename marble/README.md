@@ -62,6 +62,8 @@ user has heard the song and seen the stills.**
      eighths), `mix_hits.py` levels them like the pad (`BED_UNDER_DB` bass 12
      dB, drums 10 dB under the hits). Downloads "MARBLE - Pompeii with drums +
      bass.mp3". Lesson for picking marble songs: melody-led songs fit best.
+   - **User (2026-12-13): Pompeii on the back burner** ("hitting notes too
+     quickly and there's too many notes"). Pick slower, melody-led songs.
 2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved
    mix) + `instruments.json` into `<song>-final/`, then
    `make_course.py <dir> FPS_60 12 6 28 0.5 0.1` (60 fps, gravity 12, camera 6,

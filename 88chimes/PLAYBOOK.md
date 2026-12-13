@@ -192,4 +192,11 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   is slow and spacious. `--calm`: melody + soft bass + a rolled chord (40 ms
   apart) per chord change + a sixth/third under notes ≥2 beats, no fast
   notes, no bells, pad → backing 9.6 dB under. Downloads "MUSIC BOX 1f …".
+- **DECIDED (user, 2026-12-13 ~00:05): the music box plays Sweden 1f**
+  (`preview_songs.py sweden --calm --pad`): "I think this one might be the
+  one … it sounds pretty good for me." Pompeii goes on the back burner ("we're
+  hitting notes too quickly and there's too many notes"). No free recorded
+  music box exists in VCSL (CC0; kalimbas/mbiras only), so the soundfont
+  Music Box (the user's earlier pick "A") stays. Next: stills of the scene
+  (old room → push-in → macro mechanism) for the user's OK.
 

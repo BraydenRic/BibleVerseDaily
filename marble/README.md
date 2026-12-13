@@ -549,3 +549,7 @@ per the standing rule):
   → `snowman-inst3/melody_v10.wav`. Piano stays MuseScore's sampled Steinway.
 - A/B for the user's ears (memory rule: I can't hear): Downloads "MARBLE sound A
   vs B.mp3" = music box A/B, steel pan A/B, crystal A/B.
+- **User's ear test (2026-12-12): music box A, steel pan A, crystal "can't tell"
+  → A.** Final audio = `snowman-inst2/melody_v2mix.wav` (real glock + marimba,
+  MuseScore Steinway, soundfont music box / steel drums / celesta). The v10
+  samplers stay in `mix_hits.py` for later songs.

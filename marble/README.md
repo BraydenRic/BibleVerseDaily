@@ -112,7 +112,7 @@ user has heard the song and seen the stills.**
      run from /mnt/c.
    - **Overnight result (2026-12-13): it worked with no help.** Sweden finished
      03:23 → mixed + encoded + Downloads 03:24 → Last Christmas started 03:24
-     (~1.6 s/frame, much faster than the music box) → done 04:56 → encoded
+     (~2.7 s/frame, 92 min) → done 04:56 → encoded
      04:57 → "overnight queue finished". Last Christmas checks: 2049 frames,
      1440x2560 60 fps, 34.15 s; 68/68 notes have an onset within 40 ms (median
      +23 ms, the same +23 ms is in the source wav itself = detector/sample

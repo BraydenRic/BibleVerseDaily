@@ -177,4 +177,8 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   room ambience in the opening shot (ticking clock, fireplace crackle, maybe
   rain) under the muffled box, the pad swelling a little as the camera
   enters. Downloads "MUSIC BOX 1d …".
+- User couldn't hear the pad difference (intended: felt, not heard).
+  Proposed working track: Sweden 1d (rich + bells + pad), waiting for the
+  user's OK; before the final, A/B a real recorded music box (free licence)
+  against the soundfont, then build the full soundtrack with the video.
 

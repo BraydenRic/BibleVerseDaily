@@ -296,7 +296,13 @@ card = box("Lid Velvet", (W * 0.86, D * 0.80, 0.0015), (0, -D / 2, -0.0008), VEL
 card_rim = box("Lid Brass Rim", (W * 0.88, D * 0.82, 0.0008), (0, -D / 2, -0.0002), BRASS, 0.0003)
 for part in (lid, lid_inlay, card, card_rim):
     part.parent = lid_pivot
-lid_pivot.rotation_euler = (math.radians(-105), 0, 0)
+# user 2026-12-13: "the music box would open up and then we go inside": closed while the camera
+# sits in the room (melody muffled), swings open 1.8-3.8 s, then the push-in begins
+LID_OPEN_T0, LID_OPEN_T1 = 1.8, 3.8
+lid_pivot.rotation_mode = "XYZ"
+key(lid_pivot, "rotation_euler", 1, 0.0, 0)
+key(lid_pivot, "rotation_euler", 1 + LID_OPEN_T0 * FPS, 0.0, 0)
+key(lid_pivot, "rotation_euler", 1 + LID_OPEN_T1 * FPS, math.radians(-105), 0)
 
 # inner glass lid (closed): frame + museum glass pane + brass knob
 GZ = z0 + H - 0.004
@@ -436,17 +442,19 @@ track.target, track.track_axis, track.up_axis = target, "TRACK_NEGATIVE_Z", "UP_
 cam_data.dof.use_dof = True
 cam_data.dof.focus_object = target
 cam_data.clip_start = 0.002
-PASS_T, MACRO_T = 8.7, 9.7
-# macro depth of field (measured on stills): at ~9 cm f/11 kept ~2 mm sharp and the frame read as blur;
-# f/22 at ~10 cm, focused ON the pin/tooth contact line, keeps ~7 mm sharp
+PASS_T, MACRO_T = 8.7, 9.8
+DRONE_END_T = 16.0
 shots = [   # (seconds, camera location, look-at, lens, f-stop)
-    (0.0, (0.12, -1.28, z0 + 0.44), (0.0, 0.0, z0 + 0.11), 50, 2.8),
-    (4.5, (0.06, -0.62, z0 + 0.34), (0.0, 0.0, z0 + 0.08), 50, 2.8),
-    (7.6, (0.0, -0.17, z0 + 0.26), (CX, CY - 0.01, CZ), 50, 5.6),
-    (PASS_T - 0.3, (-0.01, -0.07, GZ + 0.012), (CX - 0.02, tip_y + 0.004, tip_z), 50, 8.0),
-    (PASS_T + 0.3, (-0.03, -0.072, GZ - 0.006), (CX - 0.035, tip_y + 0.002, tip_z), 50, 16.0),
-    (MACRO_T, (CX - 0.05, tip_y - 0.085, tip_z + 0.055), (CX - 0.05, tip_y + 0.001, tip_z), 50, 22.0),
-    (END_T, (CX + 0.05, tip_y - 0.083, tip_z + 0.056), (CX + 0.05, tip_y + 0.001, tip_z), 50, 22.0),
+    (0.0, (0.10, -1.05, z0 + 0.38), (0.0, 0.0, z0 + 0.09), 50, 2.8),       # closed box in the room
+    (LID_OPEN_T1, (0.08, -0.80, z0 + 0.36), (0.0, 0.0, z0 + 0.10), 50, 2.8),  # lid finishes opening
+    (6.4, (0.03, -0.36, z0 + 0.30), (0.0, 0.01, z0 + 0.07), 50, 4.0),
+    (PASS_T - 0.3, (-0.01, -0.07, GZ + 0.012), (CX - 0.02, tip_y + 0.004, tip_z), 40, 8.0),
+    (PASS_T + 0.3, (-0.03, -0.06, GZ - 0.006), (CX - 0.03, tip_y + 0.004, tip_z), 30, 11.0),
+    # tiny drone inside: wide lens low over the comb, the room and lid towering above (stills v2 "C")
+    (MACRO_T, (-0.095, -0.035, z0 + 0.0745), (-0.035, 0.010, z0 + 0.0685), 20, 16.0),
+    (DRONE_END_T, (-0.020, -0.035, z0 + 0.0745), (0.040, 0.010, z0 + 0.0685), 20, 16.0),
+    # slow rise to the straight-down view of the whole mechanism for the ending (stills v2 "E")
+    (END_T, (-0.020, -0.030, z0 + 0.1345), (-0.020, 0.010, z0 + 0.0645), 18, 11.0),
 ]
 for t, loc, look, lens, fstop in shots:
     f = 1 + t * FPS
@@ -456,10 +464,12 @@ for t, loc, look, lens, fstop in shots:
     cam_data.keyframe_insert("lens", frame=f)
     cam_data.dof.aperture_fstop = fstop
     cam_data.dof.keyframe_insert("aperture_fstop", frame=f)
-for ob in (cam, target):                   # the macro track is a slow, even glide
+DRONE_F0, DRONE_F1 = 1 + MACRO_T * FPS, 1 + DRONE_END_T * FPS
+for ob in (cam, target):                   # the drone glide along the comb is slow and even
     for fc in ob.animation_data.action.fcurves:
-        fc.keyframe_points[-1].interpolation = "LINEAR"
-        fc.keyframe_points[-2].interpolation = "LINEAR"
+        for kp in fc.keyframe_points:
+            if abs(kp.co.x - DRONE_F0) < 0.5:
+                kp.interpolation = "LINEAR"
 
 # the glass pane disappears once the camera is through it (and casts no shadow then)
 for f, hidden in ((1 + PASS_T * FPS, False), (2 + PASS_T * FPS, True)):    # camera is edge-on to the pane here

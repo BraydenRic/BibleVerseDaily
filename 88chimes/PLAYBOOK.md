@@ -232,4 +232,16 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   curving away, the room's wallpaper and the open lid towering above, glass
   hidden); E, straight down (graphic anatomy look). Stills v2 sent; asked
   the user which direction and what they pictured.
+- **User: "the music box would open up and then we go inside … is there a
+  way to show me in ~20 minutes before we spend the four hours?"** Added: lid
+  closed in the room, opens 1.8-3.8 s; camera room → push → glass crossing
+  (8.7 s) → tiny-drone glide low over the comb at 20 mm (9.8-16 s) → slow
+  rise to the straight-down view (to 23 s). **Rough motion preview recipe:**
+  `scene/preview_render.py` (34% res, 16 spp, adaptive 0.05, every 2nd
+  frame, no motion blur) = 692 frames in 5 min; encode at 30 fps. Preview
+  audio = Sweden 1f through three ffmpeg layers: lowpass 650 Hz ×2 while the
+  lid is closed, lowpass 2.6 kHz while open outside, clear from 7.6-9.0 s
+  (crossfades by `volume='if(...)':eval=frame`), 1.65 s fade at the end.
+  Sent: Downloads "MUSIC BOX - ROUGH motion preview (low quality).mp4".
+  Seen on its frames: the drone glide barely moves (7.5 cm in 6 s).
 

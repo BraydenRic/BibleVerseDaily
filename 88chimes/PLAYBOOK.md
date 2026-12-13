@@ -53,8 +53,18 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   the prefix), workflow lines added. Checked: the token's grants still reach
   all five Pages with their Instagram accounts (me/accounts comes back empty
   for these newer Pages; `connect` reads the grants instead).
-- **Still to do:** TikTok @88chimes (the user is making it in the app, then
-  Claude sets picture + bio from the website), the first post.
+- **2026-12-12: TikTok @88chimes** made by the user (its own login; which
+  one is in Claude's private memory, not here). Nickname "88chimes" (TikTok
+  locks the nickname for 7 days after it's set: changeable from Dec 19).
+  Picture + bio `oddly satisfying 3D 🎐` set by Claude from the website
+  (profile → Edit profile). **Faults:** the browser tool's `fill` put the
+  bio text in the box but TikTok saved nothing, and the photo picked in the
+  same save was dropped too; `click` the Bio box + `type` the text works.
+  Do the photo as its own save: Choose File → Apply → Save. Verified by
+  reopening Edit profile (bio) and the avatar image itself (the profile's
+  "No bio yet." and the logged-out page lag behind).
+- Chrome's Instagram and TikTok are now logged in as 88chimes (2026-12-12).
+- **Still to do:** the first post.
 
 ## Posting defaults
 

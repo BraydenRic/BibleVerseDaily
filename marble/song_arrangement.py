@@ -12,7 +12,7 @@ Then render the sound the user approved for Snowman (real glock + marimba,
 soundfont rest, levelled) with:
     ~/rifeenv/bin/python marble/mix_hits.py <song_dir>/arrangement.mid <song_dir>/melody_mix.wav 1=glock 2=marimba
 
-    ~/rifeenv/bin/python marble/song_arrangement.py marble/pompeii [first_beat last_beat]
+    ~/rifeenv/bin/python marble/song_arrangement.py marble/pompeii [first_beat last_beat] [--groove]
 """
 import json
 import sys
@@ -31,6 +31,11 @@ ORDER = ["musicbox", "glock", "marimba", "piano", "steelpan", "crystal"]
 # hits per instrument: spread evenly so all six play (Snowman's fixed 12 left
 # Pompeii's crystal silent with 55-66 hits)
 CH_PAD, PAD_PROGRAM, PAD_VEL = 5, 49, 20     # string pad, velocity 20 (user: background was "overpowering")
+# --groove (user on the first Pompeii preview: "doesn't sound that good"): Pompeii's identity is
+# its tom-heavy beat, which melody hits alone lose. Drums on GM channel 9 + a pulsing eighth-note
+# bass (channel 7); mix_hits.py keeps both under the instruments like the pad.
+CH_BASS, BASS_PROGRAM, CH_DRUMS = 7, 38, 9
+KICK, CLAP, LOW_TOM, MID_TOM = 36, 39, 41, 45
 MIN_GAP_S = 0.10            # closer notes merge into one. Was 0.13: that dropped 11 of Pompeii's 66
                             # notes (its 0.118 s sixteenth pickups) and broke the melody; keep them
                             # and let the course use quick double bounces there
@@ -38,8 +43,10 @@ MIN_GAP_S = 0.10            # closer notes merge into one. Was 0.13: that droppe
 
 def main() -> None:
     song_dir = Path(sys.argv[1])
-    first = float(sys.argv[2]) if len(sys.argv) > 2 else None
-    last = float(sys.argv[3]) if len(sys.argv) > 3 else None
+    args = [a for a in sys.argv[2:] if not a.startswith("--")]
+    groove = "--groove" in sys.argv
+    first = float(args[0]) if args else None
+    last = float(args[1]) if len(args) > 1 else None
     song = load_from(song_dir)
     beat_s = 60 / song["bpm"]
 
@@ -70,9 +77,37 @@ def main() -> None:
         for pitch in (min(in_range(tones[0], 48, 59)), min(in_range(tones[1], 55, 66)), min(in_range(tones[2], 55, 66))):
             band += [(on, "note_on", CH_PAD, pitch, PAD_VEL), (off, "note_off", CH_PAD, pitch, 0)]
 
+    programs = [(c, p) for c, p, _ in INSTR.values()] + [(CH_PAD, PAD_PROGRAM)]
+    if groove:
+        programs.append((CH_BASS, BASS_PROGRAM))
+        bar = song["beats_per_bar"]
+        beat = 0.0
+        while beat < end_beat - t0:
+            pos = beat % bar
+            hits_here = [(LOW_TOM, 70)]                    # toms on every eighth: the driving pulse
+            if pos in (0, 2):
+                hits_here.append((KICK, 100))
+            if pos in (1, 3):
+                hits_here.append((CLAP, 85))
+            if pos in (1.5, 3.5):
+                hits_here.append((MID_TOM, 80))
+            on = round(beat * TICKS)
+            for note, velocity in hits_here:
+                band += [(on, "note_on", CH_DRUMS, note, velocity), (on + TICKS // 4, "note_off", CH_DRUMS, note, 0)]
+            beat += 0.5
+        for start, dur, tones in song["chords"]:
+            if start + dur < t0 or start > end_beat:
+                continue
+            root = min(in_range(tones[0], 33, 44))
+            t = max(start, t0)
+            while t < min(start + dur, end_beat) - 1e-6:
+                on = round((t - t0) * TICKS)
+                band += [(on, "note_on", CH_BASS, root, 90), (on + TICKS // 2 - 20, "note_off", CH_BASS, root, 0)]
+                t += 0.5
+
     tempo = mido.MidiTrack([mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(song["bpm"]), time=0)])
     full = mido.MidiFile(ticks_per_beat=TICKS)
-    full.tracks += [tempo, track("Band", band, [(c, p) for c, p, _ in INSTR.values()] + [(CH_PAD, PAD_PROGRAM)])]
+    full.tracks += [tempo, track("Band", band, programs)]
     full.save(song_dir / "arrangement.mid")
     solo = mido.MidiFile(ticks_per_beat=TICKS)
     solo.tracks += [tempo.copy(), track("Marble", marble, [(0, 13)])]

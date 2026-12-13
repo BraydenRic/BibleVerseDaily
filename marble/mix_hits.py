@@ -33,6 +33,9 @@ import soundfile as sf
 SR = 48000
 PAD_CH = 5
 PAD_UNDER_DB = 20.0          # pad this far under the melody (user: "background … overpowering")
+# song_arrangement.py --groove beds, levelled like the pad (active RMS) so they
+# never compete with the hits: bass channel 7, GM drums channel 9.
+BED_UNDER_DB = {7: 12.0, 9: 10.0}
 HOME = Path.home()
 SF2 = next(p for p in (HOME / "sf2/msg/MuseScore_General.sf2",
                        HOME / "sf2/x/usr/share/sounds/sf2/FluidR3_GM.sf2") if p.exists())
@@ -219,11 +222,14 @@ def main():
     target = 0.1
     mix = np.zeros((2, length), dtype=np.float32)
     for ch, y in stems.items():
-        if ch == PAD_CH:
+        if ch == PAD_CH or ch in BED_UNDER_DB:
             continue
         mix += y * (target / hit_level(y, notes[ch]))
     if PAD_CH in stems:
         mix += stems[PAD_CH] * (target * 10 ** (-PAD_UNDER_DB / 20) / active_rms(stems[PAD_CH]))
+    for ch, under_db in BED_UNDER_DB.items():
+        if ch in stems:
+            mix += stems[ch] * (target * 10 ** (-under_db / 20) / active_rms(stems[ch]))
     mix /= max(1.0, np.abs(mix).max() / 0.89)                 # -1 dBFS ceiling before loudnorm
     raw = Path(out_path).with_suffix(".raw.wav")
     sf.write(raw, mix.T, SR, subtype="PCM_24")

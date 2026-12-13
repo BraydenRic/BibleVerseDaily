@@ -53,6 +53,15 @@ user has heard the song and seen the stills.**
      23.5 s, 127 bpm) → Downloads "MARBLE - Pompeii audio preview.mp3" for
      the user's ear check. Its 0.118 s gaps need quick double bounces in the
      course (untested).
+   - **User on that preview: "Pompeii is not the one, at least in the style it
+     is right now. It doesn't sound that good."** Diagnosis: Pompeii's identity
+     is the tom beat + "eh-eh-oh" chant; melody hits on ringing bells keep only
+     its least distinctive part (Snowman works because its identity IS the
+     melody). Test: `song_arrangement.py … --groove` (GM drums on ch 9: toms on
+     every eighth, kick 1+3, clap 2+4, mid tom on 2&/4&; synth bass ch 7 in root
+     eighths), `mix_hits.py` levels them like the pad (`BED_UNDER_DB` bass 12
+     dB, drums 10 dB under the hits). Downloads "MARBLE - Pompeii with drums +
+     bass.mp3". Lesson for picking marble songs: melody-led songs fit best.
 2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved
    mix) + `instruments.json` into `<song>-final/`, then
    `make_course.py <dir> FPS_60 12 6 28 0.5 0.1` (60 fps, gravity 12, camera 6,

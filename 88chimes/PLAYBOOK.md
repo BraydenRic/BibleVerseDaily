@@ -289,4 +289,14 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   (resumable PNGs; pause = kill that blender.exe by PID, resume = same
   command). Then: `distance_mix.py sweden_musicbox_calm_pad.mp3 listener.csv
   audio.wav` → `encode_frames.sh <frames> audio.wav 60 out.mp4`.
+- **User idea (2026-12-13): "a hyper-realistic Minecraft jukebox … camera
+  going through it … Minecraft background".** Declined: it recreates a
+  specific game's designs/look (also a copyright-claim risk for the
+  account). Offered an original take on the same idea: our own antique
+  jukebox/music machine shown as a clean museum cutaway (gears, pin
+  cylinder, combs, bellows, bells moving with the song) in an original
+  cozy cabin at dusk. Asked: tonight's queued render = evening "Once Upon
+  a December" music box (same approved scene) vs the cutaway (new build).
+- Render plan (user asked parallel vs sequential): sequential queue on the
+  one GPU (parallel halves each job's speed, risks VRAM, no time saved).
 

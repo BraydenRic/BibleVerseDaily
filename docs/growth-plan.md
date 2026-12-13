@@ -524,6 +524,14 @@ it doesn't read as a sibling of never.places / the.endless.place.
   `plinkly`, `dropli`, `glossmo`, `luminorb`, `orbello`, `plinkd`, `mellorb`,
   `orbsy`, `plonq`, `kloopy`, `plinko.3d`, `marbl3`, `luvorb` (`glossi`,
   `orbu`, `orbitly` 10222).
+- User liked **88orbs** and **soothbox** best ("both pretty decent … any
+  options along those lines?", 2026-12-12). Fifth round, **free on both:**
+  `88chimes`, `88marbles`, `88plinks`, `88spheres`, `88bounces`, `64orbs`,
+  `108orbs`, `soothorb`, `hushorb`, `lullorb`, `soothdrop`. Taken on
+  Instagram: `12orbs`, `lullbox`, `drowsybox`. Taken on TikTok: `88drops`,
+  `88notes`, `88glass`, `88tones`, `88loops`, `calmbox`, `hushbox`,
+  `glowbox`, `easebox`, `blissbox`, `soothloop`, `hushloop`, `dreamybox`,
+  `cozybox` (`88glow`, `88bells`, `quietbox`, `velvetbox` 10222).
 - Same setup as the.same.street (`samestreet/PLAYBOOK.md`): the user makes the
   Instagram in the phone app (never linked to the personal account), Claude
   makes the Facebook Page and sets name/picture via Accounts Center.

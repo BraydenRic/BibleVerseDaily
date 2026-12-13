@@ -68,6 +68,12 @@ user has heard the song and seen the stills.**
      lastchristmas --repeat=2` (new option: section rounded up to whole bars,
      melody + chords repeated) → 68 hits, 33.6 s → `mix_hits.py`. Downloads
      "MARBLE - Last Christmas audio preview.mp3" for the ear check.
+   - User: melody "sounds good", but "I don't really like the soft background
+     music … doesn't fit". New `--bed=none|pad|xmas` (xmas = GM 4 electric-
+     piano chords on ch 7 + GM jingle bell, key 83, in eighths on ch 9) and
+     `mix_hits.py … under7=13 under9=16` (per-song bed levels). A/B sent:
+     Downloads "MARBLE - Last Christmas A (no background).mp3" / "B (keys +
+     sleigh bells).mp3".
    - **User (2026-12-13): Pompeii on the back burner** ("hitting notes too
      quickly and there's too many notes"). Pick slower, melody-led songs.
 2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved

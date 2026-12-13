@@ -12,7 +12,7 @@ Then render the sound the user approved for Snowman (real glock + marimba,
 soundfont rest, levelled) with:
     ~/rifeenv/bin/python marble/mix_hits.py <song_dir>/arrangement.mid <song_dir>/melody_mix.wav 1=glock 2=marimba
 
-    ~/rifeenv/bin/python marble/song_arrangement.py marble/pompeii [first_beat last_beat] [--groove] [--repeat=N]
+    ~/rifeenv/bin/python marble/song_arrangement.py marble/pompeii [first_beat last_beat] [--groove] [--repeat=N] [--bed=none|pad|xmas]
 """
 import json
 import sys
@@ -35,6 +35,10 @@ CH_PAD, PAD_PROGRAM, PAD_VEL = 5, 49, 20     # string pad, velocity 20 (user: ba
 # its tom-heavy beat, which melody hits alone lose. Drums on GM channel 9 + a pulsing eighth-note
 # bass (channel 7); mix_hits.py keeps both under the instruments like the pad.
 CH_BASS, BASS_PROGRAM, CH_DRUMS = 7, 38, 9
+# --bed=none|pad|xmas (user on Last Christmas, 2026-12-13: "I don't really like the soft background
+# music … I don't think it fits"): xmas = electric-piano chords (GM 4, the song's own 80s keys)
+# on the bed channel 7 + soft sleigh bells (GM drum key 83) in eighths on channel 9
+EPIANO, JINGLE = 4, 83
 KICK, CLAP, LOW_TOM, MID_TOM = 36, 39, 41, 45
 MIN_GAP_S = 0.10            # closer notes merge into one. Was 0.13: that dropped 11 of Pompeii's 66
                             # notes (its 0.118 s sixteenth pickups) and broke the melody; keep them
@@ -45,6 +49,7 @@ def main() -> None:
     song_dir = Path(sys.argv[1])
     args = [a for a in sys.argv[2:] if not a.startswith("--")]
     groove = "--groove" in sys.argv
+    bed = next((a.split("=")[1] for a in sys.argv if a.startswith("--bed=")), "pad")
     first = float(args[0]) if args else None
     last = float(args[1]) if len(args) > 1 else None
     song = load_from(song_dir)
@@ -76,7 +81,7 @@ def main() -> None:
         marble += [(on, "note_on", 0, pitch, 100), (on + TICKS // 2, "note_off", 0, pitch, 0)]
         assign.append(name)
     end_beat = hits[-1][0] + 2
-    for start, dur, tones in song["chords"]:
+    for start, dur, tones in (song["chords"] if bed == "pad" else []):
         if start + dur < t0 or start > end_beat:
             continue
         on = max(0, round((start - t0) * TICKS))
@@ -85,6 +90,22 @@ def main() -> None:
             band += [(on, "note_on", CH_PAD, pitch, PAD_VEL), (off, "note_off", CH_PAD, pitch, 0)]
 
     programs = [(c, p) for c, p, _ in INSTR.values()] + [(CH_PAD, PAD_PROGRAM)]
+    if bed == "xmas":
+        programs.append((CH_BASS, EPIANO))
+        for start, dur, tones in song["chords"]:
+            if start + dur < t0 or start > end_beat:
+                continue
+            on = max(0, round((start - t0) * TICKS))
+            off = round((min(start + dur, end_beat) - t0) * TICKS) - 10
+            for pitch in (min(in_range(tones[0], 48, 59)), min(in_range(tones[1], 55, 66)),
+                          min(in_range(tones[2], 55, 66)), min(in_range(tones[0], 60, 71))):
+                band += [(on, "note_on", CH_BASS, pitch, 70), (off, "note_off", CH_BASS, pitch, 0)]
+        beat = 0.0
+        while beat < end_beat - t0:
+            accent = 80 if beat % 1 == 0 else 52            # on-beats a touch louder, like a shaken bell
+            on = round(beat * TICKS)
+            band += [(on, "note_on", CH_DRUMS, JINGLE, accent), (on + TICKS // 4, "note_off", CH_DRUMS, JINGLE, 0)]
+            beat += 0.5
     if groove:
         programs.append((CH_BASS, BASS_PROGRAM))
         bar = song["beats_per_bar"]

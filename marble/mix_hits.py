@@ -206,7 +206,10 @@ def hit_level(y, notes):
 
 def main():
     mid_path, out_path = sys.argv[1], sys.argv[2]
-    chmap = {int(a.split("=")[0]): a.split("=")[1] for a in sys.argv[3:]}
+    # "under7=14" overrides a bed's level (dB under the hits) for one song
+    for a in [a for a in sys.argv[3:] if a.startswith("under")]:
+        BED_UNDER_DB[int(a[5:].split("=")[0])] = float(a.split("=")[1])
+    chmap = {int(a.split("=")[0]): a.split("=")[1] for a in sys.argv[3:] if not a.startswith("under")}
     mid = mido.MidiFile(mid_path)
     notes = notes_by_channel(mid)
     length = int((mid.length + 3.0) * SR)

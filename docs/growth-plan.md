@@ -490,6 +490,21 @@ it doesn't read as a sibling of never.places / the.endless.place.
   `the.satisfying.lab`, `in.perfect.time`, `perfectly.timed`,
   `the.clean.machine`, `oddly.calm`, `perfect.motion`, `the.smooth.lab`,
   `the.perfect.machine`.
+- **User: "more satisfying themed" + "check Instagram as well, Instagram is
+  our main platform" (2026-12-12).** Instagram check that works now: open
+  `instagram.com/<handle>/` in Chrome (logged in) → a missing account shows
+  "Sorry, this page isn't available." (calibrated on a made-up handle vs
+  the.endless.place). The logged-out curl/og:title check no longer works.
+  **Free on BOTH Instagram and TikTok:** `satisfying.little.things`,
+  `oddly.satisfying.3d`, `strangely.satisfying.3d`, `satisfying.in.3d`,
+  `so.satisfying.renders`, `soothing.renders`, `the.satisfying.machine`,
+  `the.satisfying.drop`, `calm.and.satisfying`, `satisfy.your.eyes`. Taken on
+  Instagram: `deeply.satisfying`, `the.satisfaction.lab`, `eye.satisfaction`,
+  `the.satisfying.studio`. Taken on TikTok: `satisfying.renders`,
+  `the.satisfying.loop`, `quietly.satisfying`, `purely.satisfying`,
+  `just.satisfying`, `the.most.satisfying`, `very.satisfying.things`,
+  `satisfying.machines`, `the.satisfying.world`, `perfectly.satisfying`
+  (`satisfying.studio` 10222). The sign-up screen has the final word.
 - Same setup as the.same.street (`samestreet/PLAYBOOK.md`): the user makes the
   Instagram in the phone app (never linked to the personal account), Claude
   makes the Facebook Page and sets name/picture via Accounts Center.

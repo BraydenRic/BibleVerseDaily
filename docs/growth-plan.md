@@ -532,6 +532,10 @@ it doesn't read as a sibling of never.places / the.endless.place.
   `88notes`, `88glass`, `88tones`, `88loops`, `calmbox`, `hushbox`,
   `glowbox`, `easebox`, `blissbox`, `soothloop`, `hushloop`, `dreamybox`,
   `cozybox` (`88glow`, `88bells`, `quietbox`, `velvetbox` 10222).
+- **User's pick (2026-12-12): `88chimes`** ("88 = the keys on a piano").
+  Re-checked the same night: free on Instagram, TikTok and as a Facebook
+  username, and no look-alikes (`88.chimes`, `88_chimes`, `the88chimes`) exist
+  on either. Next: the user creates the Instagram in the phone app.
 - Same setup as the.same.street (`samestreet/PLAYBOOK.md`): the user makes the
   Instagram in the phone app (never linked to the personal account), Claude
   makes the Facebook Page and sets name/picture via Accounts Center.

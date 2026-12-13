@@ -7,7 +7,7 @@ chords, both GM program 10 "Music Box", the sound the user picked as "A"),
 renders it with fluidsynth + MuseScore_General.sf2 and levels it to -16 LUFS.
 
     ~/rifeenv/bin/python marble/musicbox/preview_songs.py sweden wethands december
-      [--rich] [--light] [--bells] [--pad]  (fuller large-box arrangement; antique "bells in sight")
+      [--calm | --rich [--light]] [--bells] [--pad]  (fuller large-box arrangement; antique "bells in sight")
       -> marble/musicbox/<name>_musicbox[_rich][_bells].mp3  (git-ignored)
 
 Hooktheory melodies are user transcriptions; check them by ear (the user
@@ -125,7 +125,7 @@ def chord_at(song: dict, beat: float):
     return None
 
 
-def arrange(song: dict, rich: bool, bells: bool, pad: bool = False, light: bool = False) -> list[dict]:
+def arrange(song: dict, rich: bool, bells: bool, pad: bool = False, light: bool = False, calm: bool = False) -> list[dict]:
     """Parts as {channel, program, notes: [(start, dur, midi, velocity)]}.
 
     plain: melody + root/fifth bass (an 18-note box). rich (user, 2026-12-12:
@@ -141,7 +141,26 @@ def arrange(song: dict, rich: bool, bells: bool, pad: bool = False, light: bool 
            {"bass": 64, "broken": 46, "harmony": 66, "repeat": 72, "repeat_floor": 46, "bell": 58})
     melody = [(s, d, n, 100) for s, d, n in song["melody"]]
     parts = [{"channel": 0, "program": MUSIC_BOX, "notes": melody}]
-    if not rich:
+    if calm:
+        # calm (user, 2026-12-12, on 1e: "not that noticeable that it's a Minecraft song … some of
+        # the notes that are hitting faster"): no fast notes at all. Melody, a soft bass note and a
+        # gently rolled chord (40 ms between notes) on each chord change, like the original's
+        # slow held chords; a sixth/third under only the longest melody notes.
+        backing = []
+        for start, dur, tones in song["chords"]:
+            root, third, fifth = tones
+            backing.append((start, min(dur, 3.0), max(in_range(root, 45, 59)), 56))
+            rolled = [min(in_range(fifth, 55, 66)), min(in_range(root, 60, 71)), min(in_range(third, 60, 71))]
+            for k, n in enumerate(rolled):
+                backing.append((start + k * 0.04 * song["bpm"] / 60, min(dur, 3.0), n, 38))
+        for start, dur, note in song["melody"]:
+            tones = chord_at(song, start)
+            if dur >= 2 and tones:
+                under = [n for pc in tones for n in in_range(pc, note - 9, note - 3)]
+                if under:
+                    backing.append((start, min(dur, 2.0), max(under), 42))
+        parts.append({"channel": 1, "program": MUSIC_BOX, "notes": backing})
+    elif not rich:
         parts.append({"channel": 1, "program": MUSIC_BOX, "notes": [(s, d, n, 62) for s, d, n in song["bass"]]})
     else:
         repeats, harmony = [], []
@@ -207,11 +226,12 @@ def write_midi(song: dict, parts: list[dict], path: Path) -> None:
     mid.save(path)
 
 
-def render(name: str, rich: bool = False, bells: bool = False, pad: bool = False, light: bool = False) -> Path:
+def render(name: str, rich: bool = False, bells: bool = False, pad: bool = False, light: bool = False,
+           calm: bool = False) -> Path:
     song = load(name)
-    suffix = ("_rich" if rich else "") + ("_light" if light else "") + ("_bells" if bells else "") + ("_pad" if pad else "")
+    suffix = ("_calm" if calm else "") + ("_rich" if rich else "") + ("_light" if light else "") + ("_bells" if bells else "") + ("_pad" if pad else "")
     out = HERE / f"{name}_musicbox{suffix}.mp3"
-    parts = arrange(song, rich, bells, pad, light)
+    parts = arrange(song, rich, bells, pad, light, calm)
     with tempfile.TemporaryDirectory() as tmp:
         mid, wav = Path(tmp) / "song.mid", Path(tmp) / "song.wav"
         write_midi(song, parts, mid)
@@ -227,4 +247,5 @@ def render(name: str, rich: bool = False, bells: bool = False, pad: bool = False
 if __name__ == "__main__":
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
     for song_name in [a for a in sys.argv[1:] if not a.startswith("--")]:
-        render(song_name, rich="--rich" in flags, bells="--bells" in flags, pad="--pad" in flags, light="--light" in flags)
+        render(song_name, rich="--rich" in flags, bells="--bells" in flags, pad="--pad" in flags, light="--light" in flags,
+               calm="--calm" in flags)

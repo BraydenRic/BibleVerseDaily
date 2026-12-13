@@ -187,4 +187,9 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   often (quarters), repeats only on notes ≥2.5 beats, softer harmony/bells →
   backing 7.1 dB under. **Current final: 1e = `sweden --rich --light --bells
   --pad`** (Downloads "MUSIC BOX 1e - Sweden FINAL (lighter).mp3").
+- User on 1e: "not that noticeable that it's a Minecraft song … some of the
+  notes that are hitting faster". Cause: my broken chords + repeats; Sweden
+  is slow and spacious. `--calm`: melody + soft bass + a rolled chord (40 ms
+  apart) per chord change + a sixth/third under notes ≥2 beats, no fast
+  notes, no bells, pad → backing 9.6 dB under. Downloads "MUSIC BOX 1f …".
 

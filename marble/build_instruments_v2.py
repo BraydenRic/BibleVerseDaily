@@ -332,7 +332,7 @@ GLASS = glass_mat("K2 Glass")
 CORE = glow_mat("K2 Crystal Core", (0.55, 0.78, 1.0), 5.0)
 DARK = flat_mat("K2 Dark Gap", (0.02, 0.015, 0.01), rough=0.6)
 STEEL = flat_mat("K2 Steel", (0.78, 0.79, 0.82), metal=1.0, rough=0.18)
-GLASS_CLEAR = flat_mat("K2 Clear Glass", (1.0, 1.0, 1.0), rough=0.0, trans=1.0, ior=1.5)
+GLASS_CLEAR = flat_mat("K2 Clear Glass", (1.0, 1.0, 1.0), rough=0.0, trans=1.0, ior=1.12)   # "museum glass": low IOR = weak reflections, so the mechanism shows (1.5 mostly mirrored the room)
 
 
 # ------------------------------------------------------------ instruments --
@@ -492,7 +492,12 @@ def music_box():
                   mat=WALNUT) for sx in (-1, 1)]
     parts.append(box("MB_glass", W + 0.02 - 2 * rim + 0.01, D + 0.02 - 2 * rim + 0.01, 0.012, loc=(0, 0, -0.006),
                      bevel=0.002, mat=GLASS_CLEAR))
-    parts.append(box("MB_seam", W + 0.005, D + 0.005, 0.005, loc=(0, 0, -0.0315), bevel=0.0, mat=DARK))
+    # lid seam as a thin outline on the OUTSIDE only (a full slab here covered the whole
+    # opening and hid the mechanism under the glass, found 2026-12-12)
+    for sy in (-1, 1):
+        parts.append(box("MB_seam", W + 0.005, 0.004, 0.005, loc=(0, sy * (D / 2 + 0.0005), -0.0315), bevel=0.0, mat=DARK))
+    for sx in (-1, 1):
+        parts.append(box("MB_seam", 0.004, D + 0.005, 0.005, loc=(sx * (W / 2 + 0.0005), 0, -0.0315), bevel=0.0, mat=DARK))
     # hidden warm LED strips under the lid rim: light the mechanism like a display
     # case (without them the glass only reflected the room and the inside stayed dark)
     LED = glow_mat("K2 Box LED", (1.0, 0.72, 0.42), 35.0)

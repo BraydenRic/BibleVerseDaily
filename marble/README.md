@@ -522,3 +522,8 @@ per the standing rule):
   res, 32 spp, plus the since-removed brushed bump/scratches): side-by-side of
   the same moment, quick test vs final quality, sent. **When showing motion
   tests, say they are low quality, or show a full-quality crop.**
+- **Music box mechanism now visible:** the old "lid seam" was a full dark slab
+  covering the whole opening (brighter LEDs changed nothing, which gave it
+  away); now a thin outline outside. Lid glass IOR 1.12 ("museum glass", weak
+  reflections). The brass cylinder, pins, comb and velvet show through the lid.
+  Music-box frames render slower (~20 s); full render estimate ~4-5 h.

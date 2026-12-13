@@ -149,14 +149,27 @@ def post_facebook_reel(page_id: str, token: str, video: Path, caption: str, *,
     progress("waiting for Facebook to publish it")
 
     def status() -> dict:
-        return graph_get(video_id, fields="status", access_token=token).get("status", {})
+        # Right after the finish step Facebook can answer "Object ... does not
+        # exist" (code 100) for a few seconds although the Reel is publishing:
+        # on 2026-12-13 that failed the run for the.same.street 03, whose Reel
+        # was live on the Page a second later. Treat it as still processing;
+        # _poll's deadline still ends a real failure.
+        try:
+            return graph_get(video_id, fields="status", access_token=token).get("status", {})
+        except MetaError as error:
+            if "(code 100)" in str(error):
+                return {}
+            raise
 
     def failure(info: dict) -> str | None:
         return f"Facebook couldn't process the Reel: {info}" if info.get("video_status") == "error" else None
 
     _poll(status, lambda info: info.get("publishing_phase", {}).get("status") == "complete",
           failure, "Facebook publishing", sleep=sleep)
-    link = graph_get(video_id, fields="permalink_url", access_token=token).get("permalink_url")
+    try:
+        link = graph_get(video_id, fields="permalink_url", access_token=token).get("permalink_url")
+    except MetaError:
+        link = f"/reel/{video_id}/"   # the Reel is published; its link has this form
     if link and link.startswith("/"):
         link = f"https://www.facebook.com{link}"
     return link or video_id

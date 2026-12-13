@@ -307,3 +307,39 @@ def test_next_slot_is_today_then_tomorrow():
     assert next_slot(noon, at(9, 10, 38)) == at(9, 12)
     assert next_slot(noon, at(9, 12, 0)) == at(10, 12)
     assert next_slot(noon, at(9, 17)) == at(10, 12)
+
+
+def test_facebook_wait_rides_out_the_early_not_found(monkeypatch, tmp_path):
+    # 2026-12-13: right after the finish step Facebook answered "does not exist"
+    # (code 100) for a Reel that was already publishing; that failed a run.
+    video = tmp_path / "reel.mp4"
+    video.write_bytes(b"x")
+    monkeypatch.setattr(meta, "_upload_file", lambda *a, **k: None)
+    monkeypatch.setattr(meta, "graph_post", lambda path, **p: {"video_id": "77"} if p.get("upload_phase") == "start"
+                        else {"success": True})
+    answers = iter([meta.MetaError("GET 77 failed: Object with ID '77' does not exist (code 100)"),
+                    {"status": {"publishing_phase": {"status": "complete"}}},
+                    {"permalink_url": "/reel/77/"}])
+
+    def graph_get(path, **params):
+        answer = next(answers)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+    monkeypatch.setattr(meta, "graph_get", graph_get)
+    link = meta.post_facebook_reel("page", "token", video, "caption", progress=lambda m: None, sleep=lambda s: None)
+    assert link == "https://www.facebook.com/reel/77/"
+
+
+def test_facebook_wait_still_fails_on_other_errors(monkeypatch, tmp_path):
+    video = tmp_path / "reel.mp4"
+    video.write_bytes(b"x")
+    monkeypatch.setattr(meta, "_upload_file", lambda *a, **k: None)
+    monkeypatch.setattr(meta, "graph_post", lambda path, **p: {"video_id": "77"} if p.get("upload_phase") == "start"
+                        else {"success": True})
+
+    def graph_get(path, **params):
+        raise meta.MetaError("GET 77 failed: Invalid OAuth access token (code 190)")
+    monkeypatch.setattr(meta, "graph_get", graph_get)
+    with pytest.raises(meta.MetaError, match="code 190"):
+        meta.post_facebook_reel("page", "token", video, "caption", progress=lambda m: None, sleep=lambda s: None)

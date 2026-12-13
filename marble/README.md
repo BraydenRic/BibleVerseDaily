@@ -514,3 +514,6 @@ per the standing rule):
   OptiX 128 spp 4.57; softer lighting HDRI 4.43; halo/LEDs off ~4.6 (not them);
   OptiX 512 spp 3.10 (14.5 s/frame); **OpenImageDenoise ACCURATE/HIGH on GPU at
   128 spp 2.94 (4.4 s)** → now the default in `photoreal.py`.
+- In motion (full-quality 1 s clip, frames 350-410, crop on the glockenspiel):
+  fine frame-to-frame flicker 1.53 → 1.39, grain 4.01 → 3.73 (OptiX → OIDN).
+  Full-res frames now take ~6.5-7.5 s → a full 1873-frame render ≈ 3.5 h.

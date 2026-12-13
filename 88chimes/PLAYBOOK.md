@@ -92,3 +92,20 @@ recipe". Other Blender formats come later (user: "keep that in mind").
 - Before upload, re-encode `reel.mp4` under Instagram's 25 Mbps peak cap
   (`-maxrate 22M -bufsize 11M`, AAC 48 kHz; `reelpost/README.md` → Video
   quality): the crf-16 master averages 11.4 Mbps but its peaks are not capped.
+
+## Ideas for more templates (user asked for other Blender formats, 2026-12-12)
+
+- **User idea: a fantasy knight** (armor, a field, a castle behind; "make it
+  unique"). Assessment: a still or slow-orbit cinematic knight (cape + grass
+  in wind, fog, castle) is doable with CC0 Poly Haven assets and a licensed
+  knight model; a walking/fighting knight is the hard part (character
+  animation looks game-like). Motion-heavy knight Reels are likely AI video
+  (Flow/Veo) and fit the Flow accounts better. Asked the user for an example
+  account to check which it is. 88chimes twist offered: a tiny knight +
+  castle inside a glass snow globe, slow orbit, falling snow, music box.
+- Blender-only strengths (AI video can't do these reliably): exact music
+  sync, real physics, perfect loops, stable geometry. Candidate formats:
+  music machines (balls/hammers/gears play a song), chain reactions synced
+  to music, satisfying physics (soft-body squish, slow-motion glass, sand
+  cutting, paint pour), tiny perfect worlds (miniature scene in a glass orb).
+

@@ -84,6 +84,17 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   this account ("before we start actually working on that, I want to try
   maybe exploring some other Blender stuff").
 
+- **2026-12-13: Reels 02-03 scheduled** (user: "these look good … both
+  scheduled to post"). `"enabled": true`, noon Pacific like the other video
+  accounts. 02 = Sweden music box (`reels/02`, cover frame 560 = comb + pin
+  cylinder, `post.json` not_before Dec 13 12:00); 03 = Last Christmas marble
+  (`reels/03`, cover frame 640 = marble among the red/gold/green bars,
+  not_before Dec 14 12:00). Caption `guess the song 🎐` for both. Both masters
+  went up byte for byte (peaks 22.0 / 14.0 Mbps per second, under the 25 cap;
+  AAC 48 kHz). Slot check simulated: the 23:09 Dec 12 post does not fill the
+  Dec 13 noon slot (a post only fills a slot at or before it). TikTok: same
+  days at 12:00 in TikTok Studio.
+
 ## Posting defaults
 
 - Clean video, no burned-in text; hook in the caption ("guess the song").

@@ -1,5 +1,5 @@
 {
-  "_about": "Posting settings for @88chimes (name chosen by the user 2026-12-12): satisfying 3D made in Blender, multi-template; template 1 = marble music (marble/README.md). Read by reelpost (python -m reelpost 88chimes …). Reels are 88chimes/reels/NN/ folders, posted in name order. Secrets: CHIMES88_IG_USER_ID, CHIMES88_FB_PAGE_ID, CHIMES88_FB_PAGE_TOKEN (locally 88chimes/.env). Off until posting access is set up and the first post is checked.",
+  "_about": "Posting settings for @88chimes (name chosen by the user 2026-12-12): satisfying 3D made in Blender, multi-template; template 1 = marble music (marble/README.md). Read by reelpost (python -m reelpost 88chimes …). Reels are 88chimes/reels/NN/ folders, posted in name order. Secrets: CHIMES88_IG_USER_ID, CHIMES88_FB_PAGE_ID, CHIMES88_FB_PAGE_TOKEN (locally 88chimes/.env). On since 2026-12-13.",
   "posting": {
     "instagram_username": "88chimes",
     "secret_prefix": "CHIMES88_",
@@ -7,7 +7,7 @@
     "video": "reel.mp4",
     "caption": "guess the song 🎐",
     "facebook": true,
-    "enabled": false,
+    "enabled": true,
     "ai_generated": false,
     "schedule": {
       "timezone": "America/Los_Angeles",
@@ -15,7 +15,7 @@
         "12:00"
       ],
       "min_hours_between_posts": 3,
-      "note": "Placeholder: posting time not decided yet."
+      "note": "Noon Pacific, like the other video accounts (2026-12-13: user asked for Reels 02 Sweden music box and 03 Last Christmas to be scheduled; 02 held to Dec 13 noon, 03 to Dec 14 noon by post.json)."
     }
   }
 }

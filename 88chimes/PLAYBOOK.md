@@ -262,4 +262,13 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   -7.5 dB / 4.2 kHz at 8 s, 0 dB clear from 10 s. Downloads "MUSIC BOX -
   ROUGH preview 3 (sound follows distance).mp4". Also fixed: drone camera
   raised to 2.9 cm over the comb at f/22 (whole comb sharp).
+- User on preview 3: sound "a lot better" (distance mix approved);
+  "the camera angle is a little bit mid". Angle tests (full quality,
+  camtest.py, frame 841): R1 low hero at tabletop height (35 mm, 4.5 cm
+  over the table: box towers, window glows behind), R2 three-quarter from
+  the right, I1 overhead (graphic; Track To near-vertical tilts it
+  diagonally), **I2 low along the comb from the +X end looking -X (22 mm,
+  f/22): teeth like a runway to the pin cylinder, curtains + wallpaper
+  behind = best "giant world" view.** Proposed R1 → crane up over the front
+  edge → I2; waiting for the user's pick.
 

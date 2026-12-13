@@ -22,6 +22,10 @@ GLOW_PEAK = 1.6        # emission at the hit; 3+ clips to white under the Standa
 GLOW_FRAMES = 0.30     # seconds for the glow to fade
 SQUASH = 0.10          # 10% dip and spring back
 SQUASH_FRAMES = 0.18   # seconds
+WOBBLE_DEG = 2.5       # peak rock of the struck instrument
+WOBBLE_HZ = 7.0
+WOBBLE_TAU = 0.18      # seconds to fall to 1/e
+WOBBLE_S = 0.6
 
 
 def keyframe_prop(ob, frame, value):
@@ -48,6 +52,17 @@ for k in keys:
                 pk.location.z = dz
                 pk.keyframe_insert(data_path="location", index=2, frame=f + df)
             pk.location.z = 0.0
+    # wobble: the struck instrument rocks a little and settles, like a bar ringing
+    # after a mallet hit (damped sine about its own depth axis; v9, 2026-12-12)
+    import math as _m
+    for inst in [c for c in k.children if "MMS_InstOf" in c.keys()]:
+        r0 = inst.rotation_euler.y
+        n = int(WOBBLE_S * fps)
+        for i in range(-1, n + 1):
+            t = max(0, i) / fps
+            inst.rotation_euler.y = r0 + _m.radians(WOBBLE_DEG) * _m.exp(-t / WOBBLE_TAU) * _m.sin(2 * _m.pi * WOBBLE_HZ * t)
+            inst.keyframe_insert(data_path="rotation_euler", index=1, frame=f + i)
+        inst.rotation_euler.y = r0
     base = tuple(k.scale)
     for df, s in ((-1, 1.0), (0, 1.0 - SQUASH), (SQUASH_FRAMES * fps * 0.5, 1.0 + SQUASH * 0.4),
                   (SQUASH_FRAMES * fps, 1.0)):
@@ -63,6 +78,8 @@ for m in mats:
     bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
     if bsdf is None:
         continue
+    if m.name.startswith("K2 Clear Glass") or m.name.startswith("K2 Box LED"):
+        continue           # music-box lid stays clear (a glow turned it lilac-white and hid the mechanism); LEDs keep their own light
     attr = nt.nodes.new("ShaderNodeAttribute")
     attr.attribute_type = "OBJECT"
     attr.attribute_name = "MMS_Glow"

@@ -342,6 +342,8 @@ CANDY_RED = flat_mat("K2 Candy Red", (0.42, 0.01, 0.03), rough=0.25, coat=1.0, c
 GLASS = glass_mat("K2 Glass")
 CORE = glow_mat("K2 Crystal Core", (0.55, 0.78, 1.0), 5.0)
 DARK = flat_mat("K2 Dark Gap", (0.02, 0.015, 0.01), rough=0.6)
+STEEL = flat_mat("K2 Steel", (0.78, 0.79, 0.82), metal=1.0, rough=0.18)
+GLASS_CLEAR = flat_mat("K2 Clear Glass", (1.0, 1.0, 1.0), rough=0.0, trans=1.0, ior=1.5)
 
 
 # ------------------------------------------------------------ instruments --
@@ -438,6 +440,23 @@ def steel_pan():
         parts.append(sphere("Pan_note", 0.085, (0.26 * math.cos(a), 0.26 * math.sin(a), -0.03),
                             scale=(1.25, 0.8, 0.22), mat=HAMMERED))
         parts[-1].rotation_euler.z = a
+    # grooved borders around each note (what makes a real pan read as a pan)
+    GROOVE = flat_mat("K2 Pan Groove", (0.25, 0.25, 0.27), metal=1.0, rough=0.35)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.113, minor_radius=0.0045, location=(0, 0, -0.0335),
+                                     major_segments=96, minor_segments=8)
+    g = bpy.context.active_object
+    g.data.materials.append(GROOVE)
+    parts.append(g)
+    for i in range(7):
+        a = i / 7 * math.tau
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.088, minor_radius=0.0045, major_segments=96, minor_segments=8,
+                                         location=(0.26 * math.cos(a), 0.26 * math.sin(a), -0.029))
+        g = bpy.context.active_object
+        g.scale = (1.25, 0.8, 1.0)
+        g.rotation_euler.z = a
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+        g.data.materials.append(GROOVE)
+        parts.append(g)
     skirt = lathe("Pan_skirt", [(R + 0.012, -0.028), (R + 0.012, -0.17), (R + 0.004, -0.178), (R - 0.01, -0.178),
                                 (R - 0.01, -0.03)], mat=CANDY_RED)
     parts.append(skirt)
@@ -453,23 +472,91 @@ def steel_pan():
     return join(parts, "Inst2_SteelPan")
 
 
+def velvet_mat(name, color):
+    m, _, b = principled(name)
+    set_in(b, base=color, rough=1.0, spec=0.2)
+    b.inputs["Sheen Weight"].default_value = 1.0
+    b.inputs["Sheen Tint"].default_value = (1.0, 0.75, 0.75, 1)
+    return m
+
+
 def music_box():
-    """A walnut music box: lid with a gold inlay ring, brass corners, keyhole, crank."""
-    parts = [box("MB_body", 0.94, 0.6, 0.14, loc=(0, 0, -0.115), bevel=0.012, mat=WALNUT),
-             box("MB_lid", 0.96, 0.62, 0.045, loc=(0, 0, -0.0225), bevel=0.014, mat=WALNUT),
-             box("MB_seam", 0.945, 0.605, 0.006, loc=(0, 0, -0.047), bevel=0.0, mat=DARK)]
-    ring = lathe("MB_inlay", [(0.16, 0.0005), (0.175, 0.0005), (0.175, -0.002), (0.16, -0.002)], mat=BRASS)
-    parts.append(ring)
-    parts.append(sphere("MB_inlay_dot", 0.02, (0, 0, -0.002), scale=(1, 1, 0.2), mat=BRASS))
+    """A walnut music box with a GLASS lid showing the mechanism: brass pinned
+    cylinder, steel comb, spring barrel and gear on red velvet (user 2026-12-12:
+    "can't we make them better?" -> the classic luxury music-box look). The glass
+    top is the strike face (z = 0); brass corners, keyhole and crank outside."""
+    W, D = 0.94, 0.6
+    parts = []
+    # walls + floor (open-top box)
+    t = 0.035
+    parts += [box("MB_wall", W, t, 0.16, loc=(0, sy * (D - t) / 2, -0.11), bevel=0.008, mat=WALNUT) for sy in (-1, 1)]
+    parts += [box("MB_wall", t, D - 2 * t, 0.16, loc=(sx * (W - t) / 2, 0, -0.11), bevel=0.008, mat=WALNUT)
+              for sx in (-1, 1)]
+    parts.append(box("MB_floor", W, D, 0.02, loc=(0, 0, -0.18), bevel=0.006, mat=WALNUT))
+    parts.append(box("MB_velvet", W - 2 * t, D - 2 * t, 0.012, loc=(0, 0, -0.164), bevel=0.003,
+                     mat=velvet_mat("K2 Velvet", (0.40, 0.02, 0.04))))
+    # lid: walnut frame + glass pane, flush top at z = 0
+    rim = 0.05
+    parts += [box("MB_lidrim", W + 0.02, rim, 0.03, loc=(0, sy * (D + 0.02 - rim) / 2, -0.015), bevel=0.008, mat=WALNUT)
+              for sy in (-1, 1)]
+    parts += [box("MB_lidrim", rim, D + 0.02 - 2 * rim, 0.03, loc=(sx * (W + 0.02 - rim) / 2, 0, -0.015), bevel=0.008,
+                  mat=WALNUT) for sx in (-1, 1)]
+    parts.append(box("MB_glass", W + 0.02 - 2 * rim + 0.01, D + 0.02 - 2 * rim + 0.01, 0.012, loc=(0, 0, -0.006),
+                     bevel=0.002, mat=GLASS_CLEAR))
+    parts.append(box("MB_seam", W + 0.005, D + 0.005, 0.005, loc=(0, 0, -0.0315), bevel=0.0, mat=DARK))
+    # hidden warm LED strips under the lid rim: light the mechanism like a display
+    # case (without them the glass only reflected the room and the inside stayed dark)
+    LED = glow_mat("K2 Box LED", (1.0, 0.72, 0.42), 35.0)
+    for sy in (-1, 1):
+        parts.append(box("MB_led", W - 2 * t - 0.02, 0.008, 0.006, loc=(0, sy * (D / 2 - t - 0.006), -0.042),
+                         bevel=0.0, mat=LED))
+    # mechanism: pinned brass cylinder
+    cz, cy, cr, clen = -0.1, 0.06, 0.045, 0.52
+    parts.append(cyl("MB_cylinder", cr, clen, loc=(0, cy, cz), axis="X", verts=64, bevel=0.003, mat=BRASS))
+    import random as _r
+    _r.seed(4)
+    for _ in range(140):                                   # the pins that pluck the comb
+        x = _r.uniform(-clen / 2 + 0.02, clen / 2 - 0.02)
+        a = _r.uniform(0, math.tau)
+        pin = cyl("MB_pin", 0.0035, 0.012, loc=(0, 0, 0), axis="Z", verts=8, mat=CHROME)
+        pin.rotation_euler = (a, 0, 0)
+        pin.location = (x, cy + math.sin(a) * -(cr + 0.004), cz + math.cos(a) * (cr + 0.004))
+        parts.append(pin)
+    parts.append(cyl("MB_axle", 0.008, clen + 0.12, loc=(0, cy, cz), axis="X", verts=24, mat=CHROME))
+    # steel comb: base block + teeth reaching toward the cylinder
+    parts.append(box("MB_combbase", clen, 0.05, 0.03, loc=(0, -0.11, -0.12), bevel=0.004, mat=BRASS))
+    n_teeth = 24
+    for i in range(n_teeth):
+        x = -clen / 2 + (i + 0.5) * clen / n_teeth
+        length = 0.13 - 0.03 * i / n_teeth                # longer teeth = lower notes
+        parts.append(box("MB_tooth", clen / n_teeth - 0.004, length, 0.006,
+                         loc=(x, -0.085 + length / 2 - 0.02, -0.103), bevel=0.0015, mat=STEEL))
+    # spring barrel + gear
+    parts.append(cyl("MB_barrel", 0.05, 0.06, loc=(-0.37, cy - 0.03, -0.11), axis="X", verts=48, bevel=0.004, mat=BRASS))
+    gear = cyl("MB_gear", 0.055, 0.012, loc=(0.36, cy, cz), axis="X", verts=64, bevel=0.002, mat=BRASS)
+    parts.append(gear)
+    for k in range(28):
+        a = k / 28 * math.tau
+        tooth = box("MB_gtooth", 0.012, 0.012, 0.012, loc=(0, 0, 0), bevel=0.0, mat=BRASS)
+        tooth.location = (0.36, cy + math.sin(a) * 0.06, cz + math.cos(a) * 0.06)
+        tooth.rotation_euler = (-a, 0, 0)
+        parts.append(tooth)
+    # outside: brass corners, keyhole, crank
     for sx in (-1, 1):
         for sy in (-1, 1):
             for z in (-0.02, -0.165):
-                parts.append(box("MB_corner", 0.05, 0.05, 0.05, loc=(sx * 0.462, sy * 0.292, z),
-                                 bevel=0.012, mat=BRASS))
-    parts.append(box("MB_plate", 0.07, 0.008, 0.08, loc=(0, -0.302, -0.1), bevel=0.004, mat=BRASS))
-    parts.append(box("MB_keyhole", 0.012, 0.01, 0.03, loc=(0, -0.306, -0.1), bevel=0.0, mat=DARK))
+                parts.append(box("MB_corner", 0.05, 0.05, 0.05, loc=(sx * 0.467, sy * 0.297, z), bevel=0.012,
+                                 mat=BRASS))
+    parts.append(box("MB_plate", 0.07, 0.008, 0.07, loc=(0, -0.304, -0.1), bevel=0.004, mat=BRASS))
+    parts.append(box("MB_keyhole", 0.012, 0.01, 0.028, loc=(0, -0.308, -0.1), bevel=0.0, mat=DARK))
     parts.append(cyl("MB_crank", 0.012, 0.02, loc=(0.476, 0.1, -0.11), axis="X", verts=16, mat=BRASS))
     parts.append(box("MB_crank_wing", 0.01, 0.07, 0.025, loc=(0.49, 0.1, -0.11), bevel=0.004, mat=BRASS))
+    for p in parts:                                     # bake the pin / gear-tooth rotations before joining
+        if any(abs(r) > 1e-6 for r in p.rotation_euler):
+            bpy.ops.object.select_all(action="DESELECT")
+            bpy.context.view_layer.objects.active = p
+            p.select_set(True)
+            bpy.ops.object.transform_apply(location=True, rotation=True, scale=False)
     return join(parts, "Inst2_MusicBox")
 
 

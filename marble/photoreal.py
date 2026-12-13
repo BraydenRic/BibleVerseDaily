@@ -312,22 +312,54 @@ cam.data.dof.aperture_fstop = FSTOP
 cam.data.dof.aperture_blades = 7
 cam.data.dof.aperture_rotation = math.radians(10)
 
-# ---- instruments: tiny surface imperfection so they read as real objects, not CG
+# ---- instruments: real-world wear on every glossy surface (v9, "can't we make
+# them better?"): faint smudges + sparse micro-scratches in the roughness. Perfectly
+# clean CG surfaces are a big part of what reads as "rendered".
+def _wear(m, b):
+    nt = m.node_tree
+    N = nt.nodes
+    base_r = b.inputs["Roughness"].default_value
+    tc = N.new("ShaderNodeTexCoord")
+    smudge = N.new("ShaderNodeTexNoise")
+    smudge.inputs["Scale"].default_value = 3.5
+    smudge.inputs["Detail"].default_value = 3.0
+    nt.links.new(tc.outputs["Object"], smudge.inputs["Vector"])
+    sm = N.new("ShaderNodeMapRange")                       # patches, not an even haze
+    sm.inputs["From Min"].default_value, sm.inputs["From Max"].default_value = 0.5, 0.75
+    sm.inputs["To Min"].default_value, sm.inputs["To Max"].default_value = 0.0, 0.09
+    nt.links.new(smudge.outputs["Fac"], sm.inputs["Value"])
+    vor = N.new("ShaderNodeTexVoronoi")
+    vor.feature = "DISTANCE_TO_EDGE"
+    vor.inputs["Scale"].default_value = 22.0
+    nt.links.new(tc.outputs["Object"], vor.inputs["Vector"])
+    sc_ = N.new("ShaderNodeMapRange")                      # thin bright lines = scratches
+    sc_.inputs["From Min"].default_value, sc_.inputs["From Max"].default_value = 0.0, 0.012
+    sc_.inputs["To Min"].default_value, sc_.inputs["To Max"].default_value = 0.14, 0.0
+    nt.links.new(vor.outputs["Distance"], sc_.inputs["Value"])
+    mask = N.new("ShaderNodeTexNoise")
+    mask.inputs["Scale"].default_value = 1.5
+    nt.links.new(tc.outputs["Object"], mask.inputs["Vector"])
+    mk = N.new("ShaderNodeMapRange")                       # scratches only in some areas
+    mk.inputs["From Min"].default_value, mk.inputs["From Max"].default_value = 0.55, 0.7
+    nt.links.new(mask.outputs["Fac"], mk.inputs["Value"])
+    scm = N.new("ShaderNodeMath"); scm.operation = "MULTIPLY"
+    nt.links.new(sc_.outputs["Result"], scm.inputs[0]); nt.links.new(mk.outputs["Result"], scm.inputs[1])
+    add1 = N.new("ShaderNodeMath"); add1.operation = "ADD"
+    nt.links.new(sm.outputs["Result"], add1.inputs[0]); nt.links.new(scm.outputs[0], add1.inputs[1])
+    add2 = N.new("ShaderNodeMath"); add2.operation = "ADD"; add2.inputs[1].default_value = base_r
+    add2.use_clamp = True
+    nt.links.new(add1.outputs[0], add2.inputs[0])
+    nt.links.new(add2.outputs[0], b.inputs["Roughness"])
+
+
 for m in bpy.data.materials:
     if not m.use_nodes or not m.name.startswith("K2 "):
         continue
     b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
     if b is None or b.inputs["Roughness"].is_linked:
         continue
-    nz = m.node_tree.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value = 40.0
-    nz.inputs["Detail"].default_value = 6.0
-    mr = m.node_tree.nodes.new("ShaderNodeMapRange")
-    base_r = b.inputs["Roughness"].default_value
-    mr.inputs["To Min"].default_value = max(0.0, base_r - 0.04)
-    mr.inputs["To Max"].default_value = base_r + 0.06
-    m.node_tree.links.new(nz.outputs["Fac"], mr.inputs["Value"])
-    m.node_tree.links.new(mr.outputs["Result"], b.inputs["Roughness"])
+    if b.inputs["Roughness"].default_value < 0.35:      # glossy only (felt / velvet stay as they are)
+        _wear(m, b)
 
 # short shutter: the camera tracks the marble, so a long one smeared every key
 sc.render.use_motion_blur = True

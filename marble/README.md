@@ -484,3 +484,18 @@ per the standing rule):
   ~500-poly boxes. **None beat our kit** (comparison sheet sent to the user), so
   not used; downloads deleted. Better models would mean paid assets
   (BlenderKit Full plan) or a commissioned modeller, not free libraries.
+
+### v9 stills + motion test (2026-12-12 night): "and we can't make them better?"
+- **Wear:** `photoreal.py` `_wear()` on every glossy K2 material: smudge patches
+  (noise 3.5, +0.09 roughness) + sparse micro-scratches (Voronoi distance-to-edge,
+  +0.14, masked); wood keeps its scanned roughness; felt/velvet untouched.
+- **Music box:** glass lid (strike face) over the mechanism: pinned brass cylinder
+  (140 pins), 24-tooth steel comb, spring barrel, gear, red velvet; hidden warm
+  LED strips (35) under the rim light the inside; clear glass + LEDs excluded
+  from the hit glow (a glow turned the lid lilac-white). At steep course angles
+  the lid mostly reflects the room, so the inside shows only on flatter boxes.
+- **Steel pan:** grooved borders around each note (thin metal tori).
+- **Hit wobble:** `add_strike_fx.py` rocks the struck instrument about its depth
+  axis, 2.5° peak, 7 Hz, τ 0.18 s, 0.6 s (keyframed per frame).
+- Motion check without a full render: `clip.py`-style render of frames 330-450 at
+  50 % / 32 samples = 2 min (Downloads "MARBLE v9 wobble test (low-res).mp4").

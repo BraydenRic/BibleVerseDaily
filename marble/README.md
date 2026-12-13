@@ -371,3 +371,12 @@ GPU or CPU right?" → **GPU check:** stills at 94% load peaked at **57 °C,
 - **128 samples** (cleaner glass), and `render_course.py OUT hq` writes a
   near-lossless master (PERC_LOSSLESS) → x264 crf 16 for upload (Blender's
   HIGH was ~9.6 Mbps, thin for dark gradients).
+- **Result:** `snowman-inst3/snowman_v4.mp4` (git-ignored), 1440x2560 60 fps,
+  rendered in ~80 min (~2.5 s/frame), GPU peak **63.8 °C**; Blender's
+  PERC_LOSSLESS master came out at only ~15 Mbps, final x264 crf 16 slow = 12.8 Mbps;
+  audio 0 ms off. Downloads copy "MARBLE - snowman v4.mp4" (v3 copy deleted).
+  Chat uploads cap at 30 MB: send a crf 23 preview.
+- **Next quality steps (told the user, not done):** real scanned CC0 textures
+  (Poly Haven wood/brass/chrome) = biggest jump; rim lights + grade + light
+  sharpening; render at 4K and downscale to 1440x2560 (~2.25x time). A faster
+  GPU only makes it faster, not better.

@@ -91,8 +91,12 @@ judged on the user's phone.
 **Instagram (measured 2026-12-12 from the Reel page's `dash_manifest`, the
 `FBQualityLabel`/`frameRate` of each Representation):** a brand-new Reel
 (88chimes 01, 1440p60 upload) streams only **720p at 30 fps, ~1.27 Mbps**
-at first; the.same.street 01 (posted Dec 11) now also has **1080p**, so
-Instagram adds 1080p later. Every rendition is **30 fps** (60 fps uploads get
+at first. **The 1080p rendition follows engagement, not age** (9 Reels
+checked 2026-12-12, likes via Graph API `like_count`; our app has no
+insights permission for views): every Reel with ≥11 likes had 1080p (some
+only 7 h old), every one with ≤9 likes was still 720p-only (one 5.5 days
+old). Upload size didn't matter (1080p and 1440p uploads on both sides).
+So a Reel turns 1080p when it starts spreading; nothing to do on our side. Every rendition is **30 fps** (60 fps uploads get
 frames dropped). The Graph API `media_url` is the 720p30 progressive file.
 So: upload 1440p (best source for its later 1080p encode), but make the
 social version 30 fps ourselves by blending frame pairs of a 60 fps render

@@ -553,3 +553,14 @@ per the standing rule):
   → A.** Final audio = `snowman-inst2/melody_v2mix.wav` (real glock + marimba,
   MuseScore Steinway, soundfont music box / steel drums / celesta). The v10
   samplers stay in `mix_hits.py` for later songs.
+
+### Resumable final render (2026-12-12)
+User wants to game while it renders → `render_frames.py` (PNG per frame,
+`use_overwrite=False` + placeholders: re-running the same command resumes) into
+`C:\Users\<you>\AppData\Local\Temp\snowman_frames\`, then
+`encode_frames.sh <frames> melody_v2mix.wav 60 snowman_final.mp4` (refuses if a
+frame is missing/empty). **Pause** = kill that blender.exe by PID (check
+`tasklist /FI "IMAGENAME eq blender.exe"` so the user's own Blender is never
+touched); **resume** = same command. Measured ~5 s/frame → ~2.5-3 h for 1873
+frames. Gaming at the same time works but both slow down (render uses ~95 % GPU,
+little VRAM).

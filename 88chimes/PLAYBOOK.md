@@ -92,8 +92,20 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   not_before Dec 14 12:00). Caption `guess the song 🎐` for both. Both masters
   went up byte for byte (peaks 22.0 / 14.0 Mbps per second, under the 25 cap;
   AAC 48 kHz). Slot check simulated: the 23:09 Dec 12 post does not fill the
-  Dec 13 noon slot (a post only fills a slot at or before it). TikTok: same
-  days at 12:00 in TikTok Studio.
+  Dec 13 noon slot (a post only fills a slot at or before it). `next --check`
+  on 02 (hold lifted locally only): Instagram accepted it, nothing published.
+  **TikTok scheduled in Studio** (`tiktok 02 2026-12-13T12`, `tiktok 03
+  2026-12-14T12`): both 12:00 PM Los Angeles, cover uploaded, AI label off,
+  music + content checks "No issues found". First schedule on this account
+  showed "Allow … saved for scheduled posting" (the batch clicked Allow).
+  **Faults:** Chrome wasn't running, so Browser MCP said "No browser is
+  connected": started it from WSL with `cmd.exe /c start "" "C:\Program
+  Files\Google\Chrome\Application\chrome.exe" <url>` (run from /mnt/c);
+  the extension connected by itself, TikTok was still logged in as 88chimes.
+  On 03 the music-check switch stayed off after the batch's pointer-event
+  click (the guard stopped before Schedule, as designed); Browser MCP `click
+  "[data-e2e=copyright_container] .Switch__root"` turned it on. Record the
+  TikTok links in state.json after they post.
 
 ## Posting defaults
 

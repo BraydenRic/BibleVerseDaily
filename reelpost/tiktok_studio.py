@@ -116,11 +116,15 @@ press Escape"""
     # The music check switch is often off on a fresh upload; a script .click()
     # doesn't flip it, and on 2026-12-09 Browser MCP's own click on the thumb
     # didn't either, but a pointer-event click dispatched from the page did.
-    # The guard below still stops the batch if it is off.
+    # The guard below still stops the batch if it is off. On 2026-12-13
+    # (88chimes 03) the pointer-event click left it off; Browser MCP's own
+    # `click "[data-e2e=copyright_container] .Switch__root"` (the outer root,
+    # not the thumb) turned it on. A batch can't branch, so that click is the
+    # manual follow-up the message names; then re-run the checks and guard.
     checks = f"""wait 3000
 eval "() => {{ const s=document.querySelector('[data-e2e=copyright_container] [role=switch]'); if (s.checked) return 'music check on'; s.scrollIntoView({{block:'center'}}); const el=document.querySelector('[data-e2e=copyright_container] .Switch__thumb') || s; const r=el.getBoundingClientRect(); const o={{bubbles:true,cancelable:true,view:window,clientX:r.x+r.width/2,clientY:r.y+r.height/2,button:0}}; for (const e of ['pointerover','mouseover','pointerdown','mousedown','pointerup','mouseup','click']) el.dispatchEvent(e.startsWith('pointer')?new PointerEvent(e,{{...o,pointerType:'mouse',isPrimary:true}}):new MouseEvent(e,o)); return 'music check was off: clicked'; }}"
 wait 2000
-eval "() => document.querySelector('[data-e2e=copyright_container] [role=switch]').checked ? 'music check on' : 'MUSIC CHECK STILL OFF: click its .Switch__thumb'"
+eval "() => document.querySelector('[data-e2e=copyright_container] [role=switch]').checked ? 'music check on' : 'MUSIC CHECK STILL OFF: browser click \\"[data-e2e=copyright_container] .Switch__root\\" then re-check'"
 wait --text "Content check lite"
 eval "async () => {{ for (let i=0;i<55;i++) {{ const t=document.body.innerText; if ((t.match(/No issues found/g)||[]).length>=2 || /limit for today|issues? found:|Violat/i.test(t)) return 'checks finished'; await new Promise(r=>setTimeout(r,500)); }} return 'still checking'; }}"
 wait 25000"""

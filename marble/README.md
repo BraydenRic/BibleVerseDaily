@@ -517,3 +517,8 @@ per the standing rule):
 - In motion (full-quality 1 s clip, frames 350-410, crop on the glockenspiel):
   fine frame-to-frame flicker 1.53 → 1.39, grain 4.01 → 3.73 (OptiX → OIDN).
   Full-res frames now take ~6.5-7.5 s → a full 1873-frame render ≈ 3.5 h.
+- User couldn't see a difference between OptiX and OIDN final-quality clips
+  (true: ~7-9 %). The static they saw was mostly the **quick test clip** (50 %
+  res, 32 spp, plus the since-removed brushed bump/scratches): side-by-side of
+  the same moment, quick test vs final quality, sent. **When showing motion
+  tests, say they are low quality, or show a full-quality crop.**

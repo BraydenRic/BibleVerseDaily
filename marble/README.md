@@ -84,6 +84,8 @@ user has heard the song and seen the stills.**
      beat is a generic 80s pattern in the song's style, not its programming.
      D: no hi-hat, snare velocity 60, bells softer, `under7=22 under9=24`
      (~7 dB down). Downloads "… D (much softer beat).mp3".
+   - User on D: doesn't like the "shaking instrument" (sleigh bells) → E: kick
+     + soft snare + bass only. Downloads "… E (soft beat, no bells).mp3".
    - **User (2026-12-13): Pompeii on the back burner** ("hitting notes too
      quickly and there's too many notes"). Pick slower, melody-led songs.
 2. **Course.** Copy the folder's `melody.mid` + `melody.wav` (= the approved

@@ -41,8 +41,8 @@ CH_BASS, BASS_PROGRAM, CH_DRUMS = 7, 38, 9
 EPIANO, JINGLE = 4, 83
 # --bed=beat (user, 2026-12-13: "make the background like the underlying beat of the actual song and
 # make it less noticeable"): an 80s drum-machine pulse in the song's style (Hooktheory has no drum
-# data, so not its exact programming): kick 1+3, soft snare 2+4, sleigh bells in eighths, synth
-# bass on the chord root every beat
+# data, so not its exact programming): kick 1+3, soft snare 2+4, synth bass on the chord root
+# every beat (hi-hat and sleigh bells removed at the user's request)
 SNARE, HIHAT = 38, 42
 KICK, CLAP, LOW_TOM, MID_TOM = 36, 39, 41, 45
 MIN_GAP_S = 0.10            # closer notes merge into one. Was 0.13: that dropped 11 of Pompeii's 66
@@ -101,8 +101,9 @@ def main() -> None:
         beat = 0.0
         while beat < end_beat - t0:
             pos = beat % bar
-            # lighter (user on C: "a bit too overpowering"): no hi-hat, soft snare, bells + kick pulse
-            notes_here = [(JINGLE, 40 if beat % 1 else 62)]
+            # lighter (user on C: "a bit too overpowering"): no hi-hat, soft snare; no sleigh bells
+            # either (user on D: "I don't know if I like that … shaking instrument")
+            notes_here = []
             if pos in (0, 2):
                 notes_here.append((KICK, 90))
             if pos in (1, 3):

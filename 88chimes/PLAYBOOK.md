@@ -279,4 +279,14 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   end. Listener re-exported; audio -21 dB/450 Hz at the start → clear
   inside. Downloads "MUSIC BOX - ROUGH preview 4 (low hero - crane - along
   the comb).mp4".
+- User on preview 4: "pretty damn good, but … a glass reflective film …
+  going through it looks a little bit weird … make it cleaner or remove
+  it". **Inner glass lid removed** (pane + frame); muffling comes from the
+  outer lid in the audio anyway. Full-quality check frames clean.
+- **Final render started 2026-12-13 ~01:45:** `marble/render_frames.py` on
+  `marble/musicbox/scene/musicbox_final.blend` (git-ignored, 160 MB, all
+  assets packed) → `C:\Users\<you>\AppData\Local\Temp\musicbox_frames\`
+  (resumable PNGs; pause = kill that blender.exe by PID, resume = same
+  command). Then: `distance_mix.py sweden_musicbox_calm_pad.mp3 listener.csv
+  audio.wav` → `encode_frames.sh <frames> audio.wav 60 out.mp4`.
 

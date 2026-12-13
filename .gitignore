@@ -62,3 +62,6 @@ marble/musicbox/*.mp3
 marble/musicbox/*.wav
 marble/pompeii/*.wav
 marble/pompeii/*.mp3
+marble/musicbox/scene/*.blend
+marble/musicbox/scene/*.blend1
+marble/musicbox/scene/*.mp4

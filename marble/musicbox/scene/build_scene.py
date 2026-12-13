@@ -304,15 +304,10 @@ key(lid_pivot, "rotation_euler", 1, 0.0, 0)
 key(lid_pivot, "rotation_euler", 1 + LID_OPEN_T0 * FPS, 0.0, 0)
 key(lid_pivot, "rotation_euler", 1 + LID_OPEN_T1 * FPS, math.radians(-105), 0)
 
-# inner glass lid (closed): frame + museum glass pane + brass knob
+# no inner glass lid (user, 2026-12-13: "a glass reflective film … going through it looks a
+# little bit weird … make it cleaner or remove it"): removed. GZ stays as the old glass height,
+# a reference plane for the camera path and the inner light.
 GZ = z0 + H - 0.004
-glass_frame = []
-for name, size, loc in (("Glass Frame F", (W - 2 * WALL, 0.008, 0.005), (0, -D / 2 + WALL + 0.004, GZ)),
-                        ("Glass Frame B", (W - 2 * WALL, 0.008, 0.005), (0, D / 2 - WALL - 0.004, GZ)),
-                        ("Glass Frame L", (0.008, D - 2 * WALL, 0.005), (-W / 2 + WALL + 0.004, 0, GZ)),
-                        ("Glass Frame R", (0.008, D - 2 * WALL, 0.005), (W / 2 - WALL - 0.004, 0, GZ))):
-    glass_frame.append(box(name, size, loc, WALNUT, 0.001))
-pane = box("Glass Pane", (W - 2 * WALL - 0.012, D - 2 * WALL - 0.012, 0.002), (0, 0, GZ), GLASS, 0)
 
 # bedplate
 BZ = z0 + WALL + 0.004
@@ -476,11 +471,6 @@ for ob in (cam, target):                   # the drone glide along the comb is s
         for kp in fc.keyframe_points:
             if abs(kp.co.x - DRONE_F0) < 0.5:
                 kp.interpolation = "LINEAR"
-
-# the glass pane disappears once the camera is through it (and casts no shadow then)
-for f, hidden in ((1 + PASS_T * FPS, False), (2 + PASS_T * FPS, True)):  # camera is at the pane's plane here
-    pane.hide_render = hidden
-    pane.keyframe_insert("hide_render", frame=f)
 
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=OUT)

@@ -107,6 +107,28 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   "[data-e2e=copyright_container] .Switch__root"` turned it on. Record the
   TikTok links in state.json after they post.
 
+- **2026-12-13: Christmas music box demo (Carol of the Bells)** (user: "is there any way we can
+  make it more unique … show me … a little demo"). Notes: TheoryTab `NlamklBVgDM`
+  (John Williams page = the traditional Leontovych tune, G# minor, 154 bpm) →
+  `marble/musicbox/carol.raw.json`; `preview_songs.py carol --calm --pad --notes` → audio
+  `carol_musicbox_calm_pad.mp3` (Sweden 1f settings) + `scene/carol_notes.json` (new `--notes`
+  flag: plucked notes for the scene; rebuilt Sweden's file identically). Scene:
+  `build_scene.py <out.blend> carol_notes.json xmas` (50 teeth, 283 pins, 26.5 s; other-tune
+  pins now a fixed 540). **xmas look:** room HDRI × (0.45, 0.55, 0.85) at 0.22 = blue dusk
+  windows; window lamp 70 W cold; candle flame material (the asset's own flame meshes) emissive
+  160 + 6 W point; a dark green cone tree with 420 fairy lights (left, behind) + a 70-light
+  garland; warm "Fireside" area light 28 W front-left (without it the box was a silhouette);
+  compositor fog glow (threshold 2.5, strength 0.25). **Lights that play the song:** each comb
+  tooth glows warm (emission 14, object property `glow` keyed by `flash_keys`: 1.0 on the
+  pluck, 0.35 after 0.1 s, off by 0.6 s) and each playing pin sparkles (gold metal, emission
+  300 × glow, idle 0.002). **Faults on the way:** pins idle-glowing at 0.07 lit the whole
+  cylinder; a pale non-metal pin base read as glowing in the box light; flash 2500 blew the
+  fading pins (fast notes: several fade at once while turning over the top) to white streaks;
+  the pin flash alone hides under the tooth at the moment of the pluck, hence the glowing
+  teeth. Rough preview (34 %, 16 spp, every 2nd frame, ~13 min) → Downloads
+  "MUSIC BOX - Christmas demo ROUGH (Carol of the Bells).mp4" + "… demo stills.jpg".
+  Waiting for the user's verdict before any final render.
+
 ## Posting defaults
 
 - Clean video, no burned-in text; hook in the caption ("guess the song").

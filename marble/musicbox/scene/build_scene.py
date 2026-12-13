@@ -28,6 +28,10 @@ import cycles_gpu  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1:]
 OUT, NOTES = args[0], args[1]
+# "xmas" (2026-12-13, Carol of the Bells demo): Christmas Eve room (dusk HDRI, lit candles, an
+# out-of-focus tree of fairy lights + a garland), and every playing pin is a tiny warm light that
+# flashes the moment it plucks its tooth, so the song lights up along the cylinder.
+XMAS = "xmas" in args[2:]
 WSL = r"\\wsl.localhost\Ubuntu\home\lm1"
 MODELS, TEX, HDRI = WSL + r"\models\ph", WSL + r"\textures\ph", WSL + r"\hdri\ph\combination_room_4k.exr"
 FPS = 60
@@ -244,7 +248,27 @@ OAK_FLOOR = scanned_wood("MB Floor", "oak_veneer_01", scale=0.9, coat=0.3, tint=
 BRASS = flat("MB Brass", (0.80, 0.55, 0.24), metal=1.0, rough=0.28)   # antique brass (0.92 read pale in macro)
 GILT = flat("MB Gilded Bedplate", (0.72, 0.52, 0.25), metal=1.0, rough=0.38)
 STEEL = flat("MB Comb Steel", (0.80, 0.80, 0.82), metal=1.0, rough=0.16)
+TOOTH_FLASH = 14.0                    # xmas: emission of a comb tooth as it is plucked
 PIN = flat("MB Pin Steel", (0.86, 0.86, 0.88), metal=1.0, rough=0.10)
+PIN_IDLE = 0.002                      # xmas: resting glow of a playing pin (fraction of the flash)
+PIN_FLASH = 300.0                     # xmas: emission strength at the pluck (pins are 0.9 mm wide)
+if XMAS:
+    PIN_LIGHT = bpy.data.materials.new("MB Pin Light")
+    PIN_LIGHT.use_nodes = True
+    pnt = PIN_LIGHT.node_tree
+    pbsdf = pnt.nodes["Principled BSDF"]
+    # polished gold pin when unlit (a pale non-metal base read as glowing in the box light)
+    pbsdf.inputs["Base Color"].default_value = (0.85, 0.66, 0.38, 1)
+    pbsdf.inputs["Metallic"].default_value = 1.0
+    pbsdf.inputs["Roughness"].default_value = 0.15
+    pbsdf.inputs["Emission Color"].default_value = (1.0, 0.60, 0.25, 1)
+    pattr = pnt.nodes.new("ShaderNodeAttribute")
+    pattr.attribute_type, pattr.attribute_name = "OBJECT", "glow"
+    pmul = pnt.nodes.new("ShaderNodeMath")
+    pmul.operation = "MULTIPLY"
+    pmul.inputs[1].default_value = PIN_FLASH
+    pnt.links.new(pattr.outputs["Fac"], pmul.inputs[0])
+    pnt.links.new(pmul.outputs[0], pbsdf.inputs["Emission Strength"])
 BLUED = flat("MB Blued Steel", (0.10, 0.14, 0.32), metal=1.0, rough=0.25)   # governor fly, screws
 LEAD = flat("MB Lead Weight", (0.20, 0.20, 0.21), metal=0.8, rough=0.55)
 VELVET, vt, vb = principled("MB Velvet")
@@ -267,6 +291,95 @@ fill = bpy.data.lights.new("Fill", "AREA")
 fill.size, fill.energy, fill.color = 2.0, 60.0, (0.85, 0.9, 1.0)
 fl = link(bpy.data.objects.new("Fill", fill))
 fl.location, fl.rotation_euler = (1.6, -1.4, 1.6), (math.radians(55), 0, math.radians(48))
+
+if XMAS:
+    # dusk: the room HDRI dimmed and cooled (the windows read as blue evening), daylight lamps down
+    tint = wn.new("ShaderNodeMix")
+    tint.data_type, tint.blend_type = "RGBA", "MULTIPLY"
+    tint.inputs["Factor"].default_value = 1.0
+    tint.inputs["B"].default_value = (0.45, 0.55, 0.85, 1)
+    world.node_tree.links.new(env.outputs["Color"], tint.inputs["A"])
+    world.node_tree.links.new(tint.outputs["Result"], wn["Background"].inputs["Color"])
+    wn["Background"].inputs["Strength"].default_value = 0.22
+    window.energy, window.color = 70.0, (0.62, 0.72, 1.0)         # cold evening light from the window
+    fill.energy = 6.0
+
+    def glow_mat(name, color, strength):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        em, out = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeOutputMaterial")
+        em.inputs["Color"].default_value = (*color, 1)
+        em.inputs["Strength"].default_value = strength
+        nt.links.new(em.outputs[0], out.inputs[0])
+        return m
+
+    # candle flames: the asset has flame meshes with their own material; light them
+    for o in candles.children_recursive if hasattr(candles, "children_recursive") else []:
+        for slot in getattr(o, "material_slots", []):
+            if slot.material and "flame" in slot.material.name:
+                slot.material = glow_mat("MB Candle Flame", (1.0, 0.55, 0.18), 160.0)
+    flame_light = bpy.data.lights.new("Candle Glow", "POINT")
+    flame_light.energy, flame_light.color, flame_light.shadow_soft_size = 6.0, (1.0, 0.55, 0.22), 0.04
+    link(bpy.data.objects.new("Candle Glow", flame_light)).location = (0.27, 0.36, TABLE_TOP + 0.40)
+
+    # a tree of fairy lights behind the box (left) and a garland across the back; at f/2.8 they
+    # are soft bokeh discs. Warm white with a few gold/amber ones, like classic tree lights.
+    import random as _r
+    fr = _r.Random(25)
+    bulb_mats = [glow_mat(f"MB Fairy Light {i}", c, 30.0) for i, c in
+                 enumerate([(1.0, 0.72, 0.38), (1.0, 0.62, 0.28), (1.0, 0.80, 0.52), (1.0, 0.50, 0.20)])]
+    bulb_mesh = None
+    def bulb(loc):
+        b = cyl("Fairy Light", 0.006, 0.010, loc, "Z", 10, fr.choice(bulb_mats))
+        return b
+    # first demo still: a 170-light spiral read as a thin corkscrew, not a tree -> a dark green
+    # cone (the tree's body) with 420 lights scattered over its surface (denser low down)
+    TREE_X, TREE_Y, TREE_H, TREE_R = -0.55, 1.25, 1.75, 0.55
+    needles, _, needles_bsdf = principled("MB Tree")
+    set_in(needles_bsdf, base=(0.012, 0.045, 0.022), rough=0.9)
+    body = cyl("Tree Body", TREE_R, TREE_H, (TREE_X, TREE_Y, 0.05 + TREE_H / 2), "Z", 48, needles)
+    for v in body.data.vertices:               # taper the cylinder into a cone
+        top = (v.co.z + TREE_H / 2) / TREE_H
+        v.co.x *= max(0.02, 1 - top)
+        v.co.y *= max(0.02, 1 - top)
+    for k in range(420):
+        u = 1 - math.sqrt(fr.random())         # more lights near the wide base
+        ang = fr.uniform(0, 2 * math.pi)
+        r = TREE_R * (1 - u) + 0.012
+        bulb((TREE_X + r * math.cos(ang), TREE_Y + r * math.sin(ang), 0.05 + u * TREE_H))
+    tree_glow = bpy.data.lights.new("Tree Glow", "POINT")
+    tree_glow.energy, tree_glow.color, tree_glow.shadow_soft_size = 40.0, (1.0, 0.62, 0.30), 0.4
+    link(bpy.data.objects.new("Tree Glow", tree_glow)).location = (TREE_X, TREE_Y - 0.3, 0.9)
+    # warm key from the front left (a fire out of shot): the first still showed the box as a dark
+    # silhouette against the window
+    fire = bpy.data.lights.new("Fireside", "AREA")
+    fire.size, fire.energy, fire.color = 0.7, 28.0, (1.0, 0.58, 0.30)
+    fo = link(bpy.data.objects.new("Fireside", fire))
+    fo.location = (-0.85, -0.85, TABLE_TOP + 0.30)
+    fo.rotation_euler = (math.radians(75), 0, math.radians(-45))
+    fo.visible_camera = False
+
+    # soft glow around every light (compositor fog glow), so pins/bulbs/flames read as lights
+    sc.use_nodes = True
+    ct = sc.node_tree
+    rl, comp = ct.nodes.get("Render Layers"), ct.nodes.get("Composite")
+    glare = ct.nodes.new("CompositorNodeGlare")
+    glare.glare_type = "FOG_GLOW"
+    for attr, val in (("quality", "HIGH"), ("threshold", 1.5), ("size", 7), ("mix", -0.6)):
+        if hasattr(glare, attr):
+            setattr(glare, attr, val)
+    for name, val in (("Threshold", 2.5), ("Strength", 0.25), ("Size", 0.4)):
+        if name in glare.inputs:
+            glare.inputs[name].default_value = val
+    ct.links.new(rl.outputs["Image"], glare.inputs["Image"])
+    ct.links.new(glare.outputs["Image"], comp.inputs["Image"])
+    for k in range(70):                        # garland: three drooping swags across the back wall
+        u = k / 69
+        x = -0.95 + 1.9 * u
+        sag = 0.12 * math.sin(math.pi * ((u * 3) % 1.0))
+        bulb((x, 1.75, 1.30 - sag))
 
 # ---------------------------------------------------------------- the music box
 W, D, H = 0.30, 0.20, 0.13             # case outside; tall enough that the macro camera can look DOWN at the comb under the glass
@@ -345,6 +458,7 @@ for k in range(4):                         # comb screws
     cyl(f"Comb Screw {k}", 0.0022, 0.0015, (CX - CYL_L / 2 + 0.02 + k * (CYL_L - 0.04) / 3, COMB_BASE_Y - 0.008, tip_z + 0.0028), "Z", 24, BLUED)
 teeth = {}                                 # (midi, copy) -> pivot
 tooth_x = {}
+tooth_obj = {}
 for i in range(N_TEETH):
     midi, copy = PITCHES[i // TEETH_PER_PITCH], i % TEETH_PER_PITCH
     x = CX - CYL_L / 2 + PITCH_X * (i + 0.5)
@@ -359,6 +473,7 @@ for i in range(N_TEETH):
         lw = box(f"Lead {midi}.{copy}", (TOOTH_W * 0.9, 0.006, 0.004), (0, length * 0.72, -thick / 2 - 0.002), LEAD, 0.0008)
         lw.parent = pivot
     teeth[(midi, copy)] = pivot
+    tooth_obj[(midi, copy)] = tooth
     tooth_x[(midi, copy)] = x - CX
 
 # each note alternates between its pitch's two teeth
@@ -374,7 +489,10 @@ pin_mesh = None
 for n in notes["notes"]:
     x = tooth_x[n["tooth"]]
     a0 = CONTACT_A + OMEGA * n["t"]
-    pin = cyl(f"Pin {n['t']:.3f}", 0.00045, 0.0018, (0, 0, 0), "Z", 12, PIN)
+    pin = cyl(f"Pin {n['t']:.3f}", 0.00045, 0.0018, (0, 0, 0), "Z", 12, PIN_LIGHT if XMAS else PIN)
+    # xmas: dim fairy light, flashes as it plucks, fades while it turns over the top (keys below).
+    # Demo stills: at strength 2500 the fading pins blew out to white streaks; 300 keeps the colour.
+    n["pin_ob"] = pin
     pin.rotation_euler = (a0 - math.pi / 2, 0, 0)   # stand radially out of the surface
     pin.location = (x, (CYL_R + 0.0007) * math.cos(a0), (CYL_R + 0.0007) * math.sin(a0))
     pin.parent = cylinder_root
@@ -384,7 +502,7 @@ for n in notes["notes"]:
 import random
 rng = random.Random(88)
 lanes = [-CYL_L / 2 + PITCH_X * k for k in range(1, N_TEETH)]
-for k in range(9 * len(notes["notes"])):
+for k in range(540):                     # 9 x Sweden's 60: the same "hedgehog" density for any song
     x = rng.choice(lanes)
     a0 = rng.uniform(0, 2 * math.pi)
     pin = cyl(f"Other Tune Pin {k}", 0.00045, 0.0018, (0, 0, 0), "Z", 12, PIN)
@@ -396,6 +514,50 @@ key(cylinder_root, "rotation_euler", 1, 0.0, 0, "LINEAR")
 key(cylinder_root, "rotation_euler", FRAMES, -OMEGA * (FRAMES - 1) / FPS, 0, "LINEAR")
 
 # tooth pluck: lifted by the pin just before t, released at t, rings out fast
+def flash_keys(ob, hit_frames, idle, rise=2, peak_hold=0.10, fade=0.6):
+    """Keyframe ob["glow"]: idle -> 1.0 at each hit -> 0.35 just after -> idle once faded. A hit
+    that lands before the previous flash has faded restarts it without a dip in between."""
+    keys = {1: idle}
+    hits = sorted(hit_frames)
+    for i, h in enumerate(hits):
+        prev_done = i == 0 or h - rise > hits[i - 1] + fade * FPS
+        nxt = hits[i + 1] if i + 1 < len(hits) else math.inf
+        if prev_done:
+            keys[max(1, h - rise)] = idle
+        keys[h] = 1.0
+        if nxt - rise > h + peak_hold * FPS:
+            keys[h + peak_hold * FPS] = 0.35
+        if nxt - rise > h + fade * FPS:
+            keys[h + fade * FPS] = idle
+    for f in sorted(keys):
+        ob["glow"] = keys[f]
+        ob.keyframe_insert('["glow"]', frame=f)
+
+
+if XMAS:
+    for n in notes["notes"]:
+        flash_keys(n["pin_ob"], [1 + n["t"] * FPS], PIN_IDLE)
+
+if XMAS:   # the plucked tooth glows: the melody runs along the comb like a string of lights
+    TOOTH_LIGHT = STEEL.copy()
+    TOOTH_LIGHT.name = "MB Comb Steel Light"
+    tnt = TOOTH_LIGHT.node_tree
+    tbsdf = tnt.nodes["Principled BSDF"]
+    tbsdf.inputs["Emission Color"].default_value = (1.0, 0.58, 0.24, 1)
+    tattr = tnt.nodes.new("ShaderNodeAttribute")
+    tattr.attribute_type, tattr.attribute_name = "OBJECT", "glow"
+    tmul = tnt.nodes.new("ShaderNodeMath")
+    tmul.operation = "MULTIPLY"
+    tmul.inputs[1].default_value = TOOTH_FLASH
+    tnt.links.new(tattr.outputs["Fac"], tmul.inputs[0])
+    tnt.links.new(tmul.outputs[0], tbsdf.inputs["Emission Strength"])
+    hits_per_tooth = {}
+    for n in notes["notes"]:
+        hits_per_tooth.setdefault(n["tooth"], []).append(1 + n["t"] * FPS)
+    for k, tob in tooth_obj.items():
+        tob.data.materials[0] = TOOTH_LIGHT
+        flash_keys(tob, hits_per_tooth.get(k, []), 0.0)
+
 LIFT = math.radians(2.2)
 for n in notes["notes"]:
     pv = teeth[n["tooth"]]
@@ -421,7 +583,7 @@ key(fly, "rotation_euler", FRAMES, 2 * math.pi * 5.0 * (FRAMES - 1) / FPS, 2, "L
 # hidden warm light inside the box so the mechanism reads in macro
 inner = bpy.data.lights.new("Box Glow", "AREA")
 inner.size, inner.size_y, inner.shape = 0.22, 0.10, "RECTANGLE"
-inner.energy, inner.color = 0.9, (1.0, 0.82, 0.62)
+inner.energy, inner.color = (0.5 if XMAS else 0.9), (1.0, 0.82, 0.62)   # xmas: the pins add their own light
 il = link(bpy.data.objects.new("Box Glow", inner))
 il.location = (0, -0.01, GZ - 0.003)
 il.visible_camera = False

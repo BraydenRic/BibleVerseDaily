@@ -7,7 +7,7 @@ chords, both GM program 10 "Music Box", the sound the user picked as "A"),
 renders it with fluidsynth + MuseScore_General.sf2 and levels it to -16 LUFS.
 
     ~/rifeenv/bin/python marble/musicbox/preview_songs.py sweden wethands december
-      [--calm | --rich [--light]] [--bells] [--pad]  (fuller large-box arrangement; antique "bells in sight")
+      [--calm | --rich [--light]] [--bells] [--pad] [--notes]  (fuller large-box arrangement; antique "bells in sight")
       -> marble/musicbox/<name>_musicbox[_rich][_bells].mp3  (git-ignored)
 
 Hooktheory melodies are user transcriptions; check them by ear (the user
@@ -227,7 +227,7 @@ def write_midi(song: dict, parts: list[dict], path: Path) -> None:
 
 
 def render(name: str, rich: bool = False, bells: bool = False, pad: bool = False, light: bool = False,
-           calm: bool = False) -> Path:
+           calm: bool = False, write_notes: bool = False) -> Path:
     song = load(name)
     suffix = ("_calm" if calm else "") + ("_rich" if rich else "") + ("_light" if light else "") + ("_bells" if bells else "") + ("_pad" if pad else "")
     out = HERE / f"{name}_musicbox{suffix}.mp3"
@@ -239,6 +239,16 @@ def render(name: str, rich: bool = False, bells: bool = False, pad: bool = False
                        check=True, capture_output=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                         "-ar", "48000", "-b:a", "192k", str(out)], check=True)
+    if write_notes:                                         # pin/tooth timings for scene/build_scene.py
+        beat_s = 60 / song["bpm"]
+        plucked = [(start, note, velocity, part["channel"] == 0) for part in parts if part["channel"] in (0, 1, 2)
+                   for start, _dur, note, velocity in part["notes"]]
+        notes = [{"t": round((1 + start) * beat_s, 4), "midi": note, "vel": velocity, "melody": melody}
+                 for start, note, velocity, melody in sorted(plucked)]
+        notes_path = HERE / "scene" / f"{name}_notes.json"
+        notes_path.write_text(json.dumps({"song": f"{song['song']}{suffix}", "bpm": song["bpm"], "lead_in_s": beat_s,
+                                          "notes": notes, "pitches": sorted({n["midi"] for n in notes})}, indent=1))
+        print(f"  {len(notes)} plucked notes, {len({n['midi'] for n in notes})} pitches -> scene/{notes_path.name}")
     seconds = (max(s + d for s, d, _ in song["melody"]) + 1) * 60 / song["bpm"]
     print(f"{song['song']}{suffix}: {sum(len(p['notes']) for p in parts)} notes in {len(parts)} parts, {song['bpm']} bpm, ~{seconds:.0f} s -> {out.name}")
     return out
@@ -248,4 +258,4 @@ if __name__ == "__main__":
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
     for song_name in [a for a in sys.argv[1:] if not a.startswith("--")]:
         render(song_name, rich="--rich" in flags, bells="--bells" in flags, pad="--pad" in flags, light="--light" in flags,
-               calm="--calm" in flags)
+               calm="--calm" in flags, write_notes="--notes" in flags)

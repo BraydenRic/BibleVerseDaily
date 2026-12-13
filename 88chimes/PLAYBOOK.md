@@ -158,4 +158,15 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   Faults: first render put the bass in the melody's octave (tonic-12 + up
   to a 7th + fifth) → folded into A2-B3. Downloads: "MUSIC BOX 1-3 …mp3"
   (temporary; delete after the pick).
+- **Richer arrangement (user: "adding some different sounding notes … or
+  additional notes", 2026-12-12):** `preview_songs.py --rich [--bells]`, like
+  a large antique box instead of an 18-note one: a chord tone 3-9 semitones
+  under long melody notes, fading re-strikes every half beat on notes ≥1.5
+  beats (a comb can't sustain), broken chords (fifth-root-third-root) in
+  eighths under the tune, one per beat for fast songs (≥110 bpm, December's
+  waltz), none when the tune already carries its own (Wet Hands, >1.2 notes
+  per beat). `--bells`: GM Tinkle Bell on each bar's first chord, standing in
+  for antique "bells in sight" (visible bells struck by bee-shaped hammers),
+  a mechanism to show in the macro shot if the user likes it. Downloads
+  "MUSIC BOX 1b/1c/2b/3b …" for the A/B.
 

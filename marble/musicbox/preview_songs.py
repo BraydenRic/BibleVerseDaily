@@ -7,7 +7,8 @@ chords, both GM program 10 "Music Box", the sound the user picked as "A"),
 renders it with fluidsynth + MuseScore_General.sf2 and levels it to -16 LUFS.
 
     ~/rifeenv/bin/python marble/musicbox/preview_songs.py sweden wethands december
-      -> marble/musicbox/<name>_musicbox.mp3  (git-ignored)
+      [--rich] [--bells]  (fuller large-box arrangement; antique "bells in sight")
+      -> marble/musicbox/<name>_musicbox[_rich][_bells].mp3  (git-ignored)
 
 Hooktheory melodies are user transcriptions; check them by ear (the user
 does, memory rule: Claude cannot hear).
@@ -100,22 +101,90 @@ def load(name: str) -> dict:
         bass.append((start, min(dur, 1.5), root_note))
         if dur >= 2:                                       # music-box style: root, then the fifth halfway
             bass.append((start + dur / 2, min(dur / 2, 1.5), fifth))
+    chord_tones = []                                       # (start, dur, [root, third, fifth] pitch classes)
+    for start, dur, root in chords:
+        scale, tonic = key_at(start)
+        chord_tones.append((start, dur, [(tonic + degree_semitones(str(root + step), scale)) % 12 for step in (0, 2, 4)]))
     return {"song": raw.get("song", name), "bpm": bpm, "melody": melody, "bass": bass,
-            "beats_per_bar": beats_per_bar}
+            "chords": chord_tones, "beats_per_bar": beats_per_bar}
 
 
-def write_midi(song: dict, path: Path) -> None:
+TINKLE_BELL = 112                   # GM "Tinkle Bell": stands in for antique "bells in sight"
+
+
+def in_range(pitch_class: int, low: int, high: int) -> list[int]:
+    return [n for n in range(low, high + 1) if n % 12 == pitch_class]
+
+
+def chord_at(song: dict, beat: float):
+    for start, dur, tones in song["chords"]:
+        if start <= beat + 1e-6 < start + dur:
+            return tones
+    return None
+
+
+def arrange(song: dict, rich: bool, bells: bool) -> list[dict]:
+    """Parts as {channel, program, notes: [(start, dur, midi, velocity)]}.
+
+    plain: melody + root/fifth bass (an 18-note box). rich (user, 2026-12-12:
+    "adding some different sounding notes … additional notes"): what a large
+    antique box plays instead: a third/sixth under long melody notes, quick
+    repeats on long notes (a comb can't sustain), broken chords in eighths
+    under the tune. bells: a small bell on each bar's first chord ("bells in
+    sight" boxes strike visible bells with bee-shaped hammers)."""
+    melody = [(s, d, n, 100) for s, d, n in song["melody"]]
+    parts = [{"channel": 0, "program": MUSIC_BOX, "notes": melody}]
+    if not rich:
+        parts.append({"channel": 1, "program": MUSIC_BOX, "notes": [(s, d, n, 62) for s, d, n in song["bass"]]})
+    else:
+        repeats, harmony = [], []
+        for start, dur, note in song["melody"]:
+            if dur >= 1.5:                                 # tremolo-like re-strikes, fading
+                t, vel = start + 0.5, 72
+                while t < start + dur - 0.2:
+                    repeats.append((t, 0.5, note, vel))
+                    t, vel = t + 0.5, max(46, vel - 8)
+            tones = chord_at(song, start)
+            if dur >= 1 and tones:                         # nearest chord tone 3-9 semitones under the tune
+                under = [n for pc in tones for n in in_range(pc, note - 9, note - 3)]
+                if under:
+                    harmony.append((start, min(dur, 1.5), max(under), 66))
+        accompaniment = []
+        span = max(s + d for s, d, _ in song["melody"]) - min(s for s, _, _ in song["melody"])
+        busy_melody = len(song["melody"]) / span > 1.2     # tune already has its own broken chords (Wet Hands)
+        step = 0.5 if song["bpm"] < 110 else 1.0           # fast songs (December waltz, 138) get one note per beat
+        for start, dur, tones in song["chords"]:
+            root, third, fifth = tones
+            bass = max(in_range(root, 45, 59))
+            accompaniment.append((start, min(dur, 1.5), bass, 64))
+            pattern = [min(in_range(fifth, 55, 66)), min(in_range(root, 60, 71)),
+                       min(in_range(third, 60, 71)), min(in_range(root, 60, 71))]
+            t, i = start + step, 0
+            while not busy_melody and t < start + dur - 1e-6:
+                accompaniment.append((t, step, pattern[i % len(pattern)], 46))
+                t, i = t + step, i + 1
+        parts += [{"channel": 1, "program": MUSIC_BOX, "notes": accompaniment},
+                  {"channel": 2, "program": MUSIC_BOX, "notes": harmony + repeats}]
+    if bells:
+        bar = song["beats_per_bar"]
+        rings = [(start, 1.5, min(in_range(tones[0], 84, 95)), 58)
+                 for start, dur, tones in song["chords"] if abs(start / bar - round(start / bar)) < 1e-6]
+        parts.append({"channel": 3, "program": TINKLE_BELL, "notes": rings})
+    return parts
+
+
+def write_midi(song: dict, parts: list[dict], path: Path) -> None:
     mid = mido.MidiFile(ticks_per_beat=TICKS)
     track = mido.MidiTrack()
     mid.tracks.append(track)
     events = [(0, mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(song["bpm"])))]
-    events += [(0, mido.Message("program_change", channel=ch, program=MUSIC_BOX)) for ch in (0, 1)]
+    events += [(0, mido.Message("program_change", channel=part["channel"], program=part["program"])) for part in parts]
     lead_in = TICKS                                        # one silent beat before the first note
-    for channel, velocity, part in ((0, 100, song["melody"]), (1, 62, song["bass"])):
-        for start, dur, note in part:
+    for part in parts:
+        for start, dur, note, velocity in part["notes"]:
             on = lead_in + round(start * TICKS)
-            events.append((on, mido.Message("note_on", channel=channel, note=note, velocity=velocity)))
-            events.append((on + max(1, round(dur * TICKS)), mido.Message("note_off", channel=channel, note=note)))
+            events.append((on, mido.Message("note_on", channel=part["channel"], note=note, velocity=velocity)))
+            events.append((on + max(1, round(dur * TICKS)), mido.Message("note_off", channel=part["channel"], note=note)))
     events.sort(key=lambda e: (e[0], e[1].type == "note_on"))
     now = 0
     for tick, msg in events:
@@ -125,21 +194,24 @@ def write_midi(song: dict, path: Path) -> None:
     mid.save(path)
 
 
-def render(name: str) -> Path:
+def render(name: str, rich: bool = False, bells: bool = False) -> Path:
     song = load(name)
-    out = HERE / f"{name}_musicbox.mp3"
+    suffix = ("_rich" if rich else "") + ("_bells" if bells else "")
+    out = HERE / f"{name}_musicbox{suffix}.mp3"
+    parts = arrange(song, rich, bells)
     with tempfile.TemporaryDirectory() as tmp:
         mid, wav = Path(tmp) / "song.mid", Path(tmp) / "song.wav"
-        write_midi(song, mid)
+        write_midi(song, parts, mid)
         subprocess.run([str(FLUID), "-ni", "-g", "0.7", "-r", "48000", "-F", str(wav), str(SF2), str(mid)],
                        check=True, capture_output=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                         "-ar", "48000", "-b:a", "192k", str(out)], check=True)
     seconds = (max(s + d for s, d, _ in song["melody"]) + 1) * 60 / song["bpm"]
-    print(f"{song['song']}: {len(song['melody'])} notes, {song['bpm']} bpm, ~{seconds:.0f} s -> {out.name}")
+    print(f"{song['song']}{suffix}: {sum(len(p['notes']) for p in parts)} notes in {len(parts)} parts, {song['bpm']} bpm, ~{seconds:.0f} s -> {out.name}")
     return out
 
 
 if __name__ == "__main__":
-    for song_name in sys.argv[1:]:
-        render(song_name)
+    flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    for song_name in [a for a in sys.argv[1:] if not a.startswith("--")]:
+        render(song_name, rich="--rich" in flags, bells="--bells" in flags)

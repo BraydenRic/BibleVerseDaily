@@ -476,3 +476,11 @@ per the standing rule):
   `/login?error_code=1` both times; console full of `ERR_BLOCKED_BY_CLIENT`
   (an ad blocker blocking Sketchfab scripts is the likely cause). Next: allow
   sketchfab.com in the blocker, or the user signs up once by hand.
+- **Result (2026-12-12):** the user signed up to Sketchfab; token saved to
+  `~/.sketchfab_token` (chmod 600, `Authorization: Token <t>`; `/v3/me` = 200).
+  Downloaded the three CC BY candidates (glb) and rendered them in the same
+  Christmas-room light: the glockenspiel bars are 2 mm metal plates in a
+  case, the marimba is a low-res game-style asset, the piano keys are plain
+  ~500-poly boxes. **None beat our kit** (comparison sheet sent to the user), so
+  not used; downloads deleted. Better models would mean paid assets
+  (BlenderKit Full plan) or a commissioned modeller, not free libraries.

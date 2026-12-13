@@ -346,27 +346,28 @@ DARK = flat_mat("K2 Dark Gap", (0.02, 0.015, 0.01), rough=0.6)
 
 # ------------------------------------------------------------ instruments --
 def glockenspiel():
-    """A rainbow glockenspiel bar (the colour is set per note by add_instruments.py)."""
-    bar = box("Glock_bar", 0.96, 0.34, 0.065, loc=(0, 0, -0.0325), bevel=0.014, mat=ANODIZED)
+    """A polished glockenspiel bar, floating (colour set per note by add_instruments.py).
+    No felt blocks / rails any more: the stands made every bar look like a toy bench
+    ("a little bit cheaply made", user 2026-12-12). Crisp single-segment chamfer so a
+    bright highlight line runs along every edge."""
+    bar = box("Glock_bar", 0.96, 0.34, 0.085, loc=(0, 0, -0.0425), bevel=0.012, segs=1, mat=ANODIZED)
     parts = [bar]
-    for x in (-0.3, 0.3):                                  # rivets at the nodes
-        parts.append(sphere("Glock_rivet", 0.028, (x, 0, -0.004), scale=(1, 1, 0.45), mat=CHROME))
-        parts.append(box("Glock_felt", 0.09, 0.40, 0.05, loc=(x, 0, -0.09), bevel=0.008, mat=FELT_RED))
-        parts.append(box("Glock_rail", 0.11, 0.46, 0.06, loc=(x, 0, -0.145), bevel=0.01, mat=OAK))
+    for x in (-0.3, 0.3):                                  # chrome rivets at the nodes
+        parts.append(sphere("Glock_rivet", 0.026, (x, 0, -0.003), scale=(1, 1, 0.4), mat=CHROME))
     return join(parts, "Inst2_Glock")
 
 
 def marimba():
-    """Rosewood marimba bar with the arched underside and the red cord through the nodes."""
+    """Rosewood marimba bar with the arched underside, floating; brass grommets where
+    the cord would pass (posts / rails removed: they read as cheap stands)."""
     def bottom(x):
         a = max(0.0, 1.0 - (x / 0.34) ** 2)            # arch in the middle third
-        return -0.11 + 0.045 * a
-    parts = [profile_bar("Marimba_bar", 0.98, 0.32, 0.0, bottom, mat=ROSEWOOD)]
+        return -0.12 + 0.05 * a
+    parts = [profile_bar("Marimba_bar", 0.98, 0.32, 0.0, bottom, mat=ROSEWOOD, bevel=0.01)]
     for x in (-0.36, 0.36):
-        parts.append(cyl("Marimba_cord", 0.018, 0.5, loc=(x, 0, -0.055), axis="Y", verts=24, mat=CORD))
-        parts.append(box("Marimba_post", 0.05, 0.05, 0.08, loc=(x, -0.22, -0.13), bevel=0.01, mat=CHROME))
-        parts.append(box("Marimba_post", 0.05, 0.05, 0.08, loc=(x, 0.22, -0.13), bevel=0.01, mat=CHROME))
-        parts.append(box("Marimba_rail", 0.09, 0.5, 0.03, loc=(x, 0, -0.18), bevel=0.008, mat=OAK))
+        for sy in (-1, 1):
+            parts.append(cyl("Marimba_grommet", 0.022, 0.012, loc=(x, sy * 0.163, -0.06), axis="Y", verts=32,
+                             bevel=0.003, mat=BRASS))
     return join(parts, "Inst2_Marimba")
 
 
@@ -473,14 +474,11 @@ def music_box():
 
 
 def crystal_bar():
-    """A faceted glass bar with a glowing core, held by chrome clamps."""
+    """A faceted crystal bar with a glowing core, floating (chrome clamps removed)."""
     def bottom(x):
-        return -0.085
-    parts = [profile_bar("Crystal_bar", 0.96, 0.3, 0.0, bottom, n=8, mat=GLASS, bevel=0.025)]
-    parts.append(cyl("Crystal_core", 0.035, 0.8, loc=(0, 0, -0.0425), axis="X", verts=32, mat=CORE))
-    for x in (-0.33, 0.33):
-        parts.append(box("Crystal_clamp", 0.05, 0.34, 0.025, loc=(x, 0, -0.098), bevel=0.008, mat=CHROME))
-        parts.append(box("Crystal_post", 0.04, 0.04, 0.08, loc=(x, 0, -0.15), bevel=0.008, mat=CHROME))
+        return -0.11
+    parts = [profile_bar("Crystal_bar", 0.96, 0.3, 0.0, bottom, n=8, mat=GLASS, bevel=0.03)]
+    parts.append(cyl("Crystal_core", 0.035, 0.82, loc=(0, 0, -0.055), axis="X", verts=32, mat=CORE))
     return join(parts, "Inst2_Crystal")
 
 

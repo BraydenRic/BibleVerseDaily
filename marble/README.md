@@ -427,3 +427,14 @@ per the standing rule):
   shadows: rejected. A **soft blue glow behind the marble** (camera-parented
   transparent emission plane with a spherical gradient, 45 units back) = S2,
   offered to the user next to B.
+
+### v7 stills (2026-12-12 night): "the dots in the background don't look the best … the notes look a little bit cheaply made"
+- Background: bokeh dots off (`BOKEH = False`); the soft blue halo behind the
+  marble ("S2") is now built by `photoreal.py`.
+- Stands removed (they made each bar read as a toy bench): glockenspiel = a
+  floating polished bar with a crisp one-segment chamfer + chrome rivets;
+  marimba = floating rosewood bar with brass grommets; crystal = floating
+  faceted bar. Glockenspiel colours = deep jewel tones by pitch class (`JEWELS`
+  in add_instruments.py; the pastel rainbow read as a toy).
+- Known: a metal bar whose top faces straight up reflects the bright overhead
+  part of the studio HDRI and looks lighter (the F bar).

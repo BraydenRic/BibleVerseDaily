@@ -40,6 +40,10 @@ if V2:
 RAINBOW = [(1.0, 0.16, 0.16), (1.0, 0.36, 0.12), (1.0, 0.55, 0.08), (1.0, 0.78, 0.10), (0.95, 0.92, 0.15),
            (0.35, 0.85, 0.25), (0.15, 0.80, 0.55), (0.12, 0.70, 0.95), (0.20, 0.45, 1.0), (0.40, 0.30, 1.0),
            (0.62, 0.28, 1.0), (0.90, 0.30, 0.85)]          # by pitch class, C .. B
+# deep jewel tones for the glockenspiel (pastel rainbow read as a toy, 2026-12-12)
+JEWELS = [(0.55, 0.02, 0.05), (0.62, 0.10, 0.02), (0.75, 0.32, 0.02), (0.85, 0.55, 0.10), (0.70, 0.62, 0.08),
+          (0.06, 0.40, 0.12), (0.02, 0.38, 0.30), (0.02, 0.30, 0.45), (0.04, 0.12, 0.60), (0.18, 0.06, 0.55),
+          (0.38, 0.05, 0.50), (0.60, 0.08, 0.30)]          # ruby .. rose, by pitch class
 NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 ENGRAVE = bpy.data.materials.new("K2 Engrave")
 ENGRAVE.use_nodes = True
@@ -82,7 +86,7 @@ for key in keys:
     inst["MMS_InstOf"] = key.name
     inst["MMS_Instrument"] = name
     if V2:
-        c = RAINBOW[int(key.get("MMS_Pitch", 60)) % 12]
+        c = (JEWELS if name == "glock" else RAINBOW)[int(key.get("MMS_Pitch", 60)) % 12]
         inst.color = (*c, 1.0)
         if name == "glock":            # stamped note letter near one end, like a real glockenspiel bar
             letter = NOTE_NAMES[int(key.get("MMS_Pitch", 60)) % 12]
@@ -95,7 +99,7 @@ for key in keys:
             key.users_collection[0].objects.link(txt)
             txt.parent = inst
             txt.matrix_parent_inverse = Matrix.Identity(4)
-            txt.location = (-0.17, 0.0, 0.0012)
+            txt.location = (-0.17, 0.0, 0.0012)          # top face is z = 0
             cu.materials.append(ENGRAVE)
         if name == "piano" and "Inst2_PianoKeyMid" in kit:     # the key the marble presses
             mk = bpy.data.objects.new(f"{key.name}_pianokey", kit["Inst2_PianoKeyMid"].data)

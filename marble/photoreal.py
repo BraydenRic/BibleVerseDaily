@@ -175,11 +175,54 @@ me = bpy.data.meshes.new("Fairy Lights")
 bm.to_mesh(me)
 bm.free()
 fairy = bpy.data.objects.new("Fairy Lights", me)
+BOKEH = False   # user 2026-12-12: "the dots in the background don't look the best" -> off; the halo below stays
 for m in light_mats:
     fairy.data.materials.append(m)
 fairy.visible_diffuse = False      # they read as distant lights, not as lamps lighting the keys
 fairy.visible_shadow = False
 sc.collection.objects.link(fairy)
+fairy.hide_render = not BOKEH
+
+# ---- soft blue glow behind the marble (background "S2", user's pick 2026-12-12):
+# a camera-parented transparent plane 45 units back with a spherical emission
+# gradient, so a gentle halo always sits behind the ball and the scene has sheen.
+halo_mat = bpy.data.materials.new("Halo")
+halo_mat.use_nodes = True
+hn = halo_mat.node_tree
+hn.nodes.remove(hn.nodes["Principled BSDF"])
+h_em = hn.nodes.new("ShaderNodeEmission")
+h_em.inputs["Color"].default_value = (0.35, 0.5, 1.0, 1)
+h_grad = hn.nodes.new("ShaderNodeTexGradient")
+h_grad.gradient_type = "SPHERICAL"
+h_tc = hn.nodes.new("ShaderNodeTexCoord")
+h_map = hn.nodes.new("ShaderNodeMapping")
+h_map.inputs["Scale"].default_value = (1 / 14, 1 / 14, 1 / 14)
+hn.links.new(h_tc.outputs["Object"], h_map.inputs["Vector"])
+hn.links.new(h_map.outputs["Vector"], h_grad.inputs["Vector"])
+h_pow = hn.nodes.new("ShaderNodeMath")
+h_pow.operation = "POWER"
+h_pow.inputs[1].default_value = 2.0
+hn.links.new(h_grad.outputs["Fac"], h_pow.inputs[0])
+hn.links.new(h_pow.outputs[0], h_em.inputs["Strength"])
+h_tr = hn.nodes.new("ShaderNodeBsdfTransparent")
+h_mix = hn.nodes.new("ShaderNodeMixShader")
+hn.links.new(h_pow.outputs[0], h_mix.inputs["Fac"])
+hn.links.new(h_tr.outputs[0], h_mix.inputs[1])
+hn.links.new(h_em.outputs[0], h_mix.inputs[2])
+hn.links.new(h_mix.outputs[0], hn.nodes["Material Output"].inputs["Surface"])
+bm = bmesh.new()
+bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=28.0)
+me = bpy.data.meshes.new("Halo")
+bm.to_mesh(me)
+bm.free()
+halo = bpy.data.objects.new("Halo", me)
+halo.data.materials.append(halo_mat)
+sc.collection.objects.link(halo)
+halo.parent = sc.camera
+halo.matrix_parent_inverse.identity()
+halo.location = (0, 0.5, -45.0)
+halo.visible_diffuse = False
+halo.visible_shadow = False
 print(f"backdrop x {x0:.1f}..{x1:.1f} z {z0:.1f}..{z1:.1f}, {count} fairy lights")
 
 # ---- gentle snowfall (Snowman): layers of small flakes in front of and behind the

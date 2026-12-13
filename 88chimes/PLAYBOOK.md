@@ -299,4 +299,11 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   a December" music box (same approved scene) vs the cutaway (new build).
 - Render plan (user asked parallel vs sequential): sequential queue on the
   one GPU (parallel halves each job's speed, risks VRAM, no time saved).
+- Idea list given to the user (2026-12-13 ~01:30), all original: 1) evening
+  "Once Upon a December" music box (same scene, candles, night window) for
+  tonight's queue; 2) snow-globe music box (dive into a tiny winter
+  village); 3) ballerina jewelry box (pirouette, then the gears under the
+  mirror); 4) player piano (punched roll over the tracker bar, hammers on
+  strings); 5) original cutaway jukebox; 6) more marble songs (Carol of the
+  Bells, Last Christmas). Recommended 1 tonight, 2 next.
 

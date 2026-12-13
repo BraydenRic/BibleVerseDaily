@@ -289,6 +289,15 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   (resumable PNGs; pause = kill that blender.exe by PID, resume = same
   command). Then: `distance_mix.py sweden_musicbox_calm_pad.mp3 listener.csv
   audio.wav` → `encode_frames.sh <frames> audio.wav 60 out.mp4`.
+- **Final render done 2026-12-13 03:23** (1383 frames, ~1 h 40 min, about
+  4-7 s/frame on the GPU). The overnight queue mixed the distance audio and
+  encoded it by itself at 03:24 → `marble/musicbox/scene/musicbox_sweden_final.mp4`
+  (git-ignored; copy in Downloads "MUSIC BOX - Sweden FINAL.mp4"): 1440x2560 60 fps,
+  23.05 s, 9.9 Mbps video, AAC 48k. Checks: contact sheet follows the approved
+  path; full-res macro sharp, no noise; max luma step 2.7 (camera moves only).
+  Loudness rises from about -49 dB RMS (lid shut, 450 Hz low-pass) to about -21 dB
+  inside. `-shortest` drops the very last frame (audio a hair shorter): harmless.
+  **Waiting for the user's check before posting.**
 - **User idea (2026-12-13): "a hyper-realistic Minecraft jukebox … camera
   going through it … Minecraft background".** Declined: it recreates a
   specific game's designs/look (also a copyright-claim risk for the

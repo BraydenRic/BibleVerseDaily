@@ -446,16 +446,20 @@ cam_data.clip_start = 0.002
 # fewer, slower moves: a near-still room shot while the lid opens, ONE eased push into the box
 # (the lens widens gradually over the whole push instead of in steps), then a slow drift along
 # the comb to the end (the rise to the overhead view is gone)
-PASS_T, MACRO_T = 9.2, 10.5
+# user 2026-12-13 ("the camera angle is a little bit mid") -> angle tests, picked path:
+# R1 low hero at tabletop height while the lid opens, crane up and over the front edge,
+# down through the glass, then I2: low along the comb from its treble end, drifting slowly.
+PASS_T, MACRO_T = 9.6, 10.8
 shots = [   # (seconds, camera location, look-at, lens, f-stop)
-    (0.0, (0.10, -1.05, z0 + 0.38), (0.0, 0.0, z0 + 0.09), 50, 2.8),        # closed box in the room
-    (LID_OPEN_T1, (0.09, -0.97, z0 + 0.37), (0.0, 0.0, z0 + 0.095), 50, 2.8),  # tiny drift while it opens
-    (7.0, (0.03, -0.40, z0 + 0.29), (0.0, 0.01, z0 + 0.07), 42, 4.0),
-    (PASS_T, (-0.02, -0.068, GZ + 0.002), (CX - 0.025, tip_y + 0.004, tip_z), 30, 10.0),
-    # 2.9 cm over the comb tips, f/22: the whole comb stays sharp (at 0.8 cm over it, f/16, the
-    # nearest teeth filled half the frame with blur; full-quality test 2026-12-13)
-    (MACRO_T, (-0.070, -0.050, z0 + 0.105), (-0.017, tip_y, tip_z - 0.002), 22, 22.0),
-    (END_T, (-0.020, -0.048, z0 + 0.106), (0.033, tip_y, tip_z - 0.002), 22, 22.0),
+    # R1 low hero; 0.95 m back so the box AND the whole opening lid fit the 9:16 frame (at 0.62 m
+    # the box filled the width and the lid left the top of the frame, rough preview 4)
+    (0.0, (0.09, -0.95, z0 + 0.060), (0.0, 0.0, z0 + 0.130), 35, 2.8),
+    (LID_OPEN_T1, (0.08, -0.85, z0 + 0.065), (0.0, 0.0, z0 + 0.130), 35, 2.8),
+    (6.6, (0.04, -0.30, z0 + 0.200), (0.0, 0.0, z0 + 0.070), 30, 4.0),          # crane up
+    (8.5, (0.06, -0.10, z0 + 0.170), (CX, tip_y, tip_z), 24, 8.0),              # over the front edge
+    (PASS_T, (0.07, -0.04, GZ + 0.001), (-0.04, 0.0, tip_z), 22, 14.0),         # at the glass plane
+    (MACRO_T, (0.075, -0.022, z0 + 0.092), (-0.080, 0.002, z0 + 0.066), 22, 22.0),   # I2
+    (END_T, (0.045, -0.020, z0 + 0.090), (-0.110, 0.004, z0 + 0.066), 22, 22.0),     # slow drift
 ]
 DRONE_END_T = END_T
 for t, loc, look, lens, fstop in shots:

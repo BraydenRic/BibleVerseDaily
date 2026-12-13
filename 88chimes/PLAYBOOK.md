@@ -271,4 +271,12 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   f/22): teeth like a runway to the pin cylinder, curtains + wallpaper
   behind = best "giant world" view.** Proposed R1 → crane up over the front
   edge → I2; waiting for the user's pick.
+- User: "show me what that looks like in the rough preview". Path built:
+  R1 low hero (0.95 m back, 4.5-6 cm over the table, 35 mm; at 0.62 m the
+  box filled the width and the opening lid left the frame) → crane up (6.6
+  s) and over the front edge (8.5 s) → glass plane at 9.6 s → I2 at 10.8 s
+  (0.075, -0.022, z0+0.092 looking -X, 22 mm f/22) → slow 3 cm drift to the
+  end. Listener re-exported; audio -21 dB/450 Hz at the start → clear
+  inside. Downloads "MUSIC BOX - ROUGH preview 4 (low hero - crane - along
+  the comb).mp4".
 

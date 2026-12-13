@@ -475,6 +475,21 @@ it doesn't read as a sibling of never.places / the.endless.place.
   (unusable). **Instagram:** the logged-out `og:title` check stopped working
   (every profile page is now the same generic "Instagram" shell, even real
   accounts), so the phone app's sign-up screen is the only Instagram check.
+- **User, 2026-12-12: not marble-specific.** "Sort of like how we have the
+  different templates for our AI generated videos … a bunch of different
+  templates for clean Blender satisfying videos … explore different genres and
+  themes … in this account." So the account = satisfying Blender videos, many
+  templates; marble music is template 1. Broad handles, TikTok check (method
+  re-validated: a made-up handle → 10221, the.same.street → 0): free =
+  `the.calm.machine`, `tiny.perfect.things`, `small.perfect.things`,
+  `the.little.machines`, `the.quiet.machine`, `the.soft.machine`,
+  `the.gentle.machine`, `the.glass.machine`, `the.velvet.machine`,
+  `softly.rendered`, `the.clean.render`, `smooth.renders`, `pure.renders`,
+  `rendered.calm`; taken = `the.render.room`, `render.room`, `oddly.perfect`,
+  `the.perfect.loop`, `perfectly.rendered`, `clean.motion`, `polished.motion`,
+  `the.satisfying.lab`, `in.perfect.time`, `perfectly.timed`,
+  `the.clean.machine`, `oddly.calm`, `perfect.motion`, `the.smooth.lab`,
+  `the.perfect.machine`.
 - Same setup as the.same.street (`samestreet/PLAYBOOK.md`): the user makes the
   Instagram in the phone app (never linked to the personal account), Claude
   makes the Facebook Page and sets name/picture via Accounts Center.

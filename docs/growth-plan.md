@@ -505,6 +505,15 @@ it doesn't read as a sibling of never.places / the.endless.place.
   `just.satisfying`, `the.most.satisfying`, `very.satisfying.things`,
   `satisfying.machines`, `the.satisfying.world`, `perfectly.satisfying`
   (`satisfying.studio` 10222). The sign-up screen has the final word.
+- User: "not really feeling any of these … maybe just like render something
+  … I'm not sure actually" (2026-12-12). Third round, brand-style: **free on
+  both:** `render.candy`, `candy.renders`, `eye.candy.3d`, `render.bliss`,
+  `glossy.renders`, `gloss.and.glass`, `the.rendered.world`. Taken on
+  Instagram: `render.dreams`, `polished.world`, `glass.and.gold`. Taken on
+  TikTok: `rendered.daily`, `the.render.club`, `renderverse`, `glossverse`,
+  `the.glossy.world`, `lumen.box`, `velvet.render`, `softrender`, `3d.candy`,
+  `glossbox`, `render.cafe`, `rendered.dreams`, `tiny.renders`
+  (`the.gloss.lab` 10202). Name still open.
 - Same setup as the.same.street (`samestreet/PLAYBOOK.md`): the user makes the
   Instagram in the phone app (never linked to the personal account), Claude
   makes the Facebook Page and sets name/picture via Accounts Center.

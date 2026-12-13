@@ -64,6 +64,12 @@ user has heard the song and seen the stills.**
 - **Look defaults (user-approved):** warm palette (navy for colder songs), the
   faint warm glow behind the marble ("I really do like the faint background",
   2026-12-12), floating instruments, subtle hits, no bokeh dots, no snow.
+  **Next song: make that glow a little less noticeable and more spread out**
+  (user after the final, 2026-12-12: "a bit overpowering … maybe more spread
+  out"): lower `HALO_RGB` / widen the halo plane's gradient in `photoreal.py`,
+  check on stills.
+- **Instruments:** current kit approved ("the notes that exist right now are
+  good"); user wants more professional, fancier instruments over time.
 - **Post defaults:** no burned-in text, clean cover frame, hook in the caption
   ("guess the song"). `hook_overlay.py` only if a song needs text.
 - **Known weak spot to improve next:** glock bars "kind of bland".

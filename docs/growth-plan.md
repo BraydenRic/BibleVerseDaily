@@ -460,3 +460,23 @@ has the final word). Free on both: `the.same.street` (recommended),
 `perfect.nowhere`, `green.forever`, `pastel.dreamcore`; taken on TikTok:
 `uniformcore`, `green.forever`, `pastel.dreamcore`. Leave "place(s)" out so
 it doesn't read as a sibling of never.places / the.endless.place.
+
+## Idea 16 (user, 2026-12-12, by voice): marble-music account + more Blender
+
+- After the approved Snowman marble Reel (`marble/README.md`, "NEW SONG: the
+  exact recipe"): "now all we need to do is set up the new Instagram account
+  … just dedicated for this … I think this one could really go viral."
+- Handles checked 2026-12-12. **TikTok** (logged-out page: `statusCode":0`
+  = taken, `10221` = free): free = `the.tiny.orchestra`, `tiny.orchestra`,
+  `the.marble.band`, `the.marble.orchestra`, `one.marble.orchestra`,
+  `every.note.falls`, `the.falling.notes`, `the.marble.song`, `drop.a.note`,
+  `note.by.marble`, `the.glass.marble`, `the.marble.choir`; taken =
+  `marble.melodies`, `falling.notes`, `marble.tunes`; `marble.notes` 10222
+  (unusable). **Instagram:** the logged-out `og:title` check stopped working
+  (every profile page is now the same generic "Instagram" shell, even real
+  accounts), so the phone app's sign-up screen is the only Instagram check.
+- Same setup as the.same.street (`samestreet/PLAYBOOK.md`): the user makes the
+  Instagram in the phone app (never linked to the personal account), Claude
+  makes the Facebook Page and sets name/picture via Accounts Center.
+- **Later (user: "keep that in mind"):** Blender for other satisfying, clean,
+  HD viral formats beyond the marble. Research when the marble account runs.

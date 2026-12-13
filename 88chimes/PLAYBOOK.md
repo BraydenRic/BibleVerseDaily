@@ -128,4 +128,17 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   3) chime tower (hammers on hanging chimes). Genre only; don't copy
   Animusic's specific designs. New template → stills first, user OK before
   any full render.
+- **User's music box concept (2026-12-12, approved direction):** start
+  OUTSIDE the box in a beautiful old-fashioned room, the melody muffled; the
+  camera pushes in through the lid and the sound opens up clearly as we see
+  all the mechanisms (pinned cylinder plucking the comb, gears, governor
+  fan). Muffled → clear = an audio low-pass opening over the push-in (post,
+  no re-render). User also likes the ball launcher (second machine).
+  Next: stills (room shot, push-in, macro inside) for the user's OK; song
+  asked (Pompeii vs a classic music-box tune).
+- **AI video note (user: "Seedance is better than Flow"):** Seedance 2.0
+  beats Veo 3.1 on most 2026 boards, but Flow's **Omni Flash** (we use Omni
+  1.2 Flash) was #1 in Artificial Analysis Aug 2026 (Seedance 2.0 third;
+  Pixazo: statistical tie). Seedance's edge: character consistency across
+  shots and action. For a knight account: test Omni first.
 

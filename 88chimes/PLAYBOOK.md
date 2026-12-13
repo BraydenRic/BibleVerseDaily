@@ -64,7 +64,25 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   reopening Edit profile (bio) and the avatar image itself (the profile's
   "No bio yet." and the logged-out page lag behind).
 - Chrome's Instagram and TikTok are now logged in as 88chimes (2026-12-12).
-- **Still to do:** the first post.
+- **2026-12-12 (23:09 Pacific): Reel 01 posted** ("post it now … get one out
+  today", user). Snowman marble music, caption `guess the song 🎐`, cover =
+  frame 780. The crf-16 master already fit Instagram (peak 18.8 Mbps per
+  second, AAC 48 kHz), so it went up byte for byte. `next --check` dry run,
+  then `next`: Instagram https://www.instagram.com/reel/Dg4TqsquM77/ ,
+  Facebook https://www.facebook.com/reel/2968600626851579/ . TikTok via
+  Studio "Post now" (`reelpost 88chimes tiktok 01 now`): cover uploaded,
+  **AI label left OFF** (new `"ai_generated": false` in account.json: these
+  are Blender renders, not AI video; the Flow accounts keep it on), music
+  copyright check and content check both "No issues found",
+  https://www.tiktok.com/@88chimes/video/7718683038049242381 ("Content under
+  review, Only me" right after posting, normal for a new account).
+  `"enabled"` stays false until the user has checked it on the phone and
+  the next Reels exist.
+- **User's next steps (2026-12-12):** next marble song = **"Pompeii" by
+  Bastille** (recipe: `marble/README.md` → NEW SONG; user ear-checks the WAV
+  first). But first the user wants to **explore other Blender formats** for
+  this account ("before we start actually working on that, I want to try
+  maybe exploring some other Blender stuff").
 
 ## Posting defaults
 

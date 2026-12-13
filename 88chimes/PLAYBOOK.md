@@ -142,6 +142,23 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   `carol --sparse --pad --notes`. Colours (xmas): case = `dark_wood` scan × (1.0, 0.10, 0.15)
   under the lacquer coat (light oak × red read orange/toy-like under the warm light, 2 tries),
   gold-leaf inlays, emerald velvet (0.006, 0.075, 0.030) under the gold snowflake.
+- User (2026-12-13): "a shit ton of detail for all of the things … the tree and the background
+  needs to be extremely high definition". The music box's cone tree is now the **real fir**
+  (`marble/xmastree/fir.py`: Poly Haven variants a+b joined and turned 2.2 rad apart for a fuller
+  tree, 1.8 m), 420 fairy lights + 64 ornaments placed on real needles (alpha-checked).
+  **Fault:** decorations hung around the scene origin (the music box) because matrix_world was
+  stale after moving the tree: `view_layer.update()` in `load_fir`. Front gold plate: raised
+  border + two small snowflakes (`snowflake()` helper); a green gift with gold ribbon/bow left
+  of the box.
+- **Final render started 2026-12-13 15:09** (user: "go ahead and render it … as long as it's
+  perfect and Christmas themed and the audio is perfect and recognizable"). Checks first: melody
+  bar by bar = the real tune (bars 1-4 the 5-4-5-3 ostinato, 5-8 the descending answer, 9-12 the
+  rising 5-#6-#7-1-2-3 run, 13-20 the low 3-2-3-1 ending); melody velocity 100 vs bass 50, pad 20;
+  stills at room/lid/crane/entry/mid-tune/end. Blend `marble/musicbox/scene/carol_final.blend`,
+  audio `carol_final_audio.wav` (distance mix of `carol_musicbox_sparse_pad.mp3` with
+  `carol_listener.csv`), 1594 frames → Temp\carol_final_frames. Detached job
+  **`marble/render_job.sh`** (new, generic: overnight_queue's safeguards for one render) →
+  Downloads "MUSIC BOX - Carol of the Bells FINAL.mp4"; status in `marble/render_job_status.txt`.
 
 - **2026-12-13: Christmas-tree marble demo** (user idea: "a marble that drops down around a
   Christmas tree in a circle and hits the branches and that makes the notes … extremely high

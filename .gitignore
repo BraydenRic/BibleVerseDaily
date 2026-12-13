@@ -75,3 +75,5 @@ marble/overnight_status.txt
 marble/musicbox/scene/*.wav
 marble/overnight_queue.log
 marble/xmastree/*.wav
+marble/render_job_status.txt
+marble/render_job.log

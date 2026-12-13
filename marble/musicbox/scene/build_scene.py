@@ -362,21 +362,13 @@ if XMAS:
     def bulb(loc):
         b = cyl("Fairy Light", 0.006, 0.010, loc, "Z", 10, fr.choice(bulb_mats))
         return b
-    # first demo still: a 170-light spiral read as a thin corkscrew, not a tree -> a dark green
-    # cone (the tree's body) with 420 lights scattered over its surface (denser low down)
-    TREE_X, TREE_Y, TREE_H, TREE_R = -0.55, 1.25, 1.75, 0.55
-    needles, _, needles_bsdf = principled("MB Tree")
-    set_in(needles_bsdf, base=(0.012, 0.045, 0.022), rough=0.9)
-    body = cyl("Tree Body", TREE_R, TREE_H, (TREE_X, TREE_Y, 0.05 + TREE_H / 2), "Z", 48, needles)
-    for v in body.data.vertices:               # taper the cylinder into a cone
-        top = (v.co.z + TREE_H / 2) / TREE_H
-        v.co.x *= max(0.02, 1 - top)
-        v.co.y *= max(0.02, 1 - top)
-    for k in range(420):
-        u = 1 - math.sqrt(fr.random())         # more lights near the wide base
-        ang = fr.uniform(0, 2 * math.pi)
-        r = TREE_R * (1 - u) + 0.012
-        bulb((TREE_X + r * math.cos(ang), TREE_Y + r * math.sin(ang), 0.05 + u * TREE_H))
+    # the tree (user, 2026-12-13: "the tree … needs to be extremely high definition"): a real
+    # scanned fir (two Poly Haven fir_sapling_medium variants joined for a fuller tree), decorated
+    # on its real needles further down (fir.decorate). Was a green cone with lights on it.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "xmastree"))
+    import fir  # noqa: E402
+    TREE_X, TREE_Y, TREE_H = -0.55, 1.25, 1.80
+    real_tree = fir.load_fir(sc, ("a", "b"), TREE_H, (TREE_X, TREE_Y, 0.0), rotation_deg=30)
     tree_glow = bpy.data.lights.new("Tree Glow", "POINT")
     tree_glow.energy, tree_glow.color, tree_glow.shadow_soft_size = 40.0, (1.0, 0.62, 0.30), 0.4
     link(bpy.data.objects.new("Tree Glow", tree_glow)).location = (TREE_X, TREE_Y - 0.3, 0.9)
@@ -418,18 +410,13 @@ if XMAS:
     set_in(gb, base=(0.85, 0.60, 0.22), metal=1.0, rough=0.18)
     SILVER_GLASS, _, sb = principled("MB Ornament Silver")
     set_in(sb, base=(0.90, 0.90, 0.92), metal=1.0, rough=0.10)
-    for k in range(64):
-        u = fr.uniform(0.06, 0.86)
-        ang = fr.uniform(0, 2 * math.pi)
-        r = TREE_R * (1 - u) + 0.022
-        rad = 0.022 + 0.012 * (1 - u)
-        sphere("Ornament", rad, (TREE_X + r * math.cos(ang), TREE_Y + r * math.sin(ang), 0.05 + u * TREE_H),
-               fr.choice([RED_GLASS, RED_GLASS, GOLD_GLASS, SILVER_GLASS]))
+    fol, tree_top = fir.decorate(real_tree, link, sphere, fr, bulb_mats, [RED_GLASS, RED_GLASS, GOLD_GLASS, SILVER_GLASS],
+                                 n_bulbs=420, n_orns=64)
     star_pts = [((0.075 if i % 2 == 0 else 0.032) * math.sin(i * math.pi / 5),
                  (0.075 if i % 2 == 0 else 0.032) * math.cos(i * math.pi / 5)) for i in range(10)]
     star = flat_shape("Tree Star", star_pts, 0.018, glow_mat("MB Star", (1.0, 0.70, 0.30), 25.0))
     star.rotation_euler = (math.radians(90), 0, 0)          # face the room
-    star.location = (TREE_X, TREE_Y, 0.05 + TREE_H + 0.05)
+    star.location = (TREE_X, TREE_Y, tree_top + 0.05)
 
     # snow outside: slow flakes in a slab beyond the garland, each falling on a loop (it jumps back
     # to the top below the table line, out of sight); a little noise sway
@@ -507,28 +494,65 @@ for part in (lid, lid_inlay, card, card_rim):
     part.parent = lid_pivot
 # user 2026-12-13: "the music box would open up and then we go inside": closed while the camera
 # sits in the room (melody muffled), swings open 1.8-3.8 s, then the push-in begins
-if XMAS:
-    FLAKE_GOLD = flat("MB Snowflake Gold", (0.95, 0.72, 0.36), metal=1.0, rough=0.32)   # rougher: catches the warm light instead of mirroring the dark room
-    z_under = -0.0016 - 0.0005                 # just under the lid velvet
-    parts = [cyl("Snowflake Hub", 0.0065, 0.0012, (0, -D / 2, z_under), "Z", 24, FLAKE_GOLD)]
+def snowflake(parent, cx, cy, z, size, mat):
+    """A gold six-armed snowflake in the parent's local XY plane, centred at (cx, cy, z); size 1 =
+    6.4 cm arms. box() bakes its loc into the mesh, so pieces are built at the origin and moved
+    (rotating baked pieces swung them around the lid corner: the first try came out scattered)."""
+    parts = [cyl("Snowflake Hub", 0.0065 * size, 0.0012, (0, 0, 0), "Z", 24, mat)]
+    parts[0].location = (cx, cy, z)
     for k in range(6):
         a = k * math.pi / 3
-        # box() bakes its loc into the mesh, so build at the origin and move the object (else the
-        # rotation swings each piece around the lid corner: first try came out scattered)
-        arm = box("Snowflake Arm", (0.0040, 0.064, 0.0012), (0, 0, 0), FLAKE_GOLD, 0.0003, 1)
-        arm.location = (0.032 * math.sin(a), -D / 2 + 0.032 * math.cos(a), z_under)
+        arm = box("Snowflake Arm", (0.0040 * size, 0.064 * size, 0.0012), (0, 0, 0), mat, 0.0003, 1)
+        arm.location = (cx + 0.032 * size * math.sin(a), cy + 0.032 * size * math.cos(a), z)
         arm.rotation_euler = (0, 0, -a)
         parts.append(arm)
         for side in (-1, 1):
             for rr, ln in ((0.038, 0.017), (0.054, 0.011)):
-                b = box("Snowflake Branch", (0.0030, ln, 0.0012), (0, 0, 0), FLAKE_GOLD, 0.0002, 1)
+                b = box("Snowflake Branch", (0.0030 * size, ln * size, 0.0012), (0, 0, 0), mat, 0.0002, 1)
                 ba = a + side * math.radians(45)
-                cx, cy = rr * math.sin(a) + ln / 2 * math.sin(ba), rr * math.cos(a) + ln / 2 * math.cos(ba)
-                b.location = (cx, -D / 2 + cy, z_under)
+                b.location = (cx + size * (rr * math.sin(a) + ln / 2 * math.sin(ba)),
+                              cy + size * (rr * math.cos(a) + ln / 2 * math.cos(ba)), z)
                 b.rotation_euler = (0, 0, -ba)
                 parts.append(b)
     for part in parts:
-        part.parent = lid_pivot
+        part.parent = parent
+    return parts
+
+
+if XMAS:
+    FLAKE_GOLD = flat("MB Snowflake Gold", (0.95, 0.72, 0.36), metal=1.0, rough=0.32)   # rougher: catches the warm light instead of mirroring the dark room
+    snowflake(lid_pivot, 0, -D / 2, -0.0016 - 0.0005, 1.0, FLAKE_GOLD)        # under the lid velvet
+
+    # detail on the plain gold front plate (user: "a shit ton of detail for all of the things"):
+    # a raised gold border and a small snowflake, as if engraved/applied on the plate
+    plate = link(bpy.data.objects.new("Front Plate Ornament", None))
+    plate.location = (0, -D / 2 - 0.0010, z0 + H * 0.52)
+    plate.rotation_euler = (math.radians(90), 0, 0)          # local XY = the plate's face; local Z points out of it
+    bpx, bpz = W * 0.82 / 2 - 0.005, H * 0.42 / 2 - 0.004
+    for name, size, loc in (("Plate Border Top", (2 * bpx, 0.0018, 0.0008), (0, bpz, 0)),
+                            ("Plate Border Bottom", (2 * bpx, 0.0018, 0.0008), (0, -bpz, 0)),
+                            ("Plate Border Left", (0.0018, 2 * bpz, 0.0008), (-bpx, 0, 0)),
+                            ("Plate Border Right", (0.0018, 2 * bpz, 0.0008), (bpx, 0, 0))):
+        bar = box(name, size, (0, 0, 0), FLAKE_GOLD, 0.0003, 1)
+        bar.location = loc
+        bar.parent = plate
+    for sx in (-0.085, 0.085):                                # the pull knob sits at the centre
+        snowflake(plate, sx, 0, 0, 0.30, FLAKE_GOLD)
+
+    # a wrapped present on the table, left of the box: green paper, gold ribbon and bow
+    PAPER_GREEN, _, pgb = principled("MB Gift Paper")
+    set_in(pgb, base=(0.012, 0.10, 0.040), rough=0.35, sheen=0.3)
+    RIBBON = flat("MB Gift Ribbon", (0.90, 0.66, 0.28), metal=0.6, rough=0.25)
+    GX, GY, GS, GH = -0.252, 0.035, 0.085, 0.072
+    box("Gift", (GS, GS, GH), (GX, GY, z0 + GH / 2), PAPER_GREEN, 0.0015)
+    box("Gift Ribbon X", (GS + 0.0015, 0.012, GH + 0.0015), (GX, GY, z0 + GH / 2), RIBBON, 0.0004)
+    box("Gift Ribbon Y", (0.012, GS + 0.0015, GH + 0.0015), (GX, GY, z0 + GH / 2), RIBBON, 0.0004)
+    for k, yaw in enumerate((35, 215)):                       # bow: two flattened loops
+        loop = sphere("Gift Bow", 0.017, (0, 0, 0), RIBBON, 20)
+        loop.scale = (1.0, 0.45, 0.55)
+        loop.rotation_euler = (0, math.radians(-25 if k else 25), math.radians(yaw))
+        loop.location = (GX + 0.013 * math.cos(math.radians(yaw)), GY + 0.013 * math.sin(math.radians(yaw)),
+                         z0 + GH + 0.008)
 
 LID_OPEN_T0, LID_OPEN_T1 = 1.8, 3.8
 lid_pivot.rotation_mode = "XYZ"

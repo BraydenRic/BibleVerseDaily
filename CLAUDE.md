@@ -16,6 +16,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | Style library (formats for the multi-theme account, reference research) | `docs/style-library.md` |
 | never.places (@never.places, multi-theme; posts daily at noon when a Reel is ready) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`**; every style's recipe: **`neverplaces/styles/`** |
 | The Same Street (@the.same.street, uniform dreamcore; Facebook Page + TikTok; started 2026-12-11; **2 posts a day, queued through Dec 24 (both slots)**) | `samestreet/PLAYBOOK.md`, `endlessplace/PLAYBOOK.md` → "Uniform dreamcore" |
+| 88chimes (@88chimes, satisfying 3D made in Blender, multi-template; started 2026-12-12; template 1 = marble music) | `88chimes/PLAYBOOK.md`, `marble/README.md` → "NEW SONG: the exact recipe" |
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:

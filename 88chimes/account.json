@@ -1,0 +1,18 @@
+{
+  "_about": "Posting settings for @88chimes (name chosen by the user 2026-12-12): satisfying 3D made in Blender, multi-template; template 1 = marble music (marble/README.md). Read by reelpost (python -m reelpost 88chimes …). Reels are 88chimes/reels/NN/ folders, posted in name order. Secrets: CHIMES88_IG_USER_ID, CHIMES88_FB_PAGE_ID, CHIMES88_FB_PAGE_TOKEN (locally 88chimes/.env). Off until posting access is set up and the first post is checked.",
+  "posting": {
+    "instagram_username": "88chimes",
+    "secret_prefix": "CHIMES88_",
+    "reels_folder": "reels",
+    "video": "reel.mp4",
+    "caption": "guess the song 🎐",
+    "facebook": true,
+    "enabled": false,
+    "schedule": {
+      "timezone": "America/Los_Angeles",
+      "post_times": ["12:00"],
+      "min_hours_between_posts": 3,
+      "note": "Placeholder: posting time not decided yet."
+    }
+  }
+}

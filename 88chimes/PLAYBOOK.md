@@ -159,6 +159,10 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   `carol_listener.csv`), 1594 frames → Temp\carol_final_frames. Detached job
   **`marble/render_job.sh`** (new, generic: overnight_queue's safeguards for one render) →
   Downloads "MUSIC BOX - Carol of the Bells FINAL.mp4"; status in `marble/render_job_status.txt`.
+- **Done 2026-12-13 19:11** (4 h; ~8-9 s/frame, the last ~15 frames ~30 s while other Blender
+  jobs shared the CPU). Checked: 1594 frames 1440x2560 60 fps, 26.57 s, 11.4 Mbps, AAC; luma
+  steps <= 7 and only on the bass-note glow flashes (one per bar, intended), audio -84 dB at the
+  end, peak -6.4 dB. Waiting for the user to watch + listen before scheduling (Reel 04).
 
 - **2026-12-13: Christmas-tree marble demo** (user idea: "a marble that drops down around a
   Christmas tree in a circle and hits the branches and that makes the notes … extremely high
@@ -188,6 +192,43 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   Lessons for any retry: a **full, dense, cone-shaped** tree that fills the frame; a camera wide
   enough to see the tree and the path at once; every note needs a **visible cause** (something the
   ball strikes that swings/flashes), not a soft needle dip.
+- **2026-12-13: tree v2 ("Christmas-tree bells"), user: "Yeah, I think you should rebuild it."**
+  `marble/xmastree/make_song.py jingle2` → chorus line 1 + the closing line ("… one-horse open
+  sleigh", G G F D C, ends on the home note), 120 bpm, 2 s lead-in, 26 notes; the 4-beat "way"
+  (a 2 s gap = a 2 m hop) gets one soft re-strike of the same E halfway (velocity 62), so the
+  longest gap is 1 s. `marble/xmastree/build_tree.py <out.blend> jingle2_notes.json` (rewritten):
+  * tree built in code, no asset: 23 whorl tiers (+ half tiers), ~210 branches, side shoots and
+    twigs, **~820 k real 3D needles** instanced by a geometry-nodes group (a point cloud with
+    `rot`/`scl`/`fresh` attributes → Instance on Points of one needle mesh; the shader reads
+    `fresh` with an INSTANCER Attribute node for lighter new growth at the tips), every shoot
+    trimmed to a cone 1.56 m wide (`r_env`), 2.1 m + star. Builds in ~20 s (CPU only).
+  * 26 gold bells (lathed classic profile, clapper, red velvet bow + ribbon) on dedicated bell
+    branches in a 2-turn spiral, spaced by the note gaps (>= 10.5 cm). On a hit: the bell swings
+    (2.4 Hz, decays 0.75 s), its branch springs (2.8 Hz), the bell flares (emission via an OBJECT
+    `glow` prop) with a point light that lights the needles around it, then stays softly lit.
+  * ball: glass + candy-cane swirl, 3.2 cm; sits on a faceted 3D gold star, teeters off, bounces
+    bell to bell (G 2.6, paths follow the tree's circle, not straight chords), ends in an open
+    gift box. 480 fairy lights, 34 ornaments, red velvet skirt with fur rim, 7 gifts, HDRI
+    `christmas_photo_studio_01` turned so its fireplace sits behind the tree in the final wide.
+  * camera: opens on the star + ball, follows 0.8 m outside the ball, a little ahead (next
+    bells in view), ends pulling back to the whole lit tree (f/6).
+  * built-in checks (printed): ball vs bows (> 3 cm), vs bells it isn't striking (> 1.6 cm),
+    vs the cone. **Faults fixed:** 4 cm ribbons let the ball graze bows (now 6.2 cm); the drop
+    from the star came in over bow 0 (now moves out first, then down beside it); straight
+    chords between bells cut 5 cm into the foliage (now arcs around the tree).
+  * **Stills round 1 → fixes** (`marble/xmastree/stills.py <out> <pct> <spp> <frames>`, half res
+    64 spp ~12 s each): bare stick between top tier and star + sparse top third (now foliage to
+    2.16 m, tiers 7.5 → 4.3 cm apart near the top, 5+ branches per tier, upper branches angled
+    up, needles up the leader + a crown of up-swept shoots: 1.05 M needles); struck bells blew out
+    white (bell emission x7 → x1.6, rest glow 0.22); pale paper-looking star (deeper gold
+    0.80/0.46/0.12, rough 0.18, emission 0.6); a bright white stair wall of the HDRI behind the
+    tree (camera rays see the HDRI x (0.42, 0.33, 0.25), lighting unchanged); salmon skirt (now a
+    red/black buffalo plaid like the room's rug, fur rim dimmed); the floor's hard far edge made
+    a "table" (floor fades to transparent 1.9-3.2 m from the tree); flat gift colours (printed
+    papers: gold dots, pin stripes, candy stripes); pink bows (deeper red, less sheen).
+  * Full res 1440x2560 at 160 spp: **~30 s/frame** → 1200 frames ≈ 9-10 h (overnight job).
+  * 2026-12-13 19:23: six stills in Downloads ("XMAS TREE BELLS - stills for approval.jpg");
+    waiting for the user's OK before the video render (new-template rule).
 
 ## Posting defaults
 

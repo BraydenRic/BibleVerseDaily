@@ -18,7 +18,17 @@ HERE = Path(__file__).parent
 SF2 = Path.home() / "sf2/msg/MuseScore_General.sf2"
 FLUID = Path.home() / "fsenv/bin/fluidsynth"
 LEAD_S = 1.0
-SONGS = {   # (beat, beats long, midi)
+SONGS = {   # (beat, beats long, midi[, velocity])
+    # tree v2 (2026-12-13, after the user rejected demo 1): chorus line 1 + the closing line
+    # ("... one-horse open sleigh", ending G G F D C) so it lands on the home note. The 4-beat "way"
+    # would be a 2 s gap = a 2 m hop for the ball, so the bell is struck again softly halfway
+    # (same pitch, velocity 62): the longest gap is 1 s.
+    "jingle2": {"bpm": 120, "lead": 2.0, "notes": [(0, 1, 76), (1, 1, 76), (2, 2, 76), (4, 1, 76), (5, 1, 76), (6, 2, 76),
+                                      (8, 1, 76), (9, 1, 79), (10, 1.5, 72), (11.5, 0.5, 74), (12, 2, 76),
+                                      (14, 2, 76, 62),
+                                      (16, 1, 77), (17, 1, 77), (18, 1.5, 77), (19.5, 0.5, 77),
+                                      (20, 1, 77), (21, 1, 76), (22, 1, 76), (23, 0.5, 76), (23.5, 0.5, 76),
+                                      (24, 1, 79), (25, 1, 79), (26, 1, 77), (27, 1, 74), (28, 4, 72)]},
     "jingle": {"bpm": 120, "notes": [(0, 1, 76), (1, 1, 76), (2, 2, 76), (4, 1, 76), (5, 1, 76), (6, 2, 76),
                                      (8, 1, 76), (9, 1, 79), (10, 1.5, 72), (11.5, 0.5, 74), (12, 4, 76)]},
 }
@@ -27,7 +37,9 @@ SONGS = {   # (beat, beats long, midi)
 def main(name):
     song = SONGS[name]
     beat = 60 / song["bpm"]
-    notes = [{"t": round(LEAD_S + b * beat, 4), "dur": d * beat, "midi": m} for b, d, m in song["notes"]]
+    lead = song.get("lead", LEAD_S)     # v2: 2 s to show the tree and the ball on the star first
+    notes = [{"t": round(lead + n[0] * beat, 4), "dur": n[1] * beat, "midi": n[2], "vel": n[3] if len(n) > 3 else 105}
+             for n in song["notes"]]
     (HERE / f"{name}_notes.json").write_text(json.dumps({"song": name, "bpm": song["bpm"], "notes": notes}, indent=1))
     mid = mido.MidiFile(ticks_per_beat=480)
     tr = mido.MidiTrack()
@@ -37,9 +49,9 @@ def main(name):
     for n in notes:
         on = round(n["t"] / beat * 480)
         off = on + round(max(n["dur"], 1.0) / beat * 480)
-        ev += [(on, mido.Message("note_on", channel=0, note=n["midi"], velocity=105)),
+        ev += [(on, mido.Message("note_on", channel=0, note=n["midi"], velocity=n["vel"])),
                (off, mido.Message("note_off", channel=0, note=n["midi"])),
-               (on, mido.Message("note_on", channel=1, note=n["midi"] + 12, velocity=45)),
+               (on, mido.Message("note_on", channel=1, note=n["midi"] + 12, velocity=round(45 * n["vel"] / 105))),
                (off, mido.Message("note_off", channel=1, note=n["midi"] + 12))]
     ev.sort(key=lambda e: (e[0], e[1].type == "note_on"))
     tr.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(song["bpm"])))

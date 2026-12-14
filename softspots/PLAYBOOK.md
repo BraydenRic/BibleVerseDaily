@@ -60,6 +60,11 @@ As of **2026-12-06**:
   partner, so singles send it too; mixed pairs read either way) and **"best friend"** for the
   unhinged trapped set; compare shares with `scripts/reel_stats.py` and follow the winner. Sheet
   v3 in Downloads.
+- **User (2026-12-13): "I don't like your person … sounds weird."** → **both hooks say "best
+  friend"** (decision; don't propose "your person" again). **Fault:** sheet v3 showed a staircase
+  as B5: tiles were saved by grid position while a newer generation was still arriving, and the
+  check image was misread. Rule: identify every saved tile **by looking at it** (label a strip of
+  the newest tiles, then name files), never by position alone. Sheet v4 in Downloads is checked.
 
 ## The user's decisions (with dates)
 

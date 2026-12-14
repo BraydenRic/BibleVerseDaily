@@ -1,0 +1,26 @@
+{
+ "A": [
+  "a-forever-01a",
+  "a-forever-02b",
+  "a-forever-03a",
+  "a-forever-04v2b",
+  "a-forever-05v2b",
+  "a-forever-06a"
+ ],
+ "B": [
+  "b-snowed-in-01b",
+  "b-snowed-in-02a",
+  "b-snowed-in-03b",
+  "b-snowed-in-04a",
+  "b-snowed-in-05a",
+  "b-snowed-in-06b"
+ ],
+ "C": [
+  "c-trapped-01a",
+  "c-trapped-02a",
+  "c-trapped-03b",
+  "c-trapped-04a",
+  "c-trapped-05b",
+  "c-trapped-06b"
+ ]
+}

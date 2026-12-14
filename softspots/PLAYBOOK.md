@@ -21,6 +21,28 @@ As of **2026-12-06**:
   animated, made to be sent to a friend ("pick the cabin you and your best friend get snowed in
   at"), possibly dreamcore-styled. New template = images first, user OK before video.
 
+- **2026-12-13 night: rework images, round 1** (user: "go ahead"; also wants more variety and
+  "unhinged" experiments). Three concepts × 6 scenes, uniform-dreamcore style (the.same.street's
+  style core + `samestreet/brand/u-style.jpg` attached to every prompt), and **every scene shows
+  two of something** (two chairs, bikes, swings, lit windows, rings, open doors) so it reads "for
+  you and your friend" with no people: A "pick the dream house you and your best friend live in
+  forever", B "pick where you and your best friend are snowed in for christmas", C (unhinged)
+  "you and your best friend are trapped here for a week. pick one". Prompts and picks:
+  `explore/2026-12-13-bestie/prompts.json`, `picks.json` (thumbs local). Flow **/u/5/** (the
+  Ultra account, 8,125 credits, resets Jan 8), project **"soft spots bestie"**, NB3 2k High x2,
+  0 credits. B was the strongest set; A's road house and pool house were weak and were rewritten
+  (house on a hill with two swings; two houses on two clouds with a bridge). Approval sheet in
+  Downloads ("SOFT SPOTS bestie - images for approval.jpg"). **Waiting for the user's OK before
+  any video.**
+  **Faults:** Flow clears the attached reference after every send, and the picker sometimes only
+  highlights the asset: click the asset, then "Add to prompt" if it is shown, and check one
+  thumbnail is in the bar before Enter (an eval that throws otherwise caught one miss). The new
+  project opened in **Video** mode (Frames): switch to Image first. Retried tiles jump to the top
+  of the grid, so name downloads by content, not by grid order. The grid's `img` sources are
+  288x512 webp thumbnails only (no size parameter works): use them for picking, then download the
+  picks from each tile at 2K. `pkill -f <script name>` kills the calling shell too: stop servers
+  by PID.
+
 ## The user's decisions (with dates)
 
 - **Format:** only text is the question and a small number per scene. Font

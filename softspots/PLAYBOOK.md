@@ -65,6 +65,12 @@ As of **2026-12-06**:
   as B5: tiles were saved by grid position while a newer generation was still arriving, and the
   check image was misread. Rule: identify every saved tile **by looking at it** (label a strip of
   the newest tiles, then name files), never by position alone. Sheet v4 in Downloads is checked.
+- **User (2026-12-13): C1 poolrooms "doesn't really go with the rest of the vibes"** (the only indoor,
+  cool white/teal scene among outdoor pastel skies). Replaced by an endless field of identical
+  trampolines with both friends mid-jump (r5-trapped-01b; runners-up: a stadium-size carousel, a
+  house-size rubber duck in a round pool). The ball pit (also indoors) was swapped for the duck
+  in the same pass. **Rule: one set = one shared setting family** (all outdoor under open sky, or
+  all indoor), so the 6 cuts feel like one world. Sheet v5.
 
 ## The user's decisions (with dates)
 

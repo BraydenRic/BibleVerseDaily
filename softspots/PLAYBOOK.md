@@ -77,6 +77,18 @@ As of **2026-12-06**:
   staircase (common, tiny figures, not a place to spend a week) → **two friends lying on a soft
   cloud floating just above the lawn** (r6-week-06b; runners-up: a waterslide spiralling out of
   the clouds, a mountain-size Ferris wheel). Sheet v6 checked by eye.
+- **Batch 2 (2026-12-13 ~23:30, user: "since I'm leaving my computer on overnight … how many more
+  reels do you want to generate now?")**: 6 more hooks × 6 scenes (36 prompts, NB3 2k High x2, no
+  failures; ~100 NB3 prompts used that day in total): D "pick the house you and your best friend
+  live in when you're 80" (elderly friends, golden hour), E "… stranded on an island. pick one
+  thing to bring" (one item per island), F "pick the superpower you and your best friend share",
+  G "pick the job you and your best friend have in another life" (cloud harvest, moon polishing,
+  lighthouse, cake bakery, hanging stars, painting a rainbow), H "… ultimate sleepover" (night),
+  I "pick the road trip you and your best friend take this summer". Picks in `picks.json` →
+  `batch2`; all 8 Reels on one sheet "SOFT SPOTS bestie - ALL 8 REELS for approval.jpg".
+  **Fault:** a late tile from an earlier prompt shifted the whole grid by one again; fixed by
+  renaming after checking each set by eye. **Fault:** an apostrophe ("you're") broke ffmpeg
+  drawtext: titles now go through `textfile=`.
 
 ## The user's decisions (with dates)
 

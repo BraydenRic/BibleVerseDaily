@@ -40,5 +40,95 @@
   "r6-week-06b-a"
  ],
  "B_hook": "pick where you and your best friend are snowed in for christmas",
- "C_hook": "you and your best friend get to spend a week here. pick one"
+ "C_hook": "you and your best friend get to spend a week here. pick one",
+ "batch2": {
+  "B": {
+   "hook": "pick where you and your best friend are snowed in for christmas",
+   "scenes": [
+    "r3-snowed-in-01b",
+    "r3-snowed-in-02a",
+    "r3-snowed-in-03a",
+    "r3-snowed-in-04b",
+    "r4-snowed-in-05a",
+    "r3-snowed-in-06b"
+   ]
+  },
+  "C": {
+   "hook": "you and your best friend get to spend a week here. pick one",
+   "scenes": [
+    "r5-trapped-01b-a",
+    "r4-trapped-02a",
+    "r3-trapped-03b",
+    "r3-trapped-04a",
+    "r5-trapped-01c-b",
+    "r6-week-06b-a"
+   ]
+  },
+  "D": {
+   "hook": "pick the house you and your best friend live in when you're 80",
+   "scenes": [
+    "d-at-80-01a",
+    "d-at-80-02a",
+    "d-at-80-03a",
+    "d-at-80-04a",
+    "d-at-80-05a",
+    "d-at-80-06a"
+   ]
+  },
+  "E": {
+   "hook": "you and your best friend are stranded on an island. pick one thing to bring",
+   "scenes": [
+    "e-stranded-01b",
+    "e-stranded-02a",
+    "e-stranded-03b",
+    "e-stranded-04a",
+    "e-stranded-05a",
+    "e-stranded-06b"
+   ]
+  },
+  "F": {
+   "hook": "pick the superpower you and your best friend share",
+   "scenes": [
+    "f-superpower-01b",
+    "f-superpower-02b",
+    "f-superpower-03b",
+    "f-superpower-04a",
+    "f-superpower-05a",
+    "f-superpower-06a"
+   ]
+  },
+  "G": {
+   "hook": "pick the job you and your best friend have in another life",
+   "scenes": [
+    "g-other-life-01a",
+    "g-other-life-02a",
+    "g-other-life-03b",
+    "g-other-life-04a",
+    "g-other-life-05a",
+    "g-other-life-06a"
+   ]
+  },
+  "H": {
+   "hook": "pick where you and your best friend have the ultimate sleepover",
+   "scenes": [
+    "h-sleepover-01a",
+    "h-sleepover-02b",
+    "h-sleepover-03b",
+    "h-sleepover-04a",
+    "h-sleepover-05a",
+    "h-sleepover-06a"
+   ]
+  },
+  "I": {
+   "hook": "pick the road trip you and your best friend take this summer",
+   "scenes": [
+    "i-road-trip-01a",
+    "i-road-trip-02b",
+    "i-road-trip-03a",
+    "i-road-trip-04b",
+    "i-road-trip-05b",
+    "i-road-trip-06a"
+   ]
+  }
+ }
 }

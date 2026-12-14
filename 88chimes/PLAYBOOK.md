@@ -179,6 +179,15 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   outside the foliage (+ a soft light riding with it). **Faults:** a clear marble read as a black
   ball in the dark room (fixed by the swirl + camera light); landings near the trunk hid the
   marble behind outer branches; a big flat emissive star blew out. Half-res 48 spp stills ~14 s each.
+- **2026-12-13 evening: user rejected the tree demo** ("pretty shit … the tree is like tiny and
+  the branches get hit, I think … it just all looks bad"). What went wrong, from the contact sheet:
+  (1) `fir_sapling` is a **sapling**: thin, see-through, Charlie-Brown-tree, never reads as a
+  Christmas tree; (2) the follow camera is so close the frame is random greenery, so you never see
+  the tree or the spiral; (3) the hits don't read: a small ball floating in front of needles, a
+  dip you can barely see, nothing lights up or moves clearly on the note; (4) flat white star.
+  Lessons for any retry: a **full, dense, cone-shaped** tree that fills the frame; a camera wide
+  enough to see the tree and the path at once; every note needs a **visible cause** (something the
+  ball strikes that swings/flashes), not a soft needle dip.
 
 ## Posting defaults
 

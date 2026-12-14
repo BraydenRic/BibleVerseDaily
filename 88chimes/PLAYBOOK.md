@@ -243,6 +243,14 @@ recipe". Other Blender formats come later (user: "keep that in mind").
     Final render started 19:59 with `marble/render_job.sh` (blend
     Temp\xmastree2\tree2.blend, 1200 frames → Temp\tree_bells_frames, audio
     `marble/xmastree/jingle2.wav`) → Downloads "XMAS TREE BELLS FINAL.mp4".
+  * **Rendered 2026-12-14 05:36** (9 h 37 min, ~29 s/frame on the RTX at BelowNormal priority,
+    6 CPU threads). Checked: 1200 frames, 20.0 s, 1440x2560 60 fps, audio ends at -78 dB, max
+    frame-to-frame luma step 2.8 (no flicker), full-res crops sharp (needles, strike glow, landing
+    in the gift), whole arc reads on a 1 fps contact sheet (star → bells → gift → wide).
+    Copies: Downloads "XMAS TREE BELLS FINAL.mp4" and `marble/xmastree/tree_bells_final.mp4`
+    (git-ignored). **Its master averages 43 Mbps: re-encode under the 25 Mbps peak cap before
+    posting** (Posting defaults below). Frames and stills folders deleted after the check;
+    `Temp\xmastree2\tree2.blend` kept for a re-render. Waiting for the user's review.
 
 ## Posting defaults
 

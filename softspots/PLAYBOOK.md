@@ -52,6 +52,14 @@ As of **2026-12-06**:
   **Fault:** "two small friends" made Flow draw **children**; "two young adult friends in their
   early twenties (adult proportions, not children) … small in the frame" fixed it (r3-*).
   Picks in `picks.json` (B_v2, C_v2); sheet "SOFT SPOTS bestie - images v2 for approval.jpg".
+- **User check (2026-12-13): "some things don't really make sense like the clothes on in the hot tub"**:
+  check every scene for real-world logic, not just looks. Fixed (r4-*): hot spring = swimwear +
+  knit beanies, bare shoulders, steam (not sweaters); bouncy castle = friends in socks, sneakers
+  behind them (not shoes on and shoes on the grass). **Hook question (user: best friend or
+  partner?)**: Claude's call = **"your person"** for the cosy Christmas set (means best friend OR
+  partner, so singles send it too; mixed pairs read either way) and **"best friend"** for the
+  unhinged trapped set; compare shares with `scripts/reel_stats.py` and follow the winner. Sheet
+  v3 in Downloads.
 
 ## The user's decisions (with dates)
 

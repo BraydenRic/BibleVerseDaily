@@ -28,15 +28,17 @@
   "r3-snowed-in-02a",
   "r3-snowed-in-03a",
   "r3-snowed-in-04b",
-  "r3-snowed-in-05b",
+  "r4-snowed-in-05a",
   "r3-snowed-in-06b"
  ],
  "C_v2": [
   "r3-trapped-01b",
-  "r3-trapped-02a",
+  "r4-trapped-02a",
   "r3-trapped-03b",
   "r3-trapped-04a",
   "r3-trapped-05a",
   "r3-trapped-06a"
- ]
+ ],
+ "B_hook": "pick where you and your person are snowed in for christmas",
+ "C_hook": "you and your best friend are trapped here for a week. pick one"
 }

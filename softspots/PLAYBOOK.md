@@ -16,6 +16,11 @@ As of **2026-12-06**:
 - 08–13 are the older bright "calm futuristic" style; the user chose to keep
   them (not everything has to match). 14+ are dark/cozy themed sets.
 
+- **2026-12-13: rework decided** (user): the "where are you ___ing the hardest" stills got
+  ~130-160 views each and 0-1 shares (`docs/growth-plan.md` → Account review). Next format:
+  animated, made to be sent to a friend ("pick the cabin you and your best friend get snowed in
+  at"), possibly dreamcore-styled. New template = images first, user OK before video.
+
 ## The user's decisions (with dates)
 
 - **Format:** only text is the question and a small number per scene. Font

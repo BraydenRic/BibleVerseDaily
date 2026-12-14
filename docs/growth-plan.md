@@ -571,3 +571,24 @@ even GET content_publishing_limit answer code 1 "An unknown error has occurred" 
 88chimes and softspots, while profile and Page reads still work; metastatus.com showed Graph API
 fine but Ads Manager "High disruptions". the.same.street 05 (18:00 slot) failed twice; the
 workflow retries every 30 min and may still fill a slot up to 24 h late.
+
+## Decisions after the review (user, 2026-12-13 ~21:45, by voice)
+
+- **Sendable Reels are the direction.** User idea: choices made *with a friend* so viewers send
+  them: "you're stranded on an island with your friend, choose this", "pick a superpower with
+  your friend", animated versions of Soft Spots' "where are you ___ing the hardest". Matches the
+  data: the only Reels shared (the.same.street 02/04) open with a question to the viewer, and
+  Instagram ranks reach to non-followers mostly on sends per reach.
+- **Combine with dreamcore** (user: "that dream core aesthetic … gets the most views, so we can
+  combine something like that with more sendable reels").
+- **Soft Spots gets reworked** into the new animated, friend-sendable format (images first, then
+  the user's OK, as for any new template). Queue question pending: keep the old queue running
+  until the first new Reels are approved, then each new one replaces the next old one (Claude's
+  recommendation: no empty days, the old ones stay as a back-up).
+- **88chimes:** keep the photoreal marble songs ("extremely unique", e.g. the Christmas tree
+  bells) AND add **coloured marble races** (user: "who's gonna win? … extremely satisfying … if
+  we can get that perfected, extremely clean"): a clean, physics-true race with a reveal,
+  "comment which colour wins".
+- **Budget:** user moved to the 20x Claude plan and a Google plan with ~25,000 Flow credits:
+  "don't let the tokens be a limiting factor", but still don't waste credits. Not upgrading the
+  Gemini $200 plan blindly: prove a format first.

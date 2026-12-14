@@ -162,7 +162,17 @@ recipe". Other Blender formats come later (user: "keep that in mind").
 - **Done 2026-12-13 19:11** (4 h; ~8-9 s/frame, the last ~15 frames ~30 s while other Blender
   jobs shared the CPU). Checked: 1594 frames 1440x2560 60 fps, 26.57 s, 11.4 Mbps, AAC; luma
   steps <= 7 and only on the bass-note glow flashes (one per bar, intended), audio -84 dB at the
-  end, peak -6.4 dB. Waiting for the user to watch + listen before scheduling (Reel 04).
+  end, peak -6.4 dB.
+- **2026-12-13 20:00: Reel 04 scheduled** (user: "this one's pretty good. Should we schedule
+  that one"). `reels/04`: the master byte for byte (peak 21.8 Mbps/s, AAC 48 kHz), cover frame
+  300 (red box, gold snowflake lid, lit tree, candles, snow), caption `guess the song 🎐`,
+  `post.json` not_before **Dec 15 12:00** (Instagram + Facebook by the noon workflow).
+  **TikTok** scheduled in Studio (`tiktok 04 2026-12-15T12`): checks "No issues found" both,
+  content list shows Dec 15, 12:00 PM. **Fault:** after the Schedule click the page stayed on the
+  filled upload form and going to the content page raised a "leave page?" dialog, yet the post
+  WAS scheduled: dismiss, check the content list in the other tab before clicking again (never
+  re-click Schedule blindly), then close the stale upload tab. (Stopping `tiktok-serve` with
+  `pkill -f`/`pgrep -f` on its name also matches the calling shell: kill the server's own PID.)
 
 - **2026-12-13: Christmas-tree marble demo** (user idea: "a marble that drops down around a
   Christmas tree in a circle and hits the branches and that makes the notes … extremely high
@@ -229,6 +239,10 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   * Full res 1440x2560 at 160 spp: **~30 s/frame** → 1200 frames ≈ 9-10 h (overnight job).
   * 2026-12-13 19:23: six stills in Downloads ("XMAS TREE BELLS - stills for approval.jpg");
     waiting for the user's OK before the video render (new-template rule).
+  * **User OK 2026-12-13 ~19:55** ("should we prepare to do the … bells render overnight").
+    Final render started 19:59 with `marble/render_job.sh` (blend
+    Temp\xmastree2\tree2.blend, 1200 frames → Temp\tree_bells_frames, audio
+    `marble/xmastree/jingle2.wav`) → Downloads "XMAS TREE BELLS FINAL.mp4".
 
 ## Posting defaults
 

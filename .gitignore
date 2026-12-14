@@ -77,3 +77,13 @@ marble/overnight_queue.log
 marble/xmastree/*.wav
 marble/render_job_status.txt
 marble/render_job.log
+# Soft Spots bestie overnight work files (local; the final scene clips get committed with their Reels)
+softspots/explore/2026-12-13-bestie/clips/
+softspots/explore/2026-12-13-bestie/full/
+softspots/explore/2026-12-13-bestie/work/
+softspots/explore/2026-12-13-bestie/thumbs/
+softspots/explore/2026-12-13-bestie/in/
+softspots/explore/2026-12-13-bestie/tmp_rename/
+softspots/explore/2026-12-13-bestie/reels/*/*.mp4
+softspots/explore/2026-12-13-bestie/after_render.log
+softspots/explore/2026-12-13-bestie/after_render.status

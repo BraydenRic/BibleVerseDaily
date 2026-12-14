@@ -1,4 +1,4 @@
-"""Turn one scene file, a picture or a clip, into vertical 1080x1920 frames.
+"""Turn one scene file, a picture or a clip, into vertical 1440x2560 frames.
 
 Pictures get a slow push-in, so a still image still feels like a video and
 the Reel never looks like a slideshow. Clips play as they are, cropped to fill
@@ -14,7 +14,10 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
-WIDTH, HEIGHT, FPS = 1080, 1920, 30
+# 1440x2560 since 2026-12-14 (the user's max-quality rule for every video account: Instagram
+# keeps the best source; it was 1080x1920). Text sizes scale with SCALE.
+WIDTH, HEIGHT, FPS = 1440, 2560, 30
+SCALE = WIDTH / 1080
 
 # How far a picture zooms in over its scene (halved from 8% on 2026-12-04 at
 # the user's request). Enough to feel alive, slow enough

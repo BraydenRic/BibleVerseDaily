@@ -218,3 +218,10 @@ def test_cli_cuts_on_the_songs_hits_by_default(tmp_path, monkeypatch, capsys):
     assert "on the song's measured hits" in capsys.readouterr().out
     video = next(s for s in _probe(output)["streams"] if s["codec_type"] == "video")
     assert video["nb_frames"] == str(round(0.8 * FPS))
+
+
+def test_a_label_is_drawn_under_the_number():
+    plain = number_layer(3).getchannel("A").getbbox()
+    labelled = number_layer(3, "flamingo raft").getchannel("A").getbbox()
+    assert labelled[3] > plain[3]          # extends further down: the label sits under the number
+    assert labelled[1] == plain[1]         # the number itself does not move

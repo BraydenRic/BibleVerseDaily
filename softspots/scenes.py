@@ -17,6 +17,8 @@ VIDEO_EXTENSIONS = frozenset({".mp4", ".mov", ".m4v", ".webm"})
 COVER_STEM = "cover"
 QUESTION_FILE_NAME = "question.txt"
 CAPTION_FILE_NAME = "caption.txt"
+# Optional: one short label per scene, one per line, in scene order (an empty line = no label).
+LABELS_FILE_NAME = "labels.txt"
 
 # Two scenes is the least that still makes a choice; past 20 the numbers get
 # hard to follow and the Reel runs long.
@@ -50,6 +52,8 @@ class SceneSet:
     question: str | None = None
     # None when the folder has no caption.txt; a caption is built instead.
     caption: str | None = None
+    # One entry per scene (None = no label), or None when the folder has no labels.txt.
+    labels: list[str | None] | None = None
 
 
 def _read_text(path: Path) -> str:
@@ -89,6 +93,7 @@ def find_scenes(folder: Path) -> SceneSet:
     cover: Scene | None = None
     question: str | None = None
     caption: str | None = None
+    label_lines: list[str] | None = None
     scenes: list[Scene] = []
     unsupported: list[str] = []
 
@@ -97,6 +102,9 @@ def find_scenes(folder: Path) -> SceneSet:
             continue
         if path.name.lower() == QUESTION_FILE_NAME:
             question = _read_question(path)
+            continue
+        if path.name.lower() == LABELS_FILE_NAME:
+            label_lines = _read_text(path).splitlines()
             continue
         if path.name.lower() == CAPTION_FILE_NAME:
             # Kept as written: line breaks in a caption are deliberate.
@@ -123,4 +131,12 @@ def find_scenes(folder: Path) -> SceneSet:
     if len(scenes) > MAX_SCENES:
         raise SceneError(f"{folder} has {len(scenes)} scenes; the most is {MAX_SCENES}")
 
-    return SceneSet(cover=cover, scenes=scenes, question=question, caption=caption)
+    labels: list[str | None] | None = None
+    if label_lines is not None:
+        while label_lines and not label_lines[-1].strip():
+            label_lines.pop()
+        # Refuse a mismatch: a label under the wrong number would mislead every comment.
+        if len(label_lines) != len(scenes):
+            raise SceneError(f"{folder / LABELS_FILE_NAME} has {len(label_lines)} lines for {len(scenes)} scenes")
+        labels = [line.strip() or None for line in label_lines]
+    return SceneSet(cover=cover, scenes=scenes, question=question, caption=caption, labels=labels)

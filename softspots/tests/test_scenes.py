@@ -98,3 +98,21 @@ def test_other_text_files_are_still_refused(tmp_path):
     _touch(tmp_path, "01.jpg", "02.jpg", "notes.txt")
     with pytest.raises(SceneError, match="notes.txt"):
         find_scenes(tmp_path)
+
+
+def test_labels_follow_scene_order_and_blank_means_none(tmp_path):
+    _touch(tmp_path, "01.jpg", "02.jpg", "03.jpg")
+    (tmp_path / "labels.txt").write_text("hot air balloon\n\nflamingo raft\n")
+    assert find_scenes(tmp_path).labels == ["hot air balloon", None, "flamingo raft"]
+
+
+def test_no_labels_file_means_no_labels(tmp_path):
+    _touch(tmp_path, "01.jpg", "02.jpg")
+    assert find_scenes(tmp_path).labels is None
+
+
+def test_label_count_must_match_the_scenes(tmp_path):
+    _touch(tmp_path, "01.jpg", "02.jpg", "03.jpg")
+    (tmp_path / "labels.txt").write_text("one\ntwo\n")
+    with pytest.raises(SceneError, match="2 lines for 3 scenes"):
+        find_scenes(tmp_path)

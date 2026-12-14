@@ -1,4 +1,4 @@
-"""The only two pieces of text in a Reel: the question and the scene numbers.
+"""The text in a Reel: the question, the scene numbers, and an optional short label per scene.
 
 Each is drawn once as a transparent full-frame layer, then laid over every
 frame of its scene. White text with a soft dark shadow reads on any scene,
@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from .frames import HEIGHT, WIDTH
+from .frames import HEIGHT, SCALE, WIDTH
 
 # Inter (SIL Open Font License), picked over TikTok Sans, Poppins and two
 # serifs on 2026-12-04: clean and modern without looking like a template.
@@ -21,8 +21,8 @@ FONT_WEIGHT = "SemiBold"
 
 # The question: large, centered a little above the middle, where the eye lands
 # first and clear of Instagram's caption and buttons at the bottom.
-QUESTION_FONT_SIZE = 76
-QUESTION_MAX_WIDTH = 880
+QUESTION_FONT_SIZE = round(76 * SCALE)
+QUESTION_MAX_WIDTH = round(880 * SCALE)
 QUESTION_CENTER_Y = round(HEIGHT * 0.40)
 QUESTION_LINE_HEIGHT = 1.22
 # Dims the opening screen slightly so the question is the clear focus.
@@ -30,12 +30,19 @@ QUESTION_SCRIM_ALPHA = 60
 
 # The number: small and quiet, so the place is the star, but still easy to
 # find near the top. Instagram's own header sits above about y=200.
-NUMBER_FONT_SIZE = 60
-NUMBER_TOP_Y = 250
+NUMBER_FONT_SIZE = round(60 * SCALE)
+NUMBER_TOP_Y = round(250 * SCALE)
+
+# The label (2026-12-14, user: "the text on the screen could pop up, like hot air balloon, flamingo
+# raft … describe what it is, to make it more clear"): a short name under the number, for Reels
+# where the picture alone could be unclear (items, superpowers, jobs).
+LABEL_FONT_SIZE = round(46 * SCALE)
+LABEL_GAP = round(14 * SCALE)
+LABEL_MAX_WIDTH = round(900 * SCALE)
 
 # (blur radius, opacity, downward offset): a wide soft glow that lifts the text
 # off bright backgrounds, plus a tight shadow that keeps the edges crisp.
-_SHADOWS = ((16, 0.55, 4), (3, 0.40, 2))
+_SHADOWS = ((16 * SCALE, 0.55, 4 * SCALE), (3 * SCALE, 0.40, 2 * SCALE))
 
 
 # A code point no font covers, so drawing it shows the font's "missing" box.
@@ -151,5 +158,14 @@ def question_layer(question: str) -> Image.Image:
     return _text_layer(lines, font, top, line_height, scrim_alpha=QUESTION_SCRIM_ALPHA)
 
 
-def number_layer(number: int) -> Image.Image:
-    return _text_layer([str(number)], _font(NUMBER_FONT_SIZE), NUMBER_TOP_Y, NUMBER_FONT_SIZE)
+def number_layer(number: int, label: str | None = None) -> Image.Image:
+    layer = _text_layer([str(number)], _font(NUMBER_FONT_SIZE), NUMBER_TOP_Y, NUMBER_FONT_SIZE)
+    if label and label.strip():
+        font = _font(LABEL_FONT_SIZE)
+        unsupported = characters_the_font_cant_draw(label, font)
+        if unsupported:
+            raise ValueError(f"the label can't show {' '.join(unsupported)}; use plain text")
+        lines = wrap_lines(label.strip(), font, LABEL_MAX_WIDTH)
+        top = NUMBER_TOP_Y + NUMBER_FONT_SIZE + LABEL_GAP
+        layer.alpha_composite(_text_layer(lines, font, top, LABEL_FONT_SIZE * 1.2))
+    return layer

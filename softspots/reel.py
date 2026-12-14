@@ -56,7 +56,10 @@ def _encoder_command(output: Path) -> list[str]:
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
         # Same settings as the scripture accounts' Reels, which hold up well
         # through Instagram's re-encode.
-        "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-level", "4.2",
+        "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-level", "5.1",
+        # Instagram's cap is 25 Mbps at every moment (reelpost/README.md); 1440x2560 animated
+        # clips can peak above it at crf 17 alone.
+        "-maxrate", "22M", "-bufsize", "11M",
         "-x264-params", "aq-mode=3",
         "-c:a", "aac", "-b:a", "128k",
         "-movflags", "+faststart", "-shortest", str(output),
@@ -132,8 +135,9 @@ def build_reel(scene_set: SceneSet, output: Path, *, question: str = DEFAULT_QUE
                 frame.save(poster, quality=92)
             encoder.stdin.write(frame.tobytes())
 
-        for number, (scene, count) in enumerate(zip(scene_set.scenes, scene_counts), start=1):
-            overlay = number_layer(number)
+        labels = scene_set.labels or [None] * len(scene_set.scenes)
+        for number, (scene, count, label) in enumerate(zip(scene_set.scenes, scene_counts, labels), start=1):
+            overlay = number_layer(number, label)
             for frame in scene_frames(scene.path, scene.is_video, count):
                 encoder.stdin.write(_with_layer(frame, overlay).tobytes())
         encoder.stdin.close()

@@ -67,3 +67,10 @@ URL https://flow.google.com/u/5/project/0263257e-dc75-4ee0-9eec-23b0f4af79b5
 ## Progress (update after every clip)
 - I6 ✓ clip + still (test, 23:10)
 - ALL 48 clips + 48 stills ✓ (01:50). Next: review, then build after the tree render.
+- 00:38: chain `after_render.sh` running detached (status in `after_render.status`): waits for the
+  tree render's LAST status line "encoded -> Downloads/XMAS TREE BELLS…", then `process_clips.sh`
+  (RIFE to 30 fps + slot fit, Real-ESRGAN 1440x2560 → reels/<R>/0N.mp4), then
+  `python -m softspots preview reels/<R>` for B..I (→ softspots/out/<R>.preview.mp4).
+  First launch matched the Carol job's old "encoded" line and was killed by PID within 15 s,
+  before any GPU work. TODO after it: verify tree video; review the 8 previews (cuts on the beat,
+  labels, question screen, no frozen tail); copy reviewed previews to Downloads for the user.

@@ -36,13 +36,16 @@ NUMBER_TOP_Y = round(250 * SCALE)
 # The label (2026-12-14, user: "the text on the screen could pop up, like hot air balloon, flamingo
 # raft … describe what it is, to make it more clear"): a short name under the number, for Reels
 # where the picture alone could be unclear (items, superpowers, jobs).
-LABEL_FONT_SIZE = round(46 * SCALE)
+LABEL_FONT_SIZE = round(56 * SCALE)   # 46 was small on a phone (draft E, 2026-12-14)
 LABEL_GAP = round(14 * SCALE)
 LABEL_MAX_WIDTH = round(900 * SCALE)
 
 # (blur radius, opacity, downward offset): a wide soft glow that lifts the text
 # off bright backgrounds, plus a tight shadow that keeps the edges crisp.
 _SHADOWS = ((16 * SCALE, 0.55, 4 * SCALE), (3 * SCALE, 0.40, 2 * SCALE))
+
+
+_LABEL_SHADOWS = ((22 * SCALE, 0.80, 3 * SCALE), (4 * SCALE, 0.60, 2 * SCALE))
 
 
 # A code point no font covers, so drawing it shows the font's "missing" box.
@@ -116,7 +119,7 @@ def wrap_lines(text: str, font: ImageFont.FreeTypeFont, max_width: int) -> list[
 
 
 def _text_layer(lines: list[str], font: ImageFont.FreeTypeFont, top: float,
-                line_height: float, scrim_alpha: int = 0) -> Image.Image:
+                line_height: float, scrim_alpha: int = 0, shadows=_SHADOWS) -> Image.Image:
     def text_mask(dy: float) -> Image.Image:
         mask = Image.new("L", (WIDTH, HEIGHT), 0)
         draw = ImageDraw.Draw(mask)
@@ -128,7 +131,7 @@ def _text_layer(lines: list[str], font: ImageFont.FreeTypeFont, top: float,
         return mask
 
     layer = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, scrim_alpha))
-    for radius, opacity, dy in _SHADOWS:
+    for radius, opacity, dy in shadows:
         shadow_alpha = text_mask(dy).filter(ImageFilter.GaussianBlur(radius))
         shadow_alpha = shadow_alpha.point(lambda value: round(value * opacity))
         shadow = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
@@ -167,5 +170,6 @@ def number_layer(number: int, label: str | None = None) -> Image.Image:
             raise ValueError(f"the label can't show {' '.join(unsupported)}; use plain text")
         lines = wrap_lines(label.strip(), font, LABEL_MAX_WIDTH)
         top = NUMBER_TOP_Y + NUMBER_FONT_SIZE + LABEL_GAP
-        layer.alpha_composite(_text_layer(lines, font, top, LABEL_FONT_SIZE * 1.2))
+        # a wider, darker glow than the number's: labels often sit on bright clouds or snow
+        layer.alpha_composite(_text_layer(lines, font, top, LABEL_FONT_SIZE * 1.2, shadows=_LABEL_SHADOWS))
     return layer

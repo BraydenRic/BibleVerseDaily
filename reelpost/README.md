@@ -87,6 +87,14 @@ mode=scheduled` at 12:02 posted all four accounts.
 4. Put finished Reels in `<name>/reels/NN/`, run `next --check`, post the
    first one by hand (`next`), check it on the phone, then set `"enabled": true`.
 
+**Dec 13-14 2026: Instagram publishing outage (Meta's side).** From ~20:40 PT every publishing
+call (POST /media, even GET content_publishing_limit) answered code 1 "An unknown error has
+occurred" for all accounts, while reads worked; metastatus.com showed Ads Manager "High
+disruptions". the.same.street 05 (18:00 slot) failed twice. By 00:40 PT content_publishing_limit
+answered normally again; GitHub's cron hadn't run since, so `gh workflow run reels.yml -f
+mode=scheduled` caught the slot up (posted 00:41, IG + FB). Check: `content_publishing_limit`
+returning data = publishing works.
+
 ## Stats (views, reach, shares, watch time)
 
 `python scripts/reel_stats.py` prints every posted Reel's Instagram numbers and saves a dated

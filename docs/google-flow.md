@@ -227,3 +227,27 @@ credits").** Square images: aspect menu → "1:1 Profile".
   `neverplaces/styles/infinite-zoom.md`.
 - Image prompts can't be undone for free, but they cost nothing; video
   prompts cost credits immediately.
+
+## Animating many stills reliably (2026-12-14 overnight, 48 Soft Spots clips, 432 credits)
+
+Method that ran 48 clips in a row without a single mix-up
+(`softspots/explore/2026-12-13-bestie/OVERNIGHT.md` has the exact commands):
+- **Identify each pick by bytes, not by grid position or title.** Titles repeat and the grid
+  reorders. In the page, fetch every tile thumbnail (`img.src`, credentials included), sha256 it
+  with `crypto.subtle`, compare with the sha256 of the thumbnail saved when picking, and set a
+  `data-pick` attribute on that `[role=group]`; then Browser MCP `click [data-pick="KEY"]`.
+- On the image page: **Download media → "2K Original size (2K)"** (1530×2720, instant), then
+  **Animate**: a "How should this image move?" box opens with that exact image as the start frame.
+  Its settings chip resets to **"Video · 720p · 8s"** every time: click it, Select model family →
+  **Omni 1.2 Flash**, focus the Length slider and press **Home** (= 3 s, 9 credits), Escape, and
+  check the chip reads "Video · 720p · 3s" before typing.
+- **Type** the motion prompt with Browser MCP `type` (not execCommand), click Start generation,
+  one clip at a time (~2.5 min each incl. download). The first attempt (execCommand + right after
+  ~100 image prompts) got "We noticed some unusual activity"; 20 min later the typed, one-at-a-time
+  pace never tripped it again.
+- The finished clip is the **top-left tile by position** with a `play_circle` icon (scroll the
+  virtual grid to the top first; DOM order is not grid order) and a title different from the last
+  clip's. Download media → "720p Original size" → `Title_<id>.mp4` in Downloads.
+- **Collect downloads by name pattern and age, never "newest file"**: one 2K still silently
+  didn't arrive and "newest jpg" grabbed the user's own approval sheet instead (moved back). Use
+  `find -name '*_*.jpg' -mmin -6 ! -name '* *'` (Flow names have underscores and no spaces).

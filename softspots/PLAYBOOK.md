@@ -71,6 +71,12 @@ As of **2026-12-06**:
   house-size rubber duck in a round pool). The ball pit (also indoors) was swapped for the duck
   in the same pass. **Rule: one set = one shared setting family** (all outdoor under open sky, or
   all indoor), so the 6 cuts feel like one world. Sheet v5.
+- **User (2026-12-13): "it doesn't even look like you're trapped … maybe six could be better."**
+  Hook must match the images: open, fun impossible places ≠ "trapped". **C hook is now "you and
+  your best friend get to spend a week here. pick one"** (sendable as "we're going to #3"). C6
+  staircase (common, tiny figures, not a place to spend a week) → **two friends lying on a soft
+  cloud floating just above the lawn** (r6-week-06b; runners-up: a waterslide spiralling out of
+  the clouds, a mountain-size Ferris wheel). Sheet v6 checked by eye.
 
 ## The user's decisions (with dates)
 

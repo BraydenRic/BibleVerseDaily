@@ -541,3 +541,33 @@ it doesn't read as a sibling of never.places / the.endless.place.
   makes the Facebook Page and sets name/picture via Accounts Center.
 - **Later (user: "keep that in mind"):** Blender for other satisfying, clean,
   HD viral formats beyond the marble. Research when the marble account runs.
+
+## Account review, 2026-12-13 evening (user: "look at all my accounts and analyze … what's successful … what we could do next")
+
+How measured: Instagram likes/comments/followers through the Graph API (page tokens). **Views,
+reach, watch time and shares are NOT readable**: the Meta app lacks `instagram_manage_insights`
+(error #10) and `read_insights` (#200). Instagram views read off each account's Reels grid in
+Chrome (logged in as 88chimes; tiles that failed to load show no number, and Instagram answered
+429 after ~6 profile loads, so stop there). TikTok views from the public profile pages
+(`[data-e2e=video-views]`). The scripture accounts' handles are not in the repo on purpose, so
+they were not measured.
+
+| Account (age) | IG followers | IG views per Reel (sample) | IG likes per Reel | TikTok |
+|---|---|---|---|---|
+| Soft Spots (16 Reels, Dec 4) | 2 | 134-158 | 0-8 | 0 followers, 5-102 views, 6 likes total |
+| The Endless Place (7, Dec 7) | 2 | 137-143 | 4-11 | **19 followers**, 145-755 views |
+| never.places (7, Dec 8) | 2 | 37, 126 | 0-14 | 0 followers, 22-109 views |
+| **The Same Street** (4, Dec 11) | 3 | 552 (01), **1,155 (02)** | 29, **147**, 12, **171** | 2 followers, 96-218 views |
+| 88chimes (2, Dec 12) | 0 | 240 (Snowman), 26 (Sweden, hours old) | 4, 1 | 1 follower, 209 / 91 |
+
+Reading: ~130-160 views is Instagram's first test batch for a new account with no followers;
+nothing has broken out of it except **the.same.street**: Reel 02 "pick one to live in forever"
+had 147 likes on 1,155 views (**12.7 % like rate**, ~3-4x a normal Reel) and Reel 04 "who lives up
+there?" 171 likes within a day. Likes do not turn into follows anywhere (0-3 followers) and there
+are almost no comments: the posts get liked, not shared or followed.
+
+Also found: **Instagram publishing broke for every account at ~20:40 PT Dec 13**: POST /media and
+even GET content_publishing_limit answer code 1 "An unknown error has occurred" for samestreet,
+88chimes and softspots, while profile and Page reads still work; metastatus.com showed Graph API
+fine but Ads Manager "High disruptions". the.same.street 05 (18:00 slot) failed twice; the
+workflow retries every 30 min and may still fill a slot up to 24 h late.

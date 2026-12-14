@@ -75,6 +75,9 @@ marble/overnight_status.txt
 marble/musicbox/scene/*.wav
 marble/overnight_queue.log
 marble/xmastree/*.wav
+marble/xmastree/*.mp4
+marble/xmastree/*.blend
+marble/xmastree/*.blend1
 marble/render_job_status.txt
 marble/render_job.log
 # Soft Spots bestie overnight work files (local; the final scene clips get committed with their Reels)

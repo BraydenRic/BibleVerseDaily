@@ -89,6 +89,26 @@ As of **2026-12-06**:
   **Fault:** a late tile from an earlier prompt shifted the whole grid by one again; fixed by
   renaming after checking each set by eye. **Fault:** an apostrophe ("you're") broke ffmpeg
   drawtext: titles now go through `textfile=`.
+- **2026-12-14 overnight: all 8 bestie Reels built as previews** (user OK on the images
+  2026-12-13 night: "You can animate them overnight"). Method, repeatable:
+  * Flow (`/u/5/`, project "soft spots bestie"): each approved still → Animate → Omni 1.2
+    Flash, **3 s = 9 credits**, 720p; 48 clips = 432 credits. Motion prompts in
+    `explore/2026-12-13-bestie/video-prompts.json`; procedure in `docs/google-flow.md` →
+    "Animating many stills reliably".
+  * `explore/2026-12-13-bestie/process_clips.sh`: RIFE to 30 fps, slowed only when the slot is
+    longer than the clip ((slot + 0.1) / 2.95), then Real-ESRGAN to 1440x2560 → `reels/<R>/0N.mp4`.
+  * **`make_covers.sh` (needed for every video Reel):** without a cover, the question screen
+    plays scene 1 blurred for the whole 3.627 s intro, but 01.mp4 only covers scene 1's 2.633 s
+    slot, so **the intro froze for ~0.9 s** (caught with ffmpeg `freezedetect` on all 8). Fix:
+    `reels/<R>/cover.mp4` = scene 1's raw clip, RIFE-slowed to 3.73 s and blurred with the
+    builder's own `_blurred()`, so the intro looks the same and keeps moving.
+  * `python -m softspots preview reels/<R>` → `out/<R>.preview.mp4` (1440x2560, 30 fps,
+    21.67 s). Checks run on every preview: freezedetect (none left), intro + mid-slot contact
+    sheet, full-res crops of text over white clouds (labels and numbers stay readable thanks to
+    the darker glow).
+  * Previews in Downloads ("SOFT SPOTS bestie - <R> <theme> PREVIEW.mp4"). **Not posted or
+    scheduled: waiting for the user's review.** When approved, each Reel replaces a queued old
+    one (old queue kept as backup), TikTok too.
 
 ## The user's decisions (with dates)
 

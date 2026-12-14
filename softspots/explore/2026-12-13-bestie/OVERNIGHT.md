@@ -74,3 +74,8 @@ URL https://flow.google.com/u/5/project/0263257e-dc75-4ee0-9eec-23b0f4af79b5
   First launch matched the Carol job's old "encoded" line and was killed by PID within 15 s,
   before any GPU work. TODO after it: verify tree video; review the 8 previews (cuts on the beat,
   labels, question screen, no frozen tail); copy reviewed previews to Downloads for the user.
+- 05:36 tree render encoded and verified (see `88chimes/PLAYBOOK.md`); 05:52 all 48 clips processed;
+  05:56 8 previews built. Review found the intro freezing ~0.9 s (scene 1 clip shorter than the
+  intro) → `make_covers.sh` added `reels/<R>/cover.mp4` for all 8, previews rebuilt, freezedetect
+  clean, text readable at full res. 06:1x: 8 previews in Downloads for the user. **Done; nothing
+  posted or scheduled.** Next (with the user): approve/redo, then swap into `softspots/scenes/`.

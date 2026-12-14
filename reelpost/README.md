@@ -87,6 +87,19 @@ mode=scheduled` at 12:02 posted all four accounts.
 4. Put finished Reels in `<name>/reels/NN/`, run `next --check`, post the
    first one by hand (`next`), check it on the phone, then set `"enabled": true`.
 
+## Stats (views, reach, shares, watch time)
+
+`python scripts/reel_stats.py` prints every posted Reel's Instagram numbers and saves a dated
+snapshot in `stats/`. It needs `FB_INSIGHTS_TOKEN` in any account's local `.env` (2026-12-13):
+Graph API Explorer → app Soft Spots Poser → User Token with the five posting permissions **plus
+`instagram_manage_insights` and `read_insights`** → Generate Access Token. The Facebook dialog
+then asks for Pages and Instagram accounts: keep **all 5 of each** ticked ("5 Assets Selected"
+both times), Save. The short token was exchanged for a long-lived one with the app id/secret
+(`oauth/access_token?grant_type=fb_exchange_token`, debug_token: expires 0 = never). The dialog
+buttons ignored Browser MCP clicks in the popup ("Chrome doesn't take input in a tab it isn't
+rendering"): an `eval` clicking the button worked. Posting tokens did not change. On Dec 13 night
+(Meta outage) many metrics came back 0 even with views/likes present: re-run another day.
+
 ## Video quality
 
 **TikTok serves our Reels at 720p (measured 2026-12-12).** The served

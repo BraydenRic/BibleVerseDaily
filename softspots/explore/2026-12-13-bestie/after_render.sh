@@ -7,7 +7,10 @@ B=softspots/explore/2026-12-13-bestie
 LOG=$B/after_render.status
 say() { echo "$(date '+%F %T') $*" | tee -a "$LOG"; }
 say "waiting for the tree render"
-until grep -qE "encoded ->|ENCODE FAILED|GAVE UP" marble/render_job_status.txt; do sleep 60; done
+# the LAST line only, and the tree's own file name: the status file still holds older jobs' lines
+# (the first launch matched the Carol job's "encoded ->" and started at once; stopped within 15 s)
+until tail -1 marble/render_job_status.txt | grep -qE "encoded -> Downloads/XMAS TREE BELLS|ENCODE FAILED|GAVE UP on tree2"; do sleep 60; done
+if ! tail -1 marble/render_job_status.txt | grep -q "XMAS TREE BELLS"; then say "tree render did not encode: $(tail -1 marble/render_job_status.txt)"; exit 1; fi
 say "tree render: $(tail -1 marble/render_job_status.txt)"
 sleep 30   # let the encode's ffmpeg release everything
 say "processing clips"

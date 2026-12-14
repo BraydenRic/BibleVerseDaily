@@ -42,6 +42,16 @@ As of **2026-12-06**:
   288x512 webp thumbnails only (no size parameter works): use them for picking, then download the
   picks from each tile at 2K. `pkill -f <script name>` kills the calling shell too: stop servers
   by PID.
+- **Round 2/3 (user: "are these the best possible things we could possibly get though?" → no):**
+  round 1's "two of something" cue was invisible at phone size, framing was flat (small subject,
+  centred, eye level), and some ideas were generic. Fixes that worked: **two friends seen from
+  behind, faces not visible, matching outfits**, "bold cinematic composition, main subject big
+  in the frame, strong foreground", and a camera line per scene (low angle / high angle / over
+  the shoulders); bigger impossible ideas (real-size gingerbread house, hill-size snow globe,
+  hot spring under the northern lights, playground tower into the clouds, ball-pit ocean).
+  **Fault:** "two small friends" made Flow draw **children**; "two young adult friends in their
+  early twenties (adult proportions, not children) … small in the frame" fixed it (r3-*).
+  Picks in `picks.json` (B_v2, C_v2); sheet "SOFT SPOTS bestie - images v2 for approval.jpg".
 
 ## The user's decisions (with dates)
 

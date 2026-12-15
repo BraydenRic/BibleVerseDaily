@@ -79,10 +79,17 @@ T_EMAJOR = float(d["t_emajor"])
 T_EMINOR = float(d["t_eminor"])
 T_CLIMAX = float(d["t_climax"])
 T_BMAJOR = float(d["t_bmajor"])
+T_RESOLVE = float(d["t_resolve"])
+HARP_PITCHES = d["harp_pitches"]
 
-# Pre-index hit timestamps per element
+# Pre-index hit timestamps per element (include final B-major resolving chord on B3/D#4/F#4!)
 bass_hits = [BASS_T[BASS_IDX == k] for k in range(N_BASS)]
-harp_hits = [TRIP_T[TRIP_IDX == k] for k in range(N_HARP)]
+harp_hits = []
+for k in range(N_HARP):
+    arr = TRIP_T[TRIP_IDX == k]
+    if int(HARP_PITCHES[k]) in (59, 63, 66):
+        arr = np.append(arr, T_RESOLVE)
+    harp_hits.append(arr)
 mel_hits = [MEL_T[MEL_IDX == k] for k in range(N_MEL)]
 
 # ---------------------------------------------------------------------------
@@ -97,9 +104,13 @@ sk.configure_render(
     scale=SCALE_ARG,
     fps=FPS,
     motion_blur=False,
-    transmission_bounces=8,
-    max_bounces=8,
+    transmission_bounces=5 if MODE == "rough" else 6,
+    max_bounces=5 if MODE == "rough" else 6,
 )
+if MODE == "final":
+    sc.cycles.diffuse_bounces = 2
+    sc.cycles.adaptive_threshold = 0.020
+    sc.cycles.sample_clamp_indirect = 6.0
 sk.setup_color(sc, look="AgX - Medium High Contrast", exposure=-0.10)
 sk.setup_compositor(
     sc,
@@ -318,6 +329,7 @@ _make_curved_beam("CelestialArch", -1.04, 1.04, gantry_z, rx=0.036, rz=0.032, ma
 bass_fil_ems = []
 bass_obs = []
 bass_base_zs = []
+bass_top_pts = []
 for k in range(N_BASS):
     bx = float(BASS_X[k])
     # Gentle forward arc across the front deck
@@ -328,6 +340,7 @@ for k in range(N_BASS):
     res_ob = sk.make_beveled_cylinder(sc, f"BassRes_{k}", 0.040, bh, (bx, by, DECK_Z + 0.022 + 0.5 * bh), m_bronze, 32, 0.005, 2, hero_col)
     bass_obs.append(res_ob)
     bass_base_zs.append(DECK_Z + 0.022 + 0.5 * bh)
+    bass_top_pts.append((bx, by, DECK_Z + 0.022 + bh + 0.046))
 
     # Glowing amber ring collar at top crown of each bass resonator
     fm, fem, _ = _make_dynamic_emission_mat(f"BassRingMat_{k}", sk.hex_lin("#FFB85C"), 0.06, transparent_when_idle=False)
@@ -496,8 +509,9 @@ def _make_luxury_orb(name: str, radius: float, mat_body: bpy.types.Material, mat
 
 pearl_root = _make_luxury_orb("MoonPearl", 0.048, m_pearl_metal, m_pearl_core)
 mel_orb_root = _make_luxury_orb("MelGoldOrb", 0.056, m_mel_gold, m_mel_core)
+bass_orb_root = _make_luxury_orb("BassBronzeOrb", 0.042, m_bronze, m_mel_core)
 
-# Dynamic localized point lights carried by both orbs so real caustics & reflections sweep across brass!
+# Dynamic localized point lights carried by orbs so real caustics & reflections sweep across brass!
 def _add_orb_light(name: str, color: tuple[float, float, float], energy: float, parent_ob):
     ld = bpy.data.lights.new(name, "POINT")
     ld.color = color
@@ -513,11 +527,13 @@ def _add_orb_light(name: str, color: tuple[float, float, float], energy: float, 
 
 _, pearl_light = _add_orb_light("PearlPt", sk.hex_lin("#A8CCFF"), 4.0, pearl_root)
 _, mel_light = _add_orb_light("MelPt", sk.hex_lin("#FFCA70"), 0.0, mel_orb_root)
+_, bass_light = _add_orb_light("BassPt", sk.hex_lin("#FFB258"), 3.2, bass_orb_root)
 
 # ---------------------------------------------------------------------------
-# 9. Observatory Studio Lighting Rig (Volumetric Moonlight Shaft + Warm/Cool Gradient Strips)
+# 9. Observatory Studio Lighting Rig (Clean Fast Fluted Architecture Lighting!)
 # ---------------------------------------------------------------------------
-sk.add_volume_domain(sc, center=(0.0, 0.2, 1.85), scale=(4.8, 4.4, 4.8), density=0.0085, anisotropy=0.75, color=(0.82, 0.90, 1.0))
+if MODE == "stills":
+    sk.add_volume_domain(sc, center=(0.0, 0.2, 1.85), scale=(4.8, 4.4, 4.8), density=0.0075, anisotropy=0.75, color=(0.82, 0.90, 1.0))
 
 key_ob = sk.add_softbox_light(
     sc, "MoonlightKey", (-2.9, -2.6, 5.2), (0.0, 0.0, 1.55),
@@ -686,7 +702,27 @@ def update_frame(fr: int):
         if m_fac is not None:
             m_fac.default_value = float(min(1.0, fl * 1.6 + 0.18 * max(0.0, w - 0.55) * vis))
 
-    # 7) Position Hero Orbs (raise MelGoldOrb +0.24m to match elevated Celestial Arch!)
+    # 7) Position All 3 Tier Hero Orbs (Bass Bronze Orb, Middle Platinum Pearl, Upper 18k Gold Orb!)
+    if t <= BASS_T[0]:
+        p0 = bass_top_pts[int(BASS_IDX[0])]
+        u = max(0.0, min(1.0, t / max(BASS_T[0], 1e-4)))
+        bass_orb_root.location = Vector((p0[0], p0[1], p0[2] + 0.10 * (1.0 - u)))
+    elif t >= BASS_T[-1]:
+        p1 = bass_top_pts[int(BASS_IDX[-1])]
+        u = min(1.0, (t - BASS_T[-1]) / 2.2)
+        bass_orb_root.location = Vector((p1[0], p1[1], p1[2] + 0.06 * (u * u * (3 - 2 * u))))
+    else:
+        bk = int(np.searchsorted(BASS_T, t, side="right")) - 1
+        bk = max(0, min(len(BASS_T) - 2, bk))
+        bt0, bt1 = float(BASS_T[bk]), float(BASS_T[bk + 1])
+        bu = (t - bt0) / max(bt1 - bt0, 1e-5)
+        bsu = bu * bu * (3.0 - 2.0 * bu)
+        p0, p1 = bass_top_pts[int(BASS_IDX[bk])], bass_top_pts[int(BASS_IDX[bk + 1])]
+        bx_o = p0[0] + (p1[0] - p0[0]) * bsu
+        by_o = p0[1] + (p1[1] - p0[1]) * bsu
+        bz_o = p0[2] + (p1[2] - p0[2]) * bsu + 0.13 * math.sin(math.pi * bu)
+        bass_orb_root.location = Vector((bx_o, by_o, bz_o))
+
     pearl_root.location = Vector(PEARL_POS[fr])
     pearl_light.energy = 4.2 + 1.8 * w
 

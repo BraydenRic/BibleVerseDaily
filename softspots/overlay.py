@@ -24,7 +24,11 @@ FONT_AXES = (72, 650, 100, 0)
 
 # The question: large, centered a little above the middle, where the eye lands
 # first and clear of Instagram's caption and buttons at the bottom.
-QUESTION_FONT_SIZE = round(85 * SCALE)
+QUESTION_FONT_SIZE = round(92 * SCALE)
+# The instruction under it ("pick one thing to bring"), since 2026-12-14: a headline alone
+# ("snowed in with your best friend") didn't say what to do.
+INSTRUCTION_FONT_SIZE = round(66 * SCALE)
+INSTRUCTION_GAP = round(46 * SCALE)
 QUESTION_MAX_WIDTH = round(880 * SCALE)
 QUESTION_CENTER_Y = round(HEIGHT * 0.40)
 QUESTION_LINE_HEIGHT = 1.22
@@ -33,15 +37,18 @@ QUESTION_SCRIM_ALPHA = 60
 
 # The number: small and quiet, so the place is the star, but still easy to
 # find near the top. Instagram's own header sits above about y=200.
-NUMBER_FONT_SIZE = round(67 * SCALE)
-NUMBER_TOP_Y = round(250 * SCALE)
+NUMBER_FONT_SIZE = round(84 * SCALE)
+NUMBER_TOP_Y = round(225 * SCALE)
 
 # The label (2026-12-14, user: "the text on the screen could pop up, like hot air balloon, flamingo
 # raft … describe what it is, to make it more clear"): a short name under the number, for Reels
 # where the picture alone could be unclear (items, superpowers, jobs).
-LABEL_FONT_SIZE = round(63 * SCALE)   # 46 in Inter was small on a phone (draft E, 2026-12-14)
-LABEL_GAP = round(14 * SCALE)
-LABEL_MAX_WIDTH = round(900 * SCALE)
+LABEL_FONT_SIZE = round(74 * SCALE)
+LABEL_GAP = round(16 * SCALE)
+LABEL_MAX_WIDTH = round(960 * SCALE)
+# Labelled scenes get a soft dark fade from the top edge, so white text stays crisp on clouds.
+LABEL_FADE_ALPHA = 42   # 105 turned pink skies grey and stormy
+LABEL_FADE_HEIGHT = round(640 * SCALE)
 
 # (blur radius, opacity, downward offset): a wide soft glow that lifts the text
 # off bright backgrounds, plus a tight shadow that keeps the edges crisp.
@@ -148,26 +155,45 @@ def _text_layer(lines: list[str], font: ImageFont.FreeTypeFont, top: float,
     return layer
 
 
-def question_layer(question: str) -> Image.Image:
+def _top_fade() -> Image.Image:
+    column = Image.new("L", (1, HEIGHT), 0)
+    for y in range(LABEL_FADE_HEIGHT):
+        # Full strength behind the text, then easing out so no edge shows.
+        t = max(0.0, y / LABEL_FADE_HEIGHT - 0.45) / 0.55
+        column.putpixel((0, y), round(LABEL_FADE_ALPHA * (1 - t * t * (3 - 2 * t))))
+    fade = Image.new("RGBA", (WIDTH, HEIGHT), (8, 14, 34, 0))
+    fade.putalpha(column.resize((WIDTH, HEIGHT)))
+    return fade
+
+
+def question_layer(question: str, instruction: str | None = None) -> Image.Image:
     question = question.strip()
     if not question:
         raise ValueError("the question can't be empty")
     font = _font(QUESTION_FONT_SIZE)
     # Refuse rather than drop them: the question is the hook, and a silently
     # changed hook is worse than a build that asks for a fix.
-    unsupported = characters_the_font_cant_draw(question, font)
+    unsupported = characters_the_font_cant_draw(question + (instruction or ""), font)
     if unsupported:
         raise ValueError(f"the opening screen can't show {' '.join(unsupported)}; "
                          f"take it out of the question and put it in the caption instead")
     lines = wrap_lines(question, font, QUESTION_MAX_WIDTH)
     line_height = QUESTION_FONT_SIZE * QUESTION_LINE_HEIGHT
     top = QUESTION_CENTER_Y - line_height * len(lines) / 2
-    return _text_layer(lines, font, top, line_height, scrim_alpha=QUESTION_SCRIM_ALPHA)
+    layer = _text_layer(lines, font, top, line_height, scrim_alpha=QUESTION_SCRIM_ALPHA)
+    if instruction:
+        small = _font(INSTRUCTION_FONT_SIZE)
+        layer.alpha_composite(_text_layer(
+            wrap_lines(instruction, small, QUESTION_MAX_WIDTH), small,
+            top + line_height * len(lines) + INSTRUCTION_GAP, INSTRUCTION_FONT_SIZE * QUESTION_LINE_HEIGHT,
+            shadows=_LABEL_SHADOWS))
+    return layer
 
 
 def number_layer(number: int, label: str | None = None) -> Image.Image:
-    layer = _text_layer([str(number)], _font(NUMBER_FONT_SIZE), NUMBER_TOP_Y, NUMBER_FONT_SIZE,
-                        shadows=_LABEL_SHADOWS)
+    layer = _top_fade() if label and label.strip() else Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    layer.alpha_composite(_text_layer([str(number)], _font(NUMBER_FONT_SIZE), NUMBER_TOP_Y, NUMBER_FONT_SIZE,
+                                      shadows=_LABEL_SHADOWS))
     if label and label.strip():
         font = _font(LABEL_FONT_SIZE)
         unsupported = characters_the_font_cant_draw(label, font)

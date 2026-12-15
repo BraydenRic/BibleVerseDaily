@@ -1,6 +1,6 @@
-flying
-underwater breathing
-cloud walking
-freezing time
-walking on water
-teleport doors
+fly
+breathe underwater
+walk on clouds
+freeze time
+walk on water
+teleport anywhere

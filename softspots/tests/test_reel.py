@@ -221,7 +221,19 @@ def test_cli_cuts_on_the_songs_hits_by_default(tmp_path, monkeypatch, capsys):
 
 
 def test_a_label_is_drawn_under_the_number():
-    plain = number_layer(3).getchannel("A").getbbox()
-    labelled = number_layer(3, "flamingo raft").getchannel("A").getbbox()
+    def text_box(layer):
+        # Only the solid white text: a labelled scene also has a faint dark fade from the top edge.
+        return layer.getchannel("A").point(lambda alpha: 255 if alpha == 255 else 0).getbbox()
+
+    plain = text_box(number_layer(3))
+    labelled = text_box(number_layer(3, "flamingo raft"))
     assert labelled[3] > plain[3]          # extends further down: the label sits under the number
     assert labelled[1] == plain[1]         # the number itself does not move
+
+
+def test_the_instruction_sits_under_the_question():
+    alone = question_layer("stuck on an island with your best friend").getchannel("A")
+    both = question_layer("stuck on an island with your best friend", "pick one thing to bring").getchannel("A")
+    solid = [image.point(lambda alpha: 255 if alpha == 255 else 0).getbbox() for image in (alone, both)]
+    assert solid[1][1] == solid[0][1]      # the question does not move
+    assert solid[1][3] > solid[0][3]       # the instruction is below it

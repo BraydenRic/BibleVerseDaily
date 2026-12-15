@@ -135,6 +135,21 @@ As of **2026-12-06**:
     later (2 a day: new ones to ~Dec 18, old ones to ~Dec 28) on Instagram + Facebook.
   * **TikTok still has the old order** (18-37 at their old slots): needs soft.spots5 logged in.
 
+- **2026-12-14 21:27, by voice: "these text descriptions are pretty bad … make them more clear,
+  extremely clear."** The shortened hooks had lost the instruction, and only 3 of 8 Reels had
+  labels. **Text rules now:**
+  * Opening = short headline (`question.txt`, two lines) **+ a smaller line saying exactly what to
+    pick** (`instruction.txt`: "pick one thing to bring", "pick where you sleep").
+  * **Every scene of every Reel has a label** (`labels.txt`): a plain thing or verb that answers the
+    instruction ("walk on clouds", not "cloud walking"; "run a cake shop", not "cake bakers").
+  * Sizes (1080-wide units): question 92, instruction 66, number 84, label 74; a faint dark fade
+    from the top edge behind labels (alpha 42; 105 made pink skies look stormy).
+  * Check all the text as stills first: `explore/2026-12-13-bestie/text_sheet.py` (seconds),
+    then `to_queue.py` (~5 min).
+  * **The Soft Spots workflow is DISABLED until the user OKs the text** (21:30), so the old-text
+    17a can't post. After the OK: commit the rebuilt `scenes/17?-*/reel.mp4`, then
+    `gh workflow enable softspots.yml`. Commit finished videos only once approved (~320 MB a round).
+
 ## The user's decisions (with dates)
 
 - **Format:** only text is the question and a small number per scene. Font

@@ -128,7 +128,7 @@ def build_reel(scene_set: SceneSet, output: Path, *, question: str = DEFAULT_QUE
     try:
         intro_source = scene_set.cover or scene_set.scenes[0]
         blur = scene_set.cover is None
-        question_overlay = question_layer(question)
+        question_overlay = question_layer(question, scene_set.instruction)
         for index, frame in enumerate(scene_frames(intro_source.path, intro_source.is_video, intro_count)):
             frame = _with_layer(_blurred(frame) if blur else frame, question_overlay)
             if index == 0:

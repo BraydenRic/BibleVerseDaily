@@ -116,3 +116,13 @@ def test_label_count_must_match_the_scenes(tmp_path):
     (tmp_path / "labels.txt").write_text("one\ntwo\n")
     with pytest.raises(SceneError, match="2 lines for 3 scenes"):
         find_scenes(tmp_path)
+
+
+def test_instruction_is_read_and_not_a_scene(tmp_path):
+    from PIL import Image
+    for number in (1, 2):
+        Image.new("RGB", (90, 160)).save(tmp_path / f"0{number}.jpg")
+    (tmp_path / "instruction.txt").write_text("pick one thing\nto bring\n")
+    scene_set = find_scenes(tmp_path)
+    assert scene_set.instruction == "pick one thing to bring"
+    assert len(scene_set.scenes) == 2

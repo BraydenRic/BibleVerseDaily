@@ -19,6 +19,8 @@ QUESTION_FILE_NAME = "question.txt"
 CAPTION_FILE_NAME = "caption.txt"
 # Optional: one short label per scene, one per line, in scene order (an empty line = no label).
 LABELS_FILE_NAME = "labels.txt"
+# One line under the opening question saying exactly what to do ("pick one thing to bring").
+INSTRUCTION_FILE_NAME = "instruction.txt"
 
 # Two scenes is the least that still makes a choice; past 20 the numbers get
 # hard to follow and the Reel runs long.
@@ -54,6 +56,8 @@ class SceneSet:
     caption: str | None = None
     # One entry per scene (None = no label), or None when the folder has no labels.txt.
     labels: list[str | None] | None = None
+    # The line under the question, or None when the folder has no instruction.txt.
+    instruction: str | None = None
 
 
 def _read_text(path: Path) -> str:
@@ -94,6 +98,7 @@ def find_scenes(folder: Path) -> SceneSet:
     question: str | None = None
     caption: str | None = None
     label_lines: list[str] | None = None
+    instruction: str | None = None
     scenes: list[Scene] = []
     unsupported: list[str] = []
 
@@ -102,6 +107,9 @@ def find_scenes(folder: Path) -> SceneSet:
             continue
         if path.name.lower() == QUESTION_FILE_NAME:
             question = _read_question(path)
+            continue
+        if path.name.lower() == INSTRUCTION_FILE_NAME:
+            instruction = " ".join(_read_text(path).split()) or None
             continue
         if path.name.lower() == LABELS_FILE_NAME:
             label_lines = _read_text(path).splitlines()
@@ -139,4 +147,5 @@ def find_scenes(folder: Path) -> SceneSet:
         if len(label_lines) != len(scenes):
             raise SceneError(f"{folder / LABELS_FILE_NAME} has {len(label_lines)} lines for {len(scenes)} scenes")
         labels = [line.strip() or None for line in label_lines]
-    return SceneSet(cover=cover, scenes=scenes, question=question, caption=caption, labels=labels)
+    return SceneSet(cover=cover, scenes=scenes, question=question, caption=caption, labels=labels,
+                    instruction=instruction)

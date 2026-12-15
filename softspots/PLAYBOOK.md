@@ -156,6 +156,9 @@ As of **2026-12-06**:
     21:30-22:20 so old text couldn't post) enabled again. While text is still being reviewed,
     `gh workflow disable softspots.yml` is the safe pause. Commit finished videos only once
     approved (~320 MB a round).
+    **17a posted 22:24** (https://www.instagram.com/reel/Dg9YJ8UP36J/ + Facebook), the first
+    `reel.mp4` folder through GitHub. 17b next. TikTok not swapped yet: soft.spots5 must be logged
+    in first (which Google account isn't recorded; asked the user).
 
 ## The user's decisions (with dates)
 

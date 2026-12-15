@@ -260,6 +260,7 @@ recipe". Other Blender formats come later (user: "keep that in mind").
     TikTok said "Video published" and opened the content list, yet neither attempt is listed there
     or on the public profile. **Don't upload again before looking at the list:** 2 entries → delete
     one; 1 → done; 0 → schedule once more.
+    Still not listed at 22:27 (an hour later).
 
 ## Posting defaults
 

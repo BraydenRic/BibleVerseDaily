@@ -27,7 +27,7 @@ FONT_AXES = (72, 650, 100, 0)
 QUESTION_FONT_SIZE = round(92 * SCALE)
 # The instruction under it ("pick one thing to bring"), since 2026-12-14: a headline alone
 # ("snowed in with your best friend") didn't say what to do.
-INSTRUCTION_FONT_SIZE = round(66 * SCALE)
+INSTRUCTION_FONT_SIZE = round(76 * SCALE)
 INSTRUCTION_GAP = round(46 * SCALE)
 QUESTION_MAX_WIDTH = round(880 * SCALE)
 QUESTION_CENTER_Y = round(HEIGHT * 0.40)

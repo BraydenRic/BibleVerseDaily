@@ -140,6 +140,11 @@ As of **2026-12-06**:
   labels. **Text rules now:**
   * Opening = short headline (`question.txt`, two lines) **+ a smaller line saying exactly what to
     pick** (`instruction.txt`: "pick one thing to bring", "pick where you sleep").
+  * **The headline is a full sentence that sets the scene** (user, 21:56: "completely clear what
+    it's asking, like, you're snowed in with your best friend, pick where you stay"): "you're stuck
+    on an island with your best friend" + "pick one thing to bring". Not a fragment ("snowed in
+    with your best friend"). Instruction size 76. The post caption opens with the same
+    instruction ("pick where you stay 👇 comment your number").
   * **Every scene of every Reel has a label** (`labels.txt`): a plain thing or verb that answers the
     instruction ("walk on clouds", not "cloud walking"; "run a cake shop", not "cake bakers").
   * Sizes (1080-wide units): question 92, instruction 66, number 84, label 74; a faint dark fade

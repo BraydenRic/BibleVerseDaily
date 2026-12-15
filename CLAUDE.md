@@ -13,6 +13,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | The Endless Place (@the.endless.place, dreamcore; Facebook Page + TikTok) | `endlessplace/PLAYBOOK.md`, `docs/dreamcore-account.md` |
 | Posting for the video accounts (Endless Place and later ones) | `reelpost/README.md` |
 | Adding more video accounts (rules, ideas) | `docs/growth-plan.md` |
+| What makes satisfying/simulation Reels work (stay + send, real numbers, 88chimes concepts) | `docs/satisfying-research.md` |
 | Style library (formats for the multi-theme account, reference research) | `docs/style-library.md` |
 | never.places (@never.places, multi-theme; posts daily at noon when a Reel is ready) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`**; every style's recipe: **`neverplaces/styles/`** |
 | The Same Street (@the.same.street, uniform dreamcore; Facebook Page + TikTok; started 2026-12-11; **2 posts a day, queued through Dec 24 (both slots)**) | `samestreet/PLAYBOOK.md`, `endlessplace/PLAYBOOK.md` → "Uniform dreamcore" |

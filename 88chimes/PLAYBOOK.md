@@ -277,6 +277,10 @@ recipe". Other Blender formats come later (user: "keep that in mind").
 
 ## Ideas for more templates (user asked for other Blender formats, 2026-12-12)
 
+- **Direction change (user, 2026-12-14):** marble videos aren't getting results yet; test simpler
+  rule-based satisfying formats planned around why people stay and send. Marble races were the
+  weakest format found, so that plan is dropped. Numbers and concepts: `docs/satisfying-research.md`.
+
 - **User idea: a fantasy knight** (armor, a field, a castle behind; "make it
   unique"). Assessment: a still or slow-orbit cinematic knight (cape + grass
   in wind, fog, castle) is doable with CC0 Poly Haven assets and a licensed

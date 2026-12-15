@@ -24,7 +24,17 @@ vibrates with more waves on higher notes. `motion.py m.npz faster.wav`, `run.sh 
 `finish.py` (adds the glow). Jingle Bells (1857) is public domain.
 
 ## bell/ "this bell gets 10% softer every hit"
-See the notes in that folder.
+A candy ball bounces 11 times on a gold bell (simulated shell, softer each hit), 3D percentage on the
+wall, gold splat at 100%, the puddle stands back up as the bell: loop. 12.9 s, 60 fps, 1-2 s a frame.
+Work folder S: `make_font.py S/digits.ttf` (needs fonttools + skia-pathops, else the "5" has holes) ->
+`simulate.py S` -> `bash run.sh full 100 44 0:775` (skips finished frames: delete them after a new
+simulation) -> `sound.py S/bell.wav` -> `overlay.py S/rule.png` -> `assemble.sh`. All hit times live in
+`timeline.py`; if they change, set `SHAKE_FROM` in run.sh to the splat frame + 9.
+To improve before posting: 10-50% barely looks softer; the ball covers the percentage at the top of
+its bounce; the rule text starts 128 px from the top (Instagram header).
+
+**Status 2026-12-15 00:15:** all three previews in Downloads ("88CHIMES demo 1/2/3 - ..."), shown to the
+user, waiting for their pick. Nothing posted. Final versions: render at 100 % (1440x2560).
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

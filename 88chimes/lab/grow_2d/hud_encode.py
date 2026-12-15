@@ -67,74 +67,53 @@ def make_hud_fn(sim: np.lib.npyio.NpzFile):
         gap_r = float(hud_gap_ratio[fr_c])
         fill_r = float(hud_ring_fill[fr_c])
 
-        # Hook stays crisp across Acts 1-3, then fades cleanly on shatter so climax breathes!
-        hook_alpha = 1.0
-        if fr_c >= shatter_frame:
-            hook_alpha = max(0.0, 1.0 - min(1.0, (t - t_shatter) / 0.22))
+        # Opening hook fades cleanly out by ~4.2s so the frame breathes completely!
+        if t <= 3.30:
+            hook_alpha = 1.0
+        elif t < 4.20:
+            u = (t - 3.30) / 0.90
+            hook_alpha = 1.0 - (u * u * (3.0 - 2.0 * u))
+        else:
+            hook_alpha = 0.0
 
-        # Telemetry counter + hairline bar: GAP RATIO -> flips after wedge pop to RING FILL!
-        # Note: insert a single space before '%' so elevated_hud's narrow punct_adv never overlaps!
+        # Single crisp floating tabular stat (NO box, NO progress bar!)
         if mode == 0:
             label_text = "GAP RATIO"
             pct = int(round(gap_r * 100.0))
-            counter_text = f"{pct} %"
-            progress = min(1.0, gap_r)
+            counter_text = f"{pct}%"
         elif mode == 1:
             label_text = "RING FILL"
             pct = min(99, int(round(fill_r * 100.0)))
-            counter_text = f"{pct} %"
-            progress = min(0.995, fill_r)
+            counter_text = f"{pct}%"
         else:
             label_text = "RING FILL"
-            counter_text = "100 %"
-            progress = 1.0
+            counter_text = "100%"
 
-        # Narrative tension & twist banners (mutually exclusive priority!)
+        # Only 2 genuine climax beats (borderless accent, ZERO top+bottom duplication!):
+        #   1) Mid-video wedge twist ("TOO BIG TO ESCAPE") in vacated hook slot
+        #   2) Shatter finale ("SHATTERED") subtly below the arena
         banner_text = ""
         banner_rgb = RGB_TERRA
         banner_alpha = 0.0
+        footer_text = ""
+        footer_alpha = 0.0
 
-        # 1) Post-Shatter triumph banner
         if fr_c >= shatter_frame:
-            banner_text = "100% — SHATTERED"
+            footer_text = "SHATTERED"
             banner_rgb = RGB_TERRA
-            banner_alpha = min(1.0, (t - t_shatter) / 0.20)
-        # 2) Claustrophobic Peak: PRESSURE CRITICAL (fill >= 84% up to shatter)
-        elif mode == 1 and fill_r >= 0.84:
-            banner_text = "PRESSURE CRITICAL"
-            banner_rgb = RGB_AMBER
-            # Subtle urgent breathing pulse as fill approaches 99.4%
-            base_a = min(1.0, (fill_r - 0.84) / 0.04)
-            pulse = 0.86 + 0.14 * math.sin(2.0 * math.pi * 4.5 * t)
-            banner_alpha = base_a * pulse
-        # 3) Mid-Video Twist: TOO BIG TO ESCAPE during slow-mo wedge pinch!
+            footer_alpha = min(1.0, max(0.0, (t - t_shatter) / 0.18))
         elif t_wedge_hit - 0.02 <= t <= t_wedge_pop + 0.30:
             banner_text = "TOO BIG TO ESCAPE"
             banner_rgb = RGB_CRIMSON
             banner_alpha = _fade_window(t, t_wedge_hit - 0.02, t_wedge_pop + 0.30, fade_in=0.14, fade_out=0.22)
-        # 4) Gambling Near-Miss #1 & #2: SO CLOSE!
-        elif t_nm1 - 0.04 <= t <= t_nm1 + 1.15:
-            banner_text = "SO CLOSE!"
-            banner_rgb = RGB_TERRA
-            banner_alpha = _fade_window(t, t_nm1 - 0.04, t_nm1 + 1.15, fade_in=0.10, fade_out=0.24)
-        elif t_nm2 - 0.06 <= t <= t_nm2 + 1.10:
-            banner_text = "SO CLOSE!"
-            banner_rgb = RGB_TERRA
-            banner_alpha = _fade_window(t, t_nm2 - 0.06, t_nm2 + 1.10, fade_in=0.10, fade_out=0.22)
-
-        # Clean bottom result footer strictly above TikTok/IG caption block!
-        footer_text = ""
-        footer_alpha = 0.0
-        if fr_c >= shatter_frame:
-            footer_text = "RING SHATTERED"
-            footer_alpha = min(1.0, max(0.0, (t - t_shatter - 0.08) / 0.28))
 
         return dict(
-            hook_text=HOOK_TEXT,
+            minimal=True,
+            hook_text=HOOK_TEXT if hook_alpha > 0.02 else "",
             hook_alpha=hook_alpha,
             counter_text=counter_text,
             label_text=label_text,
-            progress=progress,
+            progress=None,
             banner_text=banner_text,
             banner_rgb=banner_rgb,
             banner_alpha=banner_alpha,

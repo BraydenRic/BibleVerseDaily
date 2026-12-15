@@ -71,71 +71,53 @@ def make_hud_fn(sim_data: dict):
     def hud_fn(fr: int) -> dict:
         tv = float(video_t[fr])
         rl = int(rings_left[fr])
-        prog = float(np.clip(progress[fr], 0.0, 1.0))
 
-        # 1) Hook fades out cleanly after 4.2s once viewers locked in their color
+        # 1) Opening hook fades cleanly out by ~4.15s so the frame breathes completely!
         if tv <= 3.10:
             hook_a = 1.0
-        elif tv <= 4.15:
-            hook_a = max(0.0, 1.0 - (tv - 3.10) / 1.05)
+        elif tv < 4.15:
+            u = (tv - 3.10) / 1.05
+            hook_a = 1.0 - (u * u * (3.0 - 2.0 * u))
         else:
             hook_a = 0.0
 
-        # 2) Tabular counter pill: RINGS LEFT: 10 -> 01 -> 00
-        counter_txt = f"{rl:02d}"
+        # 2) Single crisp floating tabular stat (NO box, NO progress bar, NO 8-chip clutter!)
         label_txt = "RINGS LEFT"
+        counter_txt = f"{rl}"
 
-        # 3) Sleek hairline-framed progress bar via `segments` (Y=468..482) so chips sit cleanly
-        #    below at Y=492..524 with zero overlap!
-        fill_col = winner_rgb if tv >= t_win else (244, 198, 102)
-        track_col = (18, 22, 31)
-        p_vis = max(0.012, prog) if prog > 0.002 else 0.0
-        if p_vis <= 0.0:
-            segs = [(1.0, track_col)]
-        elif p_vis >= 0.995:
-            segs = [(1.0, fill_col)]
-        else:
-            segs = [(p_vis, fill_col), (1.0 - p_vis, track_col)]
-
-        # 4) Tension banner OR compact 8-color alive chip roster (mutually exclusive in Y=492..536!)
+        # 3) Only 2 genuine climax accents (borderless, ZERO top+bottom duplication!):
+        #    - Mid-video 4-marble elimination ("FINAL 4") in vacated hook slot
+        #    - Winner reveal ("<COLOR> WINS") subtly below arena
         bid = int(banner_id[fr])
         b_alpha = float(banner_alpha[fr])
-        b_orb = int(banner_orb[fr])
 
-        show_banner = (bid > 0) and (b_alpha > 0.04) and (tv < t_win + 0.15)
-        if show_banner:
-            b_text = BANNER_LABELS.get(bid, "")
-            if bid == 2 and 0 <= b_orb < len(orb_rgb_255):
-                b_rgb = orb_rgb_255[b_orb]
-            else:
-                b_rgb = BANNER_COLORS.get(bid, (244, 206, 122))
-            chips = None
-        else:
-            b_text = ""
-            b_alpha = 0.0
-            b_rgb = None
-            chips = [
-                (short_names[k], orb_rgb_255[k], bool(alive[fr, k]))
-                for k in range(len(short_names))
-            ]
-
-        # 5) Winner Reveal Footer Pill (Y=1442..1496, strictly above TikTok/IG caption block!)
+        b_text = ""
+        b_rgb = None
         footer_txt = ""
         footer_a = 0.0
-        if tv >= t_win + 0.08:
-            footer_txt = f"{winner_name} WINS!"
-            footer_a = min(1.0, (tv - (t_win + 0.08)) / 0.28)
-            if b_rgb is None:
-                # Brighten slightly for dark pill legibility
-                b_rgb = tuple(min(255, int(c * 0.85 + 38)) for c in winner_rgb)
+
+        if tv >= t_win:
+            footer_txt = f"{winner_name} WINS"
+            footer_a = min(1.0, (tv - t_win) / 0.20)
+            b_rgb = tuple(min(255, int(c * 0.85 + 38)) for c in winner_rgb)
+            b_alpha = 0.0
+        elif bid == 1 and b_alpha > 0.04:
+            b_text = "FINAL 4"
+            b_rgb = BANNER_COLORS[1]
+        elif bid == 4 and b_alpha > 0.04:
+            b_text = "PHOTO FINISH"
+            b_rgb = BANNER_COLORS[4]
+        else:
+            b_alpha = 0.0
 
         return dict(
+            minimal=True,
             hook_text=HOOK_TEXT if hook_a > 0.02 else "",
             hook_alpha=hook_a,
             label_text=label_txt,
             counter_text=counter_txt,
-            segments=segs,
-            chips=chips,
+            segments=None,
+            chips=None,
             banner_text=b_text,
             banner_rgb=b_rgb,
             banner_alpha=b_alpha,

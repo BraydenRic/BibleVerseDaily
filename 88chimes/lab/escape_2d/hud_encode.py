@@ -70,62 +70,49 @@ def make_hud_fn(sim: np.lib.npyio.NpzFile):
         rings_left = int(hud_rings_left[fr_c])
         boss_left = int(hud_boss_hits_left[fr_c])
 
-        # Hook stays crisp through Acts 1-3, fading cleanly on shatter so climax breathes!
-        hook_alpha = 1.0
-        if fr_c >= shatter_frame:
-            hook_alpha = max(0.0, 1.0 - min(1.0, (t - t_shatter) / 0.22))
-
-        # Telemetry counter + hairline bar:
-        #   Acts 1-2: RINGS LEFT (20 -> 1), progress fills cleanly 0% -> 95%
-        #   Act 3:    BOSS HITS LEFT (5 -> 0), armor integrity bar depletes 100% -> 0% (then 100% gold on clear!)
-        if not in_boss:
-            label_text = "RINGS LEFT"
-            counter_text = f"{rings_left}"
-            progress = (20 - rings_left) / 20.0
+        # Opening hook fades cleanly out by ~4.2s so the frame breathes completely!
+        if t <= 3.30:
+            hook_alpha = 1.0
+        elif t < 4.20:
+            u = (t - 3.30) / 0.90
+            hook_alpha = 1.0 - (u * u * (3.0 - 2.0 * u))
         else:
-            label_text = "BOSS HITS LEFT"
-            counter_text = f"{boss_left}"
-            progress = 1.0 if fr_c >= shatter_frame else (boss_left / 5.0)
+            hook_alpha = 0.0
 
-        # Narrative tension & twist banners (mutually exclusive priority!)
+        # Single crisp floating tabular stat (NO box, NO progress bar!)
+        if fr_c >= shatter_frame:
+            label_text = "RINGS"
+            counter_text = "20 / 20"
+        elif in_boss:
+            label_text = "BOSS HITS"
+            counter_text = f"{boss_left} / 5"
+        else:
+            label_text = "RINGS"
+            counter_text = f"{20 - rings_left} / 20"
+
+        # Only 2 genuine climax accents (borderless in vacated hook slot, ZERO duplication!):
+        #   1) Mid-video twin split ("TWIN SPLIT")
+        #   2) Boss ring shatter ("ALL 20 BROKEN")
         banner_text = ""
         banner_rgb = RGB_GOLD
         banner_alpha = 0.0
 
-        # 1) Victory Climax: ALL 20 BROKEN!
         if fr_c >= shatter_frame:
-            banner_text = "ALL 20 BROKEN!"
+            banner_text = "ALL 20 BROKEN"
             banner_rgb = RGB_GOLD
-            banner_alpha = min(1.0, (t - t_shatter) / 0.18)
-        # 2) Final Hit Tension (0.30x micro-slowmo): 1 HIT LEFT!
-        elif in_boss and boss_left == 1:
-            banner_text = "1 HIT LEFT!"
-            banner_rgb = RGB_URGENT
-            a_in = min(1.0, max(0.0, (t - t_hit4) / 0.14))
-            pulse = 0.86 + 0.14 * math.sin(2.0 * math.pi * 4.2 * t)
-            banner_alpha = a_in * pulse
-        # 3) Act 3 Twist Reveal: NO GAP — BREAK IT!
-        elif in_boss and t_boss_enter - 0.02 <= t < t_hit4:
-            banner_text = "NO GAP — BREAK IT!"
-            banner_rgb = RGB_AMBER
-            banner_alpha = _fade_window(t, t_boss_enter - 0.02, min(t_hit4, t_boss_enter + 3.20), fade_in=0.12, fade_out=0.22)
-        # 4) Act 2 Mid-Video Twist: TWIN SPLIT!
+            banner_alpha = min(1.0, max(0.0, (t - t_shatter) / 0.18))
         elif t_split - 0.02 <= t <= t_split + 2.35:
-            banner_text = "TWIN SPLIT!"
+            banner_text = "TWIN SPLIT"
             banner_rgb = RGB_CYAN
             banner_alpha = _fade_window(t, t_split - 0.02, t_split + 2.35, fade_in=0.10, fade_out=0.26)
-        # 5) Act 1 Ring 7 Gap-Lip Near-Miss: SO CLOSE!
-        elif t_nm - 0.03 <= t <= t_nm + 1.25:
-            banner_text = "SO CLOSE!"
-            banner_rgb = RGB_AMBER
-            banner_alpha = _fade_window(t, t_nm - 0.03, t_nm + 1.25, fade_in=0.08, fade_out=0.24)
 
         return dict(
-            hook_text=HOOK_TEXT,
+            minimal=True,
+            hook_text=HOOK_TEXT if hook_alpha > 0.02 else "",
             hook_alpha=hook_alpha,
             counter_text=counter_text,
             label_text=label_text,
-            progress=progress,
+            progress=None,
             banner_text=banner_text,
             banner_rgb=banner_rgb,
             banner_alpha=banner_alpha,

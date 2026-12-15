@@ -210,7 +210,15 @@ def make_sword_rig(
     sword_reach: float,
     m_plat: bpy.types.Material,
 ) -> dict[str, object]:
-    """Build machined chamfered broadsword rig parented to SWORD orb (+X local axis)."""
+    """Build unmistakable sculpted medieval knight's broadsword rig in XZ plane (+X local axis).
+
+    Anatomy along +X from orb perimeter (`ball_r`):
+      - Equatorial gimbal collar
+      - Faceted octagonal wheel pommel
+      - Dark wrapped cylindrical grip with raised metallic wrap rings
+      - Bold perpendicular medieval crossguard (`0.164 m` wide with chamfered quillon tips)
+      - Pointed tapered double-edged diamond-cross-section broadsword blade + luminous fuller spine
+    """
     pivot = bpy.data.objects.new("SwordPivot", None)
     pivot.parent = parent_orb
     pivot.location = Vector((0.0, -0.032, 0.0))
@@ -225,22 +233,134 @@ def make_sword_rig(
     collar.parent = pivot
 
     m_blade = e2d.mat_anodized_metal_fast(
-        "SwordBladeMetal", "#ECC372", "#FFF1CE", r_range=(0.11, 0.18), anisotropy=0.72, gabor_scale=120.0, bump_s=0.012
+        "SwordBladeMetal", "#F0D084", "#FFF9E8", r_range=(0.08, 0.15), anisotropy=0.76, gabor_scale=125.0, bump_s=0.010
     )
     m_guard = e2d.mat_anodized_metal_fast(
-        "SwordGuardMetal", "#8D98AD", "#DCE6F8", r_range=(0.15, 0.22), anisotropy=0.60, gabor_scale=100.0, bump_s=0.012
+        "SwordGuardMetal", "#DFCFA8", "#FFF7E2", r_range=(0.11, 0.18), anisotropy=0.64, gabor_scale=110.0, bump_s=0.010
+    )
+    m_grip = e2d.mat_anodized_metal_fast(
+        "SwordGripMetal", "#242A3A", "#49546E", r_range=(0.38, 0.50), anisotropy=0.30, gabor_scale=140.0, bump_s=0.022
     )
     m_fuller = sk.mat_emissive_filament("SwordFullerEmissive", sk.hex_lin(SWORD_HEX), strength=2.2)
 
-    # 1) Chamfered Crossguard
+    # 1) Faceted Octagonal Wheel Pommel (protruding cleanly from collar at x = ball_r .. ball_r + 0.030)
+    pom_cx = ball_r + 0.012
     bm = bmesh.new()
-    gx0 = ball_r + 0.012
-    g = bmesh.ops.create_cube(bm, size=1.0)
-    for v in g["verts"]:
-        v.co.x = v.co.x * 0.032 + gx0
-        v.co.y = v.co.y * 0.034
-        v.co.z = v.co.z * 0.145
-    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.005, segments=2, profile=0.58, affect="EDGES", clamp_overlap=True)
+    segs_p = 8
+    r_px_o, r_pz_o = 0.018, 0.024
+    r_px_i, r_pz_i = 0.0105, 0.014
+    hy_o, hy_i = 0.009, 0.0185
+    ring_f_o, ring_f_i, ring_b_o, ring_b_i = [], [], [], []
+    for i in range(segs_p):
+        a = 2.0 * math.pi * (i + 0.5) / segs_p
+        ca, sa = math.cos(a), math.sin(a)
+        ring_f_o.append(bm.verts.new((pom_cx + r_px_o * ca, -hy_o, r_pz_o * sa)))
+        ring_f_i.append(bm.verts.new((pom_cx + r_px_i * ca, -hy_i, r_pz_i * sa)))
+        ring_b_o.append(bm.verts.new((pom_cx + r_px_o * ca, +hy_o, r_pz_o * sa)))
+        ring_b_i.append(bm.verts.new((pom_cx + r_px_i * ca, +hy_i, r_pz_i * sa)))
+    for i in range(segs_p):
+        inext = (i + 1) % segs_p
+        bm.faces.new((ring_f_o[i], ring_f_o[inext], ring_b_o[inext], ring_b_o[i]))
+        bm.faces.new((ring_f_i[i], ring_f_i[inext], ring_f_o[inext], ring_f_o[i]))
+        bm.faces.new((ring_b_o[i], ring_b_o[inext], ring_b_i[inext], ring_b_i[i]))
+    bm.faces.new(list(reversed(ring_f_i)))
+    bm.faces.new(ring_b_i)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me_p = bpy.data.meshes.new("SwordPommel_M")
+    bm.to_mesh(me_p)
+    bm.free()
+    pommel_ob = bpy.data.objects.new("SwordPommel", me_p)
+    sc.collection.objects.link(pommel_ob)
+    pommel_ob.data.materials.append(m_guard)
+    pommel_ob.parent = pivot
+    _shade_auto_smooth(pommel_ob, angle_deg=24.0)
+
+    # 2) Wrapped Cylindrical Grip (dark ribbed hilt core + 3 raised bright metallic grip rings)
+    x_grip0 = pom_cx + 0.012
+    x_grip1 = x_grip0 + 0.056
+    bm = bmesh.new()
+    segs_g = 12
+    r_grip = 0.0130
+    g0_v, g1_v = [], []
+    for i in range(segs_g):
+        a = 2.0 * math.pi * i / segs_g
+        cy, cz = math.cos(a) * r_grip, math.sin(a) * r_grip
+        g0_v.append(bm.verts.new((x_grip0, cy, cz)))
+        g1_v.append(bm.verts.new((x_grip1, cy, cz)))
+    for i in range(segs_g):
+        inext = (i + 1) % segs_g
+        bm.faces.new((g0_v[i], g0_v[inext], g1_v[inext], g1_v[i]))
+    bm.faces.new(list(reversed(g0_v)))
+    bm.faces.new(g1_v)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me_gr = bpy.data.meshes.new("SwordGrip_M")
+    bm.to_mesh(me_gr)
+    bm.free()
+    grip_ob = bpy.data.objects.new("SwordGrip", me_gr)
+    sc.collection.objects.link(grip_ob)
+    grip_ob.data.materials.append(m_grip)
+    grip_ob.parent = pivot
+    _shade_auto_smooth(grip_ob, angle_deg=35.0)
+
+    # 4 Machined Metallic Wrap Rings on the Grip
+    bm = bmesh.new()
+    for frac in (0.18, 0.40, 0.62, 0.84):
+        rx_c = x_grip0 + frac * (x_grip1 - x_grip0)
+        hx_r = 0.0032
+        r_ring = 0.0165
+        v_a, v_b = [], []
+        for i in range(segs_g):
+            a = 2.0 * math.pi * i / segs_g
+            cy, cz = math.cos(a) * r_ring, math.sin(a) * r_ring
+            v_a.append(bm.verts.new((rx_c - hx_r, cy, cz)))
+            v_b.append(bm.verts.new((rx_c + hx_r, cy, cz)))
+        for i in range(segs_g):
+            inext = (i + 1) % segs_g
+            bm.faces.new((v_a[i], v_a[inext], v_b[inext], v_b[i]))
+        bm.faces.new(list(reversed(v_a)))
+        bm.faces.new(v_b)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me_wr = bpy.data.meshes.new("SwordGripWraps_M")
+    bm.to_mesh(me_wr)
+    bm.free()
+    wraps_ob = bpy.data.objects.new("SwordGripWraps", me_wr)
+    sc.collection.objects.link(wraps_ob)
+    wraps_ob.data.materials.append(m_guard)
+    wraps_ob.parent = pivot
+    _shade_auto_smooth(wraps_ob, angle_deg=30.0)
+
+    # 3) Bold Sculpted Perpendicular Medieval Crossguard (0.164 m wide with chamfered quillon tips!)
+    guard_cx = x_grip1 + 0.014
+    bm = bmesh.new()
+    # Symmetric Z-stations: (z, hx, hy) — central block -> sleek waist -> flared chamfered quillon tips!
+    guard_stations = [
+        (-0.082, 0.0095, 0.0105),
+        (-0.070, 0.0145, 0.0165),
+        (-0.038, 0.0115, 0.0145),
+        (0.000,  0.0170, 0.0200),
+        (+0.038, 0.0115, 0.0145),
+        (+0.070, 0.0145, 0.0165),
+        (+0.082, 0.0095, 0.0105),
+    ]
+    g_rings = []
+    for zz, hx, hy in guard_stations:
+        g_rings.append((
+            bm.verts.new((guard_cx - hx, -hy, zz)),
+            bm.verts.new((guard_cx + hx, -hy, zz)),
+            bm.verts.new((guard_cx + hx, +hy, zz)),
+            bm.verts.new((guard_cx - hx, +hy, zz)),
+        ))
+    for k in range(len(g_rings) - 1):
+        a, b = g_rings[k], g_rings[k + 1]
+        for j in range(4):
+            jn = (j + 1) % 4
+            bm.faces.new((a[j], a[jn], b[jn], b[j]))
+    bm.faces.new(list(reversed(g_rings[0])))
+    bm.faces.new(g_rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    sharp_g = [e for e in bm.edges if e.calc_face_angle(0.0) > math.radians(28.0)]
+    if sharp_g:
+        bmesh.ops.bevel(bm, geom=sharp_g, offset=0.0022, segments=2, profile=0.58, affect="EDGES", clamp_overlap=True)
     me_g = bpy.data.meshes.new("SwordGuard_M")
     bm.to_mesh(me_g)
     bm.free()
@@ -248,19 +368,21 @@ def make_sword_rig(
     sc.collection.objects.link(guard_ob)
     guard_ob.data.materials.append(m_guard)
     guard_ob.parent = pivot
-    _shade_auto_smooth(guard_ob)
+    _shade_auto_smooth(guard_ob, angle_deg=26.0)
 
-    # 2) Faceted Diamond-Section Broadsword Blade (anchored at x_base so scaling Z widens blade cleanly!)
-    x_base = ball_r + 0.024
-    x_tip = ball_r + sword_reach
-    x_sh = x_tip - 0.085  # taper shoulder into crisp point
+    # 4) Pointed Tapered Double-Edged Diamond-Cross-Section Broadsword Blade
+    #    Origin anchored cleanly at crossguard front (`x_blade_base`) so scaling grows smoothly forward!
+    x_blade_base = guard_cx + 0.014
+    x_tip_world = ball_r + sword_reach + 0.078
+    blade_len = max(0.32, x_tip_world - x_blade_base)
 
     bm = bmesh.new()
-    # Cross-section diamond profiles at base, mid-swell, shoulder, and point
+    # Tapered medieval broadsword stations: (local_x, half_width_z, half_thick_y)
     sections = [
-        (x_base, 0.030, 0.015),
-        (x_base + 0.45 * (x_sh - x_base), 0.034, 0.016),
-        (x_sh, 0.031, 0.014),
+        (0.000,            0.0275, 0.0150),
+        (blade_len * 0.28, 0.0255, 0.0140),
+        (blade_len * 0.56, 0.0225, 0.0125),
+        (blade_len * 0.78, 0.0180, 0.0100),
     ]
     rings = []
     for xx, hz, hy in sections:
@@ -276,19 +398,19 @@ def make_sword_rig(
             jn = (j + 1) % 4
             bm.faces.new((a[j], a[jn], b[jn], b[j]))
 
-    # Cap base cleanly
+    # Cap ricasso base cleanly
     bm.faces.new((rings[0][0], rings[0][3], rings[0][2], rings[0][1]))
-    # Tapered sharp diamond tip
-    v_tip = bm.verts.new((x_tip, 0.0, 0.0))
+    # Tapered razor-sharp diamond point
+    v_tip = bm.verts.new((blade_len, 0.0, 0.0))
     last = rings[-1]
     for j in range(4):
         jn = (j + 1) % 4
         bm.faces.new((last[j], last[jn], v_tip))
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    sharp = [e for e in bm.edges if e.calc_face_angle(0.0) > math.radians(32.0)]
+    sharp = [e for e in bm.edges if e.calc_face_angle(0.0) > math.radians(34.0)]
     if sharp:
-        bmesh.ops.bevel(bm, geom=sharp, offset=0.0022, segments=2, profile=0.58, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.bevel(bm, geom=sharp, offset=0.0012, segments=1, profile=0.55, affect="EDGES", clamp_overlap=True)
     me_b = bpy.data.meshes.new("SwordBlade_M")
     bm.to_mesh(me_b)
     bm.free()
@@ -296,18 +418,35 @@ def make_sword_rig(
     sc.collection.objects.link(blade_ob)
     blade_ob.data.materials.append(m_blade)
     blade_ob.parent = pivot
-    _shade_auto_smooth(blade_ob, angle_deg=30.0)
+    blade_ob.location = Vector((x_blade_base, 0.0, 0.0))
+    _shade_auto_smooth(blade_ob, angle_deg=22.0)
 
-    # 3) Luminous Amber Fuller Strip along the blade spine (glows hotter as +DMG ramps!)
+    # 5) Tapered Luminous Amber Central Fuller Ridge along the blade centerline (glows hotter with +DMG!)
     bm = bmesh.new()
-    f_len = (x_sh - x_base) * 0.88
-    f_cx = x_base + 0.018 + f_len * 0.5
-    g = bmesh.ops.create_cube(bm, size=1.0)
-    for v in g["verts"]:
-        v.co.x = v.co.x * f_len + f_cx
-        v.co.y = v.co.y * 0.035
-        v.co.z = v.co.z * 0.011
-    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.002, segments=1, affect="EDGES", clamp_overlap=True)
+    f_sections = [
+        (0.010,            0.0050, 0.0168),
+        (blade_len * 0.36, 0.0044, 0.0156),
+        (blade_len * 0.66, 0.0026, 0.0132),
+    ]
+    f_rings = []
+    for xx, hz, hy in f_sections:
+        f_rings.append((
+            bm.verts.new((xx, 0.0, hz)),
+            bm.verts.new((xx, -hy, 0.0)),
+            bm.verts.new((xx, 0.0, -hz)),
+            bm.verts.new((xx, hy, 0.0)),
+        ))
+    for k in range(len(f_rings) - 1):
+        a, b = f_rings[k], f_rings[k + 1]
+        for j in range(4):
+            jn = (j + 1) % 4
+            bm.faces.new((a[j], a[jn], b[jn], b[j]))
+    bm.faces.new((f_rings[0][0], f_rings[0][3], f_rings[0][2], f_rings[0][1]))
+    f_tip = bm.verts.new((blade_len * 0.76, 0.0, 0.0))
+    for j in range(4):
+        jn = (j + 1) % 4
+        bm.faces.new((f_rings[-1][j], f_rings[-1][jn], f_tip))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me_f = bpy.data.meshes.new("SwordFuller_M")
     bm.to_mesh(me_f)
     bm.free()
@@ -320,6 +459,9 @@ def make_sword_rig(
     return {
         "pivot": pivot,
         "blade": blade_ob,
+        "hilt_parts": [pommel_ob, grip_ob, wraps_ob, guard_ob],
+        "x_blade_base": x_blade_base,
+        "blade_len": blade_len,
         "fuller_em": get_emission_node(m_fuller),
     }
 
@@ -330,7 +472,14 @@ def make_spear_rig(
     ball_r: float,
     m_plat: bpy.types.Material,
 ) -> dict[str, object]:
-    """Build 2-part machined lance rig (scalable brushed-platinum shaft + unstretched cyan diamond spearhead)."""
+    """Build unmistakable Greek/medieval barbed leaf-blade spear rig (+X local axis).
+
+    Components:
+      - Equatorial gimbal collar
+      - Sturdy brushed-platinum 12-sided shaft (`r = 0.0185 m`) + sleek cyan flute
+      - Stepped metallic ferrule collar rigidly attached to spearhead base
+      - Bold barbed faceted leaf-blade spearhead (`0.140 m` long x `0.068 m` wide) + cyan spine crystal
+    """
     pivot = bpy.data.objects.new("SpearPivot", None)
     pivot.parent = parent_orb
     pivot.location = Vector((0.0, -0.032, 0.0))
@@ -344,14 +493,17 @@ def make_spear_rig(
     collar.parent = pivot
 
     m_head = e2d.mat_anodized_metal_fast(
-        "SpearHeadMetal", "#7CE4F4", "#E6FCFF", r_range=(0.10, 0.17), anisotropy=0.70, gabor_scale=115.0, bump_s=0.010
+        "SpearHeadMetal", "#8AE8F8", "#EEFEFF", r_range=(0.08, 0.15), anisotropy=0.74, gabor_scale=120.0, bump_s=0.010
+    )
+    m_ferrule = e2d.mat_anodized_metal_fast(
+        "SpearFerruleMetal", "#C6D3EA", "#F4F8FF", r_range=(0.12, 0.20), anisotropy=0.62, gabor_scale=110.0, bump_s=0.012
     )
     m_inlay = sk.mat_emissive_filament("SpearInlayEmissive", sk.hex_lin(SPEAR_HEX), strength=2.6)
 
-    # 1) Unit-Length Octagonal Shaft starting at x=0 -> x=1 (placed at x = ball_r + 0.008, scaled along X!)
+    # 1) Sturdy Brushed-Platinum 12-Sided Shaft (local x in [0 -> 1], placed at ball_r + 0.002, scaled along X)
     bm = bmesh.new()
-    segs = 8
-    r_sh = 0.0125
+    segs = 12
+    r_sh = 0.0185
     r0_v, r1_v = [], []
     for i in range(segs):
         a = 2.0 * math.pi * i / segs
@@ -371,16 +523,16 @@ def make_spear_rig(
     sc.collection.objects.link(shaft_ob)
     shaft_ob.data.materials.append(m_plat)
     shaft_ob.parent = pivot
-    shaft_ob.location = Vector((ball_r + 0.006, 0.0, 0.0))
+    shaft_ob.location = Vector((ball_r + 0.002, 0.0, 0.0))
     _shade_auto_smooth(shaft_ob, angle_deg=35.0)
 
-    # Luminous hairline energy flute along the shaft (scales seamlessly with shaft!)
+    # Recessed hairline cyan energy flute along the sturdy shaft
     bm = bmesh.new()
     g = bmesh.ops.create_cube(bm, size=1.0)
     for v in g["verts"]:
-        v.co.x = (v.co.x + 0.5) * 0.96 + 0.02
-        v.co.y = v.co.y * 0.028
-        v.co.z = v.co.z * 0.0065
+        v.co.x = (v.co.x + 0.5) * 0.94 + 0.03
+        v.co.y = v.co.y * 0.039
+        v.co.z = v.co.z * 0.0068
     me_fl = bpy.data.meshes.new("SpearFlute_M")
     bm.to_mesh(me_fl)
     bm.free()
@@ -390,38 +542,46 @@ def make_spear_rig(
     flute_ob.parent = shaft_ob
     flute_ob.visible_shadow = False
 
-    # 2) Unstretched Faceted Diamond Lance Spearhead (local x in [0.0 .. head_len])
-    head_len = 0.150
+    # 2) Bold Greek/Medieval Barbed Faceted Leaf-Blade Spearhead (exact 0.140 m long x 0.068 m wide!)
+    head_len = 0.140
     bm = bmesh.new()
-    sections = [
-        (0.000, 0.017, 0.013),
-        (0.028, 0.042, 0.016),  # crisp aerodynamic wing flare
-        (0.068, 0.028, 0.014),
-    ]
-    rings = []
-    for xx, hz, hy in sections:
-        rings.append((
-            bm.verts.new((xx, 0.0, hz)),
-            bm.verts.new((xx, -hy, 0.0)),
-            bm.verts.new((xx, 0.0, -hz)),
-            bm.verts.new((xx, hy, 0.0)),
-        ))
-    for k in range(len(rings) - 1):
-        a, b = rings[k], rings[k + 1]
-        for j in range(4):
-            jn = (j + 1) % 4
-            bm.faces.new((a[j], a[jn], b[jn], b[j]))
-    bm.faces.new((rings[0][0], rings[0][3], rings[0][2], rings[0][1]))
-    v_tip = bm.verts.new((head_len, 0.0, 0.0))
-    last = rings[-1]
-    for j in range(4):
-        jn = (j + 1) % 4
-        bm.faces.new((last[j], last[jn], v_tip))
 
+    # Central spine stations: (x, hy) -> crisp diamond ridge facing camera (-Y) and back (+Y)
+    spine_pts = [
+        (0.000, 0.0155),
+        (0.030, 0.0175),
+        (0.066, 0.0150),
+        (0.104, 0.0100),
+    ]
+    sf = [bm.verts.new((xx, -hy, 0.0)) for xx, hy in spine_pts]
+    sb = [bm.verts.new((xx, +hy, 0.0)) for xx, hy in spine_pts]
+    v_tip = bm.verts.new((head_len, 0.0, 0.0))
+
+    # Symmetric barbed leaf edges on +Z and -Z (full width = 2 * 0.034 = 0.068 m!)
+    # Every edge has exact degree 2 (100% closed watertight 2-manifold, zero duplicate faces!)
+    root_verts = []
+    for sgn in (+1.0, -1.0):
+        v_root = bm.verts.new((0.000, 0.0, sgn * 0.0140))
+        v_notch = bm.verts.new((0.008, 0.0, sgn * 0.0135))   # barb undercut throat
+        v_barb = bm.verts.new((-0.012, 0.0, sgn * 0.0340))   # swept-back sharp barb (0.068m span!)
+        v_belly = bm.verts.new((0.032, 0.0, sgn * 0.0340))   # broad Greek leaf belly
+        v_mid = bm.verts.new((0.068, 0.0, sgn * 0.0270))
+        v_fore = bm.verts.new((0.104, 0.0, sgn * 0.0160))
+        root_verts.append(v_root)
+
+        # Front (-Y) and Back (+Y) 3D faceted bevel faces (unified outward normals via recalc below)
+        for sp in (sf, sb):
+            bm.faces.new((sp[0], v_root, v_notch))
+            bm.faces.new((sp[0], v_notch, sp[1]))
+            bm.faces.new((sp[1], v_notch, v_barb))
+            bm.faces.new((sp[1], v_barb, v_belly))
+            bm.faces.new((sp[1], v_belly, v_mid, sp[2]))
+            bm.faces.new((sp[2], v_mid, v_fore, sp[3]))
+            bm.faces.new((sp[3], v_fore, v_tip))
+
+    # Clean manifold root socket cap at x = 0.000
+    bm.faces.new((sf[0], root_verts[0], sb[0], root_verts[1]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    sharp = [e for e in bm.edges if e.calc_face_angle(0.0) > math.radians(32.0)]
-    if sharp:
-        bmesh.ops.bevel(bm, geom=sharp, offset=0.0020, segments=2, profile=0.58, affect="EDGES", clamp_overlap=True)
     me_h = bpy.data.meshes.new("SpearHead_M")
     bm.to_mesh(me_h)
     bm.free()
@@ -429,15 +589,81 @@ def make_spear_rig(
     sc.collection.objects.link(head_ob)
     head_ob.data.materials.append(m_head)
     head_ob.parent = pivot
-    _shade_auto_smooth(head_ob, angle_deg=30.0)
+    _shade_auto_smooth(head_ob, angle_deg=22.0)
 
-    # Glowing glacier-cyan diamond crystal core on spearhead
+    # 3) Sculpted Metallic Ferrule Collar (parented to SpearHead at local x = -0.048 .. +0.010)
     bm = bmesh.new()
-    g = bmesh.ops.create_cube(bm, size=1.0)
-    for v in g["verts"]:
-        v.co.x = v.co.x * 0.072 + 0.048
-        v.co.y = v.co.y * 0.034
-        v.co.z = v.co.z * 0.010
+    f_segs = 16
+    ferrule_profile = [
+        (-0.048, 0.0195),
+        (-0.044, 0.0260),
+        (-0.036, 0.0260),
+        (-0.033, 0.0215),
+        (-0.016, 0.0215),
+        (-0.013, 0.0275),
+        (-0.002, 0.0265),
+        (+0.010, 0.0160),
+    ]
+    f_rings = []
+    for xx, rr in ferrule_profile:
+        ring = []
+        for i in range(f_segs):
+            a = 2.0 * math.pi * i / f_segs
+            ring.append(bm.verts.new((xx, math.cos(a) * rr, math.sin(a) * rr)))
+        f_rings.append(ring)
+    for k in range(len(f_rings) - 1):
+        a, b = f_rings[k], f_rings[k + 1]
+        for i in range(f_segs):
+            inext = (i + 1) % f_segs
+            bm.faces.new((a[i], a[inext], b[inext], b[i]))
+    bm.faces.new(list(reversed(f_rings[0])))
+    bm.faces.new(f_rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me_fer = bpy.data.meshes.new("SpearFerrule_M")
+    bm.to_mesh(me_fer)
+    bm.free()
+    ferrule_ob = bpy.data.objects.new("SpearFerrule", me_fer)
+    sc.collection.objects.link(ferrule_ob)
+    ferrule_ob.data.materials.append(m_ferrule)
+    ferrule_ob.parent = head_ob
+    _shade_auto_smooth(ferrule_ob, angle_deg=28.0)
+
+    # Glowing glacier-cyan crystal diamond ridge inset on the leaf spearhead + ferrule ring band
+    bm = bmesh.new()
+    hc_sections = [
+        (0.018, 0.0065, 0.0185),
+        (0.048, 0.0085, 0.0176),
+        (0.084, 0.0040, 0.0132),
+    ]
+    hc_rings = []
+    for xx, hz, hy in hc_sections:
+        hc_rings.append((
+            bm.verts.new((xx, 0.0, hz)),
+            bm.verts.new((xx, -hy, 0.0)),
+            bm.verts.new((xx, 0.0, -hz)),
+            bm.verts.new((xx, hy, 0.0)),
+        ))
+    for k in range(len(hc_rings) - 1):
+        a, b = hc_rings[k], hc_rings[k + 1]
+        for j in range(4):
+            jn = (j + 1) % 4
+            bm.faces.new((a[j], a[jn], b[jn], b[j]))
+    bm.faces.new((hc_rings[0][0], hc_rings[0][3], hc_rings[0][2], hc_rings[0][1]))
+    v_hc_tip = bm.verts.new((0.104, 0.0, 0.0))
+    for j in range(4):
+        jn = (j + 1) % 4
+        bm.faces.new((hc_rings[-1][j], hc_rings[-1][jn], v_hc_tip))
+    # Subtle glowing cyan collar band inside the ferrule groove (x = -0.029 .. -0.020)
+    r_cb = 0.0232
+    cb0, cb1 = [], []
+    for i in range(f_segs):
+        a = 2.0 * math.pi * i / f_segs
+        cb0.append(bm.verts.new((-0.029, math.cos(a) * r_cb, math.sin(a) * r_cb)))
+        cb1.append(bm.verts.new((-0.020, math.cos(a) * r_cb, math.sin(a) * r_cb)))
+    for i in range(f_segs):
+        inext = (i + 1) % f_segs
+        bm.faces.new((cb0[i], cb0[inext], cb1[inext], cb1[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me_hc = bpy.data.meshes.new("SpearHeadCore_M")
     bm.to_mesh(me_hc)
     bm.free()
@@ -451,9 +677,32 @@ def make_spear_rig(
         "pivot": pivot,
         "shaft": shaft_ob,
         "head": head_ob,
+        "ferrule": ferrule_ob,
         "head_len": head_len,
         "inlay_em": get_emission_node(m_inlay),
     }
+
+
+def _ray_box_max_dist(ox: float, oz: float, dx: float, dz: float, lim: float) -> float:
+    """Distance from (ox, oz) along unit ray (dx, dz) to inner square arena border [-lim, +lim]^2."""
+    t_max = 10.0
+    if abs(dx) > 1e-6:
+        tx = ((lim if dx > 0.0 else -lim) - ox) / dx
+        if tx > 0.0:
+            t_max = min(t_max, tx)
+    if abs(dz) > 1e-6:
+        tz = ((lim if dz > 0.0 else -lim) - oz) / dz
+        if tz > 0.0:
+            t_max = min(t_max, tz)
+    return t_max
+
+
+def _smooth_min(a: float, b: float, k: float = 0.045) -> float:
+    """C1 polynomial smooth-min that never exceeds min(a, b) (smooth telescoping without wall pop!)."""
+    if k <= 1e-6:
+        return min(a, b)
+    h = max(k - abs(a - b), 0.0) / k
+    return min(a, b) - h * h * k * 0.25
 
 
 def make_trail_ribbon_mesh(sc: bpy.types.Scene, name: str, n_pts: int, mat: bpy.types.Material) -> bpy.types.Object:
@@ -485,29 +734,46 @@ def make_trail_ribbon_mesh(sc: bpy.types.Scene, name: str, n_pts: int, mat: bpy.
     return ob
 
 
-def update_trail_ribbon(ob: bpy.types.Object, pts_xz: np.ndarray, max_half_w: float, alive_s: float) -> None:
-    """Update the 2*N ribbon vertices in-place cleanly (zero object churn)."""
+def update_trail_ribbon(
+    ob: bpy.types.Object,
+    pts_xz: np.ndarray,
+    max_half_w: float,
+    alive_s: float,
+    arena_lim: float = 0.908,
+) -> None:
+    """Update the 2*N ribbon vertices in-place cleanly, clamped inside the inner arena border."""
     n = pts_xz.shape[0]
+    clamped = np.clip(pts_xz.astype(np.float64), -arena_lim, arena_lim)
     coords = np.empty((2 * n, 3), dtype=np.float32)
     y_val = -0.065
     for k in range(n):
-        px, pz = float(pts_xz[k, 0]), float(pts_xz[k, 1])
+        px, pz = float(clamped[k, 0]), float(clamped[k, 1])
         if k == 0:
-            tx, tz = float(pts_xz[1, 0]) - px, float(pts_xz[1, 1]) - pz
+            tx, tz = float(clamped[1, 0]) - px, float(clamped[1, 1]) - pz
         elif k == n - 1:
-            tx, tz = px - float(pts_xz[n - 2, 0]), pz - float(pts_xz[n - 2, 1])
+            tx, tz = px - float(clamped[n - 2, 0]), pz - float(clamped[n - 2, 1])
         else:
-            tx = float(pts_xz[k + 1, 0]) - float(pts_xz[k - 1, 0])
-            tz = float(pts_xz[k + 1, 1]) - float(pts_xz[k - 1, 1])
+            tx = float(clamped[k + 1, 0]) - float(clamped[k - 1, 0])
+            tz = float(clamped[k + 1, 1]) - float(clamped[k - 1, 1])
         tl = math.hypot(tx, tz)
         if tl < 1e-6:
             nx, nz = 0.0, 1.0
         else:
             nx, nz = -tz / tl, tx / tl
         u = k / float(n - 1)
-        hw = max_half_w * (u ** 1.35) * alive_s
-        coords[2 * k] = (px - nx * hw, y_val, pz - nz * hw)
-        coords[2 * k + 1] = (px + nx * hw, y_val, pz + nz * hw)
+        # Soft feather right at tip (u > 0.88) prevents sharp triangular spike artifacts on tight spins
+        tip_taper = 1.0 if u <= 0.88 else max(0.25, 1.0 - 0.75 * ((u - 0.88) / 0.12))
+        hw = max_half_w * (u ** 1.45) * tip_taper * alive_s
+        coords[2 * k] = (
+            max(-arena_lim, min(arena_lim, px - nx * hw)),
+            y_val,
+            max(-arena_lim, min(arena_lim, pz - nz * hw)),
+        )
+        coords[2 * k + 1] = (
+            max(-arena_lim, min(arena_lim, px + nx * hw)),
+            y_val,
+            max(-arena_lim, min(arena_lim, pz + nz * hw)),
+        )
     ob.data.vertices.foreach_set("co", coords.ravel())
     ob.data.update()
 
@@ -703,19 +969,31 @@ def main() -> None:
             cam_base_loc.z + float(cam_shake[fr, 1]),
         ))
 
-        # Update Fighter 0 (SWORD)
+        # Update Fighter 0 (SWORD) — keep sculpted broadsword sleek & clamped cleanly inside arena border
+        arena_lim = arena_half - 0.022
         s0 = float(alive_scale[fr, 0])
+        sw_x, sw_z = float(pos[fr, 0, 0]), float(pos[fr, 0, 1])
+        sw_th = float(angle[fr, 0])
         sword_root.hide_render = (s0 <= 0.01)
-        sword_root.location = Vector((float(pos[fr, 0, 0]), orb_y, float(pos[fr, 0, 1])))
+        sword_root.location = Vector((sw_x, orb_y, sw_z))
         sword_root.scale = Vector((s0, s0, s0))
         # Rotate around +Y by -theta so local +X points at (cos(theta), 0, sin(theta))
-        sword_rig["pivot"].rotation_euler = (0.0, -float(angle[fr, 0]), 0.0)
+        sword_rig["pivot"].rotation_euler = (0.0, -sw_th, 0.0)
 
         dmg_now = int(sword_dmg[fr])
         dmg_boost = max(0, dmg_now - sword_base_dmg)
-        blade_w_scale = 1.0 + 0.032 * dmg_boost
-        sword_rig["blade"].scale = Vector((1.0, 1.0, blade_w_scale))
+        blade_w_scale = 1.0 + 0.016 * dmg_boost
+        blade_l_target = 1.0 + 0.014 * dmg_boost
+        x_bbase = float(sword_rig["x_blade_base"])
+        b_len = float(sword_rig["blade_len"])
+        sw_wall_d = _ray_box_max_dist(sw_x, sw_z, math.cos(sw_th), math.sin(sw_th), arena_lim) / max(0.05, s0)
+        sw_tip_target = x_bbase + b_len * blade_l_target
+        sw_tip_clamped = _smooth_min(sw_tip_target, sw_wall_d, k=0.040)
+        blade_l_scale = max(0.35, min(blade_l_target, (sw_tip_clamped - x_bbase) / max(1e-4, b_len)))
+        sword_rig["blade"].scale = Vector((blade_l_scale, 1.0, blade_w_scale))
         sword_rig["blade"].hide_render = (s0 <= 0.01)
+        for hp_ob in sword_rig["hilt_parts"]:
+            hp_ob.hide_render = (s0 <= 0.01)
 
         f0 = float(hit_flash[fr, 0])
         p_fl = float(parry_flash[fr])
@@ -725,20 +1003,34 @@ def main() -> None:
         sword_rig["fuller_em"].inputs["Color"].default_value = mix_rgb(gold_lin, gold_hot_lin, min(1.0, heat0 * 0.5 + p_fl * 0.6))
         sword_rig["fuller_em"].inputs["Strength"].default_value = 2.0 + 2.8 * heat0 + 2.2 * p_fl
 
-        # Update Fighter 1 (SPEAR)
+        # Update Fighter 1 (SPEAR) — smooth visual shaft clamp so barbed spearhead NEVER pokes outside arena!
         s1 = float(alive_scale[fr, 1])
+        sp_x, sp_z = float(pos[fr, 1, 0]), float(pos[fr, 1, 1])
+        sp_th = float(angle[fr, 1])
         spear_root.hide_render = (s1 <= 0.01)
-        spear_root.location = Vector((float(pos[fr, 1, 0]), orb_y, float(pos[fr, 1, 1])))
+        spear_root.location = Vector((sp_x, orb_y, sp_z))
         spear_root.scale = Vector((s1, s1, s1))
-        spear_rig["pivot"].rotation_euler = (0.0, -float(angle[fr, 1]), 0.0)
+        spear_rig["pivot"].rotation_euler = (0.0, -sp_th, 0.0)
 
         reach_now = float(spear_reach[fr])
         head_len = float(spear_rig["head_len"])
-        shaft_len = max(0.05, reach_now - head_len + 0.015)
-        spear_rig["shaft"].scale = Vector((shaft_len, 1.0, 1.0))
-        spear_rig["head"].location = Vector((ball_r + reach_now - head_len, 0.0, 0.0))
-        spear_rig["shaft"].hide_render = (s1 <= 0.01)
-        spear_rig["head"].hide_render = (s1 <= 0.01)
+        sp_wall_d = _ray_box_max_dist(sp_x, sp_z, math.cos(sp_th), math.sin(sp_th), arena_lim) / max(0.05, s1)
+        tip_dist = min(_smooth_min(ball_r + reach_now, sp_wall_d, k=0.045), sp_wall_d)
+        vis_reach = max(0.0, tip_dist - ball_r)
+
+        # Keep full-size leaf spearhead whenever space permits; smoothly tuck only if pinned flush to wall
+        sp_hidden = (s1 <= 0.01) or (vis_reach < 0.012)
+        if not sp_hidden:
+            head_sc = max(0.08, min(1.0, vis_reach / (head_len + 0.048)))
+            eff_head_len = head_len * head_sc
+            head_x = ball_r + vis_reach - eff_head_len
+            shaft_len = max(0.002, head_x - (ball_r + 0.002) - 0.010 * head_sc)
+            spear_rig["shaft"].scale = Vector((shaft_len, 1.0, 1.0))
+            spear_rig["head"].location = Vector((head_x, 0.0, 0.0))
+            spear_rig["head"].scale = Vector((head_sc, head_sc, head_sc))
+        spear_rig["shaft"].hide_render = sp_hidden or (vis_reach < 0.035)
+        spear_rig["head"].hide_render = sp_hidden
+        spear_rig["ferrule"].hide_render = sp_hidden
 
         f1 = float(hit_flash[fr, 1])
         reach_prog = min(1.0, max(0.0, (reach_now - spear_base_reach) / 0.52))
@@ -747,13 +1039,13 @@ def main() -> None:
         spear_rig["inlay_em"].inputs["Color"].default_value = mix_rgb(cyan_lin, cyan_hot_lin, min(1.0, reach_prog * 0.4 + p_fl * 0.6))
         spear_rig["inlay_em"].inputs["Strength"].default_value = 2.3 + 2.2 * reach_prog + 2.2 * p_fl
 
-        # Update Motion-Trail Ribbons
+        # Update Motion-Trail Ribbons (clamped strictly inside arena border!)
         trail_sw.hide_render = (s0 <= 0.05)
         if not trail_sw.hide_render:
-            update_trail_ribbon(trail_sw, trail_pts[fr, 0], max_half_w=0.022 * blade_w_scale, alive_s=s0)
+            update_trail_ribbon(trail_sw, trail_pts[fr, 0], max_half_w=0.015 * blade_w_scale, alive_s=s0, arena_lim=arena_lim)
         trail_sp.hide_render = (s1 <= 0.05)
         if not trail_sp.hide_render:
-            update_trail_ribbon(trail_sp, trail_pts[fr, 1], max_half_w=0.020, alive_s=s1)
+            update_trail_ribbon(trail_sp, trail_pts[fr, 1], max_half_w=0.016, alive_s=s1, arena_lim=arena_lim)
 
         # Update Shockwave Ring Pool
         for k in range(max_rings):

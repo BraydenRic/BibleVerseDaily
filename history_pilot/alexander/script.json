@@ -1,0 +1,542 @@
+{
+  "episode_id": "alexander_three_wives",
+  "title": "Alexander the Great — The Three Wives",
+  "sources": [
+    "Arrian, Anabasis of Alexander (Books 4 & 7)",
+    "Plutarch, Life of Alexander (Chapters 47, 70, 76–77)",
+    "Quintus Curtius Rufus, History of Alexander (Book 8.4 — Macedonian bread-cutting marriage rite)"
+  ],
+  "voice_config": {
+    "selected_voice": "bbc_velvet",
+    "engine": "kokoro_onnx",
+    "lang": "en-gb",
+    "speed": 1.12,
+    "blend": {
+      "bm_george": 0.65,
+      "bm_daniel": 0.35
+    },
+    "sentence_pause": 0.09,
+    "clause_pause": 0.05,
+    "lead_in_s": 0.16
+  },
+  "audio_mastering": {
+    "sample_rate": 48000,
+    "target_lufs": -14.0,
+    "true_peak_db": -1.0,
+    "target_lra": 9.0,
+    "voice_phone_bass_warmth": 0.0,
+    "sidechain_lookahead_ms": 25.0,
+    "music_under_voice_db": -24.0,
+    "music_in_pause_db": -15.5
+  },
+  "shots": [
+    {
+      "id": 1,
+      "slug": "hook_crown_flame",
+      "scene": "Shadowed Portrait / Crown & Flame — Hook",
+      "era_date": "327–323 BCE",
+      "text": "Alexander the Great took three wives — two in one afternoon — and one murdered the other.",
+      "say": "Alexander the Great took three wives, two in one afternoon, and one murdered the other.",
+      "phrases": [
+        "Alexander the Great",
+        "took three wives",
+        "two in one afternoon",
+        "and one murdered the other."
+      ],
+      "highlight_words": [
+        "three wives",
+        "one afternoon",
+        "murdered"
+      ],
+      "post_pause_s": 0.28,
+      "sfx": [
+        "dark_cello_bloom",
+        "distant_torch_air"
+      ],
+      "musical_act": "hook"
+    },
+    {
+      "id": 2,
+      "slug": "sogdian_rock_cliff",
+      "scene": "Sogdian Rock Ice Cliff, 327 BCE",
+      "era_date": "327 BCE",
+      "text": "In 327 BC, rebels mocked him: bring winged soldiers.",
+      "say": "In three twenty-seven BC, rebels mocked him: bring winged soldiers.",
+      "phrases": [
+        "In 327 BC,",
+        "rebels mocked him:",
+        "bring winged soldiers."
+      ],
+      "highlight_words": [
+        "327 BC",
+        "winged soldiers"
+      ],
+      "post_pause_s": 0.22,
+      "sfx": [
+        "icy_mountain_wind"
+      ],
+      "musical_act": "sogdian"
+    },
+    {
+      "id": 3,
+      "slug": "climbers_sheer_ice",
+      "scene": "300 Climbers Scaling Sheer Ice at Night",
+      "era_date": "327 BCE",
+      "text": "That night, three hundred climbers scaled sheer ice on iron pegs.",
+      "say": "That night, three hundred climbers scaled sheer ice on iron pegs.",
+      "phrases": [
+        "That night, three hundred climbers",
+        "scaled sheer ice",
+        "on iron pegs."
+      ],
+      "highlight_words": [
+        "three hundred",
+        "sheer ice",
+        "iron pegs"
+      ],
+      "post_pause_s": 0.22,
+      "sfx": [
+        "icy_mountain_wind",
+        "iron_peg_clinks"
+      ],
+      "musical_act": "sogdian"
+    },
+    {
+      "id": 4,
+      "slug": "roxana_torchlight",
+      "scene": "Roxana Unveiled by Torchlight",
+      "era_date": "327 BCE",
+      "text": "At dawn, he wed Roxana of Bactria — cutting bread with his sword.",
+      "say": "At dawn, he wed Roxana of Bactria, cutting bread with his sword.",
+      "phrases": [
+        "At dawn, he wed",
+        "Roxana of Bactria",
+        "cutting bread with his sword."
+      ],
+      "highlight_words": [
+        "Roxana",
+        "Bactria",
+        "sword"
+      ],
+      "post_pause_s": 0.24,
+      "sfx": [
+        "blade_whisper",
+        "warm_torch"
+      ],
+      "musical_act": "roxana"
+    },
+    {
+      "id": 5,
+      "slug": "march_across_persia",
+      "scene": "March Across Ancient Persia / Golden Dust",
+      "era_date": "326–324 BCE",
+      "text": "Soon his empire fractured between Macedonians and Persians.",
+      "say": "Soon his empire fractured between Macedonians and Persians.",
+      "phrases": [
+        "Soon his empire fractured",
+        "between Macedonians and Persians."
+      ],
+      "highlight_words": [
+        "empire",
+        "Macedonians",
+        "Persians"
+      ],
+      "post_pause_s": 0.22,
+      "sfx": [
+        "desert_dust_air"
+      ],
+      "musical_act": "empire"
+    },
+    {
+      "id": 6,
+      "slug": "susa_silk_pavilion",
+      "scene": "Susa Mass Wedding — Massive Golden Silk Pavilion, 324 BCE",
+      "era_date": "324 BCE",
+      "text": "At Susa, ninety-two golden couches filled a mile-wide silk pavilion.",
+      "say": "At Soosa, ninety-two golden couches filled a mile-wide silk pavilion.",
+      "phrases": [
+        "At Susa, ninety-two golden couches",
+        "filled a mile-wide silk pavilion."
+      ],
+      "highlight_words": [
+        "Susa",
+        "ninety-two",
+        "silk pavilion"
+      ],
+      "post_pause_s": 0.22,
+      "sfx": [
+        "golden_pavilion_chime"
+      ],
+      "musical_act": "susa"
+    },
+    {
+      "id": 7,
+      "slug": "two_persian_princesses",
+      "scene": "The Two Persian Princesses — Stateira II & Parysatis II",
+      "era_date": "324 BCE",
+      "text": "In one afternoon, he wed Darius's daughter Stateira — and Parysatis.",
+      "say": "In one afternoon, he wed Duh-rye-us's daughter Statyra, and Parissatiss.",
+      "phrases": [
+        "In one afternoon,",
+        "he wed Darius's daughter Stateira",
+        "and Parysatis."
+      ],
+      "highlight_words": [
+        "Stateira",
+        "Parysatis"
+      ],
+      "post_pause_s": 0.24,
+      "sfx": [
+        "golden_pavilion_shimmer"
+      ],
+      "musical_act": "susa"
+    },
+    {
+      "id": 8,
+      "slug": "ten_thousand_soldiers_toast",
+      "scene": "10,000 Soldiers Toasting in Torchlight",
+      "era_date": "324 BCE",
+      "text": "Eighty generals and ten thousand men wed Persians — fusing East and West.",
+      "say": "Eighty generals and ten thousand men wed Persians, fusing East and West.",
+      "phrases": [
+        "Eighty generals and ten thousand",
+        "men wed Persians",
+        "fusing East and West."
+      ],
+      "highlight_words": [
+        "ten thousand",
+        "East and West"
+      ],
+      "post_pause_s": 0.28,
+      "sfx": [
+        "bronze_goblet_shimmer"
+      ],
+      "musical_act": "susa_crest"
+    },
+    {
+      "id": 9,
+      "slug": "babylon_fever_bed",
+      "scene": "Babylon Fever Bed, June 323 BCE",
+      "era_date": "June 323 BCE",
+      "text": "In 323 BC, fever struck him down in Babylon at thirty-two.",
+      "say": "In three twenty-three BC, fever struck him down in Babylon at thirty-two.",
+      "phrases": [
+        "In 323 BC,",
+        "fever struck him down",
+        "in Babylon at thirty-two."
+      ],
+      "highlight_words": [
+        "323 BC",
+        "Babylon",
+        "thirty-two"
+      ],
+      "post_pause_s": 0.24,
+      "sfx": [
+        "fever_pulse"
+      ],
+      "musical_act": "babylon"
+    },
+    {
+      "id": 10,
+      "slug": "deathbed_signet_ring",
+      "scene": "Deathbed Whisper — Golden Signet Ring",
+      "era_date": "June 323 BCE",
+      "text": "He slipped off his signet ring and whispered: to the strongest.",
+      "say": "He slipped off his signet ring and whispered: to the strongest.",
+      "phrases": [
+        "He slipped off his",
+        "signet ring and whispered:",
+        "to the strongest."
+      ],
+      "highlight_words": [
+        "signet ring",
+        "the strongest"
+      ],
+      "post_pause_s": 0.34,
+      "sfx": [
+        "signet_ring_clink"
+      ],
+      "musical_act": "whisper"
+    },
+    {
+      "id": 11,
+      "slug": "roxana_forged_letter",
+      "scene": "Roxana Forging the Letter by Oil Lamp",
+      "era_date": "323 BCE",
+      "text": "Weeks later, pregnant Roxana forged his seal — summoning Stateira alone.",
+      "say": "Weeks later, pregnant Roxana forged his seal, summoning Statyra alone.",
+      "phrases": [
+        "Weeks later, pregnant Roxana",
+        "forged his seal",
+        "summoning Stateira alone."
+      ],
+      "highlight_words": [
+        "Roxana",
+        "forged",
+        "Stateira"
+      ],
+      "post_pause_s": 0.22,
+      "sfx": [
+        "oil_lamp_crackle",
+        "wax_seal_press"
+      ],
+      "musical_act": "betrayal"
+    },
+    {
+      "id": 12,
+      "slug": "dark_stone_well",
+      "scene": "Dark Stone Well / Rippling Water & Echo",
+      "era_date": "323 BCE",
+      "text": "Stateira walked in. Roxana had her killed and sealed down a stone well.",
+      "say": "Statyra walked in. Roxana had her killed and sealed down a stone well.",
+      "phrases": [
+        "Stateira walked in.",
+        "Roxana had her killed",
+        "and sealed down a stone well."
+      ],
+      "highlight_words": [
+        "Roxana",
+        "killed",
+        "stone well"
+      ],
+      "post_pause_s": 0.3,
+      "sfx": [
+        "stone_well_droplet",
+        "stone_seal_thud"
+      ],
+      "musical_act": "well"
+    },
+    {
+      "id": 13,
+      "slug": "babylon_ruins_coda",
+      "scene": "Silent Ruins of Babylon at Dusk — Haunting Coda",
+      "era_date": "310 BCE",
+      "text": "Within a decade, Roxana and her son were murdered too — his empire dust.",
+      "say": "Within a decade, Roxana and her son were murdered too, his empire dust.",
+      "phrases": [
+        "Within a decade,",
+        "Roxana and her son",
+        "were murdered too",
+        "his empire dust."
+      ],
+      "highlight_words": [
+        "murdered too",
+        "dust"
+      ],
+      "post_pause_s": 0.95,
+      "sfx": [
+        "dusk_desert_wind"
+      ],
+      "musical_act": "coda"
+    }
+  ],
+  "computed_timeline": {
+    "total_duration_s": 57.467,
+    "master_qa": {
+      "duration_s": 57.467,
+      "output_i_lufs": -13.91,
+      "output_tp_db": -2.46,
+      "output_lra": 0.9,
+      "norm_type": "linear",
+      "stereo_corr": 0.991,
+      "peak_dbfs": -2.46
+    },
+    "slots": [
+      {
+        "id": 1,
+        "slug": "hook_crown_flame",
+        "scene": "Shadowed Portrait / Crown & Flame — Hook",
+        "text": "Alexander the Great took three wives — two in one afternoon — and one murdered the other.",
+        "start_s": 0.0,
+        "speech_start_s": 0.16,
+        "speech_end_s": 4.981,
+        "end_s": 5.261,
+        "duration_s": 5.261,
+        "speech_s": 4.821,
+        "post_pause_s": 0.28,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.46
+      },
+      {
+        "id": 2,
+        "slug": "sogdian_rock_cliff",
+        "scene": "Sogdian Rock Ice Cliff, 327 BCE",
+        "text": "In 327 BC, rebels mocked him: bring winged soldiers.",
+        "start_s": 5.261,
+        "speech_start_s": 5.261,
+        "speech_end_s": 9.401,
+        "end_s": 9.621,
+        "duration_s": 4.36,
+        "speech_s": 4.14,
+        "post_pause_s": 0.22,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.22
+      },
+      {
+        "id": 3,
+        "slug": "climbers_sheer_ice",
+        "scene": "300 Climbers Scaling Sheer Ice at Night",
+        "text": "That night, three hundred climbers scaled sheer ice on iron pegs.",
+        "start_s": 9.621,
+        "speech_start_s": 9.621,
+        "speech_end_s": 13.319,
+        "end_s": 13.539,
+        "duration_s": 3.918,
+        "speech_s": 3.697,
+        "post_pause_s": 0.22,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.1
+      },
+      {
+        "id": 4,
+        "slug": "roxana_torchlight",
+        "scene": "Roxana Unveiled by Torchlight",
+        "text": "At dawn, he wed Roxana of Bactria — cutting bread with his sword.",
+        "start_s": 13.539,
+        "speech_start_s": 13.539,
+        "speech_end_s": 17.222,
+        "end_s": 17.462,
+        "duration_s": 3.924,
+        "speech_s": 3.684,
+        "post_pause_s": 0.24,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.11
+      },
+      {
+        "id": 5,
+        "slug": "march_across_persia",
+        "scene": "March Across Ancient Persia / Golden Dust",
+        "text": "Soon his empire fractured between Macedonians and Persians.",
+        "start_s": 17.462,
+        "speech_start_s": 17.462,
+        "speech_end_s": 21.167,
+        "end_s": 21.387,
+        "duration_s": 3.924,
+        "speech_s": 3.704,
+        "post_pause_s": 0.22,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.11
+      },
+      {
+        "id": 6,
+        "slug": "susa_silk_pavilion",
+        "scene": "Susa Mass Wedding — Massive Golden Silk Pavilion, 324 BCE",
+        "text": "At Susa, ninety-two golden couches filled a mile-wide silk pavilion.",
+        "start_s": 21.387,
+        "speech_start_s": 21.387,
+        "speech_end_s": 25.689,
+        "end_s": 25.909,
+        "duration_s": 4.522,
+        "speech_s": 4.302,
+        "post_pause_s": 0.22,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.26
+      },
+      {
+        "id": 7,
+        "slug": "two_persian_princesses",
+        "scene": "The Two Persian Princesses — Stateira II & Parysatis II",
+        "text": "In one afternoon, he wed Darius's daughter Stateira — and Parysatis.",
+        "start_s": 25.909,
+        "speech_start_s": 25.909,
+        "speech_end_s": 30.131,
+        "end_s": 30.371,
+        "duration_s": 4.462,
+        "speech_s": 4.222,
+        "post_pause_s": 0.24,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.25
+      },
+      {
+        "id": 8,
+        "slug": "ten_thousand_soldiers_toast",
+        "scene": "10,000 Soldiers Toasting in Torchlight",
+        "text": "Eighty generals and ten thousand men wed Persians — fusing East and West.",
+        "start_s": 30.371,
+        "speech_start_s": 30.371,
+        "speech_end_s": 34.946,
+        "end_s": 35.226,
+        "duration_s": 4.855,
+        "speech_s": 4.575,
+        "post_pause_s": 0.28,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.35
+      },
+      {
+        "id": 9,
+        "slug": "babylon_fever_bed",
+        "scene": "Babylon Fever Bed, June 323 BCE",
+        "text": "In 323 BC, fever struck him down in Babylon at thirty-two.",
+        "start_s": 35.226,
+        "speech_start_s": 35.226,
+        "speech_end_s": 39.57,
+        "end_s": 39.81,
+        "duration_s": 4.584,
+        "speech_s": 4.344,
+        "post_pause_s": 0.24,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.28
+      },
+      {
+        "id": 10,
+        "slug": "deathbed_signet_ring",
+        "scene": "Deathbed Whisper — Golden Signet Ring",
+        "text": "He slipped off his signet ring and whispered: to the strongest.",
+        "start_s": 39.81,
+        "speech_start_s": 39.81,
+        "speech_end_s": 42.921,
+        "end_s": 43.261,
+        "duration_s": 3.451,
+        "speech_s": 3.111,
+        "post_pause_s": 0.34,
+        "recommended_flow_clip": "3s",
+        "est_rife_stretch_with_xfade": 1.33
+      },
+      {
+        "id": 11,
+        "slug": "roxana_forged_letter",
+        "scene": "Roxana Forging the Letter by Oil Lamp",
+        "text": "Weeks later, pregnant Roxana forged his seal — summoning Stateira alone.",
+        "start_s": 43.261,
+        "speech_start_s": 43.261,
+        "speech_end_s": 47.603,
+        "end_s": 47.823,
+        "duration_s": 4.562,
+        "speech_s": 4.342,
+        "post_pause_s": 0.22,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.27
+      },
+      {
+        "id": 12,
+        "slug": "dark_stone_well",
+        "scene": "Dark Stone Well / Rippling Water & Echo",
+        "text": "Stateira walked in. Roxana had her killed and sealed down a stone well.",
+        "start_s": 47.823,
+        "speech_start_s": 47.823,
+        "speech_end_s": 52.074,
+        "end_s": 52.374,
+        "duration_s": 4.551,
+        "speech_s": 4.251,
+        "post_pause_s": 0.3,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.27
+      },
+      {
+        "id": 13,
+        "slug": "babylon_ruins_coda",
+        "scene": "Silent Ruins of Babylon at Dusk — Haunting Coda",
+        "text": "Within a decade, Roxana and her son were murdered too — his empire dust.",
+        "start_s": 52.374,
+        "speech_start_s": 52.374,
+        "speech_end_s": 56.517,
+        "end_s": 57.467,
+        "duration_s": 5.093,
+        "speech_s": 4.143,
+        "post_pause_s": 0.95,
+        "recommended_flow_clip": "4s",
+        "est_rife_stretch_with_xfade": 1.41
+      }
+    ]
+  }
+}

@@ -70,97 +70,65 @@ def make_hud_fn(sim: np.lib.npyio.NpzFile):
         rf = float(red_fill[fr_c])
         bgr = float(blue_gap_ratio[fr_c])
 
-        # Hook stays crisp across opening + duel, then fades gently after climax so aftermath breathes!
-        hook_alpha = 1.0
-        if fr_c >= shatter_frame:
-            hook_alpha = max(0.0, 1.0 - min(1.0, (t - t_shatter) / 0.24))
+        # Opening hook fades cleanly out by ~4.2s so the frame breathes completely!
+        if t <= 3.30:
+            hook_alpha = 1.0
+        elif t < 4.20:
+            u = (t - 3.30) / 0.90
+            hook_alpha = 1.0 - (u * u * (3.0 - 2.0 * u))
+        else:
+            hook_alpha = 0.0
 
         red_pct = 100 if (winner == 1 and fr_c >= shatter_frame) else min(99, int(round(rf * 100.0)))
         blue_pct = int(round(bgr * 100.0))
 
-        # Dual Cards: RED: GROW (XX% RING FILL) vs BLUE: SHRINK (XX% OF GAP WIDTH)
-        # Red bar GROWS toward 100% fill; Blue bar SHRINKS visually alongside its diameter!
-        ms_s = f"{blue_margin_ms / 1000.0:.2f}s"
-        if winner == 1 and fr_c >= shatter_frame:
-            red_stat = "RING SHATTERED!"
-        else:
-            red_stat = "RING FILL"
-
-        if winner == 2 and fr_c >= shatter_frame:
-            blue_stat = "ESCAPED THE GAP!"
-        elif winner == 1 and fr_c >= shatter_frame:
-            blue_stat = f"{ms_s} TOO LATE"
-        elif bgr < 1.0:
-            blue_stat = "OF GAP · CAN FIT!"
-        else:
-            blue_stat = "OF GAP WIDTH"
-
+        # Single compact borderless dual-stat line: "RED 99%  ·  BLUE 47%" (NO cards, NO boxes, NO bars!)
         duel_cards = (
             {
-                "name": "RED: GROW",
+                "name": "RED",
+                "minimal_name": "RED",
                 "rgb": RGB_RED,
                 "hp_text": f"{red_pct}%",
+                "minimal_val": f"{red_pct}%",
                 "hp_frac": min(1.0, rf if fr_c < shatter_frame else (1.0 if winner == 1 else rf)),
-                "stat_text": red_stat,
+                "stat_text": "RING FILL",
             },
             {
-                "name": "BLUE: SHRINK",
+                "name": "BLUE",
+                "minimal_name": "BLUE",
                 "rgb": RGB_BLUE,
                 "hp_text": f"{blue_pct}%",
+                "minimal_val": f"{blue_pct}%",
                 "hp_frac": max(0.08, min(1.0, bgr / max(1.0, blue_gap_start))),
-                "stat_text": blue_stat,
+                "stat_text": "GAP RATIO",
             },
         )
 
-        # Mutually exclusive narrative tension banners (Y = 492..536, 16px cleanly below duel_cards!)
+        # Only 2 genuine climax beats (borderless accent, ZERO top+bottom duplication!):
+        #   1) 99% pre-shatter tension ("RED AT 99%") in vacated hook slot
+        #   2) Winner reveal ("RED WINS" / "BLUE ESCAPES") subtly below arena
         banner_text = ""
-        banner_rgb = RGB_CHARCOAL
+        banner_rgb = RGB_RED if winner == 1 else RGB_BLUE
         banner_alpha = 0.0
-
-        if t < t_intro_end - 0.06:
-            banner_text = "TEAM RED OR TEAM BLUE?"
-            banner_rgb = RGB_CHARCOAL
-            banner_alpha = _fade_window(t, 0.04, t_intro_end - 0.06, fade_in=0.16, fade_out=0.18)
-        elif fr_c >= shatter_frame:
-            if winner == 1:
-                ms_s = f"{blue_margin_ms / 1000.0:.2f}s"
-                banner_text = f"BLUE WAS {ms_s} FROM ESCAPING"
-                banner_rgb = RGB_RED
-                banner_alpha = min(1.0, (t - t_shatter) / 0.22)
-            else:
-                banner_text = f"ESCAPED WITH RED AT {red_pct_at_finish}%!"
-                banner_rgb = RGB_BLUE
-                banner_alpha = min(1.0, (t - t_shatter) / 0.22)
-        elif rf >= 0.94:
-            banner_text = f"RED AT {red_pct}%!"
-            banner_rgb = RGB_AMBER if red_pct < 98 else RGB_RED
-            base_a = min(1.0, (rf - 0.94) / 0.025)
-            pulse = 0.86 + 0.14 * math.sin(2.0 * math.pi * 4.5 * t)
-            banner_alpha = base_a * pulse
-        elif t_nm2 - 0.04 <= t <= t_nm2 + 1.35:
-            banner_text = "SO CLOSE!"
-            banner_rgb = RGB_BLUE
-            banner_alpha = _fade_window(t, t_nm2 - 0.04, t_nm2 + 1.35, fade_in=0.08, fade_out=0.22)
-        elif t_nm1 - 0.04 <= t <= t_nm1 + 1.30:
-            banner_text = "SO CLOSE!"
-            banner_rgb = RGB_BLUE
-            banner_alpha = _fade_window(t, t_nm1 - 0.04, t_nm1 + 1.30, fade_in=0.08, fade_out=0.22)
-        elif t_can_fit - 0.02 <= t <= t_can_fit + 1.60:
-            banner_text = "BLUE CAN FIT NOW!"
-            banner_rgb = RGB_BLUE
-            banner_alpha = _fade_window(t, t_can_fit - 0.02, t_can_fit + 1.60, fade_in=0.10, fade_out=0.24)
-
-        # Clean Winner Footer Pill (Y = 1442..1496, strictly above TikTok/IG caption block!)
         footer_text = ""
         footer_alpha = 0.0
+
         if fr_c >= shatter_frame:
-            footer_text = "RED SHATTERS IT!" if winner == 1 else f"BLUE ESCAPES AT {red_pct_at_finish}%!"
-            footer_alpha = min(1.0, max(0.0, (t - t_shatter - 0.06) / 0.26))
+            footer_text = "RED WINS" if winner == 1 else "BLUE ESCAPES"
             banner_rgb = RGB_RED if winner == 1 else RGB_BLUE
+            footer_alpha = min(1.0, max(0.0, (t - t_shatter) / 0.18))
+        elif rf >= 0.94:
+            banner_text = "BREAKING POINT"
+            banner_rgb = RGB_AMBER if red_pct < 98 else RGB_RED
+            base_a = min(1.0, (rf - 0.94) / 0.025)
+            pulse = 0.88 + 0.12 * math.sin(2.0 * math.pi * 4.5 * t)
+            banner_alpha = base_a * pulse
 
         return dict(
-            hook_text=HOOK_TEXT,
+            minimal=True,
+            hook_text=HOOK_TEXT if hook_alpha > 0.02 else "",
             hook_alpha=hook_alpha,
+            label_text="FILL  ·  GAP",
             duel_cards=duel_cards,
             banner_text=banner_text,
             banner_rgb=banner_rgb,

@@ -66,64 +66,49 @@ def make_hud_fn(sim: np.lib.npyio.NpzFile):
         cnt = int(bounce_count[fr_c])
         miss_mm = float(closest_miss_mm[fr_c])
 
-        # Hook stays razor-crisp through all 3 near-misses, then fades softly on exact corner hit!
-        hook_alpha = 1.0
-        if fr_c >= corner_frame:
-            hook_alpha = max(0.0, 1.0 - min(1.0, (t - t_corner) / 0.22))
-
-        # Compact watch-complication label (includes live BOUNCE count!) + pure tabular numeral counter
-        # Keeping unit "(MM)" in the label avoids elevated_hud's narrow punct_adv on wide letters.
-        if cnt == 0 or miss_mm < 0.0:
-            label_text = "CLOSEST MISS (MM)"
-            counter_text = "--"
-            progress = 0.02
-        elif fr_c >= corner_frame:
-            label_text = f"CLOSEST MISS (MM)  ·  #{cnt}"
-            counter_text = "0.00"
-            progress = 1.0
+        # Opening hook fades cleanly out by ~4.2s so the frame breathes completely!
+        if t <= 3.30:
+            hook_alpha = 1.0
+        elif t < 4.20:
+            u = (t - 3.30) / 0.90
+            hook_alpha = 1.0 - (u * u * (3.0 - 2.0 * u))
         else:
-            label_text = f"CLOSEST MISS (MM)  ·  #{cnt}"
-            counter_text = f"{miss_mm:.1f}"
-            # Smoothly combine bounce progression + logarithmic closeness surge (peaks ~0.95 at 0.4 mm!)
-            b_prog = cnt / float(total_bounces)
-            tight_prog = max(0.0, min(1.0, 1.0 - math.log1p(miss_mm) / math.log1p(78.0)))
-            progress = min(0.96, 0.35 * b_prog + 0.65 * tight_prog)
+            hook_alpha = 0.0
 
-        # Escalating Gambling Near-Miss & Victory Banners (mutually exclusive priority!)
+        # Single crisp floating tabular stat (NO box, NO progress bar!)
+        label_text = "CLOSEST MISS"
+        if cnt == 0 or miss_mm < 0.0:
+            counter_text = "--"
+        elif fr_c >= corner_frame:
+            counter_text = "0.00 mm"
+        else:
+            counter_text = f"{miss_mm:.1f} mm"
+
+        # Only 2 genuine climax accents (borderless, ZERO top+bottom duplication!):
+        #   1) 0.4 mm torture near-miss ("NO WAY") in vacated hook slot
+        #   2) Exact corner hit finale ("EXACT CORNER") subtly below arena
         banner_text = ""
         banner_rgb = RGB_GOLD
         banner_alpha = 0.0
-
-        if fr_c >= corner_frame:
-            banner_text = "0.00 MM — EXACT CORNER HIT"
-            banner_rgb = RGB_GOLD
-            banner_alpha = min(1.0, (t - t_corner) / 0.18)
-        elif t_nm3 - 0.04 <= t <= t_nm3 + 1.95:
-            banner_text = "0.4 MM — NO WAY"
-            banner_rgb = RGB_ROSE
-            banner_alpha = _fade_window(t, t_nm3 - 0.04, t_nm3 + 1.95, fade_in=0.10, fade_out=0.25)
-        elif t_nm2 - 0.04 <= t <= t_nm2 + 1.65:
-            banner_text = "1.4 MM — SO CLOSE"
-            banner_rgb = RGB_CORAL
-            banner_alpha = _fade_window(t, t_nm2 - 0.04, t_nm2 + 1.65, fade_in=0.10, fade_out=0.24)
-        elif t_nm1 - 0.04 <= t <= t_nm1 + 1.55:
-            banner_text = "4.2 MM — MISSED"
-            banner_rgb = RGB_AMBER
-            banner_alpha = _fade_window(t, t_nm1 - 0.04, t_nm1 + 1.55, fade_in=0.10, fade_out=0.24)
-
-        # Victory Footer Pill strictly above TikTok/IG caption block (Y = 1442 px)
         footer_text = ""
         footer_alpha = 0.0
+
         if fr_c >= corner_frame:
-            footer_text = "EXACT CORNER HIT"
-            footer_alpha = min(1.0, max(0.0, (t - t_corner - 0.08) / 0.28))
+            footer_text = "EXACT CORNER"
+            banner_rgb = RGB_GOLD
+            footer_alpha = min(1.0, max(0.0, (t - t_corner) / 0.10))
+        elif t_nm3 - 0.04 <= t <= t_nm3 + 1.95:
+            banner_text = "SO CLOSE"
+            banner_rgb = RGB_ROSE
+            banner_alpha = _fade_window(t, t_nm3 - 0.04, t_nm3 + 1.95, fade_in=0.06, fade_out=0.25)
 
         return dict(
-            hook_text=HOOK_TEXT,
+            minimal=True,
+            hook_text=HOOK_TEXT if hook_alpha > 0.02 else "",
             hook_alpha=hook_alpha,
             counter_text=counter_text,
             label_text=label_text,
-            progress=progress,
+            progress=None,
             banner_text=banner_text,
             banner_rgb=banner_rgb,
             banner_alpha=banner_alpha,

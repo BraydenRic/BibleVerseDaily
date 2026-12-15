@@ -83,82 +83,63 @@ def make_hud_fn(sim_data: np.lib.npyio.NpzFile) -> Callable[[int], dict]:
         sp_r = float(spear_reach[fr_c])
         reach_mult = sp_r / max(1e-6, spear_base_reach)
 
-        # 1) Hook text: crisp 1-line intro lock-in (zero overlap with duel_cards & 30px inside safe zone!)
-        if t < t_fight_start:
-            hook_text = "Pick your weapon — who wins?"
-            hook_alpha = 1.0 - smoothstep(t_fight_start - 0.16, t_fight_start, t)
-        else:
+        # 1) Opening hook fades cleanly out by ~4.2s so the duel breathes completely!
+        if t <= 3.30:
             hook_text = "Every hit scales their weapon"
-            fade_in = smoothstep(t_fight_start, t_fight_start + 0.18, t)
-            fade_ko = 1.0 - 0.14 * smoothstep(t_ko, t_ko + 0.45, t)
-            hook_alpha = 0.95 * fade_in * fade_ko
+            hook_alpha = 1.0
+        elif t < 4.20:
+            hook_text = "Every hit scales their weapon"
+            hook_alpha = 1.0 - smoothstep(3.30, 4.20, t)
+        else:
+            hook_text = ""
+            hook_alpha = 0.0
 
-        # 2) Sleek 1v1 Duel Cards (SWORD +DMG vs SPEAR +REACH)
+        # 2) Single sleek borderless dual-stat line: "SWORD 12  ·  SPEAR 5" (NO boxes, NO bars!)
         duel_cards = (
             {
                 "name": "SWORD",
+                "minimal_name": "SWORD",
                 "rgb": SWORD_RGB,
                 "hp_text": f"{hp0} HP",
+                "minimal_val": f"{hp0}",
                 "hp_frac": hp0 / 100.0,
-                "stat_text": f"DMG: {sw_d}  (+1/hit)",
+                "stat_text": f"DMG {sw_d}",
             },
             {
                 "name": "SPEAR",
+                "minimal_name": "SPEAR",
                 "rgb": SPEAR_RGB,
                 "hp_text": f"{hp1} HP",
+                "minimal_val": f"{hp1}",
                 "hp_frac": hp1 / 100.0,
-                "stat_text": f"REACH: {reach_mult:.1f}x  (+reach)",
+                "stat_text": f"{reach_mult:.1f}x",
             },
         )
 
-        # 3) Dynamic Drama Banners (zero clutter, strictly 1 active banner at a time!)
+        # 3) Only 2 genuine climax accents (borderless, ZERO clutter / spam!):
+        #    - Critical near-miss ("5 HP LEFT") in vacated hook slot
+        #    - KO Winner reveal ("SPEAR WINS") subtly below arena
         banner_text = ""
-        banner_rgb = PLAT_RGB
+        banner_rgb = winner_rgb
         banner_alpha = 0.0
-
-        # Most recent parry elapsed time
-        dt_parry = 999.0
-        for pt in parry_times:
-            if pt <= t:
-                dt_parry = min(dt_parry, t - pt)
-
-        if t < t_fight_start - 0.05:
-            banner_text = "SWORD (+DMG)  vs  SPEAR (+REACH)"
-            banner_rgb = PLAT_RGB
-            banner_alpha = smoothstep(0.05, 0.25, t) * (1.0 - smoothstep(t_fight_start - 0.22, t_fight_start - 0.05, t))
-        elif t >= t_ko:
-            # Keep upper area clean on victory so footer pill + triumphant fighter dominate!
-            banner_text = ""
-            banner_rgb = winner_rgb
-            banner_alpha = 0.0
-        elif t_nearmiss <= t < t_nearmiss + 1.85:
-            dt_nm = t - t_nearmiss
-            banner_text = f"CRITICAL — {nm_hp} HP LEFT"
-            banner_rgb = CRIT_RGB
-            # Instant 100% punchy snap-in on impact, crisp smooth fade-out!
-            banner_alpha = 1.0 - smoothstep(1.50, 1.85, dt_nm)
-        elif dt_parry < 0.56 and t >= t_fight_start + 0.02:
-            # Instant 100% kinetic flash on blade clash, smooth decay
-            banner_text = "PARRY!"
-            banner_rgb = PLAT_RGB
-            banner_alpha = 1.0 - smoothstep(0.32, 0.56, dt_parry)
-        elif min(hp0, hp1) <= 15 and t >= t_nearmiss + 1.85:
-            banner_text = "SUDDEN DEATH"
-            banner_rgb = SUDDEN_RGB
-            # Subtle breathing pulse in sudden death
-            banner_alpha = 0.86 + 0.14 * math.sin(2.0 * math.pi * 2.4 * t)
-
-        # 4) Winner Footer Pill (Y = 1442..1496, strictly above TikTok/IG caption safe area!)
         footer_text = ""
         footer_alpha = 0.0
-        if t >= t_ko + 0.08:
-            footer_text = f"{winner_name} WINS — {winner_final_hp} HP LEFT"
-            footer_alpha = smoothstep(t_ko + 0.08, t_ko + 0.34, t)
-            banner_rgb = winner_rgb  # elevated_hud uses banner_rgb to color the footer pill!
+
+        if t >= t_ko:
+            footer_text = f"{winner_name} WINS"
+            banner_rgb = winner_rgb
+            footer_alpha = smoothstep(t_ko - 0.02, t_ko + 0.06, t)
+        elif t_nearmiss <= t < t_nearmiss + 1.85:
+            dt_nm = t - t_nearmiss
+            banner_text = f"CRITICAL — {nm_hp} HP"
+            banner_rgb = CRIT_RGB
+            banner_alpha = 1.0 - smoothstep(1.50, 1.85, dt_nm)
 
         return {
+            "minimal": True,
             "hook_text": hook_text,
             "hook_alpha": hook_alpha,
+            "label_text": "HP",
             "duel_cards": duel_cards,
             "banner_text": banner_text,
             "banner_rgb": banner_rgb,

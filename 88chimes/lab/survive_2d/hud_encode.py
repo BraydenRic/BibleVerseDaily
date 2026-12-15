@@ -79,73 +79,50 @@ def make_hud_fn(sim: np.lib.npyio.NpzFile) -> Callable[[int], dict]:
         t = fr_c / float(fps)
         al = int(alive_count[fr_c])
 
-        # 1) Opening Hook ("100 marbles. Only 1 survives.") — crisp through opening & Act 1, fades smoothly on victory!
-        if t < t_win:
+        # 1) Opening hook fades cleanly out by ~4.2s so the frame breathes completely!
+        if t <= 3.30:
             hook_alpha = 1.0
+        elif t < 4.20:
+            u = (t - 3.30) / 0.90
+            hook_alpha = 1.0 - (u * u * (3.0 - 2.0 * u))
         else:
-            hook_alpha = max(0.0, 1.0 - min(1.0, (t - t_win) / 0.25))
+            hook_alpha = 0.0
 
-        # 2) Compact Tabular Counter Pill + Hairline Survival Bar (strictly digits & '/' -> zero horizontal jitter!)
+        # 2) Single crisp floating tabular stat (NO box, NO progress bar!)
         if t >= t_win:
             label_text = "SURVIVOR"
             counter_text = f"1 / {n_balls}"
-            progress = None  # Clear survival bar cleanly on Victory so golden banner shines!
-        elif al <= 2 and t >= t_final2:
-            label_text = "FINAL 2"
-            counter_text = f"{al} / {n_balls}"
-            progress = max(0.025, al / float(n_balls))
         else:
             label_text = "ALIVE"
-            counter_text = f"{al}"
-            progress = max(0.025, al / float(n_balls))
+            counter_text = f"{al} / {n_balls}"
 
-        # 3) Mutually Exclusive Escalation & Drama Banners (Y = 492..536px — zero overlap with ring @ Y>=570px!)
+        # 3) Only 2 genuine climax accents (borderless, ZERO top+bottom duplication!):
+        #    - Act 3 Laser activation ("LASER ACTIVE") in vacated hook slot
+        #    - Winner reveal ("<TRIBE> WINS") subtly below arena
         banner_text = ""
-        banner_rgb = RGB_CYAN
+        banner_rgb = RGB_GOLD
         banner_alpha = 0.0
-
-        if t >= t_win:
-            banner_text = "1 / 100 SURVIVED!"
-            banner_rgb = RGB_GOLD
-            banner_alpha = min(1.0, (t - t_win) / 0.22)
-        elif t_slow_start - 0.04 <= t < t_win:
-            banner_text = f"{slow_mm} MM LASER DODGE!"
-            banner_rgb = RGB_VIOLET
-            pulse = 0.88 + 0.12 * math.sin(2.0 * math.pi * 4.0 * t)
-            banner_alpha = _fade_window(t, t_slow_start - 0.04, t_win, fade_in=0.14, fade_out=0.08) * pulse
-        elif t_final2 <= t < t_slow_start - 0.08:
-            banner_text = "FINAL 2"
-            banner_rgb = RGB_GOLD
-            banner_alpha = _fade_window(t, t_final2, min(t_final2 + 2.8, t_slow_start - 0.08), fade_in=0.14, fade_out=0.22)
-        elif t_final5 <= t <= t_final5 + 3.15:
-            banner_text = "FINAL 5 — LASER ACTIVE"
-            banner_rgb = RGB_CRIMSON
-            banner_alpha = _fade_window(t, t_final5, t_final5 + 3.15, fade_in=0.14, fade_out=0.24)
-        elif nm_pre_t > 0.0 and max(nm_pre_t - 0.05, t_final5 + 3.22) <= t <= nm_pre_t + 1.45:
-            t_b0 = max(nm_pre_t - 0.05, t_final5 + 3.22)
-            banner_text = "MILLIMETER DODGE!"
-            banner_rgb = RGB_CYAN
-            banner_alpha = _fade_window(t, t_b0, nm_pre_t + 1.45, fade_in=0.12, fade_out=0.22)
-        elif t_shrink <= t <= t_shrink + 3.20:
-            banner_text = "RING SHRINKING"
-            banner_rgb = RGB_PLATINUM
-            banner_alpha = _fade_window(t, t_shrink, t_shrink + 3.20, fade_in=0.16, fade_out=0.26)
-
-        # 4) Victory Footer Pill (Y = 1442..1496px — cleanly 102px below the shrunk r=0.72 ring!)
         footer_text = ""
         footer_alpha = 0.0
-        if t >= t_win + 0.12:
-            footer_text = f"{winner_name} SURVIVES ALL 100"
-            footer_alpha = min(1.0, (t - (t_win + 0.12)) / 0.30)
+
+        if t >= t_win:
+            footer_text = f"{winner_name} WINS"
+            banner_rgb = tuple(min(255, int(c * 0.80 + 52)) for c in winner_rgb)
+            footer_alpha = min(1.0, max(0.0, (t - t_win) / 0.22))
+        elif t_final5 <= t <= t_final5 + 3.15:
+            banner_text = "LASER ACTIVE"
+            banner_rgb = RGB_CRIMSON
+            banner_alpha = _fade_window(t, t_final5, t_final5 + 3.15, fade_in=0.14, fade_out=0.24)
 
         return dict(
-            hook_text=HOOK_TEXT,
+            minimal=True,
+            hook_text=HOOK_TEXT if hook_alpha > 0.02 else "",
             hook_alpha=hook_alpha,
             counter_text=counter_text,
             label_text=label_text,
-            progress=progress,
+            progress=None,
             banner_text=banner_text,
-            banner_rgb=banner_rgb if banner_text else winner_rgb,
+            banner_rgb=banner_rgb,
             banner_alpha=banner_alpha,
             footer_text=footer_text,
             footer_alpha=footer_alpha,

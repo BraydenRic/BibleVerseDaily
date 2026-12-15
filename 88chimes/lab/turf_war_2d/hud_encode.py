@@ -92,81 +92,63 @@ def make_hud_fn(sim_path: Path) -> tuple[Callable[[int], dict], dict]:
         fr_c = max(0, min(n_frames - 1, fr))
         t = fr_c / float(fps)
 
-        # 1) Opening Hook ("Pick your color before it starts")
-        if t < 4.20:
+        # 1) Opening hook fades cleanly out by ~4.2s so the frame breathes completely!
+        if t <= 3.30:
             hook_text = "Pick your color before it starts"
             hook_alpha = 1.0
-        elif t < 5.10:
+        elif t < 4.20:
             hook_text = "Pick your color before it starts"
-            hook_alpha = max(0.0, 1.0 - (t - 4.20) / 0.90)
+            u = (t - 3.30) / 0.90
+            hook_alpha = 1.0 - (u * u * (3.0 - 2.0 * u))
         else:
             hook_text = ""
             hook_alpha = 0.0
 
-        # 2) Compact Tabular Telemetry Pill (strictly digits & punctuation in counter_text -> zero jitter!)
+        # 2) Single compact floating tabular stat (NO box, NO segmented bar, NO 4-chip clutter!)
         alive_n = int(np.sum(ball_alive[fr_c]))
         if t < t_launch:
             label_text = "STARTS IN"
-            counter_text = f"{max(0.0, t_launch - t):.1f}"
+            counter_text = f"{max(0.0, t_launch - t):.1f}s"
         elif t >= t_win:
-            label_text = f"{color_names[winner_c]} WINS"
+            label_text = "TERRITORY"
             counter_text = "256 / 256"
         elif alive_n == 2:
             label_text = "FINAL 1v1"
             lead_id = int(np.argmax(counts[fr_c]))
             other_id = [k for k in range(4) if ball_alive[fr_c, k] and k != lead_id][0]
             counter_text = f"{int(counts[fr_c, lead_id])} : {int(counts[fr_c, other_id])}"
-        elif t >= t_showdown:
-            label_text = "FINAL SHOWDOWN"
-            counter_text = f"{alive_n} / 4"
-        elif t >= t_surge:
-            label_text = "SURGE MODE"
-            counter_text = f"{alive_n} / 4"
         else:
             label_text = "ALIVE"
             counter_text = f"{alive_n} / 4"
 
-        # 3) Live 4-Color Dominance Bar
-        segments = [(float(pct[fr_c, c]), color_rgb[c]) for c in range(4)]
-
-        # 4) Either Transient Tension Banner OR Live 4-Color Percentage Chips (never overlapping at Y=492!)
+        # 3) Only 2 genuine climax accents (borderless, ZERO top+bottom duplication!):
+        #    - 2nd elimination launching Final 1v1 ("<COLOR> OUT") in vacated hook slot
+        #    - Victory reveal ("<COLOR> WINS") subtly below arena
         banner_text = ""
         banner_rgb = color_rgb[winner_c]
         banner_alpha = 0.0
-        for b_t0, b_t1, b_txt, b_col in banners:
-            a = _fade_window(t, b_t0, b_t1, fade_in=0.14, fade_out=0.22)
-            if a > 0.03:
-                banner_text = b_txt
-                banner_rgb = b_col
-                banner_alpha = a
-                break
-
-        if banner_alpha > 0.03:
-            chips = None
-        else:
-            chips = []
-            for c in range(4):
-                is_alive = bool(ball_alive[fr_c, c])
-                p_val = int(round(float(pct[fr_c, c])))
-                chips.append((f"{p_val}%", color_rgb[c], is_alive))
-
-        # 5) Winner Reveal Footer Pill (strictly above TikTok/IG caption block @ Y=1442..1496)
         footer_text = ""
         footer_alpha = 0.0
-        if t >= t_win + 0.12:
-            footer_text = f"{color_names[winner_c]} CONQUERS ALL"
-            footer_alpha = min(1.0, (t - (t_win + 0.12)) / 0.35)
-            # Keep footer tint matched to winning color once final elimination banner finishes
-            if banner_alpha <= 0.03:
-                banner_rgb = color_rgb[winner_c]
+
+        if t >= t_win:
+            footer_text = f"{color_names[winner_c]} WINS"
+            banner_rgb = color_rgb[winner_c]
+            footer_alpha = min(1.0, max(0.0, (t - t_win) / 0.14))
+        else:
+            a_elim2 = _fade_window(t, elim_t[1] - 0.02, elim_t[1] + 1.80, fade_in=0.10, fade_out=0.24)
+            if a_elim2 > 0.03:
+                banner_text = f"{color_names[elim_color[1]]} OUT"
+                banner_rgb = color_rgb[elim_color[1]]
+                banner_alpha = a_elim2
 
         return {
+            "minimal": True,
             "hook_text": hook_text,
             "hook_alpha": hook_alpha,
             "label_text": label_text,
             "counter_text": counter_text,
-            "segments": segments,
-            "chips": chips,
+            "segments": None,
+            "chips": None,
             "banner_text": banner_text,
             "banner_rgb": banner_rgb,
             "banner_alpha": banner_alpha,

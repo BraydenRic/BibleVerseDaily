@@ -49,6 +49,16 @@ f_sub = font(46, 660)
 f_rev = font(74, 760)
 f_comp = font(38, 600)
 
+# Velvety top gradient mask so scrolled crystal bars fade gracefully behind the header text!
+VIG_H = round(500 * K)
+vig_arr = np.zeros((VIG_H, W, 4), np.uint8)
+vig_arr[:, :, 0] = 10
+vig_arr[:, :, 1] = 8
+vig_arr[:, :, 2] = 26
+u_v = np.linspace(0.0, 1.0, VIG_H)
+vig_arr[:, :, 3] = np.clip(235.0 * ((1.0 - u_v) ** 1.45), 0, 235).astype(np.uint8)[:, None]
+TOP_VIG = Image.fromarray(vig_arr, "RGBA")
+
 
 def frame(i):
     im = Image.open(files[i]).convert("RGB")
@@ -64,6 +74,7 @@ def frame(i):
     x = np.asarray(im).astype(np.float32)
     im = Image.fromarray((255 - (255 - x) * (1 - np.clip(g, 0, 255) / 255)).astype(np.uint8)).convert("RGBA")
 
+    im.alpha_composite(TOP_VIG, (0, 0))
     im.alpha_composite(rule, (0, round(182 * K)))
     box = Image.new("RGBA", (W, round(200 * K)), (0, 0, 0, 0))
     if t < 3.6:

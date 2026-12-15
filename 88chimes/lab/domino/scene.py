@@ -88,10 +88,10 @@ wl.new(w_bg.outputs["Background"], w_out.inputs["Surface"])
 # Elevated 3D museum camera looking down at an elegant 54-deg tilt over the reflective spiral floor!
 cam_d = bpy.data.cameras.new("Cam")
 cam_d.lens = 52.0
-cam_d.shift_y = 0.085
+cam_d.shift_y = 0.088
 cam = bpy.data.objects.new("Cam", cam_d)
 sc.collection.objects.link(cam)
-cam.location = (0.0, -3.45, 4.35)
+cam.location = (0.0, -4.15, 5.15)
 # Point cleanly at (0, 0, 0)
 from mathutils import Vector
 cam.rotation_euler = (Vector((0.0, 0.0, 0.0)) - Vector(cam.location)).to_track_quat("-Z", "Y").to_euler()
@@ -119,6 +119,7 @@ def add_area(name, loc, target, energy, size, color):
     sc.collection.objects.link(ob)
     ob.location = loc
     ob.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    ob.visible_glossy = (name == "Key")
 
 
 add_area("Key", (-2.6, -2.2, 3.8), (0, 0, 0), 460, 2.8, (1.0, 0.95, 0.88))

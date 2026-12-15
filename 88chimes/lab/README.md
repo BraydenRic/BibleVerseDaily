@@ -87,11 +87,31 @@ indigo studio (`720 f`, `12.00 s`). Every integer second the pull doubles (`1x -
 whipping the Fibonacci nebula into a hypnotic pinwheel galaxy vortex that locks into a trembling
 crystalline planet (`CRITICAL MASS`) before erupting in a radial starburst supernova loop.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 01:48:**
+## song/ "can you guess the song?" (Beethoven's Für Elise crystal piano waterfall)
+35 floating beveled crystal piano bars positioned by musical pitch (`X`) along an infinite descending
+vertical staircase (`Z`, `634 f`, `10.57 s`, exact unbroken 3/8 meter loop). A luminous pearl-gold
+marble leaps in real parabolic gravity arcs from key to key, depressing and lighting each glass bar
+on the exact millisecond of every note in *Für Elise* (1810, public domain) with VSCO glockenspiel,
+celesta, and rolling marimba left-hand bass chords.
+
+## infect/ "every touch turns it to gold" (1 gold vs 199 obsidian contagion)
+200 glossy jet-obsidian spheres drift inside a brushed-gold ring (`604 f`, `10.07 s`, `loop_err=0.0000`).
+One blazing gold orb launches in and converts every sphere it touches into liquid gold (`0.88 s`
+charging glow per sphere so the wave spreads exponentially from `1 -> 200 PURE GOLD!`), peaking in
+a G-major-9th golden chime chord before washing cleanly back to obsidian.
+
+## domino/ "500 crystal dominoes · wait for it" (3D museum spiral topple)
+Elevated 54° 3D studio view over a reflective satin-obsidian floor holding 500 beveled rainbow crystal
+dominoes along a 5.4-turn Archimedean spiral (`708 f`, `11.80 s`). An accelerating crystal-clack wave
+(`25.4 ms -> 1.7 ms`) sweeps inward to strike the floating gold core at `9.20 s`, detonating 420 sparks
+before an outward shockwave stands all 500 dominoes back up seamlessly.
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 02:00:**
 - `double/` (FINAL 1): 1440×2560 verified (11.85 s, 19.9 MB, peak 23.14 Mbps, loop 0.22/255). Staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00).
 - `bell/` v2 (FINAL 2): 1440×2560 verified (11.40 s, 11.21 MB, peak 11.02 Mbps, loop 1.56/255). Saved in `~/88lab/bell/final.mp4` and Downloads (`88CHIMES FINAL 2 - softer bell v2.mp4`).
 - `faster/` v2 (FINAL 3): 1440×2560 verified (16.5 s, 31.2 MB, peak 20.22 Mbps, full 24-note Jingle Bells chorus, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads (`88CHIMES FINAL 3 - Jingle Bells v2.mp4`).
-- `bestie/`, `shatter/`, `race/`, `escape/`, `grow/`, `sync/`, `gravity/`, `sides/`, `magnet/` (FINAL 4–12): All 9 built, simulated, audio-verified, AND 4-panel GPU stills-verified (10/10); actively rendering sequentially at 1440×2560 @ 56 spp via detached `~/88lab/overnight_queue.sh` (`~/88lab/queue.log`).
+- `bestie/`, `shatter/`, `race/`, `escape/`, `grow/`, `sync/`, `gravity/`, `sides/`, `magnet/` (FINAL 4–12): All 9 QA-verified; rendering sequentially at 1440×2560 @ 56 spp via detached `~/88lab/overnight_queue.sh` (`bestie` nearing finish!).
+- `song/`, `infect/`, `domino/` (FINAL 13–15): All 3 built, simulated, and audio-verified; queued for fast 12s stills QA + addition to overnight render queue right after `bestie` finishes.
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

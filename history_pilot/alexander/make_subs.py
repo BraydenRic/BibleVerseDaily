@@ -257,10 +257,10 @@ def build_ass(
     C_PARCHMENT = ass_color("#F4EFE6", alpha=0)
     C_PARCHMENT_INLINE = ass_color_no_alpha("#F4EFE6")
     C_IVORY_INLINE = ass_color_no_alpha("#FFFDF8")
-    C_GOLD_INLINE = ass_color_no_alpha("#D8B46A")
+    C_GOLD_INLINE = ass_color_no_alpha("#F0CC7E")
     # Subtle soft espresso-obsidian hairline + diffused optical shadow (ZERO black box!)
-    C_OUTLINE = ass_color("#0B0908", alpha=0x60)
-    C_SHADOW = ass_color("#040302", alpha=0x52)
+    C_OUTLINE = ass_color("#0B0908", alpha=0x38)
+    C_SHADOW = ass_color("#040302", alpha=0x44)
 
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -272,7 +272,7 @@ Title: {spec['title']} — Criterion Editorial Subtitles
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Criterion,Lora,86,{C_PARCHMENT},{C_PARCHMENT},{C_OUTLINE},{C_SHADOW},0,0,0,0,100,100,0.6,0,1,2.0,4.8,2,100,100,690,1
+Style: Criterion,Lora,104,{C_PARCHMENT},{C_PARCHMENT},{C_OUTLINE},{C_SHADOW},0,0,0,0,100,100,0.6,0,1,2.8,6.5,2,90,90,690,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

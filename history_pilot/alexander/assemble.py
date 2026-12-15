@@ -41,7 +41,7 @@ SR_WEIGHTS = Path.home() / "rife" / "esrgan-w" / "realesr-general-x4v3.pth"
 
 WIDTH, HEIGHT, FPS = 1440, 2560, 30
 XFADE_S = 0.28
-CLIP_OFFSET_S = 0.15
+CLIP_OFFSET_S = 0.04
 
 
 def clip_seconds(path: Path) -> float:

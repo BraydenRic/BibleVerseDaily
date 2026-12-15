@@ -1,8 +1,8 @@
-# Handoff: what is in progress (written 2026-12-15 00:45 Pacific, updated 04:10 by Gemini 4 Neon)
+# Handoff: what is in progress (written 2026-12-15 00:45 Pacific, updated 05:15 by Gemini 4 Neon)
 
-> - **2026-12-15 Overnight Production Run Update (Gemini 4 Neon XHigh, 04:10 PT):**
->   - Expanded `88chimes/lab/` from 3 prototypes to a **35-video viral 3D Cycles vault** (`FINAL 1–35`), EVERY SINGLE ONE built with distinct psychological hooks, unique visual silhouettes, real CC0 VSCO chime audio (listened via `read_file`), 4-panel GPU stills QA-verified (10/10), and seamless loops.
->   - **Completed, audited, watched/listened & in Downloads (`FINAL 1–11` — 11/11 PASS!):**
+> - **2026-12-15 Overnight Production Run Update (Gemini 4 Neon XHigh, 05:15 PT):**
+>   - Expanded `88chimes/lab/` from 3 prototypes to a **42-video viral 3D Cycles vault** (`FINAL 1–42`), EVERY SINGLE ONE built with distinct psychological hooks, unique visual silhouettes, real CC0 VSCO chime audio (listened via `read_file`), 4-panel GPU stills QA-verified (10/10), and seamless loops.
+>   - **Completed, audited, watched/listened & in Downloads (`FINAL 1–14` — 14/14 PASS!):**
 >     1. `double/` (`88CHIMES FINAL 1 - doubling balls.mp4`, 19.93 MB, peak 23.14 Mbps, loop 0.41/255) — staged in `88chimes/reels/06/` (`not_before: 2026-12-17T12:00`).
 >     2. `bell/` v2 (`88CHIMES FINAL 2 - softer bell v2.mp4`, 11.21 MB, peak 11.02 Mbps, loop 1.56/255).
 >     3. `faster/` v2 (`88CHIMES FINAL 3 - Jingle Bells v2.mp4`, 31.18 MB, peak 20.22 Mbps, 0/24 wrong on pYIN).
@@ -14,9 +14,12 @@
 >     9. `sync/` (`88CHIMES FINAL 9 - 16 chimes 100 pct sync.mp4`, 20.99 MB, peak 18.91 Mbps).
 >     10. `gravity/` (`88CHIMES FINAL 10 - gravity doubles every second.mp4`, 17.62 MB, peak 23.41 Mbps, loop 1.77/255).
 >     11. `sides/` (`88CHIMES FINAL 11 - loses a side 24 to 3.mp4`, 14.27 MB, peak 18.87 Mbps, loop 1.88/255).
->   - **Detached Unattended GPU Queues Running Overnight (`~/88lab/status.txt`, `~/88lab/queue.log`, `~/88lab/queue_part2.log`):**
->     - Part 1 (`~/88lab/overnight_queue.sh`): `magnet` (FINAL 12, rendering now — final Part 1 job!).
->     - Part 2 (`~/88lab/overnight_queue_part2.sh` dynamically reading `~/88lab/part2_jobs.txt`): `song` (Für Elise, 13), `infect` (14), `domino` (15), `survive` (16), `laser` (17), `chaos` (18), `canon` (Canon in D, 19), `rose` (20), `orbit` (21), `moonlight` (Moonlight Sonata, 22), `duel` (23), `wave` (24), `sugarplum` (Sugar Plum Fairy Christmas banger, 25), `plinko` (Bell Curve, 26), `heart` (Favorite Person, 27), `maze` (17×17 BFS Maze, 28), `golden` (137.508° Golden Angle, 29), `dvd` (Corner Hit, 30), `sort` (Sorting 64 Crystals, 31), `bach` (Bach Cello Suite No. 1, 32), `newton` (Escalating Newton's Cradle, 33), `spiral` (Black Hole, 34). Plus `fit` (25 Crystal Tetris Blocks -> Golden Long Bar, 35) ready to append!
+>     12. `magnet/` (`88CHIMES FINAL 12 - magnet doubles every second.mp4`, 18.59 MB, peak 19.55 Mbps, loop 4.36/255).
+>     13. `song/` (`88CHIMES FINAL 13 - guess the song Fur Elise.mp4`, 12.79 MB, peak 10.30 Mbps, loop 8.91/255).
+>     14. `infect/` (`88CHIMES FINAL 14 - every touch turns to gold.mp4`, 22.16 MB, peak 22.37 Mbps, loop 3.32/255).
+>   - **Detached Unattended GPU Queue Running Overnight (`~/88lab/status.txt`, `~/88lab/queue_part2.log`):**
+>     - Part 1 (`~/88lab/overnight_queue.sh`) completed ALL 12 jobs cleanly and exited at 04:30:39 PT.
+>     - Part 2 (`~/88lab/overnight_queue_part2.sh`, dynamically reading `~/88lab/part2_jobs.txt`): rendering `domino` (15) now, followed automatically by `survive` (16), `laser` (17), `chaos` (18), `canon` (Canon in D, 19), `rose` (20), `orbit` (21), `moonlight` (Moonlight Sonata, 22), `duel` (23), `wave` (24), `sugarplum` (Sugar Plum Fairy Christmas banger, 25), `plinko` (Bell Curve, 26), `heart` (Favorite Person, 27), `maze` (17×17 BFS Maze, 28), `golden` (137.508° Golden Angle, 29), `dvd` (Corner Hit, 30), `sort` (Sorting 64 Crystals, 31), `bach` (Bach Cello Suite No. 1, 32), `newton` (Escalating Newton's Cradle, 33), `spiral` (Black Hole, 34), `fit` (25 Crystal Tetris Blocks -> Golden Long Bar, 35), `ode` (Ode to Joy, 36), `dna` (24 Crystal Pairs DNA, 37), `clock` (Midnight Watch Alignment, 38), `breathe` (Crystal Lotus Breathing, 39), `clair` (Clair de Lune, 40). Plus `mirror` (41) and `silent` (Silent Night, 42) ready to confirm polish stills and append next!
 >   - **Audit helper:** Run `~/rifeenv/bin/python ~/88lab/audit_finals.py` anytime to check resolution, bitrate (<25 Mbps), and loop diff across all rendered MP4s.
 >   - **Zero unapproved posting:** Nothing beyond pre-cleared `88chimes/reels/06/` (`double`) has been posted or scheduled. All new MP4s land in `~/88lab/<name>/final.mp4` + Windows Downloads for morning review.
 

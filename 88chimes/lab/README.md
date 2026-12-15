@@ -218,16 +218,50 @@ inside a brushed-gold open-top showcase well (`720 f`, `12.00 s`, `seam_err=0.00
 4-deep right-edge trench for Piece #25 — THE MOLTEN-GOLD LONG BAR — triggering `PERFECT FIT!!` + 10-row
 crystal line-clear loop.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 04:10 (35-video vault!):**
-- **Completed, audited, watched/listened & in Downloads (`FINAL 1–11` — 11/11 PASS!):**
+## ode/ "can you guess the song?" (Beethoven's Ode to Joy, Symphony No. 9, 1824)
+360° circular royal sapphire-and-gold crystal amphitheater surrounding a floating diamond core (`768 f`,
+`12.80 s`, public domain). A glowing white pearl leaps smoothly in parabolic arcs around all 24 pitch-height
+crystal blocks playing *Ode to Joy* with VSCO glockenspiel, warm marimba chords, and triumphant brassy chime bloom.
+
+## dna/ "watch 24 crystal pairs build DNA" (vertical 9:16 3D glowing double helix)
+Vertical 3D twin-ribbon golden & sapphire double helix assembling from bottom to top as 24 jewel-toned A-T /
+C-G crystal base pairs fly in and lock mid-air (`720 f`, `12.00 s`, `seam_err=0.00000`), ascending through
+a radiant harmonic scale to `24/24 DOUBLE HELIX!` before softly unwinding seamlessly.
+
+## clock/ "wait for all 3 hands to align" (Swiss golden skeleton watch tourbillon)
+Luxury macro 3D brushed-gold skeleton watch with spinning interlocking gears beneath curved sapphire crystal
+(`720 f`, `12.00 s`). Accelerates 12 hours in 9 seconds (`00:00 -> 11:50 -> 12:00 MIDNIGHT ALIGNMENT!`) as
+all 3 luminous hands snap dead-center upright to Westminster-style chime tolls and golden starbursts.
+
+## breathe/ "stop scrolling · breathe with this" (24-petal 3D crystal lotus)
+Ultra-saveable, multi-loop guided breathing meditation (`INHALE 4s · HOLD 2s · EXHALE 4.5s · REST 1.5s`,
+`720 f`, `12.00 s`). 24 faceted aquamarine & rose-quartz crystal petals unfold smoothly around a glowing
+moonstone pearl inside a brushed-gold zen halo with warm ethereal C-Lydian chimes.
+
+## clair/ "can you guess the song?" (Debussy's Clair de Lune, 1905)
+Champagne-silver full moon hovering serenely over a circular brushed-gold midnight mirror pond (`720 f`,
+`12.00 s`, public domain). Luminous moonlight crystal raindrops fall straight into the dark water on every
+note of *Clair de Lune*, expanding into glowing concentric silver-sapphire ripples and delicate splash droplets.
+
+## mirror/ "symmetry doubles every second" (1x -> 64x kaleidoscope mandala)
+Brushed-gold circular kaleidoscope mirror bezel (`720 f`, `12.00 s`, `seam_err=0.00002`). One luminous comet
+doubles its rotational fold symmetry every second (`1x -> 2x -> 4x -> 8x -> 16x -> 32x -> 64x MANDALA
+COMPLETE!`) across 1,408 iridescent crystal spheres blooming into a pulsing rainbow halo.
+
+## silent/ "can you guess the song?" (Silent Night, Franz Xaver Gruber, 1818)
+Third Christmas seasonal banger! Six faceted warm-amber and glacier-ice crystal lanterns hang from a brushed-gold
+Tiffany chandelier bar beneath an 8-pointed Star of Bethlehem amidst softly drifting snowfall (`768 f`, `12.80 s`,
+public domain), played note-for-note by a glowing starlight pearl orb.
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 05:15 (42-video vault!):**
+- **Completed, audited, watched/listened & in Downloads (`FINAL 1–14` — 14/14 PASS!):**
   `double` (1), `bell` v2 (2), `faster` v2 (3), `bestie` (4), `shatter` (5), `race` (6), `escape` (7),
-  `grow` (8), `sync` (9), `gravity` (10), `sides` (11).
-- **Part 1 Daemon (`~/88lab/overnight_queue.sh`):** `magnet` (FINAL 12) rendering now (~26% done, final Part 1 job!).
-- **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Armed with
-  `FINAL 13–34` (`song`, `infect`, `domino`, `survive`, `laser`, `chaos`, `canon`, `rose`, `orbit`,
-  `moonlight`, `duel`, `wave`, `sugarplum`, `plinko`, `heart`, `maze`, `golden`, `dvd`, `sort`, `bach`,
-  `newton`, `spiral` — ALL 10/10 audio + stills QA-verified!); `fit` (FINAL 35) ready to append after quick
-  spawn-height confirmation.
+  `grow` (8), `sync` (9), `gravity` (10), `sides` (11), `magnet` (12), `song` (13), `infect` (14).
+- **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Rendering
+  `domino` (15) now, followed automatically by `FINAL 16–40` (`survive`, `laser`, `chaos`, `canon`, `rose`,
+  `orbit`, `moonlight`, `duel`, `wave`, `sugarplum`, `plinko`, `heart`, `maze`, `golden`, `dvd`, `sort`,
+  `bach`, `newton`, `spiral`, `fit`, `ode`, `dna`, `clock`, `breathe`, `clair` — ALL 10/10 audio + stills
+  QA-verified!); `mirror` (41) and `silent` (42) ready to confirm polish stills and append next!
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

@@ -182,7 +182,15 @@ def main():
     blocks_locked = np.zeros(TOTAL_F, dtype=np.int32)
     perfect_flash = np.zeros(TOTAL_F, dtype=np.float32)
 
-    Z_SPAWN_OFF = 2.18
+    # Rigid piece-level drop distance so NO piece ever overlaps top HUD AND tall pieces keep exact shape!
+    piece_top_z = np.full(25, -9.0, dtype=np.float32)
+    for mi in range(N_MINOS):
+        pid = int(mino_piece[mi])
+        piece_top_z[pid] = max(piece_top_z[pid], float(mino_target[mi, 1]))
+    drop_dist = np.zeros(25, dtype=np.float32)
+    for pid in range(24):
+        drop_dist[pid] = max(0.50, 2.02 - float(piece_top_z[pid]))
+    drop_dist[24] = 0.76   # Golden Long Bar starts cleanly at z_top = 1.44 + 0.76 = 2.20, below HUD!
 
     for f in range(TOTAL_F):
         t = float(t_arr[f])
@@ -203,7 +211,7 @@ def main():
                 u = (t - ts) / dd
                 # Crisp gravity acceleration into socket (cubic ease-in!)
                 s_z = u ** 2.2 if pid < 24 else (u ** 1.65)
-                pos[f, mi] = (tx, 0.0, tz + (1.0 - s_z) * (Z_SPAWN_OFF - tz + 0.5))
+                pos[f, mi] = (tx, 0.0, tz + (1.0 - s_z) * float(drop_dist[pid]))
                 scale[f, mi] = min(1.0, u / 0.14)
                 emit[f, mi] = 1.65 if pid == 24 else 0.72
             elif t < T_CLEAR0:

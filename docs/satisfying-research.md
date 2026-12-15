@@ -72,6 +72,28 @@ video a "this is us" (two characters: you + your best friend), a bet, or an "I c
 18. **"120 pendulums · 0.0001° apart" (`lab/chaos`)**: exact RK4 double-pendulum Butterfly Effect explosion (`0% -> 100% PURE CHAOS`) + silky reverse-time harp rewind loop.
 19. **"can you guess the song?" (`lab/canon`)**: Pachelbel's *Canon in D* (1680, public domain) on a 32-peg golden chime star ring with woven glowing musical web + seamless cathedral loop.
 20. **"wait until it finishes drawing" (`lab/rose`)**: 3D glowing iridescent crystal flower spirograph drawn across 88 synced crystal harp notes (`@88chimes`).
+21. **"8 planets · wait for alignment" (`lab/orbit`)**: golden solar system orrery (with ringed Saturn) snapping into a blazing `100% GRAND ALIGNMENT!` syzygy beam.
+22. **"can you guess the song?" (`lab/moonlight`)**: Beethoven's *Moonlight Sonata* (1801, public domain) on 13 physically vibrating 3D crystal harp strings.
+23. **"Gold vs Cyan · every hit speeds up" (`lab/duel`)**: curved neon paddles rallying +5.4% faster per hit to a rally-38 match-point Cyan shatter.
+24. **"256 crystal pillars · wait for harmony" (`lab/wave`)**: 16×16 elevated isometric crystal pillar sculpture morphing from chaos into a 3D spiral ocean wave.
+25. **"can you guess the song?" (`lab/sugarplum`)**: Tchaikovsky's *Dance of the Sugar Plum Fairy* (1892, public domain — Dec Christmas seasonal banger!) on a rotating winter Fabergé crystal carousel.
+26. **"128 balls vs the golden pyramid" (`lab/plinko`)**: real 2D elastic peg-bounce physics building an exact symmetric Gaussian Bell Curve crowned by a glowing golden arch + hinged trapdoor loop.
+27. **"send this to your favorite person" (`lab/heart`)**: 2nd ultra-sendable emotional duet — Ruby-Rose & Molten-Gold orbs weaving a 3D parametric crystal heart ribbon (`"some orbits were meant to meet"`).
+28. **"watch light solve a crystal maze" (`lab/maze`)**: 17×17 brushed-gold 3D labyrinth solved via cyan BFS flood-fill → dead ends dim → blazing 65-step molten-gold shortest-path surge (`SOLVED!`).
+29. **"changing the angle by 0.1°" (`lab/golden`)**: 260-crystal Vogel phyllotaxis astrolabe sweeping `136.70° -> 137.508° THE GOLDEN ANGLE!` through wild rational spoke-pinwheels into nature's Fibonacci sunflower.
+30. **"will it finally hit the corner?" (`lab/dvd`)**: exact back-traced 2D billiard jewel with two agonizing near-misses (`63 ms` `"SO CLOSE..."`, `16 ms` `"NO WAY!!"`) → dead-center `CORNER HIT!!` prism confetti.
+31. **"sorting 64 crystals by sound" (`lab/sort`)**: Comb Sort on 64 beveled rainbow crystal organ bars + iconic 3-octave ascending golden verification glissando (`100% SORTED!`).
+32. **"can you guess the song?" (`lab/bach`)**: Bach's *Cello Suite No. 1 Prelude* (BWV 1007, 1720, public domain) on 8 suspended emerald-gold crystal marimba bars & golden pipes.
+33. **"what if Newton's cradle escalated?" (`lab/newton`)**: 7-crystal brushed-gold Newton's cradle escalating `1 BALL -> 2 -> 3 -> BOTH SIDES! -> ALL 7 SYNCED!` rainbow harmonic wave.
+34. **"1,000 stars vs a black hole" (`lab/spiral`)**: Interstellar Gargantua tilted Keplerian accretion disk draining `1,000 -> 0 · SINGULARITY` → C-Lydian Big Bang `REBIRTH!`.
+35. **"25 crystal blocks · zero gaps" (`lab/fit`)**: exact 10×10 gemstone Tetris well leaving a 4-deep right trench for THE GOLDEN LONG BAR → `PERFECT FIT!!` + 10-row clear.
+36. **"can you guess the song?" (`lab/ode`)**: Beethoven's *Ode to Joy* (1824, public domain) on a 360° pitch-sculpted royal sapphire-gold crystal amphitheater.
+37. **"watch 24 crystal pairs build DNA" (`lab/dna`)**: vertical 9:16 3D glowing double helix with 24 jewel A-T / C-G base pairs snapping mid-air → `DOUBLE HELIX!`.
+38. **"wait for all 3 hands to align" (`lab/clock`)**: luxury 3D Swiss golden skeleton watch tourbillon accelerating 12 hours into `12:00 MIDNIGHT ALIGNMENT!` + Westminster chimes.
+39. **"stop scrolling · breathe with this" (`lab/breathe`)**: ultra-saveable/sendable 24-petal 3D crystal lotus guided 4-2-4.5-1.5 breathing loop (300–500% multi-loop watch-time magnet!).
+40. **"can you guess the song?" (`lab/clair`)**: Debussy's *Clair de Lune* (1905, public domain) played by falling moonlight crystal raindrops spawning glowing concentric water ripples on a gold-rimmed mirror pond.
+41. **"symmetry doubles every second" (`lab/mirror`)**: brushed-gold kaleidoscope mirror doubling fold symmetry `1x -> 2x -> 4x -> 8x -> 16x -> 32x -> 64x MANDALA COMPLETE!` across 1,408 iridescent crystal spheres.
+42. **"can you guess the song?" (`lab/silent`)**: Franz Xaver Gruber's *Silent Night* (1818, public domain — 3rd Dec Christmas seasonal banger!) on 6 floating candlelight crystal lanterns beneath the Star of Bethlehem amidst snowfall.
 
 ## Additional Viral Mechanics Sweep (2026-12-15)
 Web sweep across TikTok / Reels / Shorts physics-sim meta confirms:

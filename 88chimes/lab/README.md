@@ -81,11 +81,17 @@ instanced via Geometry Nodes, `807 f`, `13.45 s`). Starts with 1 pearl-gold orb 
 `2x -> 4x -> 8x -> 12x` multi-ball harp cascades down to `0 — CLEARED!` at `11.47 s`, followed by a
 radial wave crystal re-assembly for an exact `0.0000` seamless loop.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 01:32:**
+## magnet/ "the magnet doubles every second" (1x -> 512x galaxy vortex -> supernova)
+480 shimmering rainbow crystal spheres orbit a gleaming brushed-gold magnetic core inside a midnight
+indigo studio (`720 f`, `12.00 s`). Every integer second the pull doubles (`1x -> 2x -> ... -> 512x`),
+whipping the Fibonacci nebula into a hypnotic pinwheel galaxy vortex that locks into a trembling
+crystalline planet (`CRITICAL MASS`) before erupting in a radial starburst supernova loop.
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 01:48:**
 - `double/` (FINAL 1): 1440×2560 verified (11.85 s, 19.9 MB, peak 23.14 Mbps, loop 0.22/255). Staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00).
-- `faster/` v2 (FINAL 3): 1440×2560 verified (16.5 s, 31.2 MB, peak 20.22 Mbps, full 24-note Jingle Bells chorus, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads for morning review.
-- `bell/` v2 (FINAL 2): Full 1440×2560 render nearing completion on GPU (~560/684 frames).
-- `bestie/`, `escape/`, `grow/`, `sync/`, `gravity/`, `sides/`, `race/`, `shatter/`: All 8 built, simulated, and audio-verified (listened via `read_file`). Queued for fast GPU stills QA + sequential 1440×2560 overnight rendering right after `bell` v2.
+- `bell/` v2 (FINAL 2): 1440×2560 verified (11.40 s, 11.21 MB, peak 11.02 Mbps, loop 1.56/255). Saved in `~/88lab/bell/final.mp4` and Downloads (`88CHIMES FINAL 2 - softer bell v2.mp4`).
+- `faster/` v2 (FINAL 3): 1440×2560 verified (16.5 s, 31.2 MB, peak 20.22 Mbps, full 24-note Jingle Bells chorus, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads (`88CHIMES FINAL 3 - Jingle Bells v2.mp4`).
+- `bestie/`, `shatter/`, `race/`, `escape/`, `grow/`, `sync/`, `gravity/`, `sides/`, `magnet/` (FINAL 4–12): All 9 built, simulated, audio-verified, AND 4-panel GPU stills-verified (10/10); actively rendering sequentially at 1440×2560 @ 56 spp via detached `~/88lab/overnight_queue.sh` (`~/88lab/queue.log`).
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

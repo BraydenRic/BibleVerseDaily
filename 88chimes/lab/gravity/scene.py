@@ -165,7 +165,7 @@ def update_scene(f):
         co_p = np.stack([base_x * pv, base_y * pv, base_z + PLATE_Z - dip * radial_flex], -1).reshape(-1, 3)
         plate_mesh.vertices.foreach_set("co", np.ascontiguousarray(co_p, np.float32).ravel())
         plate_mesh.update()
-        plate_obj["glow"] = float(P_GLOW[f])
+        plate_obj["glow"] = float(P_GLOW[f]) * 0.32
 
     # 2. Update glossy orb (color heats smoothly from ruby-magenta -> incandescent fiery orange-gold at 512x-1024x!)
     sq = float(ORB_SQ[f])
@@ -176,7 +176,7 @@ def update_scene(f):
     oc = RUBY * (1 - heat) + np.array([1.0, 0.72, 0.18], np.float32) * heat
     ob.inputs["Base Color"].default_value = (*oc, 1.0)
     ob.inputs["Emission Color"].default_value = (*oc, 1.0)
-    orb_obj["glow"] = 0.25 + 1.6 * heat
+    orb_obj["glow"] = 0.25 + 0.65 * heat
 
     # 3. Point cloud: glowing vertical speed streak (during fast hammering & punch-through) + sparks + gold shards
     P_co, P_rad, P_col, P_glow, P_met = [], [], [], [], []

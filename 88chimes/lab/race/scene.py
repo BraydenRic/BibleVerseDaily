@@ -64,6 +64,8 @@ sc.render.resolution_y = 2560
 sc.render.resolution_percentage = SCALE
 sc.render.image_settings.file_format = "PNG"
 sc.render.image_settings.color_mode = "RGB"
+sc.render.image_settings.compression = 15
+sc.render.use_persistent_data = True
 sc.render.fps = FPS
 sc.view_settings.view_transform = "Khronos PBR Neutral"
 sc.view_settings.look = "None"
@@ -90,13 +92,13 @@ else:
     w_bg.inputs["Color"].default_value = (0.04, 0.035, 0.06, 1.0)
 wl.new(w_bg.outputs["Background"], w_out.inputs["Surface"])
 
-# Camera (framed cleanly so 6 rings R=1.02 sit centered below top header & live racer bar!)
+# Camera (framed cleanly so 6 rings R=1.02 + breakout confetti fit with luxury dark margins!)
 cam_d = bpy.data.cameras.new("Cam")
 cam_d.lens = 58.0
-cam_d.shift_y = 0.088
+cam_d.shift_y = 0.082
 cam = bpy.data.objects.new("Cam", cam_d)
 sc.collection.objects.link(cam)
-cam.location = (0.0, -5.05, 0.0)
+cam.location = (0.0, -6.25, 0.0)
 cam.rotation_euler = (math.pi / 2, 0.0, 0.0)
 sc.camera = cam
 
@@ -345,3 +347,4 @@ for fr in parse_frames(FRAMES):
 
     sc.render.filepath = os.path.join(OUT_DIR, f"f_{fr:04d}.png")
     bpy.ops.render.render(write_still=True)
+    print(f"frame {fr}", flush=True)

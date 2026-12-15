@@ -50,7 +50,7 @@ rpos = (W / 2, 65 * K)
 rule.alpha_composite(glow_text(rule.size, lambda dr, c: dr.text(rpos, RULE, font=f_rule, fill=c, anchor="mm"), 10, 1.4))
 ImageDraw.Draw(rule).text(rpos, RULE, font=f_rule, fill=(255, 255, 255, 255), anchor="mm")
 
-f_pill = font(34, 720)
+f_pill = font(29, 720)
 f_sub = font(42, 620)
 WIN_RGB = tuple(int(round(c * 255)) for c in ORB_RGB[WINNER])
 
@@ -99,16 +99,16 @@ def frame(i):
             cx, cy = centers[k], 54 * K
             rgb = tuple(int(round(c * 255)) for c in ORB_RGB[k])
             is_lead = (int(r_vals[k]) == mx) and (mx > 0)
-            pw, ph = 98 * K, 34 * K
+            pw, ph = 108 * K, 34 * K
             bg_a = 155 if is_lead else 95
             bd_a = 255 if is_lead else 145
             dr.rounded_rectangle([cx - pw, cy - ph, cx + pw, cy + ph], radius=round(22 * K),
                                  fill=(18, 15, 28, bg_a), outline=(*rgb, bd_a), width=max(2, round((3.2 if is_lead else 2.0) * K)))
-            # Glowing jewel dot
-            dr.ellipse([cx - pw + 16 * K, cy - 11 * K, cx - pw + 38 * K, cy + 11 * K], fill=(*rgb, 255))
+            # Glowing jewel dot cleanly separated from label
+            dr.ellipse([cx - pw + 14 * K, cy - 10 * K, cx - pw + 34 * K, cy + 10 * K], fill=(*rgb, 255))
             ring_disp = min(N_RINGS, int(r_vals[k]) + 1)
             lbl = f"{NAMES[k]} {ring_disp}/{N_RINGS}"
-            dr.text((cx + 15 * K, cy), lbl, font=f_pill, fill=(255, 255, 255, 245), anchor="mm")
+            dr.text((cx + 18 * K, cy), lbl, font=f_pill, fill=(255, 255, 255, 245), anchor="mm")
         im.alpha_composite(bar, (0, round(315 * K)))
 
     return im.convert("RGB")

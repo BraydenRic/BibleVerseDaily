@@ -168,10 +168,11 @@ def update_scene(f):
             cur_col = cur_col * (1 - 0.28 * hp) + np.array([1.0, 0.95, 0.82], np.float32) * (0.28 * hp)
         P_co.append(np.array([[POS[f, 0], 0.0, POS[f, 1]]], np.float32))
         P_rad.append(np.array([RAD[f]], np.float32))
-        P_col.append(np.array([[*cur_col, 1.0]], np.float32))
-        hold_g = 0.55 * ease((t - T_FULL) / max(0.05, T_BURST - T_FULL)) if t >= T_FULL else 0.0
-        P_glow.append(np.array([0.16 + 0.30 * sh_hit + 0.22 * (u_pct ** 1.5) + hold_g], np.float32))
-        P_met.append(np.array([0.85 * (1 - u_pct * 0.72)], np.float32))
+        deep_col = cur_col * (1.0 - 0.38 * (u_pct ** 1.2))
+        P_col.append(np.array([[*deep_col, 1.0]], np.float32))
+        hold_g = 0.22 * ease((t - T_FULL) / max(0.05, T_BURST - T_FULL)) if t >= T_FULL else 0.0
+        P_glow.append(np.array([0.06 + 0.12 * sh_hit + 0.08 * (u_pct ** 1.5) + hold_g], np.float32))
+        P_met.append(np.array([0.85 * (1 - u_pct * 0.50)], np.float32))
 
         # Smooth 4x sub-frame interpolated trail while marble is small/medium
         if RAD[f] < 0.55:

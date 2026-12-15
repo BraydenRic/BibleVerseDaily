@@ -65,6 +65,8 @@ sc.render.resolution_y = 2560
 sc.render.resolution_percentage = SCALE
 sc.render.image_settings.file_format = "PNG"
 sc.render.image_settings.color_mode = "RGB"
+sc.render.image_settings.compression = 15
+sc.render.use_persistent_data = True
 sc.render.fps = FPS
 sc.view_settings.view_transform = "Khronos PBR Neutral"
 sc.view_settings.look = "None"
@@ -91,13 +93,13 @@ else:
     w_bg.inputs["Color"].default_value = (0.03, 0.04, 0.07, 1.0)
 wl.new(w_bg.outputs["Background"], w_out.inputs["Surface"])
 
-# Camera framed cleanly below header + big tile counter
+# Camera framed cleanly so entire brushed-gold rounded showcase frame fits with crisp margins!
 cam_d = bpy.data.cameras.new("Cam")
 cam_d.lens = 58.0
-cam_d.shift_y = 0.095
+cam_d.shift_y = 0.088
 cam = bpy.data.objects.new("Cam", cam_d)
 sc.collection.objects.link(cam)
-cam.location = (0.0, -4.95, 0.0)
+cam.location = (0.0, -6.35, 0.0)
 cam.rotation_euler = (math.pi / 2, 0.0, 0.0)
 sc.camera = cam
 
@@ -194,19 +196,18 @@ def make_rounded_frame(bw, bh, cr=0.14, tube_r=0.024):
 
 make_rounded_frame(BOX_W + 0.025, BOX_H + 0.025)
 
-# Single beveled jewel-crystal tile prototype (hidden from render, instanced by Geometry Nodes!)
-bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, -20))
+# Single beveled jewel-crystal tile prototype at origin, unlinked from scene so only GN instances render!
+bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0))
 proto = bpy.context.active_object
 proto.name = "TileProto"
-proto.scale = (TILE_HW * 1.92, 0.052, TILE_HH * 1.90)
+proto.scale = (TILE_HW * 1.92, 0.058, TILE_HH * 1.90)
 bpy.ops.object.transform_apply(scale=True)
 bev = proto.modifiers.new("Bevel", "BEVEL")
 bev.width = 0.008
 bev.segments = 2
 bpy.ops.object.modifier_apply(modifier="Bevel")
 proto.data.polygons.foreach_set("use_smooth", [True] * len(proto.data.polygons))
-proto.hide_render = True
-proto.hide_viewport = True
+sc.collection.objects.unlink(proto)
 
 tile_mat = bpy.data.materials.new("CrystalTile")
 tile_mat.use_nodes = True
@@ -382,10 +383,10 @@ for fr in parse_frames(FRAMES):
         if act:
             orbs[k].location = (float(POS[fr, k, 0]), 0.0, float(POS[fr, k, 1]))
 
-    # 4x sub-frame liquid-light trails behind active orbs
+    # 8x sub-frame liquid-light trails behind active orbs (silky continuous even at 12x speed!)
     t_pts, t_rads, t_cols = [], [], []
-    TLEN = 12
-    SUB_S = 4
+    TLEN = 10
+    SUB_S = 8
     trail_col = np.array([1.0, 0.86, 0.52], np.float32)
     for k in range(MAX_BALLS):
         if not ACTIVE[fr, k]:
@@ -430,3 +431,4 @@ for fr in parse_frames(FRAMES):
 
     sc.render.filepath = os.path.join(OUT_DIR, f"f_{fr:04d}.png")
     bpy.ops.render.render(write_still=True)
+    print(f"frame {fr}", flush=True)

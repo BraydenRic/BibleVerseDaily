@@ -1,4 +1,4 @@
-# Handoff: what is in progress (written 2026-12-15 00:45 Pacific)
+# Handoff: what is in progress (written 2026-12-15 00:45 Pacific, updated 00:55)
 
 For the AI agent taking over from Claude. You have this repo but not the chat. The owner is moving
 to you because the Claude subscription is ending; they talk by voice, so requests can be loose.
@@ -20,7 +20,7 @@ The goal is growth from short videos that people watch to the end and send to fr
 | The Same Street (`samestreet/`) | clean, uniform dreamcore; **best performer** | 12:00, 18:00 | Dec 24 18:00 | Dec 24 18:00 |
 | The Endless Place (`endlessplace/`) | dreamcore worlds | 12:00 | Dec 22 | Dec 22 |
 | never.places (`neverplaces/`) | many themes | 12:00 | Dec 22 | Dec 22 |
-| **88chimes (`88chimes/`)** | satisfying 3D made in Blender | 12:00 | **Dec 16** | **Dec 15** |
+| **88chimes (`88chimes/`)** | satisfying 3D made in Blender | 12:00 | **Dec 17** | **Dec 15** |
 | Scripture accounts | daily verses, automatic | daily | about a year | none |
 
 The owner said not to worry about the scripture accounts. The Dec 22 TikTok dates come from the
@@ -40,8 +40,7 @@ docs; the Soft Spots, Same Street and 88chimes ones were checked in TikTok Studi
      (`python -m reelpost 88chimes tiktok 05 now` prints the steps).
    - Details: `88chimes/PLAYBOOK.md`, search "NOT scheduled". Claude had reminders for both days; they
      end with its session, so this is now yours.
-3. **Two final 88chimes renders are finishing by themselves** (see section 3). Check
-   `~/88lab/status.txt`.
+3. **The final render of demo 3 is finishing by itself** (see section 3). Check `~/88lab/status.txt`.
 
 ## 3. In progress: short satisfying videos for 88chimes
 
@@ -54,9 +53,9 @@ a payoff, then a seamless loop. Marble races were the weakest format found, so t
 
 | Demo | The owner said | State |
 |---|---|---|
-| 1. "every bounce, it doubles" (`lab/double`) | "extremely good" | Final 1440x2560 render running |
+| 1. "every bounce, it doubles" (`lab/double`) | "extremely good" | **Done and queued:** `88chimes/reels/06`, Instagram + Facebook, Dec 17 12:00. TikTok not scheduled |
 | 2. "this bell gets 10% softer every hit" (`lab/bell`) | "not bad" | Preview only, needs fixes |
-| 3. "every lap, it goes faster", the ball plays Jingle Bells (`lab/faster`) | "could be improved" | Version 2 built, final render queued after demo 1. **The owner has not seen version 2** |
+| 3. "every lap, it goes faster", the ball plays Jingle Bells (`lab/faster`) | "could be improved" | Version 2 built, final render running. **The owner has not seen version 2** |
 
 The renders run detached and `~/88lab/collect.sh` copies each finished video to `~/88lab/<name>/final.mp4`
 and to the owner's Downloads ("88CHIMES FINAL 1 ..." and "88CHIMES FINAL 3 ..."). If the PC restarted,
@@ -65,11 +64,10 @@ frames in Windows Temp are skipped). The final renders go to the `final` subfold
 `bash run.sh final 100 64 0-710` (double) and `bash run.sh final 100 56 0-990` (faster).
 
 **Next steps**
-1. Check both finals: duration, no flicker, text readable, and that the last frame leads into the first.
-2. **Demo 1:** Claude told the owner it would go on Instagram and Facebook for **Thursday Dec 17, 12:00**,
-   and they had not objected. If `88chimes/reels/06/` doesn't exist yet, create it like `reels/05/`:
-   `reel.mp4`, `cover.jpg` (a frame with the ring full of colour, about 7.5 s), `caption.txt`,
-   `post.json` with `{"not_before": "2026-12-17T12:00"}`. Commit and push. Mention it to the owner.
+1. Check demo 3's final: duration (16.5 s), no flicker, text readable, last frame leads into the first.
+2. **Demo 1:** queued after Claude told the owner twice and they did not object. If they change their mind
+   before Thursday noon, move the date in `88chimes/reels/06/post.json`. Put it on TikTok too once 88chimes
+   can schedule there again (section 2, item 2).
 3. **Demo 3:** show version 2 to the owner before scheduling. It only makes sense before Christmas.
 4. **Demo 2:** from 10 % to 50 % it barely looks softer, and the ball hides the percentage at the top of
    its bounce. Fix both, then show it. The owner has to judge whether the sound is funny.

@@ -333,14 +333,55 @@ by a leaping sunbeam-gold pearl orb shedding drifting sakura petals.
 sapphire-gold peace orb glides in (`"then they walk in..."`), sending a golden serenity shockwave outward
 that melts every storm bead into a tranquil concentric golden-teal lotus mandala (`"some people feel like peace"`).
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 06:06 (57-VIDEO VAULT!):**
-- **Completed, audited, watched/listened & in Downloads (`FINAL 1–15` — 15/15 PASS!):**
+## chopin/ "can you guess the song?" (Chopin's Nocturne Op. 9 No. 2, 1832 PD)
+Midnight brushed-gold classical crystal lyre with 8 glowing amethyst-rose-champagne vertical crystal strings
+(`756 f`, `12.60 s`, authentic 12/8 Parisian salon waltz bass-chord accompaniment) struck by a sweeping
+rose-gold luminous pearl orb shedding drifting stardust sparks.
+
+## rubik/ "watch this crystal cube solve itself" (3D 27-Cubie Gemstone Crystal Cube)
+Glossy jet-obsidian 3×3×3 Rubik's cube inlaid with luminous beveled gemstone faces floating above a brushed-gold
+ring (`720 f`, `12.00 s`, `seam_err=0.000000`). Executes an exact 8-move inverse solve (`8 MOVES LEFT -> 1 MOVE
+LEFT! -> SOLVED!`) with tactile VSCO click-chime snaps and a radiant diamond-sparkle supernova before cascading
+cleanly back into its starting scramble.
+
+## galaxy/ "watch 1,000 stars form a galaxy" (Milestone #60 — 3D Milky Way Spiral Formation)
+1,000 luminous thermal-colored stars (`Mesh-to-Points` native Cycles) inside a brushed-gold observatory bezel
+(`720 f`, `12.00 s`, `seam_err=0.000000`). Swirls from a diffuse newborn star cloud (`0% -> 40% -> 92%`) into a
+blazing 2-arm molten-gold & sapphire Milky Way spiral galaxy (`GALAXY BORN!`) paired with celestial cascading chimes.
+
+## fountain/ "every burst doubles the fireworks" (3D Crystal Fireworks Over Midnight Lake)
+6 escalating firework barrages (`1 -> 2 -> 4 -> 8 -> 16 -> 32× FINALE!`, 63 total bursts, 4,095 pinpoint sparks
+& willow embers, `720 f`, `12.00 s`, `seam_err=0.000000`) launching from a brushed-gold fountain pedestal above
+a rippled dark mirror lake paired with rising launch whistles and blossoming harmonic chime bursts.
+
+## swan/ "can you guess the song?" (Tchaikovsky's Swan Lake Theme, 1877 PD)
+Moonlit twin-winged sculpted crystal swan harp (`14` beveled crystal wing plumes rooted flush on curved gold
+wing arches + royal swan crown medallion over a dark mirror lake & silver full moon, `768 f`, `12.80 s`).
+Complete 8-bar B-minor oboe theme: Pass 1 solo white pearl -> Pass 2 soaring twin gold+white octave climax.
+
+## mobius/ "1 marble · infinite Möbius strip" (3D Impossible Topology Coaster)
+Closed solid translucent sapphire-crystal 3D Möbius strip framed by a single continuous brushed-gold edge rail
+(`720 f`, `12.00 s`). A blazing liquid-gold hero marble + 11 iridescent trail beads race across the full `720°`
+(`4π`) path (`LOOP 1 OUTER -> SIDE FLIPPED! -> LOOP 2 INNER -> 720° INFINITE!`), visually proving `1 surface · 0 edges`.
+
+## constellation/ "connect 36 stars · guess the shape" (3D Celestial Butterfly Constellation)
+36 faceted diamond-crystal stars inside a brushed-gold zodiac astrolabe bezel (`720 f`, `12.00 s`,
+`seam_err=0.000000`). An accelerating golden star-comet connects 46 glowing laser struts (`1/36 -> 36/36`)
+revealing a fluttering celestial crystal butterfly (`BUTTERFLY! · did you guess it?`) with cyan wing veins.
+
+## brahms/ "this melody relaxes you in 10s" (Brahms' Lullaby / Wiegenlied, 1868 PD)
+Ultra-saveable midnight sleep & ASMR loop! A gently swaying sculpted brushed-gold crescent moon cradle suspends
+7 faceted jewel-crystal stars on golden threads (`720 f`, `12.00 s`, verbatim 8-bar 3/4 rocking waltz lullaby)
+illuminated one by one by a glowing starlight fairy orb (`BREATHE... -> SWEET DREAMS -> BRAHMS' LULLABY`).
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 06:40 (65-VIDEO VAULT!):**
+- **Completed, audited, watched/listened & in Downloads (`FINAL 1–17` — 17/17 PASS!):**
   `double` (1), `bell` v2 (2), `faster` v2 (3), `bestie` (4), `shatter` (5), `race` (6), `escape` (7),
-  `grow` (8), `sync` (9), `gravity` (10), `sides` (11), `magnet` (12), `song` (13), `infect` (14), `domino` (15).
-- **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Finishing
-  `survive` (16) now, with **47 verified concepts** queued (`FINAL 16–42, 44, 46, 47, 49, 50`) and 10 more
-  (`vortex`, `gears`, `honeycomb` polishes + `snowglobe`, `cymatics`, `rings`, `lissajous`, `vivaldi`, `ripple`,
-  `soulmate` — all audio-verified!) queued for quick stills QA in `survive`'s encode window!
+  `grow` (8), `sync` (9), `gravity` (10), `sides` (11), `magnet` (12), `song` (13), `infect` (14), `domino` (15),
+  `survive` (16), `laser` (17).
+- **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Rendering
+  `chaos` (18) now, with **63 / 65 verified concepts queued** (every concept except `fountain` #61 & `swan` #62,
+  which are audio-verified & freshly polished for 8-second confirmation stills in `chaos`'s encode window!).
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

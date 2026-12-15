@@ -120,17 +120,20 @@ bg.inputs["Base Color"].default_value = (0.96, 0.80, 0.40, 1.0)
 bg.inputs["Metallic"].default_value = 0.96
 bg.inputs["Roughness"].default_value = 0.15
 
-# Finite dark emerald-obsidian oval gallery mirror pond underneath (ZERO gray horizon band!)
-bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=2.12, depth=0.10, location=(0.0, 0.0, -1.52))
+# Finite dark emerald-obsidian oval gallery mirror pond with brushed-gold rim (ZERO gray glare!)
+bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=1.96, depth=0.10, location=(0.0, 0.0, -1.52))
 pond = bpy.context.active_object; pond.scale = (1.0, 0.55, 1.0); bpy.ops.object.shade_smooth()
 m_pond = bpy.data.materials.new("SpringMirror")
 m_pond.use_nodes = True
 bp = m_pond.node_tree.nodes["Principled BSDF"]
-bp.inputs["Base Color"].default_value = (0.005, 0.012, 0.014, 1.0)
-bp.inputs["Metallic"].default_value = 0.14
-bp.inputs["Roughness"].default_value = 0.14
-bp.inputs["Coat Weight"].default_value = 0.45
+bp.inputs["Base Color"].default_value = (0.004, 0.010, 0.012, 1.0)
+bp.inputs["Metallic"].default_value = 0.08
+bp.inputs["Roughness"].default_value = 0.24
+bp.inputs["Specular IOR Level"].default_value = 0.08
+bp.inputs["Coat Weight"].default_value = 0.14
 pond.data.materials.append(m_pond)
+bpy.ops.mesh.primitive_torus_add(major_radius=1.98, minor_radius=0.032, major_segments=96, minor_segments=18, location=(0.0, 0.0, -1.48))
+prim = bpy.context.active_object; prim.scale = (1.0, 0.55, 1.0); bpy.ops.object.shade_smooth(); prim.data.materials.append(m_gold)
 
 # Sculpted Curved Brushed-Gold Botanical Branch sweeping underneath all 5 blossom bells!
 bm_br = bmesh.new()

@@ -58,9 +58,9 @@ sc.render.image_settings.color_mode = "RGB"
 sc.render.image_settings.compression = 15
 sc.render.use_persistent_data = True
 sc.render.fps = FPS
-sc.view_settings.view_transform = "Khronos PBR Neutral"
-sc.view_settings.look = "None"
-sc.view_settings.exposure = 0.14
+sc.view_settings.view_transform = "AgX"
+sc.view_settings.look = "AgX - Punchy"
+sc.view_settings.exposure = 0.02
 
 world = bpy.data.worlds.new("W")
 sc.world = world
@@ -83,24 +83,24 @@ wl.new(w_bg.outputs["Background"], w_out.inputs["Surface"])
 
 # Elevated 3D isometric-diamond perspective view showing dramatic 3D crystal pillar height!
 cam_d = bpy.data.cameras.new("Cam")
-cam_d.lens = 54.0
-cam_d.shift_y = 0.092
+cam_d.lens = 52.0
+cam_d.shift_y = 0.086
 cam = bpy.data.objects.new("Cam", cam_d)
 sc.collection.objects.link(cam)
-cam.location = (3.65, -3.65, 4.35)
-cam.rotation_euler = (Vector((0.0, 0.0, 0.15)) - Vector(cam.location)).to_track_quat("-Z", "Y").to_euler()
+cam.location = (4.45, -4.45, 5.15)
+cam.rotation_euler = (Vector((0.0, 0.0, 0.18)) - Vector(cam.location)).to_track_quat("-Z", "Y").to_euler()
 sc.camera = cam
 
 # Reflective dark obsidian architectural floor
-bpy.ops.mesh.primitive_plane_add(size=22.0, location=(0.0, 0.0, 0.0))
+bpy.ops.mesh.primitive_plane_add(size=80.0, location=(0.0, 0.0, 0.0))
 floor_ob = bpy.context.active_object
 floor_mat = bpy.data.materials.new("ObsidianFloor")
 floor_mat.use_nodes = True
 fbs = floor_mat.node_tree.nodes["Principled BSDF"]
-fbs.inputs["Base Color"].default_value = (0.010, 0.012, 0.024, 1.0)
+fbs.inputs["Base Color"].default_value = (0.006, 0.008, 0.018, 1.0)
 fbs.inputs["Metallic"].default_value = 0.18
-fbs.inputs["Roughness"].default_value = 0.25
-fbs.inputs["Coat Weight"].default_value = 0.6
+fbs.inputs["Roughness"].default_value = 0.18
+fbs.inputs["Coat Weight"].default_value = 0.55
 floor_ob.data.materials.append(floor_mat)
 
 
@@ -111,12 +111,12 @@ def add_area(name, loc, target, energy, size, color):
     sc.collection.objects.link(ob)
     ob.location = loc
     ob.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
-    ob.visible_glossy = (name == "Key")
+    ob.visible_glossy = False
 
 
-add_area("Key", (-2.6, -2.2, 4.2), (0, 0, 0.2), 480, 2.8, (1.0, 0.95, 0.88))
-add_area("Rim", (3.2, 2.4, 3.0), (0, 0, 0.2), 320, 2.4, (0.72, 0.86, 1.0))
-add_area("Top", (0.0, 0.0, 5.2), (0, 0, 0.2), 200, 2.2, (1.0, 0.98, 0.94))
+add_area("Key", (-2.6, -2.2, 4.2), (0, 0, 0.2), 210, 2.8, (1.0, 0.95, 0.88))
+add_area("Rim", (3.2, 2.4, 3.0), (0, 0, 0.2), 160, 2.4, (0.68, 0.86, 1.0))
+add_area("Top", (0.0, 0.0, 5.2), (0, 0, 0.2), 85, 2.2, (1.0, 0.98, 0.94))
 
 # Sleek brushed-gold square plinth framing the 16x16 sculpture
 gold_mat = bpy.data.materials.new("BrushedGold")
@@ -198,14 +198,15 @@ for fr in parse_frames(FRAMES):
     hs = HEIGHTS[fr]
     gs = GLOWS[fr]
     scales = np.stack([np.ones(N_PIL, np.float32), np.ones(N_PIL, np.float32), hs], 1)
-    # Brighten crest pillars gently toward warm pearl-gold
-    crest_u = np.clip((hs - 0.30) / 0.32, 0.0, 1.0)[:, None]
-    cols = BASE_RGB * (1.0 - 0.28 * crest_u) + np.array([1.0, 0.94, 0.78], np.float32) * (0.28 * crest_u)
+    # Keep rich saturated jewel crystal hues (zero pastel white washout!), brighter crests!
+    crest_u = np.clip((hs - 0.18) / 0.44, 0.0, 1.0)[:, None]
+    cols = np.clip(BASE_RGB * (0.48 + 0.56 * crest_u), 0.0, 1.0)
+    gs_clean = 0.06 + 0.68 * (crest_u[:, 0] ** 1.35) * np.clip(gs / 1.4, 0.35, 1.0)
 
     pil_mesh.clear_geometry()
     pil_mesh.from_pydata(pts_base.tolist(), [], [])
     pil_mesh.attributes.new("pscale", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", scales.ravel())
-    pil_mesh.attributes.new("pglo", "FLOAT", "POINT").data.foreach_set("value", gs)
+    pil_mesh.attributes.new("pglo", "FLOAT", "POINT").data.foreach_set("value", gs_clean.astype(np.float32))
     rgba = np.ones((N_PIL, 4), np.float32); rgba[:, :3] = cols
     pil_mesh.attributes.new("pcol", "FLOAT_COLOR", "POINT").data.foreach_set("color", rgba.ravel())
     pil_mesh.update()

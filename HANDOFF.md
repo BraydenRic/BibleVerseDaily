@@ -1,0 +1,129 @@
+# Handoff: what is in progress (written 2026-12-15 00:45 Pacific)
+
+For the AI agent taking over from Claude. You have this repo but not the chat. The owner is moving
+to you because the Claude subscription is ending; they talk by voice, so requests can be loose.
+
+Read in this order: this file, `CLAUDE.md` (the owner's standing rules: they apply to you too), then
+the doc for the part you touch. `HANDOFF.private.md` (on this PC only, git-ignored) has the account
+logins. The old agent's notes on the owner's taste are plain text files in
+`~/.claude/projects/-home-lm1-BibleVerseDaily/memory/` (start with `MEMORY.md`).
+
+## 1. The project in one minute
+
+Social accounts that mostly run themselves. GitHub Actions posts to Instagram and Facebook from
+queues in this repo. TikTok is scheduled by hand in TikTok Studio through the owner's Chrome.
+The goal is growth from short videos that people watch to the end and send to friends.
+
+| Account | What | Posts (Pacific) | Instagram/Facebook queue ends | TikTok ends |
+|---|---|---|---|---|
+| Soft Spots (`softspots/`) | "pick one" choice Reels | 12:00, 19:00 | about Dec 28 | Dec 26 12:00 |
+| The Same Street (`samestreet/`) | clean, uniform dreamcore; **best performer** | 12:00, 18:00 | Dec 24 18:00 | Dec 24 18:00 |
+| The Endless Place (`endlessplace/`) | dreamcore worlds | 12:00 | Dec 22 | Dec 22 |
+| never.places (`neverplaces/`) | many themes | 12:00 | Dec 22 | Dec 22 |
+| **88chimes (`88chimes/`)** | satisfying 3D made in Blender | 12:00 | **Dec 16** | **Dec 15** |
+| Scripture accounts | daily verses, automatic | daily | about a year | none |
+
+The owner said not to worry about the scripture accounts. The Dec 22 TikTok dates come from the
+docs; the Soft Spots, Same Street and 88chimes ones were checked in TikTok Studio on Dec 14.
+
+## 2. Do these first
+
+1. **Dec 15, after 12:00: 88chimes Reel 04 (Carol of the Bells).** Check it went out on Instagram,
+   Facebook and TikTok. Then the owner's Downloads copy "MUSIC BOX - Carol of the Bells FINAL.mp4"
+   can go.
+2. **Dec 15-16: the Christmas tree video is NOT scheduled on TikTok** (88chimes Reel 05; Instagram and
+   Facebook are queued for Dec 16 12:00). The owner asked for it to be there. Four attempts on Dec 14
+   were accepted by TikTok and then vanished, probably a limit on this new account.
+   - Look at the content list first. If several copies turned up late, keep one.
+   - If there are none, schedule it once more after Carol has posted.
+   - If it vanishes again, post it at noon on Dec 16 with "Post now"
+     (`python -m reelpost 88chimes tiktok 05 now` prints the steps).
+   - Details: `88chimes/PLAYBOOK.md`, search "NOT scheduled". Claude had reminders for both days; they
+     end with its session, so this is now yours.
+3. **Two final 88chimes renders are finishing by themselves** (see section 3). Check
+   `~/88lab/status.txt`.
+
+## 3. In progress: short satisfying videos for 88chimes
+
+**Why.** The owner felt the marble videos weren't getting results and asked for simpler satisfying
+formats, planned around what makes people stay and send. The research, with real TikTok numbers, is in
+`docs/satisfying-research.md`. In short: one rule you understand in a second, a counter, it speeds up,
+a payoff, then a seamless loop. Marble races were the weakest format found, so that plan was dropped.
+
+**Three demos were made on Dec 14-15.** Code and exact steps: `88chimes/lab/README.md`.
+
+| Demo | The owner said | State |
+|---|---|---|
+| 1. "every bounce, it doubles" (`lab/double`) | "extremely good" | Final 1440x2560 render running |
+| 2. "this bell gets 10% softer every hit" (`lab/bell`) | "not bad" | Preview only, needs fixes |
+| 3. "every lap, it goes faster", the ball plays Jingle Bells (`lab/faster`) | "could be improved" | Version 2 built, final render queued after demo 1. **The owner has not seen version 2** |
+
+The renders run detached and `~/88lab/collect.sh` copies each finished video to `~/88lab/<name>/final.mp4`
+and to the owner's Downloads ("88CHIMES FINAL 1 ..." and "88CHIMES FINAL 3 ..."). If the PC restarted,
+resume with the commands in `88chimes/lab/README.md`, using the saved inputs in `~/88lab/` (finished
+frames in Windows Temp are skipped). The final renders go to the `final` subfolder at 100 %:
+`bash run.sh final 100 64 0-710` (double) and `bash run.sh final 100 56 0-990` (faster).
+
+**Next steps**
+1. Check both finals: duration, no flicker, text readable, and that the last frame leads into the first.
+2. **Demo 1:** Claude told the owner it would go on Instagram and Facebook for **Thursday Dec 17, 12:00**,
+   and they had not objected. If `88chimes/reels/06/` doesn't exist yet, create it like `reels/05/`:
+   `reel.mp4`, `cover.jpg` (a frame with the ring full of colour, about 7.5 s), `caption.txt`,
+   `post.json` with `{"not_before": "2026-12-17T12:00"}`. Commit and push. Mention it to the owner.
+3. **Demo 3:** show version 2 to the owner before scheduling. It only makes sense before Christmas.
+4. **Demo 2:** from 10 % to 50 % it barely looks softer, and the ball hides the percentage at the top of
+   its bounce. Fix both, then show it. The owner has to judge whether the sound is funny.
+5. More ideas are in the research doc. The strongest unused one is "you and your best friend" as two
+   marbles that always follow each other. Judge by average watch time and sends after 3-4 posts.
+
+## 4. Other work that is waiting
+
+- **Soft Spots:** 8 new best-friend Reels (17a-17h) go first; 17a is posted. Nothing to do except watch
+  the numbers. The text rules the owner approved are in `softspots/PLAYBOOK.md` (Dec 14): a full
+  sentence that sets the scene, a line saying what to pick, and a plain label on every scene.
+- **The Same Street:** leave the schedule alone. The three Reels over 1,000 views share one look: blue
+  sky, green grass, one impossible object, daylight. Compare around Dec 24, then make the next batch.
+  Numbers: `docs/growth-plan.md`, last section.
+- **The Endless Place and never.places** need new Reels after Dec 22. Try that blue-sky look on a few.
+- **Stats:** `python scripts/reel_stats.py` prints Instagram numbers for every Reel and saves a snapshot
+  in `stats/`.
+- Not urgent: the TikTok links of 88chimes Reels 02 and 03 are missing from `88chimes/state.json`.
+
+## 5. How posting works
+
+- **Instagram/Facebook, all accounts except Soft Spots:** `reelpost/` + `.github/workflows/reels.yml`. A
+  Reel is a folder `<account>/reels/NN/`; `post.json` holds the earliest time.
+  `python -m reelpost <account> queue` lists it. `python -m reelpost due` shows what is overdue.
+- **Soft Spots:** `.github/workflows/softspots.yml`, posts `softspots/scenes/` in name order.
+- **GitHub often starts scheduled runs hours late.** To catch up an overdue post:
+  `gh workflow run reels.yml -f mode=scheduled` or `gh workflow run softspots.yml -f scheduled=true`.
+  Both post only if a slot is due.
+- Instagram randomly rejects uploads. Since Dec 14 the code retries up to 10 times.
+- **TikTok:** one account at a time in Chrome. How to switch, upload and confirm is in
+  `softspots/PLAYBOOK.md` (Dec 14) and `reelpost/README.md`. Check which account is logged in before
+  you schedule. It was left on 88chimes.
+- Pause a workflow with `gh workflow disable <file>`, resume with `enable`.
+
+## 6. Rules that matter most
+
+- **Never post or schedule anything the owner hasn't seen and liked.** New kind of video: show still
+  images first. Show only your best version, not a list of options.
+- **The repo is public.** Never commit `.env` files, tokens, emails or copyrighted audio.
+- Never connect these accounts to the owner's personal Instagram.
+- `git pull --rebase` before every push: bots push to `main` too.
+- Write down what worked and what failed in the matching doc, without being asked.
+- You probably can't hear audio. The owner checks sound by ear.
+- Keep all the owner's own files in Downloads. Delete only copies you made, once posted or saved.
+- Don't write that something is done until you have checked it.
+- Don't make copies of a specific account's videos. Use the format, with our own idea and look.
+
+## 7. This PC
+
+- Windows with WSL. Blender 4.5 runs on the Windows side (RTX 4070 Ti SUPER): see any `run.sh` in
+  `88chimes/lab/`. Use `~/rifeenv/bin/python` for audio, upscaling and slow motion.
+- Secrets are in git-ignored `.env` files in `softspots/`, `samestreet/` and `88chimes/`. GitHub has its
+  own copies. The Endless Place and never.places have no local `.env` here; they post through GitHub.
+- AI images and video come from Google Flow in Chrome: `docs/google-flow.md`. Images are free, a 3 s clip
+  costs 9 credits. Don't waste credits, but they are not the limit.
+- Voice notes: the owner's Voice Bridge app. `python3 ~/.antigravity_wait_voice.py --channel "claude"`
+  waits for the next note on Claude's channel; ask the owner which channel to use for you.

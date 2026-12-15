@@ -17,11 +17,14 @@ denoise; view transform "Khronos PBR Neutral" (AgX washes the candy colours out 
    that move with the count, home chord on the trapdoor; the tail wraps onto the start.
 4. `python3 finish.py sim.npz <frames> double.wav double.mp4` (rule, live counter, encode).
 
-## faster/ "every lap, it goes faster" (clicks -> a note -> Jingle Bells)
-Hits per second climb 2 -> 262 (middle C) and then follow the melody (E = 330 hits/s ...): fast enough
-clicks are a pitch. Checked with pYIN: E E E E E E E G C D E. The ball becomes a ring of light that
-vibrates with more waves on higher notes. `motion.py m.npz faster.wav`, `run.sh frames 75 56 0-942`,
-`finish.py` (adds the glow). Jingle Bells (1857) is public domain.
+## faster/ "every lap, it goes faster" -> "so fast, it sings" (version 2, 2026-12-15)
+Hits per second climb 3 -> 262 (middle C), then follow the whole Jingle Bells chorus (E = 330 hits/s ...):
+fast enough clicks are a pitch. v2 after the owner's "could be improved": quicker climb, full chorus, warm
+phase-locked tone + bass + sleigh bells, one colour per note on the whole screen, sparks, second text line.
+1. `~/rifeenv/bin/python motion.py m2.npz faster2.wav`, then `check_notes.py m2.npz faster2.wav` (must say
+   "wrong: 0 of 24"); copy m2.npz to Windows Temp\faster\m.npz.
+2. `bash run.sh final 100 56 0-990` (about 1 s a frame), 3. `python3 finish.py m2.npz <frames> faster2.wav out.mp4`.
+Jingle Bells (1857) is public domain.
 
 ## bell/ "this bell gets 10% softer every hit"
 A candy ball bounces 11 times on a gold bell (simulated shell, softer each hit), 3D percentage on the
@@ -33,7 +36,7 @@ simulation) -> `sound.py S/bell.wav` -> `overlay.py S/rule.png` -> `assemble.sh`
 To improve before posting: 10-50% barely looks softer; the ball covers the percentage at the top of
 its bounce; the rule text starts 128 px from the top (Instagram header).
 
-**Status 2026-12-15 00:15:** all three previews in Downloads ("88CHIMES demo 1/2/3 - ..."), shown to the
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15:** see `HANDOFF.md`. Previews in Downloads ("88CHIMES demo 1/2/3 - ..."), shown to the
 user, waiting for their pick. Nothing posted. Final versions: render at 100 % (1440x2560).
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big

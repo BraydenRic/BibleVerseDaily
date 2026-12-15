@@ -7,6 +7,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 
 | Part | Read first |
 |---|---|
+| **What is in progress right now (2026-12-15 handoff to another agent)** | **`HANDOFF.md`** |
 | Scripture accounts (christianity, islam, hinduism) | `README.md`, `SPEC.md` |
 | Soft Spots (@softspots3, Facebook Page, TikTok @soft.spots5) | `softspots/README.md`, `softspots/PLAYBOOK.md` |
 | Google Flow (images free, video credits, 2K/1080p downloads) | `docs/google-flow.md` |

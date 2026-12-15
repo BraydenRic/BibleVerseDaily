@@ -16,6 +16,7 @@ import cycles_gpu  # noqa: E402
 simf, out, pct, spp, frames = sys.argv[sys.argv.index("--") + 1:][:5]
 d = np.load(simf)
 PH, RATE, ENV, NOTE, FPS, PEGS = d["phase"], d["rate"], d["env"], d["note"], int(d["fps"]), int(d["pegs"])
+SINCE, IDX, STARTS, FREQS = d["since"], d["idx"], d["starts"], d["freqs"]
 TOTAL = len(PH)
 
 for o in list(bpy.data.objects):
@@ -82,9 +83,17 @@ nt.links.new(em_.outputs["Fac"], bb.inputs["Emission Strength"])
 RB, BR = 0.80, 0.105                                  # path radius, ball radius
 
 
+NEAR = {262: 0.02, 294: 0.19, 330: 0.36, 349: 0.60, 392: 0.86}       # gold, coral, magenta, blue, aqua
+
+
+def ramp(h):
+    u = float(np.clip(h, 0, 1)) * (len(PAL) - 1); k = min(int(u), len(PAL) - 2)
+    return PAL[k] * (1 - (u - k)) + PAL[k + 1] * (u - k)
+
+
 def hue_of(f):
     """Colour follows the pitch: gold while slow, round the whole range as it speeds up."""
-    near = {262: 0.06, 294: 0.22, 330: 0.40, 349: 0.60, 392: 0.80}       # melody: one colour per note
+    near = NEAR       # melody: one colour per note
     if NOTE[f] > 0:
         return near[min(near, key=lambda k: abs(k - NOTE[f]))]
     return float(np.clip(np.log2(RATE[f] / 3.0) / np.log2(300 / 3.0), 0, 1))
@@ -95,11 +104,33 @@ def lobes(f):
     return k[min(k, key=lambda q: abs(q - (NOTE[f] or 262)))]
 
 
-def since_note(f):
-    g = f
-    while g > 0 and NOTE[g - 1] == NOTE[f] and ENV[g] < ENV[g - 1] + 0.2:
-        g -= 1
-    return (f - g) / FPS
+SPARK = []                                            # every note throws sparks off the ring of light
+_r = np.random.default_rng(11)
+for k, t0 in enumerate(STARTS):
+    big = k == len(STARTS) - 1
+    n_ = 420 if big else 110
+    a_ = _r.uniform(0, 2 * math.pi, n_)
+    sp = _r.uniform(0.7, 2.3, n_) * (1.35 if big else 1.0)
+    SPARK.append((float(t0), a_, sp, _r.uniform(-0.6, 0.6, n_), _r.uniform(0.008, 0.019, n_), _r.uniform(0.55, 1.25, n_) * (1.5 if big else 1),
+                  _r.uniform(-0.04, 0.04, n_), min(NEAR, key=lambda q: abs(q - FREQS[k]))))
+
+
+def sparks(f):
+    P, Rr, C = [], [], []
+    for t0, a_, sp, side, rr, life, dh, note in SPARK:
+        q = f / FPS - t0
+        if not 0 <= q < 1.9:
+            continue
+        drag = (1 - np.exp(-2.2 * q)) / 2.2
+        vx = sp * np.sin(a_) + side * np.cos(a_); vz = -sp * np.cos(a_) + side * np.sin(a_)
+        p = np.stack([RB * np.sin(a_) + vx * drag, np.full(len(a_), -0.13), -RB * np.cos(a_) + vz * drag - 0.55 * q * q], 1)
+        u = np.clip(1 - q / life, 0, 1)
+        keep = u > 0.02
+        P.append(p[keep]); Rr.append((rr * u ** 0.6)[keep])
+        C.append(np.stack([ramp(NEAR[note] + x) for x in dh[keep]]) if keep.any() else np.zeros((0, 3)))
+    if not P:
+        return np.zeros((0, 3)), np.zeros(0), np.zeros((0, 3))
+    return np.concatenate(P), np.concatenate(Rr), np.concatenate(C)
 
 
 def set_balls(f):
@@ -113,7 +144,7 @@ def set_balls(f):
     a = th - 2 * math.pi * s
     wob = np.zeros(n)
     if full > 0.5:                                    # the ring of light vibrates like a string: more waves, higher note
-        amp = 0.016 * full if NOTE[f] == 0 else 0.085 * math.exp(-since_note(f) / 0.42) * ENV[f] + 0.012
+        amp = 0.016 * full if NOTE[f] == 0 else 0.11 * math.exp(-SINCE[f] / 0.38) * ENV[f] + 0.012
         wob = amp * np.sin(lobes(f) * a + math.pi / 2) * math.cos(2 * math.pi * 7.5 * f / FPS)
     RR = RB * (1 + wob)
     co = np.zeros((n + 1, 3), np.float32)
@@ -126,12 +157,18 @@ def set_balls(f):
     u = hv * (len(PAL) - 1); kk = np.clip(u.astype(int), 0, len(PAL) - 2); ww = (u - kk)[:, None]
     c = PAL[kk] * (1 - ww) + PAL[kk + 1] * ww
     col = np.ones((n + 1, 4), np.float32); col[1:, :3] = c; col[0, :3] = GOLD * (1 - full) + c[0] * full
-    glow = np.r_[0.15 + 2.4 * full, (0.40 + 2.4 * full) * fade * breathe]
+    kick = 1 + 0.9 * math.exp(-SINCE[f] / 0.12)
+    glow = np.r_[0.15 + 1.3 * full, (0.40 + 1.25 * full) * fade * breathe * kick]
     met = np.zeros(n + 1, np.float32); met[0] = 0.9 * (1 - full)
-    mesh.clear_geometry(); mesh.vertices.add(n + 1); mesh.vertices.foreach_set("co", co.ravel())
+    sp_, sr_, sc_ = sparks(f)
+    if len(sp_):
+        co = np.concatenate([co, sp_.astype(np.float32)]); rad = np.r_[rad, sr_]
+        col = np.concatenate([col, np.c_[sc_, np.ones(len(sc_))].astype(np.float32)])
+        glow = np.r_[glow, np.full(len(sp_), 2.6)]; met = np.r_[met, np.zeros(len(sp_), np.float32)]
+    mesh.clear_geometry(); mesh.vertices.add(len(co)); mesh.vertices.foreach_set("co", co.ravel())
     mesh.attributes.new("rad", "FLOAT", "POINT").data.foreach_set("value", rad.astype(np.float32))
-    mesh.attributes.new("col", "FLOAT_COLOR", "POINT").data.foreach_set("color", col.ravel())
-    mesh.attributes.new("metal", "FLOAT", "POINT").data.foreach_set("value", met)
+    mesh.attributes.new("col", "FLOAT_COLOR", "POINT").data.foreach_set("color", col.astype(np.float32).ravel())
+    mesh.attributes.new("metal", "FLOAT", "POINT").data.foreach_set("value", met.astype(np.float32))
     mesh.attributes.new("glow", "FLOAT", "POINT").data.foreach_set("value", glow.astype(np.float32))
     mesh.update()
 
@@ -224,7 +261,13 @@ cam.lens = 85; cam.sensor_fit = "HORIZONTAL"; cam.sensor_width = 36
 WIDE = 2.0 / 0.845                                   # the ring's inner width is 88.5 % of the frame
 
 
+WALL0 = np.array(lin("20265c"))
+
+
 def set_cam(f):
+    on = 0.0 if IDX[f] < 0 else 0.15 + 0.19 * math.exp(-SINCE[f] / 0.34)      # the room takes the note's colour
+    c_ = WALL0 * (1 - on) + ramp(hue_of(f)) * on * 0.55
+    rp.color_ramp.elements[1].color = (*[float(v) for v in c_], 1)
     fast = min(1.0, max(0.0, np.log2(RATE[f] / 20) / 4))
     dist = WIDE * cam.lens / 36 * (1 - 0.03 * fast)
     co.location = (0, -dist, -0.02); co.rotation_euler = (math.pi / 2, 0, 0)

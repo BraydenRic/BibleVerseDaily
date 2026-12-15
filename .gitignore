@@ -90,3 +90,6 @@ softspots/explore/2026-12-13-bestie/tmp_rename/
 softspots/explore/2026-12-13-bestie/reels/*/*.mp4
 softspots/explore/2026-12-13-bestie/after_render.log
 softspots/explore/2026-12-13-bestie/after_render.status
+
+# Private handoff notes (logins); never commit
+HANDOFF.private.md

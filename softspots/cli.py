@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -31,6 +32,8 @@ from .reel import (DEFAULT_INTRO_SECONDS, DEFAULT_QUESTION, DEFAULT_SCENE_SECOND
 from .scenes import COVER_STEM, IMAGE_EXTENSIONS, VIDEO_EXTENSIONS, SceneError, SceneSet, find_scenes
 
 OUTPUT_FOLDER = ROOT / "out"
+# A Reel already built, with the song inside; posted as it is.
+FINISHED_REEL_NAME = "reel.mp4"
 SONG_PREVIEW_PATH = OUTPUT_FOLDER / "song-preview.m4a"
 
 
@@ -99,18 +102,31 @@ def _preview(args: argparse.Namespace) -> int:
     return 0
 
 
+def _finished_reel(folder: Path, args: argparse.Namespace) -> tuple[Path, str]:
+    """The file to post (song inside) and its caption.
+
+    A folder can hold the finished file itself, reel.mp4 (with caption.txt): animated Reels are
+    built on the PC, because their 1440x2560 clips are ~100 MB per Reel, too heavy for git.
+    """
+    finished = folder / FINISHED_REEL_NAME
+    if finished.is_file():
+        caption_file = folder / "caption.txt"
+        return finished, build_caption("", caption_file.read_text() if caption_file.is_file() else None)
+    scene_set, question, video = _render(folder, args)
+    # The song goes inside the file (the same copy TikTok gets), because
+    # Instagram ignored songs attached through its Audio API.
+    song = song_preview(SONG_PREVIEW_PATH)
+    return (tiktok.with_song(video, song, OUTPUT_FOLDER / f"{folder.name}.withsong.mp4"),
+            build_caption(question, scene_set.caption))
+
+
 def _post_folder(folder: Path, args: argparse.Namespace) -> int:
     if folder.name in posted_folders(load_state()) and not args.again:
         print(f"error: {folder.name} was already posted (see state.json); use --again to post it anyway",
               file=sys.stderr)
         return 1
-    scene_set, question, video = _render(folder, args)
-    caption = build_caption(question, scene_set.caption)
+    with_song, caption = _finished_reel(folder, args)
     print("caption:\n  " + caption.replace("\n", "\n  "))
-
-    # The song goes inside the file (the same copy TikTok gets), because
-    # Instagram ignored songs attached through its Audio API.
-    with_song = tiktok.with_song(video, song_preview(SONG_PREVIEW_PATH), OUTPUT_FOLDER / f"{folder.name}.withsong.mp4")
     result = post_reel(with_song, caption, publish=not args.check)
     if args.check:
         return 0
@@ -135,9 +151,7 @@ def _post_to_facebook(folder: Path, video: Path, caption: str) -> int:
 def _facebook(args: argparse.Namespace) -> int:
     """Post one Reel to the Facebook Page by itself (for example after a Facebook failure)."""
     folder = Path(args.folder)
-    scene_set, question, video = _render(folder, args)
-    caption = build_caption(question, scene_set.caption)
-    with_song = tiktok.with_song(video, song_preview(SONG_PREVIEW_PATH), OUTPUT_FOLDER / f"{folder.name}.withsong.mp4")
+    with_song, caption = _finished_reel(folder, args)
     return _post_to_facebook(folder, with_song, caption)
 
 
@@ -174,10 +188,11 @@ def _tiktok_files(args: argparse.Namespace) -> int:
     for folder in reel_folders():
         if folder.name in done and not args.again:
             continue
-        try:
-            find_scenes(folder)
-        except SceneError:
-            continue   # still waiting for its pictures
+        if not (folder / FINISHED_REEL_NAME).is_file():
+            try:
+                find_scenes(folder)
+            except SceneError:
+                continue   # still waiting for its pictures
         todo.append(folder)
     if not todo:
         print(f"nothing new: every ready Reel already has a TikTok copy (in {destination} or already uploaded)")
@@ -187,9 +202,12 @@ def _tiktok_files(args: argparse.Namespace) -> int:
     song = song_preview(SONG_PREVIEW_PATH)
     made = []
     for folder in todo:
-        _, _, video = _render(folder, args)
         output = destination / f"{folder.name}.mp4"
-        tiktok.with_song(video, song, output)
+        if (folder / FINISHED_REEL_NAME).is_file():
+            shutil.copyfile(folder / FINISHED_REEL_NAME, output)
+        else:
+            _, _, video = _render(folder, args)
+            tiktok.with_song(video, song, output)
         done.add(folder.name)
         # Saved after each one, so an interruption never makes a Reel twice.
         TIKTOK_EXPORTED_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -267,6 +285,8 @@ def _queue(args: argparse.Namespace) -> int:
     for folder in folders:
         if folder.name in done:
             status = "posted"
+        elif (folder / FINISHED_REEL_NAME).is_file():
+            status = f"ready ({FINISHED_REEL_NAME})"
         else:
             try:
                 status = f"ready ({len(find_scenes(folder).scenes)} scenes)"

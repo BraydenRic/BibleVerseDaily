@@ -14,14 +14,17 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from .frames import HEIGHT, SCALE, WIDTH
 
-# Inter (SIL Open Font License), picked over TikTok Sans, Poppins and two
-# serifs on 2026-12-04: clean and modern without looking like a template.
-FONT_PATH = Path(__file__).resolve().parent / "assets" / "fonts" / "Inter-Variable.ttf"
-FONT_WEIGHT = "SemiBold"
+# Fraunces with its "soft" axis (SIL Open Font License), since 2026-12-14 (user: "maybe have a
+# better font"): a warm storybook serif that suits the dreamy scenes and still reads over
+# clouds. Compared on real frames with Inter (used until then), Instrument Serif (too thin),
+# DM Serif, Nunito, Fredoka (childish), Outfit and Bricolage Grotesque.
+FONT_PATH = Path(__file__).resolve().parent / "assets" / "fonts" / "Fraunces-Variable.ttf"
+# In the file's axis order: optical size, weight, softness, wonky (off: plainer letters).
+FONT_AXES = (72, 650, 100, 0)
 
 # The question: large, centered a little above the middle, where the eye lands
 # first and clear of Instagram's caption and buttons at the bottom.
-QUESTION_FONT_SIZE = round(76 * SCALE)
+QUESTION_FONT_SIZE = round(85 * SCALE)
 QUESTION_MAX_WIDTH = round(880 * SCALE)
 QUESTION_CENTER_Y = round(HEIGHT * 0.40)
 QUESTION_LINE_HEIGHT = 1.22
@@ -30,13 +33,13 @@ QUESTION_SCRIM_ALPHA = 60
 
 # The number: small and quiet, so the place is the star, but still easy to
 # find near the top. Instagram's own header sits above about y=200.
-NUMBER_FONT_SIZE = round(60 * SCALE)
+NUMBER_FONT_SIZE = round(67 * SCALE)
 NUMBER_TOP_Y = round(250 * SCALE)
 
 # The label (2026-12-14, user: "the text on the screen could pop up, like hot air balloon, flamingo
 # raft … describe what it is, to make it more clear"): a short name under the number, for Reels
 # where the picture alone could be unclear (items, superpowers, jobs).
-LABEL_FONT_SIZE = round(56 * SCALE)   # 46 was small on a phone (draft E, 2026-12-14)
+LABEL_FONT_SIZE = round(63 * SCALE)   # 46 in Inter was small on a phone (draft E, 2026-12-14)
 LABEL_GAP = round(14 * SCALE)
 LABEL_MAX_WIDTH = round(900 * SCALE)
 
@@ -44,7 +47,8 @@ LABEL_MAX_WIDTH = round(900 * SCALE)
 # off bright backgrounds, plus a tight shadow that keeps the edges crisp.
 _SHADOWS = ((16 * SCALE, 0.55, 4 * SCALE), (3 * SCALE, 0.40, 2 * SCALE))
 
-
+# Wider and darker, for the small text in the sky: numbers and labels often sit on bright
+# clouds, snow or pale pink, and the comments depend on the numbers (2026-12-14).
 _LABEL_SHADOWS = ((22 * SCALE, 0.80, 3 * SCALE), (4 * SCALE, 0.60, 2 * SCALE))
 
 
@@ -55,7 +59,7 @@ _MISSING_PROBE = "\U0010FFFD"
 def _font(size: int) -> ImageFont.FreeTypeFont:
     font = ImageFont.truetype(str(FONT_PATH), size)
     # One variable font file holds every weight; pick the one we use.
-    font.set_variation_by_name(FONT_WEIGHT)
+    font.set_variation_by_axes(list(FONT_AXES))
     return font
 
 
@@ -162,7 +166,8 @@ def question_layer(question: str) -> Image.Image:
 
 
 def number_layer(number: int, label: str | None = None) -> Image.Image:
-    layer = _text_layer([str(number)], _font(NUMBER_FONT_SIZE), NUMBER_TOP_Y, NUMBER_FONT_SIZE)
+    layer = _text_layer([str(number)], _font(NUMBER_FONT_SIZE), NUMBER_TOP_Y, NUMBER_FONT_SIZE,
+                        shadows=_LABEL_SHADOWS)
     if label and label.strip():
         font = _font(LABEL_FONT_SIZE)
         unsupported = characters_the_font_cant_draw(label, font)
@@ -170,6 +175,5 @@ def number_layer(number: int, label: str | None = None) -> Image.Image:
             raise ValueError(f"the label can't show {' '.join(unsupported)}; use plain text")
         lines = wrap_lines(label.strip(), font, LABEL_MAX_WIDTH)
         top = NUMBER_TOP_Y + NUMBER_FONT_SIZE + LABEL_GAP
-        # a wider, darker glow than the number's: labels often sit on bright clouds or snow
         layer.alpha_composite(_text_layer(lines, font, top, LABEL_FONT_SIZE * 1.2, shadows=_LABEL_SHADOWS))
     return layer

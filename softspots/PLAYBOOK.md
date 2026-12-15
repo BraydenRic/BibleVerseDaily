@@ -116,8 +116,24 @@ As of **2026-12-06**:
   with your best friend", C "one week here with your best friend", D "you and your best friend at
   80", E "stranded with your best friend. bring one" (the labels are items, so it needs the verb),
   F "pick a superpower with your best friend", G "you and your best friend in another life",
-  H "sleepover with your best friend", I "road trip with your best friend". Previews rebuilt;
-  waiting for the OK to swap them into the queue.
+  H "sleepover with your best friend", I "road trip with your best friend". Previews rebuilt.
+
+- **2026-12-14 ~21:10, user OK by voice:** new text "not bad", "maybe have a better font", "replace
+  the very next scheduled ones … you can push the other stuff instead of just removing … push that
+  back a few days". Done:
+  * **Font: Fraunces** (soft 100, weight 650, optical 72, wonky off; `overlay.py` `FONT_AXES`),
+    question 85, number 67, label 63 (1080-wide units). Picked on real frames against Inter,
+    Instrument Serif (too thin), DM Serif, Nunito, Fredoka, Outfit, Bricolage. Applies to the old
+    queued Reels too when GitHub builds them (their TikTok copies keep Inter). Numbers now use the
+    labels' darker glow: they were faint on pale pink skies.
+  * **Finished Reels in the queue:** a scenes folder may hold `reel.mp4` (song inside) +
+    `caption.txt` instead of scenes; the bot posts it as is. Reason: the clips are ~100 MB per Reel
+    (800 MB for 8), the finished file ~40 MB. Built with
+    `PYTHONPATH=. python softspots/explore/2026-12-13-bestie/to_queue.py`.
+  * **Order:** `17a`-`17h` sort after 17 and before 18: snowed in, stranded, sleepover, superpower,
+    at 80, road trip, another life, one week here. Old 18-37 keep their names and follow, ~4 days
+    later (2 a day: new ones to ~Dec 18, old ones to ~Dec 28) on Instagram + Facebook.
+  * **TikTok still has the old order** (18-37 at their old slots): needs soft.spots5 logged in.
 
 ## The user's decisions (with dates)
 

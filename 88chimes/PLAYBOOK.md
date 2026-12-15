@@ -273,6 +273,12 @@ recipe". Other Blender formats come later (user: "keep that in mind").
     noon, is pending and stays). Test: schedule one right after Carol posts; if that sticks, schedule one
     at a time; if not, use "Post now" at each slot. Instagram/Facebook: 05 moved to Dec 15 16:00, 06 to
     Dec 15 20:00 (account now posts 12:00, 16:00, 20:00).
+  - **Dec 15, 12:18-12:22:** Confirmed Reel 04 (Carol of the Bells) went LIVE on all 3 platforms (IG
+    `Dg-1oIDNh6M`, FB `1085076901274037`, TikTok `7719005453589515534`); backfilled TikTok links for
+    `02`/`03`/`04` in `88chimes/state.json` and removed posted Downloads copy. Tested scheduling ONLY
+    Reel 05 for Dec 15 16:00 with ZERO pending scheduled posts — both checks clear, Schedule clicked,
+    still vanished after 10 s + reload! Rules out 1-pending-post theory (likely 1-scheduled-post/day
+    or new-account scheduling cap). Plan: use **"Post now"** on TikTok at 16:00 (`05`) and 20:00 (`06`).
 
 ## Posting defaults
 

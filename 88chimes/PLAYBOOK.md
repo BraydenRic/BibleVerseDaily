@@ -265,6 +265,14 @@ recipe". Other Blender formats come later (user: "keep that in mind").
     on the account. Probably a limit on this new account (4 posts old). **Look first:** if copies turn up
     late, keep one and delete the rest (otherwise up to 3 identical posts at noon). If none: try once
     more after Carol posts (Dec 15 noon), else "Post now" at noon on Dec 16.
+  - **Dec 15, 09:30-09:40 (owner: "start trying to cue them on TikTok again"):** content list showed no
+    late copies of 05. Scheduled 05 for Dec 15 16:00 and 06 ("every bounce, it doubles", never uploaded
+    before) for Dec 15 20:00: both checks clear, guard OK, Schedule clicked, both vanished from the
+    content list (checked after 20 s + reload). Since a brand-new video vanished too, it is not the tree
+    video. Working theory: the new account holds **one pending scheduled post at a time** (Carol, Dec 15
+    noon, is pending and stays). Test: schedule one right after Carol posts; if that sticks, schedule one
+    at a time; if not, use "Post now" at each slot. Instagram/Facebook: 05 moved to Dec 15 16:00, 06 to
+    Dec 15 20:00 (account now posts 12:00, 16:00, 20:00).
 
 ## Posting defaults
 

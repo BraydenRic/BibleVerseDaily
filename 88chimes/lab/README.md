@@ -137,13 +137,31 @@ at 100% `COMPLETE!` before gracefully unraveling cleanly back to frame 0.
 exact resonant periods (`10..3` orbits over `12.80 s`, `768 f`). Every 12-o'clock meridian crossing rings
 its cosmic Eb-maj9#11 chime until all 8 snap into a blazing vertical `100% GRAND ALIGNMENT!` syzygy beam.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 02:29 (21-video vault!):**
-- `double/` (FINAL 1): 1440×2560 verified (11.85 s, 19.9 MB, peak 23.14 Mbps, loop 0.22/255). Staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00).
-- `bell/` v2 (FINAL 2): 1440×2560 verified (11.40 s, 11.21 MB, peak 11.02 Mbps, loop 1.56/255). Saved in `~/88lab/bell/final.mp4` and Downloads (`88CHIMES FINAL 2 - softer bell v2.mp4`).
-- `faster/` v2 (FINAL 3): 1440×2560 verified (16.5 s, 31.2 MB, peak 20.22 Mbps, full 24-note Jingle Bells chorus, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads (`88CHIMES FINAL 3 - Jingle Bells v2.mp4`).
-- `bestie/` (FINAL 4): 1440×2560 verified (14.80 s, 14.96 MB, peak 15.38 Mbps, loop 2.06/255, watched/listened 10/10!). Saved in `~/88lab/bestie/final.mp4` and Downloads (`88CHIMES FINAL 4 - you and your best friend.mp4`).
-- `shatter/`, `race/`, `escape/`, `grow/`, `sync/`, `gravity/`, `sides/`, `magnet/` (FINAL 5–12): All 8 QA-verified; rendering sequentially at 1440×2560 @ 56 spp via detached `~/88lab/overnight_queue.sh` (`shatter` >92% done!).
-- `song/`, `infect/`, `domino/`, `survive/`, `laser/`, `chaos/`, `canon/`, `rose/`, `orbit/` (FINAL 13–21): All 9 audio + 4-panel GPU stills QA-verified (10/10); armed in detached dynamic `~/88lab/overnight_queue_part2.sh` (`~/88lab/part2_jobs.txt`) to run sequentially right after Part 1 completes!
+## moonlight/ "can you guess the song?" (Beethoven's Moonlight Sonata vibrating 3D harp)
+13 vertical shimmering harp strings stretched between curved brushed-gold bridges (`778 f`, `12.97 s`).
+A moonlight pearl glides across the strings on the exact triplet pulse of *Moonlight Sonata* (1801,
+public domain), setting each plucked 3D string visibly vibrating in a real standing sinusoidal wave
+over deep C#m-B-A-F#-G# octave bass and seamless circular cathedral reverb.
+
+## duel/ "Gold vs Cyan · every hit speeds up" (3D curved-paddle accelerating rally)
+Two curved neon paddles (Gold vs Cyan) rally a blazing plasma pearl inside a brushed-gold ring (`783 f`,
+`13.05 s`, `loop_err=0.0000`). Every hit speeds up +5.4% with climbing stereo left-right chimes until
+Gold rips a rally-38 match-point laser shattering Cyan's paddle into 360 crystal sparks.
+
+## wave/ "256 crystal pillars · wait for harmony" (3D kinetic museum wave sculpture)
+Elevated 3D isometric view of a 16×16 grid of 256 beveled rainbow crystal pillars on a reflective dark
+obsidian stage (`720 f`, `12.00 s`). Morphs from disorganized phase jitter (`1%`) into a mesmerizing
+synchronized double-arm 3D spiral ocean wave (`100% PURE HARMONY!`) with quantized ocean chimes.
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 02:44 (24-video vault!):**
+- `double/` (FINAL 1): 1440×2560 verified (11.85 s, 19.9 MB, peak 23.14 Mbps, loop 0.41/255). Staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00).
+- `bell/` v2 (FINAL 2): 1440×2560 verified (11.40 s, 11.21 MB, peak 11.02 Mbps, loop 1.56/255). Saved in `~/88lab/bell/final.mp4` and Downloads.
+- `faster/` v2 (FINAL 3): 1440×2560 verified (16.5 s, 31.18 MB, peak 20.22 Mbps, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads.
+- `bestie/` (FINAL 4): 1440×2560 verified (14.80 s, 14.96 MB, peak 15.38 Mbps, loop 2.06/255). Saved in `~/88lab/bestie/final.mp4` and Downloads.
+- `shatter/` (FINAL 5): 1440×2560 verified (13.45 s, 14.56 MB, peak 13.10 Mbps, loop 1.01/255, watched/listened 10/10!). Saved in `~/88lab/shatter/final.mp4` and Downloads.
+- `race/`, `escape/`, `grow/`, `sync/`, `gravity/`, `sides/`, `magnet/` (FINAL 6–12): All 7 QA-verified; rendering sequentially at 1440×2560 @ 56 spp via detached `~/88lab/overnight_queue.sh` (`race` >52% done!).
+- `song/`, `infect/`, `domino/`, `survive/`, `laser/`, `chaos/`, `canon/`, `rose/`, `orbit/` (FINAL 13–21): All 9 audio + 4-panel GPU stills QA-verified (10/10); armed in detached `~/88lab/overnight_queue_part2.sh`.
+- `moonlight/`, `duel/`, `wave/` (FINAL 22–24): All 3 built, simulated, and audio-verified; queued for 12s GPU stills QA right as `race` enters CPU encode, then appended to `~/88lab/part2_jobs.txt`.
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

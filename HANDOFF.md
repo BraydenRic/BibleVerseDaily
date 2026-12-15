@@ -1,4 +1,4 @@
-# Handoff: what is in progress (written 2026-12-15 00:45 Pacific, updated 00:55)
+# Handoff: what is in progress (written 2026-12-15 00:45 Pacific, updated 01:15)
 
 For the AI agent taking over from Claude. You have this repo but not the chat. The owner is moving
 to you because the Claude subscription is ending; they talk by voice, so requests can be loose.
@@ -40,7 +40,7 @@ docs; the Soft Spots, Same Street and 88chimes ones were checked in TikTok Studi
      (`python -m reelpost 88chimes tiktok 05 now` prints the steps).
    - Details: `88chimes/PLAYBOOK.md`, search "NOT scheduled". Claude had reminders for both days; they
      end with its session, so this is now yours.
-3. **The final render of demo 3 is finishing by itself** (see section 3). Check `~/88lab/status.txt`.
+3. **Ask the owner about the new Jingle Bells video** (demo 3, section 3): finished and checked, not scheduled.
 
 ## 3. In progress: short satisfying videos for 88chimes
 
@@ -55,23 +55,21 @@ a payoff, then a seamless loop. Marble races were the weakest format found, so t
 |---|---|---|
 | 1. "every bounce, it doubles" (`lab/double`) | "extremely good" | **Done and queued:** `88chimes/reels/06`, Instagram + Facebook, Dec 17 12:00. TikTok not scheduled |
 | 2. "this bell gets 10% softer every hit" (`lab/bell`) | "not bad" | Preview only, needs fixes |
-| 3. "every lap, it goes faster", the ball plays Jingle Bells (`lab/faster`) | "could be improved" | Version 2 built, final render running. **The owner has not seen version 2** |
+| 3. "every lap, it goes faster", the ball plays Jingle Bells (`lab/faster`) | "could be improved" | Version 2 finished and checked: `~/88lab/faster/final.mp4`. **Waiting for the owner to watch it** |
 
-The renders run detached and `~/88lab/collect.sh` copies each finished video to `~/88lab/<name>/final.mp4`
-and to the owner's Downloads ("88CHIMES FINAL 1 ..." and "88CHIMES FINAL 3 ..."). If the PC restarted,
-resume with the commands in `88chimes/lab/README.md`, using the saved inputs in `~/88lab/` (finished
-frames in Windows Temp are skipped). The final renders go to the `final` subfolder at 100 %:
-`bash run.sh final 100 64 0-710` (double) and `bash run.sh final 100 56 0-990` (faster).
+Finished videos are in `~/88lab/<name>/final.mp4` and the owner's Downloads ("88CHIMES FINAL 1 ..." and
+"88CHIMES FINAL 3 ..."). The render frames were deleted; the saved inputs in `~/88lab/` and the commands in
+`88chimes/lab/README.md` rebuild them in 10-20 minutes each.
 
 **Next steps**
-1. Check demo 3's final: duration (16.5 s), no flicker, text readable, last frame leads into the first.
+1. **Demo 3:** if the owner likes version 2, queue it as `88chimes/reels/07` (next free day: Friday Dec 18,
+   12:00), made like `reels/06`. It only makes sense before Christmas. Cover: about 9.2 s.
 2. **Demo 1:** queued after Claude told the owner twice and they did not object. If they change their mind
    before Thursday noon, move the date in `88chimes/reels/06/post.json`. Put it on TikTok too once 88chimes
    can schedule there again (section 2, item 2).
-3. **Demo 3:** show version 2 to the owner before scheduling. It only makes sense before Christmas.
-4. **Demo 2:** from 10 % to 50 % it barely looks softer, and the ball hides the percentage at the top of
+3. **Demo 2:** from 10 % to 50 % it barely looks softer, and the ball hides the percentage at the top of
    its bounce. Fix both, then show it. The owner has to judge whether the sound is funny.
-5. More ideas are in the research doc. The strongest unused one is "you and your best friend" as two
+4. More ideas are in the research doc. The strongest unused one is "you and your best friend" as two
    marbles that always follow each other. Judge by average watch time and sends after 3-4 posts.
 
 ## 4. Other work that is waiting

@@ -151,9 +151,11 @@ As of **2026-12-06**:
     from the top edge behind labels (alpha 42; 105 made pink skies look stormy).
   * Check all the text as stills first: `explore/2026-12-13-bestie/text_sheet.py` (seconds),
     then `to_queue.py` (~5 min).
-  * **The Soft Spots workflow is DISABLED until the user OKs the text** (21:30), so the old-text
-    17a can't post. After the OK: commit the rebuilt `scenes/17?-*/reel.mp4`, then
-    `gh workflow enable softspots.yml`. Commit finished videos only once approved (~320 MB a round).
+  * **User OK by voice, 22:18** ("I'm happy with these. Let's replace the very next reels with those
+    and then move the reels that we replaced to later"): final files committed, workflow (disabled
+    21:30-22:20 so old text couldn't post) enabled again. While text is still being reviewed,
+    `gh workflow disable softspots.yml` is the safe pause. Commit finished videos only once
+    approved (~320 MB a round).
 
 ## The user's decisions (with dates)
 

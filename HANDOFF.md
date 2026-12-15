@@ -91,7 +91,7 @@ are all ~12 s; aim for longer builds on new ones.
 
 **Owner verdicts on overnight FINALs (Dec 15):** kept and queued as `88chimes/reels/08-21` (Dec 16 16:00 to
 Dec 20 20:00): 5 shatter, 6 race, 7 escape, 8 grow, 10 gravity, 11 sides, 12 magnet, 14 infect, 15 domino
-("a bit bright"), 16 survive, 17 laser, 19 canon ("really satisfying"), 21 orbit, 22 moonlight ("really good").
+("a bit bright"), 16 survive, 17 laser, 19 canon ("really satisfying"), 21 orbit, 22 moonlight ("really good"), 24 wave ("good concept, execution poor, but that style could have potential"; reels/22, Dec 21 12:00).
 Dropped: 3 faster, 4 bestie, 9 sync, 13 song (Fur Elise), 18 chaos, 20 rose. Standing notes from the owner,
 **apply to every new video without being told again**: (1) longer, for watch time; (2) better theme and
 look (the balls, materials, overall style), 15 felt too bright. **Idea:** the owner loves Moonlight Sonata;

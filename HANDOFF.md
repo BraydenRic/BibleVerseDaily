@@ -89,6 +89,14 @@ a payoff, then a seamless loop. Marble races were the weakest format found, so t
 `88chimes/reels/07` (Dec 16 12:00). **Make future videos longer to keep watch time up**: the lab concepts
 are all ~12 s; aim for longer builds on new ones.
 
+**Owner verdicts on overnight FINALs (Dec 15):** kept and queued as `88chimes/reels/08-21` (Dec 16 16:00 to
+Dec 20 20:00): 5 shatter, 6 race, 7 escape, 8 grow, 10 gravity, 11 sides, 12 magnet, 14 infect, 15 domino
+("a bit bright"), 16 survive, 17 laser, 19 canon ("really satisfying"), 21 orbit, 22 moonlight ("really good").
+Dropped: 3 faster, 4 bestie, 9 sync, 13 song (Fur Elise), 18 chaos, 20 rose. Standing notes from the owner,
+**apply to every new video without being told again**: (1) longer, for watch time; (2) better theme and
+look (the balls, materials, overall style), 15 felt too bright. **Idea:** the owner loves Moonlight Sonata;
+make a longer, more in-depth video built around it later.
+
 Finished videos are in `~/88lab/<name>/final.mp4` and the owner's Downloads ("88CHIMES FINAL 1 ..." and
 "88CHIMES FINAL 3 ..."). The render frames were deleted; the saved inputs in `~/88lab/` and the commands in
 `88chimes/lab/README.md` rebuild them in 10-20 minutes each.

@@ -1,7 +1,7 @@
 {
   "plan_index": 0,
   "next_day": 39,
-  "last_posted_date": "2026-12-14",
+  "last_posted_date": "2026-12-15",
   "history": [
     {
       "plan": "01-arjunas-crisis",
@@ -394,6 +394,13 @@
       "ref": "Bhagavad Gita 12:2",
       "date": "2026-12-14",
       "media_id": "17973108888236178"
+    },
+    {
+      "plan": "06-the-gita-in-18-days",
+      "day": 13,
+      "ref": "Bhagavad Gita 13:29",
+      "date": "2026-12-15",
+      "media_id": "18028541114719778"
     }
   ]
 }

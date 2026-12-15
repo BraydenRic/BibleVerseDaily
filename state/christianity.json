@@ -1,7 +1,7 @@
 {
   "plan_index": 1,
   "next_day": 1,
-  "last_posted_date": "2026-12-13",
+  "last_posted_date": "2026-12-14",
   "history": [
     {
       "plan": "01-gospel-of-mark",
@@ -359,6 +359,13 @@
       "ref": "Luke 1:46-47",
       "date": "2026-12-13",
       "media_id": "17974423535962849"
+    },
+    {
+      "plan": "02-advent",
+      "day": 16,
+      "ref": "Luke 1:52-53",
+      "date": "2026-12-14",
+      "media_id": "18162480577522679"
     }
   ]
 }

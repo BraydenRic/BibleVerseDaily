@@ -79,3 +79,5 @@ URL https://flow.google.com/u/5/project/0263257e-dc75-4ee0-9eec-23b0f4af79b5
   intro) → `make_covers.sh` added `reels/<R>/cover.mp4` for all 8, previews rebuilt, freezedetect
   clean, text readable at full res. 06:1x: 8 previews in Downloads for the user. **Done; nothing
   posted or scheduled.** Next (with the user): approve/redo, then swap into `softspots/scenes/`.
+- 2026-12-14 21:00: hooks shortened after the user's review ("too wordy"); the current text is in
+  `reels/<R>/question.txt` (the Hooks section above is the old wording). Previews rebuilt.

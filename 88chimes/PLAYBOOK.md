@@ -250,7 +250,11 @@ recipe". Other Blender formats come later (user: "keep that in mind").
     Copies: Downloads "XMAS TREE BELLS FINAL.mp4" and `marble/xmastree/tree_bells_final.mp4`
     (git-ignored). **Its master averages 43 Mbps: re-encode under the 25 Mbps peak cap before
     posting** (Posting defaults below). Frames and stills folders deleted after the check;
-    `Temp\xmastree2\tree2.blend` kept for a re-render. Waiting for the user's review.
+    `Temp\xmastree2\tree2.blend` kept for a re-render.
+  * **User approved 2026-12-14** ("I like the Xmas Tree Bells Final"). `reels/05`: re-encoded
+    `-crf 16 -maxrate 22M -bufsize 11M` (52 MB, peak 23.9 Mbps), cover = 7.0 s (a bell glowing on
+    the strike), caption "guess the song 🎄", not_before **Dec 16 12:00** (Instagram + Facebook).
+    **TikTok still to schedule** (Chrome must be on the 88chimes TikTok).
 
 ## Posting defaults
 

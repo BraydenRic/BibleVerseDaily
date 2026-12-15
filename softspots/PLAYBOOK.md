@@ -110,6 +110,15 @@ As of **2026-12-06**:
     scheduled: waiting for the user's review.** When approved, each Reel replaces a queued old
     one (old queue kept as backup), TikTok too.
 
+- **2026-12-14: user likes the 8 previews, but the opening text was "a little bit too wordy".**
+  Rule: **the hook is just the situation, 5-8 words, two lines at most** (the original hooks were
+  ~6 words); the scene numbers and the caption already say "pick one". New hooks: B "snowed in
+  with your best friend", C "one week here with your best friend", D "you and your best friend at
+  80", E "stranded with your best friend. bring one" (the labels are items, so it needs the verb),
+  F "pick a superpower with your best friend", G "you and your best friend in another life",
+  H "sleepover with your best friend", I "road trip with your best friend". Previews rebuilt;
+  waiting for the OK to swap them into the queue.
+
 ## The user's decisions (with dates)
 
 - **Format:** only text is the question and a small number per scene. Font

@@ -464,8 +464,8 @@ def setup_2d_stage(
     stage_y: float = 0.080,
     groove_depth: float = 0.018,
     cam_lens: float = 95.0,
-    cam_dist: float = 8.4,
-    shift_y: float = 0.060,
+    cam_dist: float = 12.0,
+    shift_y: float = 0.030,
     ortho: bool = False,
     local_dir: Optional[str] = None,
 ) -> dict[str, bpy.types.Object]:

@@ -49,8 +49,8 @@ def render_theme(theme_name: str):
         stage_y=0.075,
         groove_depth=0.018,
         cam_lens=95.0,
-        cam_dist=8.2,
-        shift_y=0.062,
+        cam_dist=12.0,
+        shift_y=0.030,
     )
 
     m_ring = e2d.mat_anodized_metal_fast(

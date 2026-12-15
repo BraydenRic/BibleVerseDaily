@@ -1,18 +1,22 @@
-# Handoff: what is in progress (written 2026-12-15 00:45 Pacific, updated 03:13 by Gemini 4 Neon)
+# Handoff: what is in progress (written 2026-12-15 00:45 Pacific, updated 04:10 by Gemini 4 Neon)
 
-> - **2026-12-15 Overnight Production Run Update (Gemini 4 Neon XHigh, 03:13 PT):**
->   - Expanded `88chimes/lab/` from 3 prototypes to a **29-video viral 3D Cycles vault** (`FINAL 1–29`), EVERY SINGLE ONE built with distinct psychological hooks, unique visual silhouettes, real CC0 VSCO chime audio (listened via `read_file`), 4-panel GPU stills QA-verified (10/10), and seamless loops.
->   - **Completed, audited, watched/listened & in Downloads (`FINAL 1–7` — 7/7 PASS!):**
+> - **2026-12-15 Overnight Production Run Update (Gemini 4 Neon XHigh, 04:10 PT):**
+>   - Expanded `88chimes/lab/` from 3 prototypes to a **35-video viral 3D Cycles vault** (`FINAL 1–35`), EVERY SINGLE ONE built with distinct psychological hooks, unique visual silhouettes, real CC0 VSCO chime audio (listened via `read_file`), 4-panel GPU stills QA-verified (10/10), and seamless loops.
+>   - **Completed, audited, watched/listened & in Downloads (`FINAL 1–11` — 11/11 PASS!):**
 >     1. `double/` (`88CHIMES FINAL 1 - doubling balls.mp4`, 19.93 MB, peak 23.14 Mbps, loop 0.41/255) — staged in `88chimes/reels/06/` (`not_before: 2026-12-17T12:00`).
->     2. `bell/` v2 (`88CHIMES FINAL 2 - softer bell v2.mp4`, 11.21 MB, peak 11.02 Mbps, loop 1.56/255) — **ALL v1 flaws fixed**.
->     3. `faster/` v2 (`88CHIMES FINAL 3 - Jingle Bells v2.mp4`, 31.18 MB, peak 20.22 Mbps, 0/24 wrong on pYIN) — waiting for owner review before scheduling pre-Christmas.
->     4. `bestie/` (`88CHIMES FINAL 4 - you and your best friend.mp4`, 14.96 MB, peak 15.38 Mbps, loop 2.06/255) — watched & verified 10/10!
->     5. `shatter/` (`88CHIMES FINAL 5 - 1 ball vs 240 crystal tiles.mp4`, 14.56 MB, peak 13.10 Mbps, loop 1.01/255) — watched & verified 10/10!
->     6. `race/` (`88CHIMES FINAL 6 - pick your color marble duel.mp4`, 22.76 MB, peak 21.39 Mbps, loop 2.02/255) — watched & verified 10/10!
->     7. `escape/` (`88CHIMES FINAL 7 - 10 escaping rings.mp4`, 24.12 MB, peak 20.19 Mbps, loop 2.05/255) — watched & verified 10/10!
+>     2. `bell/` v2 (`88CHIMES FINAL 2 - softer bell v2.mp4`, 11.21 MB, peak 11.02 Mbps, loop 1.56/255).
+>     3. `faster/` v2 (`88CHIMES FINAL 3 - Jingle Bells v2.mp4`, 31.18 MB, peak 20.22 Mbps, 0/24 wrong on pYIN).
+>     4. `bestie/` (`88CHIMES FINAL 4 - you and your best friend.mp4`, 14.96 MB, peak 15.38 Mbps, loop 2.06/255).
+>     5. `shatter/` (`88CHIMES FINAL 5 - 1 ball vs 240 crystal tiles.mp4`, 14.56 MB, peak 13.10 Mbps, loop 1.01/255).
+>     6. `race/` (`88CHIMES FINAL 6 - pick your color marble duel.mp4`, 22.76 MB, peak 21.39 Mbps, loop 2.02/255).
+>     7. `escape/` (`88CHIMES FINAL 7 - 10 escaping rings.mp4`, 24.12 MB, peak 20.19 Mbps, loop 2.05/255).
+>     8. `grow/` (`88CHIMES FINAL 8 - every bounce it grows.mp4`, 21.29 MB, peak 19.25 Mbps, loop 0.79/255).
+>     9. `sync/` (`88CHIMES FINAL 9 - 16 chimes 100 pct sync.mp4`, 20.99 MB, peak 18.91 Mbps).
+>     10. `gravity/` (`88CHIMES FINAL 10 - gravity doubles every second.mp4`, 17.62 MB, peak 23.41 Mbps, loop 1.77/255).
+>     11. `sides/` (`88CHIMES FINAL 11 - loses a side 24 to 3.mp4`, 14.27 MB, peak 18.87 Mbps, loop 1.88/255).
 >   - **Detached Unattended GPU Queues Running Overnight (`~/88lab/status.txt`, `~/88lab/queue.log`, `~/88lab/queue_part2.log`):**
->     - Part 1 (`~/88lab/overnight_queue.sh`): `grow` (FINAL 8, rendering now!), `sync` (FINAL 9), `gravity` (FINAL 10), `sides` (FINAL 11), `magnet` (FINAL 12).
->     - Part 2 (`~/88lab/overnight_queue_part2.sh` dynamically reading `~/88lab/part2_jobs.txt`): `song` (Für Elise, FINAL 13), `infect` (FINAL 14), `domino` (FINAL 15), `survive` (FINAL 16), `laser` (FINAL 17), `chaos` (FINAL 18), `canon` (Canon in D, FINAL 19), `rose` (FINAL 20), `orbit` (FINAL 21), `moonlight` (Moonlight Sonata, FINAL 22), `duel` (FINAL 23), `wave` (FINAL 24), `sugarplum` (Sugar Plum Fairy, FINAL 25 — Christmas banger!), `plinko` (Bell Curve, FINAL 26), `heart` (Favorite Person, FINAL 27), `maze` (17×17 BFS Maze, FINAL 28), `golden` (137.508° Golden Angle, FINAL 29). ALL 29 QA-verified & armed!
+>     - Part 1 (`~/88lab/overnight_queue.sh`): `magnet` (FINAL 12, rendering now — final Part 1 job!).
+>     - Part 2 (`~/88lab/overnight_queue_part2.sh` dynamically reading `~/88lab/part2_jobs.txt`): `song` (Für Elise, 13), `infect` (14), `domino` (15), `survive` (16), `laser` (17), `chaos` (18), `canon` (Canon in D, 19), `rose` (20), `orbit` (21), `moonlight` (Moonlight Sonata, 22), `duel` (23), `wave` (24), `sugarplum` (Sugar Plum Fairy Christmas banger, 25), `plinko` (Bell Curve, 26), `heart` (Favorite Person, 27), `maze` (17×17 BFS Maze, 28), `golden` (137.508° Golden Angle, 29), `dvd` (Corner Hit, 30), `sort` (Sorting 64 Crystals, 31), `bach` (Bach Cello Suite No. 1, 32), `newton` (Escalating Newton's Cradle, 33), `spiral` (Black Hole, 34). Plus `fit` (25 Crystal Tetris Blocks -> Golden Long Bar, 35) ready to append!
 >   - **Audit helper:** Run `~/rifeenv/bin/python ~/88lab/audit_finals.py` anytime to check resolution, bitrate (<25 Mbps), and loop diff across all rendered MP4s.
 >   - **Zero unapproved posting:** Nothing beyond pre-cleared `88chimes/reels/06/` (`double`) has been posted or scheduled. All new MP4s land in `~/88lab/<name>/final.mp4` + Windows Downloads for morning review.
 

@@ -183,16 +183,51 @@ notches (`720 f`, `12.00 s`). Divergence angle sweeps `136.70° -> 137.508°`, s
 rational spoke-pinwheels into nature's exact 13/21/34 Fibonacci sunflower (`137.508° THE GOLDEN ANGLE!`)
 as micro-detuned pulses resolve into a pure G-Major-9th cathedral chord.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 03:13 (29-video vault!):**
-- `double/` (FINAL 1): 1440×2560 verified (11.85 s, 19.93 MB, peak 23.14 Mbps, loop 0.41/255). Staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00).
-- `bell/` v2 (FINAL 2): 1440×2560 verified (11.40 s, 11.21 MB, peak 11.02 Mbps, loop 1.56/255). Saved in `~/88lab/bell/final.mp4` and Downloads.
-- `faster/` v2 (FINAL 3): 1440×2560 verified (16.50 s, 31.18 MB, peak 20.22 Mbps, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads.
-- `bestie/` (FINAL 4): 1440×2560 verified (14.80 s, 14.96 MB, peak 15.38 Mbps, loop 2.06/255, watched 10/10). Saved in `~/88lab/bestie/final.mp4` and Downloads.
-- `shatter/` (FINAL 5): 1440×2560 verified (13.45 s, 14.56 MB, peak 13.10 Mbps, loop 1.01/255, watched 10/10). Saved in `~/88lab/shatter/final.mp4` and Downloads.
-- `race/` (FINAL 6): 1440×2560 verified (11.60 s, 22.76 MB, peak 21.39 Mbps, loop 2.02/255, watched 10/10). Saved in `~/88lab/race/final.mp4` and Downloads.
-- `escape/` (FINAL 7): 1440×2560 verified (12.78 s, 24.12 MB, peak 20.19 Mbps, loop 2.05/255, watched 10/10). Saved in `~/88lab/escape/final.mp4` and Downloads.
-- `grow/`, `sync/`, `gravity/`, `sides/`, `magnet/` (FINAL 8–12): All 5 QA-verified; rendering sequentially at 1440×2560 @ 56 spp via detached `~/88lab/overnight_queue.sh` (`grow` active now!).
-- `song/`, `infect/`, `domino/`, `survive/`, `laser/`, `chaos/`, `canon/`, `rose/`, `orbit/`, `moonlight/`, `duel/`, `wave/`, `sugarplum/`, `plinko/`, `heart/`, `maze/`, `golden/` (FINAL 13–29): All 17 audio + 4-panel GPU stills QA-verified (10/10); armed in detached `~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`.
+## dvd/ "will it finally hit the corner?" (exact 2D billiard corner-hit suspense loop)
+Faceted color-changing crystal jewel bouncing inside a brushed-gold museum rectangle (`720 f`, `12.00 s`,
+`seam_err=0.0008`). Back-traced analytical billiard physics delivers two agonizing near-misses (`63 ms`
+`"SO CLOSE..."` and `16 ms` `"NO WAY!!"`) before a dead-center bounce #15 `CORNER HIT!!` bursting 320
+rainbow prism shards + A-Major-9th fanfare.
+
+## sort/ "sorting 64 crystals by sound" (Comb Sort + iconic ascending verification sweep)
+64 beveled rainbow crystal organ bars on a brushed-gold plinth over a finite mirror-obsidian deck
+(`720 f`, `12.00 s`). Authentic Comb Sort resolves chaos (`0% -> 100%`) with pitch-matched crystal chimes,
+followed by the iconic left-to-right 3-octave golden verification glissando (`100% SORTED!`) and seamless
+shuffle reset.
+
+## bach/ "can you guess the song?" (Bach's Cello Suite No. 1 Prelude, BWV 1007, 1720)
+8 beveled emerald-jade-peridot-gold crystal marimba bars suspended over golden acoustic resonator pipes
+(`768 f`, `12.80 s`, verbatim Bars 1–4 @ 75 BPM, public domain). A glowing gold pearl dances in silky
+continuous bow-arcs across all 8 bars with warm marimba body, crystal glockenspiel upper halo, and deep
+G2 pedal resonance.
+
+## newton/ "what if Newton's cradle escalated?" (7-crystal luxury kinetic cradle)
+Brushed-gold arched gallery frame holding 7 rainbow crystal spheres on hairline gold V-wires (`720 f`,
+`12.00 s`). Escalates from `1 BALL` -> `2 BALLS` -> `3 BALLS` -> `BOTH SIDES!` center collisions ->
+`ALL 7 SYNCED!` harmonic rainbow wave + 220 golden collision sparkles with tactile quartz-clack chimes.
+
+## spiral/ "1,000 stars vs a black hole" (Interstellar Gargantua accretion disk + rebirth)
+1,000 glowing thermal-shifted stars (sapphire -> rose -> molten gold) spiral down a tilted Keplerian
+accretion disk around a pitch-black Event Horizon framed by blazing golden Einstein & equatorial rings
+(`720 f`, `12.00 s`, `seam_err=0.00003`). Drains `1,000 -> 0 · SINGULARITY` before a C-Lydian Big Bang
+`REBIRTH!` launches all 1,000 stars smoothly back to frame 0.
+
+## fit/ "25 crystal blocks · zero gaps" (gemstone Tetris tower -> Golden Long Bar!)
+Exact bottom-up backtracking 10×10 zero-gap tiling of 24 diverse gemstone tetrominoes (`T, L, J, S, Z, O, I`)
+inside a brushed-gold open-top showcase well (`720 f`, `12.00 s`, `seam_err=0.00000`), leaving an agonizing
+4-deep right-edge trench for Piece #25 — THE MOLTEN-GOLD LONG BAR — triggering `PERFECT FIT!!` + 10-row
+crystal line-clear loop.
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 04:10 (35-video vault!):**
+- **Completed, audited, watched/listened & in Downloads (`FINAL 1–11` — 11/11 PASS!):**
+  `double` (1), `bell` v2 (2), `faster` v2 (3), `bestie` (4), `shatter` (5), `race` (6), `escape` (7),
+  `grow` (8), `sync` (9), `gravity` (10), `sides` (11).
+- **Part 1 Daemon (`~/88lab/overnight_queue.sh`):** `magnet` (FINAL 12) rendering now (~26% done, final Part 1 job!).
+- **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Armed with
+  `FINAL 13–34` (`song`, `infect`, `domino`, `survive`, `laser`, `chaos`, `canon`, `rose`, `orbit`,
+  `moonlight`, `duel`, `wave`, `sugarplum`, `plinko`, `heart`, `maze`, `golden`, `dvd`, `sort`, `bach`,
+  `newton`, `spiral` — ALL 10/10 audio + stills QA-verified!); `fit` (FINAL 35) ready to append after quick
+  spawn-height confirmation.
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

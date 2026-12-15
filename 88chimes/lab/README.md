@@ -374,14 +374,62 @@ Ultra-saveable midnight sleep & ASMR loop! A gently swaying sculpted brushed-gol
 7 faceted jewel-crystal stars on golden threads (`720 f`, `12.00 s`, verbatim 8-bar 3/4 rocking waltz lullaby)
 illuminated one by one by a glowing starlight fairy orb (`BREATHE... -> SWEET DREAMS -> BRAHMS' LULLABY`).
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 06:40 (65-VIDEO VAULT!):**
-- **Completed, audited, watched/listened & in Downloads (`FINAL 1–17` — 17/17 PASS!):**
+## aurora/ "watch 12 ribbons weave the aurora" (3D Northern Lights Over Arctic Mirror Fjord)
+12 undulating vertical iridescent Aurora Borealis crystal-light curtains (`1,440` emerald-cyan-violet-rose
+filaments via native Cycles Mesh-to-Points, `720 f`, `12.00 s`, `seam_err=0.000000`) rising behind faceted
+obsidian mountain peaks and reflecting across a dark rippled glacial lake (`1/12 -> 12/12 NORTHERN LIGHTS`).
+
+## hall/ "every loop gets faster · guess it" (Grieg's In the Hall of the Mountain King, 1875 PD)
+Obsidian cavern dais & brushed-gold Gothic arch housing 9 ascending hexagonal basalt crystal torch pillars
+(`720 f`, `12.00 s`). Executes the complete 4-bar B-minor motif in 3 escalating accelerando passes (`1.0x`
+emerald tiptoe -> `1.6x` molten amber chase -> `2.4x` fiery ruby-crimson `MOUNTAIN KING!` frenzy).
+
+## dice/ "watch 6 dice roll all sixes" (1 in 46,656 Gemstone Casino Probability Loop)
+6 oversized beveled gemstone crystal dice (Emerald, Sapphire, Amethyst, Ruby, Cyan, Gold) inlaid with glowing
+liquid-gold pips inside an octagonal brushed-gold obsidian velvet tray (`720 f`, `12.00 s`, `seam_err=0.000000`).
+Locks one six per roll (`1 in 6 -> 1 in 7,776 LAST DIE! -> ALL SIXES!! 1 IN 46,656`) with diamond confetti.
+
+## zen/ "watch this orb rake a zen garden" (3D Sculpted Japanese Silk-Sand Zen ASMR)
+Elevated overhead showcase of a circular brushed-gold tray with 3 glossy obsidian river stones and a live
+56×96 polar sculpted silk-sand mesh (`720 f`, `12.00 s`). A molten-gold magnetic sphere silently carves 6
+scalloped chrysanthemum sand grooves lit with golden crest dust (`0% -> 100% PURE ZEN`) + Kyoto Hirajoshi chimes.
+
+## crown/ "send this to who deserves their crown" (Milestone #70 — 4th Ultra-Sendable Loop)
+288 dim charcoal crystal shards drift in a heavy midnight storm (`"CARRIED SO MUCH · quietly"`), rise in a
+golden spiral (`"NEVER GAVE UP"`), and snap magnetically into a rotating 3D Royal Brushed-Gold, Ruby, Sapphire
+& Diamond Crown (`"YOUR CROWN · you earned every single jewel"`, `720 f`, `12.00 s`) + coronation chime swell.
+
+## tree/ "watch 1 seed grow a crystal tree" (3D Recursive Gold Fractal Sakura Bonsai)
+A single golden seed atop an obsidian-gold bonsai dish sprouts across 7 recursive 3D generations (`1 -> 127`
+tapered metallic brushed-gold limbs, `720 f`, `12.00 s`, `seam_err=0.000000`) before bursting into `FULL BLOOM!`
+with 128 luminous sakura-rose, gold, and mint crystal blossoms paired with E-Lydian harp cascades.
+
+## lightning/ "watch lightning find the shortest path" (3D Tesla Dielectric Breakdown)
+Vertical brushed-gold Tesla emitter & collector coils (`720 f`, `12.00 s`, `seam_err=0.000000`). Electric cyan
+branching stepped leaders crackle downward testing paths (`4% -> 96% almost grounded!!`) until ground contact
+ignites the exact shortest path in a blazing molten-gold `STRIKE!!` return stroke while dead forks evaporate.
+
+## cancan/ "can you guess the song?" (Offenbach's Infernal Galop / Can-Can, 1858 PD)
+Parisian Moulin-Gold opera arch & curved carousel rail holding 8 beveled rainbow jewel crystal chimes (`720 f`,
+`12.00 s`, 16 bars @ 160 BPM). Pass 1 solo gold acrobat orb -> Pass 2 twin cyan+gold octave climax (`CAN-CAN!`).
+
+## waltz/ "can you guess the song?" (Strauss's The Blue Danube Waltz, 1866 PD)
+2-tier rotating brushed-gold Viennese palace chandelier suspending 12 faceted Danube-sapphire & champagne-diamond
+teardrop crystal prisms (`720 f`, `12.00 s`, verbatim 16-bar 3/4 waltz) orbited by twin sapphire & gold dancers.
+
+## diamond/ "watch coal turn into a diamond" (Milestone #75 — 50,000 ATM Transformation)
+240 faceted dark coal shards inside a compressing brushed-gold hydraulic ring (`1 ATM -> 186 ATM magma ->
+22,557 ATM white-hot -> 50,000 ATM DIAMOND!`, `720 f`, `12.00 s`). Crystallizes into a refractive IOR 2.417
+solid brilliant-cut diamond blazing with spectral prism fire as the hydraulic ring springs open.
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 07:08 (75-VIDEO VAULT!):**
+- **Completed, audited, watched/listened & in Downloads (`FINAL 1–18` — 18/18 PASS!):**
   `double` (1), `bell` v2 (2), `faster` v2 (3), `bestie` (4), `shatter` (5), `race` (6), `escape` (7),
   `grow` (8), `sync` (9), `gravity` (10), `sides` (11), `magnet` (12), `song` (13), `infect` (14), `domino` (15),
-  `survive` (16), `laser` (17).
+  `survive` (16), `laser` (17), `chaos` (18).
 - **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Rendering
-  `chaos` (18) now, with **63 / 65 verified concepts queued** (every concept except `fountain` #61 & `swan` #62,
-  which are audio-verified & freshly polished for 8-second confirmation stills in `chaos`'s encode window!).
+  `canon` (19) now, with **73 / 75 verified concepts queued** (every concept except `swan` #62 & `cancan` #73,
+  which are audio-verified and have their `transform_apply` fix ready for 8-second confirmation stills in `canon`'s encode window!).
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

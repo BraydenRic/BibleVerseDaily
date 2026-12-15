@@ -185,10 +185,11 @@ for k in range(N_CHIMES):
     cz = float(chime_pos[k, 2]) + 0.5 * L_plume * math.cos(ang)
     chime_centers.append((cx, cy, cz))
 
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(cx, cy, cz))
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 0.0))
     ob = bpy.context.active_object
     ob.scale = (0.115, 0.056, L_plume)
-    bpy.ops.object.transform_apply(scale=True)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    ob.location = (cx, cy, cz)
     bev = ob.modifiers.new("Bevel", "BEVEL")
     bev.width = 0.024
     bev.segments = 3

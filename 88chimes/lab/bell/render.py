@@ -11,7 +11,9 @@ import numpy as np
 
 REPO = r"\\wsl.localhost\Ubuntu\home\lm1\BibleVerseDaily"
 sys.path.insert(0, REPO + r"\marble")
+sys.path.insert(0, REPO + r"\88chimes\lab\bell")
 import cycles_gpu  # noqa: E402
+import timeline as tl  # noqa: E402
 
 data, out, pct, spp, which = sys.argv[sys.argv.index("--") + 1:][:5]
 V = np.load(os.path.join(data, "verts.npy"), mmap_mode="r")
@@ -50,7 +52,7 @@ def obj(name, mesh, material, smooth=True):
 
 
 # --- bell ---------------------------------------------------------------------------------------
-gold, _, _ = mat("gold", Base_Color=(1.0, .56, .13, 1), Metallic=1.0, Roughness=.15)
+gold, _, gold_bsdf = mat("gold", Base_Color=(1.0, .56, .13, 1), Metallic=1.0, Roughness=.13)
 me = bpy.data.meshes.new("bell")
 me.from_pydata(V[0].tolist(), [], F.tolist())
 bell = obj("bell", me, gold)
@@ -132,18 +134,18 @@ me_w.from_pydata([(-9, 3.2, -6), (9, 3.2, -6), (9, 3.2, 9), (-9, 3.2, 9)], [], [
 wall_o = obj("wall", me_w, wall, False)
 wall_o.visible_glossy = False            # gold mirrors the studio, not the teal wall (it went green)
 
-# --- big live percentage on the wall, behind the ball's flight ------------------------------------------
+# --- big live percentage on the wall, cleanly above the ball's highest apex -------------------------
 cream, _, _ = mat("digits", Base_Color=lin("FFF3DC"), Roughness=.5, Emission_Color=lin("FFF3DC"), Emission_Strength=.55)
 font = bpy.data.fonts.load(os.path.join(data, "digits.ttf"))      # make_font.py
 digits = {}
 for p in range(0, 101, 10):
     cu = bpy.data.curves.new(f"p{p}", "FONT")
-    cu.body, cu.font, cu.size, cu.extrude = f"{p}%", font, 1.12 if p == 100 else 1.25, .05
+    cu.body, cu.font, cu.size, cu.extrude = f"{p}%", font, .88 if p == 100 else .98, .05
     cu.bevel_depth, cu.bevel_resolution = .012, 2
     cu.align_x, cu.align_y = "CENTER", "CENTER"
     o = bpy.data.objects.new(f"p{p}", cu)
     o.rotation_euler = (math.pi / 2, 0, 0)
-    o.location = (0, 2.9, 2.2)
+    o.location = (0, 2.9, 2.78)
     o.visible_glossy = False
     cu.materials.append(cream)
     sc.collection.objects.link(o)
@@ -177,13 +179,13 @@ cam = bpy.data.cameras.new("cam")
 co = bpy.data.objects.new("cam", cam)
 sc.collection.objects.link(co)
 sc.camera = co
-cam.lens, cam.sensor_fit, cam.sensor_width = 70, "VERTICAL", 36
+cam.lens, cam.sensor_fit, cam.sensor_width = 64, "VERTICAL", 36
 cam.sensor_height = 36
 from mathutils import Vector  # noqa: E402
-CAM, AIM = Vector((0, -7.7, 2.25)), Vector((0, 0, 1.17))
+CAM, AIM = Vector((0, -8.5, 2.35)), Vector((0, 0, 1.48))
 
 r = sc.render
-r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, int(pct)
+r.resolution_x, r.resolution_y, r.resolution_percentage = 1440, 2560, int(pct)
 r.use_persistent_data = True
 r.image_settings.file_format, r.image_settings.color_mode = "PNG", "RGB"
 r.image_settings.compression = 15
@@ -200,7 +202,7 @@ cy.seed = 3
 
 frames = range(int(which.split(":")[0]), int(which.split(":")[1]) + 1) if ":" in which else [int(x) for x in which.split(",")]
 os.makedirs(out, exist_ok=True)
-HIT_SHAKE = float(os.environ.get("SHAKE_FROM", "-1"))
+HIT_SHAKE = float(os.environ.get("SHAKE_FROM", str(int(round(tl.T_SPLAT * tl.FPS)) + 7)))
 for f in frames:
     path = os.path.join(out, f"f_{f:04d}.png")
     if os.path.exists(path) and os.path.getsize(path) > 0:
@@ -208,6 +210,8 @@ for f in frames:
     me.vertices.foreach_set("co", np.ascontiguousarray(V[f]).ravel())
     me.update()
     x, y, z, _, p = BALL[f]
+    # subtle finish shift: crisp hard gold (0.12) -> soft satin rubbery gold (0.20) -> molten glossy gold puddle (0.06)
+    gold_bsdf.inputs["Roughness"].default_value = .06 if int(p) == 100 else (.12 + .09 * (int(p) / 90.0))
     ball.location = (x, y, z)
     u = f / len(V) * 2 * math.pi                         # whole turns over the loop
     ball.rotation_euler = (u * 2, .5, u * 5)
@@ -221,9 +225,9 @@ for f in frames:
     sh = Vector((0, 0, 0))
     ts = (f - HIT_SHAKE) / 60
     if HIT_SHAKE > 0 and 0 <= ts < .6:
-        sh = Vector((.018 * math.sin(60 * ts), 0, .035 * math.sin(47 * ts))) * math.exp(-8 * ts)
+        sh = Vector((.022 * math.sin(60 * ts), 0, .042 * math.sin(47 * ts))) * math.exp(-7.5 * ts)
     co.location = CAM + sh
-    co.rotation_euler = (AIM + sh - CAM - sh).to_track_quat("-Z", "Y").to_euler()
+    co.rotation_euler = (AIM - CAM).to_track_quat("-Z", "Y").to_euler()
     r.filepath = path
     bpy.ops.render.render(write_still=True)
     print("frame", f, flush=True)

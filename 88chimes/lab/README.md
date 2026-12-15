@@ -26,20 +26,42 @@ phase-locked tone + bass + sleigh bells, one colour per note on the whole screen
 2. `bash run.sh final 100 56 0-990` (about 1 s a frame), 3. `python3 finish.py m2.npz <frames> faster2.wav out.mp4`.
 Jingle Bells (1857) is public domain.
 
-## bell/ "this bell gets 10% softer every hit"
+## bell/ "this bell gets 10% softer every hit" (v2, 2026-12-15)
 A candy ball bounces 11 times on a gold bell (simulated shell, softer each hit), 3D percentage on the
-wall, gold splat at 100%, the puddle stands back up as the bell: loop. 12.9 s, 60 fps, 1-2 s a frame.
-Work folder S: `make_font.py S/digits.ttf` (needs fonttools + skia-pathops, else the "5" has holes) ->
-`simulate.py S` -> `bash run.sh full 100 44 0:775` (skips finished frames: delete them after a new
-simulation) -> `sound.py S/bell.wav` -> `overlay.py S/rule.png` -> `assemble.sh`. All hit times live in
-`timeline.py`; if they change, set `SHAKE_FROM` in run.sh to the splat frame + 9.
-To improve before posting: 10-50% barely looks softer; the ball covers the percentage at the top of
-its bounce; the rule text starts 128 px from the top (Instagram header).
+wall, gold splat at 100%, the puddle stands back up as the bell: loop. v2 upgrades: native 1440×2560,
+unmistakable squash/wobble + progressive resting slump starting at 10%, camera & bounce height tuned so
+the ball never overlaps the 3D percentage, rule text below Instagram's top bar, local Windows Temp mmap,
+and punchier audio wobble + jelly squelch. 11.4 s, 684 frames @ 60 fps.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 00:52:**
-- `double/`: Final 1440×2560 @ 60 fps verified (11.85 s, 711 frames, 19.9 MB, peak 23.14 Mbps, loop diff 0.22/255). Saved in `~/88lab/double/final.mp4`, Downloads ("88CHIMES FINAL 1 - doubling balls.mp4"), and staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00, cover at 7.8 s showing `4,096`).
-- `faster/` v2: Final 1440×2560 @ 60 fps (991 frames) currently rendering.
-- `bell/`: Upgrading to v2 (1440×2560, visible 10–50% softness + progressive slump, clean ball/percentage separation, safe-zone rule text) while `faster` finishes.
+## escape/ "every ring it breaks, it gets faster" (10 -> 0 rings)
+10 concentric spinning brushed-gold & jewel-crystal C-rings with rounded end caps (`sim.py` deterministic
+seed search -> `sound.py` VSCO glockenspiel/marimba + crystalline shatter chords -> `scene.py` Cycles
+OptiX `Mesh to Points` silky comet ribbon + shattering ring shards -> `finish.py` selective bloom +
+live countdown `10 -> 0 escaped!`). Seamless Hermite return + staggered ring re-bloom. 12.78 s (767 f).
+
+## grow/ "every bounce, it grows" (1% -> 100% -> prism shatter)
+A glossy jewel marble bounces inside a brushed-gold ring; every bounce grows it toward the inner wall so
+free space shrinks to millimeters and bounce frequency accelerates naturally into high-speed vibration,
+holds 0.45 s at 100% pressure, then shatters into 2,200 swirling rainbow prism spheres that coalesce right
+back into the 1% marble. 12.03 s (722 f).
+
+## bestie/ "you and your best friend" (sendable 3D story loop)
+Two glowing jewel marbles (rose + sky) weaving silky neon ribbons through an emotional 14.8 s (888 f)
+story arc: `always in sync` -> `one gets trapped...` (gold cage) -> `the other breaks you out` (3 rams
++ 360 gold shards) -> `catches you every time` (mid-air dive catch) -> `never leaving you behind` (double
+helix + glowing heart-spark halo -> seamless loop). Designed specifically for sends/shares.
+
+## sync/ "16 chimes. wait for 100% sync" (polyrhythm wave loop)
+16 glowing jewel spheres on hairline concentric brushed-gold semicircles with harmonic periods
+`5..20` cycles over 14.0 s (840 f). Starts fanning out from 1%, hits a perfect alternating `50%`
+half-way split, and snaps back into a blazing `100% synced!` unison beam + 16-voice D-major-9th
+VSCO marimba/glockenspiel chord right at 13.6 s before looping seamlessly.
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 01:15:**
+- `double/` (FINAL 1): 1440×2560 verified (11.85 s, 19.9 MB, peak 23.14 Mbps, loop 0.22/255). Staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00).
+- `faster/` v2 (FINAL 3): 1440×2560 verified (16.5 s, 31.2 MB, peak 20.22 Mbps, full 24-note Jingle Bells chorus, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads for morning review.
+- `bell/` v2 (FINAL 2): Full 1440×2560 render actively running on GPU now (stills passed 10/10).
+- `escape/`, `grow/`, `bestie/`, `sync/`: All 4 built, audio-verified, sanity-stills checked & polished; queued sequentially on GPU right after `bell` v2.
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

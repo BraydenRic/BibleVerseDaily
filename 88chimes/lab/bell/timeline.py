@@ -6,13 +6,13 @@ exact hit times. Frame 0 is a point in the fall toward hit 0, reached again afte
 import numpy as np
 
 FPS = 60
-G = 11.0
+G = 8.5
 R = 0.25                       # ball radius
 H = 1.0                        # bell height (ball touches the knob at z = H)
-PF = [.86, .86, .84, .82, .80, .78, .76, .74, .72, 1.36]   # flight after hits 0..9 (last: tension)
-PF_LOOP = .90                  # flight from the re-forming launch back to hit 0
+PF = [.70, .70, .68, .66, .64, .62, .60, .58, .56, .84]   # flight after hits 0..9 (last: tension, clears 3D %)
+PF_LOOP = .74                  # flight from the re-forming launch back to hit 0
 LEAD = .13                     # video starts this long before hit 0
-SINK, HOLD, REFORM = .20, 1.05, .34
+SINK, HOLD, REFORM = .20, 1.02, .34
 PUDDLE_Z = .055                # puddle thickness under the resting ball
 
 
@@ -21,7 +21,9 @@ def soft(i):
 
 
 def contact(i):
-    return .012 + .45 * soft(i) ** 1.25
+    if i <= 0:
+        return .012
+    return .018 + .46 * soft(i) ** .78   # v2: unmistakable squish starting at 10%
 
 
 HITS, REL = [LEAD], []

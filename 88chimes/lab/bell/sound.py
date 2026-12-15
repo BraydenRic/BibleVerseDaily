@@ -37,20 +37,20 @@ def low(x, f):
 
 
 def wobble_hz(s):
-    return 26 * (1 - s) ** 3.2 + 2.9
+    return 17.5 * (1 - s) ** 2.1 + 2.4
 
 
 def hit(s, tc):
     """One strike at softness s (0..0.9) lasting tc seconds in contact."""
     n = int(SR * 3.6)
     t = np.arange(n) / SR
-    f0 = BASE * 2 ** (-1.75 * s)
-    # pitch: dips while the ball presses in, springs up on release, then wobbles with the body
-    w = wobble_hz(s) if s >= .35 else 5.5
+    f0 = BASE * 2 ** (-1.85 * s)
+    # pitch: dips while the ball presses in, springs up on release, then wobbles with the body (starts right at 10%)
+    w = wobble_hz(s) if s >= .1 else 5.5
     press = np.exp(-((t - tc * .5) / max(tc * .35, .004)) ** 2)
     after = np.clip(t - tc, 0, None)
-    semis = -9.0 * s ** 1.3 * press + 5.2 * s ** 1.4 * np.sin(2 * np.pi * w * after) * np.exp(-after * (2.2 + 1.3 * s)) * (t > tc)
-    semis -= 1.5 * s * np.clip(after / .6, 0, 1)
+    semis = -9.5 * (s ** .88) * press + 5.8 * (s ** .95) * np.sin(2 * np.pi * w * after) * np.exp(-after * (2.0 + 1.3 * s)) * (t > tc)
+    semis -= 1.6 * s * np.clip(after / .6, 0, 1)
     phase = 2 * np.pi * np.cumsum(f0 * 2 ** (semis / 12)) / SR
     out = np.zeros(n)
     for r, lv, ring in PARTIALS:
@@ -76,8 +76,13 @@ def hit(s, tc):
         a += k[i] * hp
         b += k[i] * a
         y[i] = b
-    twang = y * np.exp(-after * 3.6) * np.clip(t / .01, 0, 1) * tw * .42
-    sig = out * (1 - .18 * s) + tick + thud + twang
+    twang = y * np.exp(-after * 3.6) * np.clip(t / .01, 0, 1) * tw * .48
+    # subtle jelly squish texture from 40% onward
+    squish = 0.0
+    if s >= .35:
+        sq_env = np.exp(-((t - tc * .45) / max(tc * .32, .012)) ** 2) * ((s - .3) / .6) ** 1.1
+        squish = band(rng.normal(size=n), 600, 2600) * sq_env * .22
+    sig = out * (1 - .18 * s) + tick + thud + twang + squish
     return sig * np.clip((n - np.arange(n)) / (SR * .2), 0, 1)
 
 

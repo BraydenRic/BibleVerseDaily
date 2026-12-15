@@ -78,8 +78,8 @@ def ball_x(t):
 
 
 def stiffness(s):
-    """rad/s and damping ratio of the body wobble at softness s."""
-    return 2 * np.pi * (26 * (1 - s) ** 3.2 + 2.9), .05 + .07 * (1 - s) ** 2
+    """rad/s and damping ratio of the body wobble at softness s (v2: visible wobble from 10%)."""
+    return 2 * np.pi * (17.5 * (1 - s) ** 2.1 + 2.4), .045 + .055 * (1 - s) ** 1.8
 
 
 cur_s = resid = 0.0
@@ -104,16 +104,19 @@ for step in range(-warm, total):
     if phase != prev_phase or k != cur_s:
         if phase == "touch":
             resid = q                                 # still wobbling when hit again: ease it out, no jump
-            kick = s ** 1.3
+            kick = s ** .72 if s > 0 else 0.0         # v2: visible lean & rim flutter from 10% onward
             sgn = 1 if k % 2 else -1
-            leanv += kick * np.array([sgn * 3.0, 1.4 * np.cos(k * 2.1)])
-            flutv += kick * np.array([4.2, 3.4 * sgn])
+            leanv += kick * np.array([sgn * 4.4, 2.0 * np.cos(k * 2.1)])
+            flutv += kick * np.array([5.8, 4.6 * sgn])
         prev_phase, cur_s = phase, k
+    # progressive resting slump: by 50-90% the bell visibly sags & droops even between hits
+    slump_q = .17 * (s ** 1.55) if (0 < k < 10 and phase in ("fly", "touch")) else 0.0
+    slump_l = (.13 * (s ** 1.75) * (1 if k % 2 else -1)) if (0 < k < 10 and phase in ("fly", "touch")) else 0.0
     if phase == "touch":
-        f = .86 - .22 * s                         # share of the press taken by the whole body
-        target = f * depth + resid * np.exp(-((tt - tl.HITS[k]) / .07) ** 2)
+        f = .92 - .16 * s                         # share of the press taken by the whole body
+        target = max(slump_q, f * depth + resid * np.exp(-((tt - tl.HITS[k]) / .07) ** 2))
         nv = (target - q) / dt
-        qv = np.clip(nv * (1 + 1.25 * s), -9, 9)      # softer = a bigger rebound wobble
+        qv = np.clip(nv * (1 + 1.45 * (s ** .8)), -10, 10)  # softer = a bigger rebound wobble
         q = target
     elif phase in ("splat", "rest"):
         q += (0 - q) * .03
@@ -121,13 +124,13 @@ for step in range(-warm, total):
     elif phase == "reform":
         q, qv = 0.0, -2.6
     else:
-        qv += (-w * w * q - 2 * zeta * w * qv) * dt
+        qv += (-w * w * (q - slump_q) - 2 * zeta * w * qv) * dt
         q += qv * dt
-    for a, v, wk, zk in ((lean, leanv, .72 * w, zeta * .9), (flut, flutv, 1.35 * w, zeta)):
-        v += (-wk * wk * a - 2 * zk * wk * v) * dt
+    lean_eq = np.array([slump_l, .25 * slump_l])
+    for a, eq, v, wk, zk in ((lean, lean_eq, leanv, .72 * w, zeta * .9), (flut, np.zeros(2), flutv, 1.32 * w, zeta)):
+        v += (-wk * wk * (a - eq) - 2 * zk * wk * v) * dt
         a += v * dt
-    q = np.clip(q, -.42, .75)
-    hist = np.roll(hist, 1, axis=0) if False else hist
+    q = np.clip(q, -.42, .78)
     ptr = (ptr + 1) % HISTORY
     hist[ptr] = (q, lean[0], lean[1], flut[0], flut[1])
     if step < 0 or step % SUB:
@@ -135,19 +138,19 @@ for step in range(-warm, total):
     fr = step // SUB
 
     # each height sees the springs a moment later: the wobble travels down the bell like jelly
-    lag = (1 - z0[:, 0]) * .045 * s
+    lag = (1 - z0[:, 0]) * .058 * (s ** .75 if s > 0 else 0.0)
     back, frac = np.divmod(lag / dt, 1)             # interpolated: whole steps left rings in the gold
     back = back.astype(int)
     qz, lx, ly, f2, f3 = (hist[(ptr - back) % HISTORY] * (1 - frac[:, None]) + hist[(ptr - back - 1) % HISTORY] * frac[:, None]).T[:, :, None]
     if phase == "touch":
         qz = np.full_like(qz, q) * .5 + qz * .5
     bulge = 4 * z0 * (1 - z0)
-    R_ = r0 * (1 + qz * (.95 * bulge + .28))
+    R_ = r0 * (1 + qz * (1.20 * bulge + .34))
     R_ = R_ * (1 + (1 - z0) ** 2 * (f2 * np.cos(2 * th + .4) + .7 * f3 * np.cos(3 * th)))
     Z_ = z0 * (1 - qz)
-    Z_ = Z_ + (1 - z0) ** 3 * np.abs(f3 * .22 * (1 + np.cos(3 * th)))
-    X = R_ * C + lx * z0 ** 1.6
-    Y = R_ * S + ly * z0 ** 1.6
+    Z_ = Z_ + (1 - z0) ** 3 * np.abs(f3 * .26 * (1 + np.cos(3 * th)))
+    X = R_ * C + lx * z0 ** 1.5
+    Y = R_ * S + ly * z0 ** 1.5
 
     # melt to the puddle and back
     m = 0.0

@@ -95,6 +95,16 @@ answered normally again; GitHub's cron hadn't run since, so `gh workflow run ree
 mode=scheduled` caught the slot up (posted 00:41, IG + FB). Check: `content_publishing_limit`
 returning data = publishing works.
 
+**Dec 14 2026: random Instagram upload rejections ("unknown error (code None)").** 88chimes 03
+missed its noon slot and the 20:05 catch-up. The real answer, hidden by the old error text, was
+HTTP 400 `debug_info: ProcessingFailedError "Request processing failed"` from
+`rupload.facebook.com`. 15 test uploads (unpublished containers): 10 rejected, including files
+that passed minutes earlier, Reel 04 and a copy without sound, so it is **not the file, its
+encoding or the music** (a remux passed once and then failed twice: don't trust a single pass).
+Most rejected containers stay IN_PROGRESS; 2 of the 10 finished anyway. Fix in
+`reelpost/meta.py` and `softspots/publish.py`: up to 10 tries, each with a new container, 20 s
+apart, using a rejected container if it reports FINISHED. Publishing still happens once.
+
 ## Stats (views, reach, shares, watch time)
 
 `python scripts/reel_stats.py` prints every posted Reel's Instagram numbers and saves a dated

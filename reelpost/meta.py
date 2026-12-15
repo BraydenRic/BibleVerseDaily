@@ -25,10 +25,21 @@ UPLOAD_TIMEOUT_SECONDS = 300
 # leaves room for a slow day without hanging forever.
 STATUS_POLL_SECONDS = 5
 STATUS_TIMEOUT_SECONDS = 300
+# Instagram's upload server sometimes answers "ProcessingFailedError: Request
+# processing failed" at random (2026-12-14: 10 of 15 test uploads, the same file
+# passing once and failing the next time). Nothing is published at that point, so a
+# fresh container and another upload is safe. The wait also lets a rejected
+# container finish after all, which 2 of those 10 did.
+UPLOAD_ATTEMPTS = 10
+UPLOAD_RETRY_SECONDS = 20
 
 
 class MetaError(RuntimeError):
     """Meta refused a request, or a value needed for it is missing."""
+
+
+class UploadRejected(MetaError):
+    """Instagram's upload server refused a file it may well accept on the next try."""
 
 
 @dataclass(frozen=True)
@@ -45,7 +56,12 @@ def send(request: urllib.request.Request, label: str, timeout: float = TIMEOUT_S
             return json.load(response)
     except urllib.error.HTTPError as error:
         try:
-            detail = json.load(error).get("error", {})
+            body = json.load(error)
+            # The upload server answers with debug_info instead of error.
+            debug = body.get("debug_info") or {}
+            if debug.get("type") == "ProcessingFailedError":
+                raise UploadRejected(f"{label} failed: {debug['type']}: {debug.get('message')}") from None
+            detail = body.get("error", {})
             message = detail.get("error_user_msg") or detail.get("message", "unknown error")
             message = f"{message} (code {detail.get('code')})"
         except (ValueError, AttributeError):
@@ -107,11 +123,22 @@ def post_instagram_reel(ig_user_id: str, token: str, video: Path, caption: str, 
     # cover_url (a public JPEG) beats thumb_offset; without one the cover is the
     # first frame, which is black for videos that open on a black card.
     cover = {"cover_url": cover_url} if cover_url else {"thumb_offset": "0"}
-    container_id = graph_post(f"{ig_user_id}/media", media_type="REELS", upload_type="resumable",
-                              caption=caption, share_to_feed="true", access_token=token, **cover)["id"]
-    progress(f"uploading {video.name} ({video.stat().st_size / 1_000_000:.1f} MB)")
-    _upload_file(f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}/{container_id}",
-                 token, video, "Instagram upload")
+    for attempt in range(1, UPLOAD_ATTEMPTS + 1):
+        container_id = graph_post(f"{ig_user_id}/media", media_type="REELS", upload_type="resumable",
+                                  caption=caption, share_to_feed="true", access_token=token, **cover)["id"]
+        progress(f"uploading {video.name} ({video.stat().st_size / 1_000_000:.1f} MB)")
+        try:
+            _upload_file(f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}/{container_id}",
+                         token, video, "Instagram upload")
+            break
+        except UploadRejected as error:
+            progress(f"{error} (try {attempt} of {UPLOAD_ATTEMPTS})")
+            sleep(UPLOAD_RETRY_SECONDS)
+            info = graph_get(container_id, fields="status_code", access_token=token)
+            if info.get("status_code") == "FINISHED":
+                break
+            if attempt == UPLOAD_ATTEMPTS:
+                raise
     progress("waiting for Instagram to process it")
 
     def failure(info: dict) -> str | None:

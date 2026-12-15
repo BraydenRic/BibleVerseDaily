@@ -23,6 +23,10 @@ class MetaError(RuntimeError):
     """Meta refused a request, or setup is missing a value."""
 
 
+class UploadRejected(MetaError):
+    """Instagram's upload server refused a file it may well accept on the next try."""
+
+
 # On GitHub there's no .env: the posting values come from repository secrets,
 # passed in as SOFTSPOTS_<KEY>. The prefix keeps them apart from the scripture
 # accounts' secrets in the same repo.
@@ -80,7 +84,12 @@ def send(request: urllib.request.Request, label: str, timeout: float = TIMEOUT_S
             return json.load(response)
     except urllib.error.HTTPError as error:
         try:
-            detail = json.load(error).get("error", {})
+            body = json.load(error)
+            # The upload server answers with debug_info instead of error.
+            debug = body.get("debug_info") or {}
+            if debug.get("type") == "ProcessingFailedError":
+                raise UploadRejected(f"{label} failed: {debug['type']}: {debug.get('message')}") from None
+            detail = body.get("error", {})
             message = detail.get("error_user_msg") or detail.get("message", "unknown error")
             message = f"{message} (code {detail.get('code')})"
         except (ValueError, AttributeError):

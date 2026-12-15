@@ -343,3 +343,51 @@ def test_facebook_wait_still_fails_on_other_errors(monkeypatch, tmp_path):
     monkeypatch.setattr(meta, "graph_get", graph_get)
     with pytest.raises(meta.MetaError, match="code 190"):
         meta.post_facebook_reel("page", "token", video, "caption", progress=lambda m: None, sleep=lambda s: None)
+
+
+def _instagram(monkeypatch, tmp_path, *, rejections, status="IN_PROGRESS"):
+    """Post a Reel while the upload server rejects the first uploads; returns (result or error, calls)."""
+    video = tmp_path / "reel.mp4"
+    video.write_bytes(b"x")
+    calls = {"containers": 0, "published": []}
+
+    def graph_post(path, **params):
+        if path.endswith("media_publish"):
+            calls["published"].append(params["creation_id"])
+            return {"id": "media"}
+        calls["containers"] += 1
+        return {"id": f"c{calls['containers']}"}
+
+    def upload(url, *args):
+        if calls["containers"] <= rejections:
+            raise meta.UploadRejected("Instagram upload failed: ProcessingFailedError: Request processing failed")
+
+    def graph_get(path, **params):
+        if "permalink" in params["fields"]:
+            return {"permalink": "link"}
+        return {"status_code": status if int(path[1:]) <= rejections else "FINISHED"}
+    monkeypatch.setattr(meta, "graph_post", graph_post)
+    monkeypatch.setattr(meta, "_upload_file", upload)
+    monkeypatch.setattr(meta, "graph_get", graph_get)
+    return lambda: meta.post_instagram_reel("ig", "token", video, "caption", progress=lambda m: None,
+                                            sleep=lambda s: None), calls
+
+
+def test_instagram_retries_a_rejected_upload_and_publishes_once(monkeypatch, tmp_path):
+    # 2026-12-14: random ProcessingFailedError answers cost 88chimes its noon post.
+    post, calls = _instagram(monkeypatch, tmp_path, rejections=3)
+    assert post().permalink == "link"
+    assert calls == {"containers": 4, "published": ["c4"]}
+
+
+def test_instagram_uses_a_rejected_container_that_finished_anyway(monkeypatch, tmp_path):
+    post, calls = _instagram(monkeypatch, tmp_path, rejections=1, status="FINISHED")
+    post()
+    assert calls == {"containers": 1, "published": ["c1"]}
+
+
+def test_instagram_gives_up_without_publishing(monkeypatch, tmp_path):
+    post, calls = _instagram(monkeypatch, tmp_path, rejections=99)
+    with pytest.raises(meta.UploadRejected):
+        post()
+    assert calls == {"containers": meta.UPLOAD_ATTEMPTS, "published": []}

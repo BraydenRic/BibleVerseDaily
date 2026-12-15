@@ -23,7 +23,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-from .meta import GRAPH, MetaError, graph_get, graph_post, read_env, require, send
+from .meta import GRAPH, MetaError, UploadRejected, graph_get, graph_post, read_env, require, send
 
 ACCOUNT_PATH = Path(__file__).resolve().parent / "account.json"
 
@@ -31,6 +31,13 @@ ACCOUNT_PATH = Path(__file__).resolve().parent / "account.json"
 # leaves room for a slow day without hanging forever.
 STATUS_POLL_SECONDS = 5
 STATUS_TIMEOUT_SECONDS = 300
+# Instagram's upload server sometimes answers "ProcessingFailedError: Request
+# processing failed" at random (2026-12-14: 10 of 15 test uploads, the same file
+# passing once and failing the next time). Nothing is published at that point, so a
+# fresh container and another upload is safe. The wait also lets a rejected
+# container finish after all, which 2 of those 10 did.
+UPLOAD_ATTEMPTS = 10
+UPLOAD_RETRY_SECONDS = 20
 UPLOAD_TIMEOUT_SECONDS = 300
 
 
@@ -95,14 +102,25 @@ def _wait_until_processed(container_id: str, token: str, sleep=time.sleep, clock
         sleep(STATUS_POLL_SECONDS)
 
 
-def post_reel(video: Path, caption: str, *, publish: bool = True, progress=print) -> PostResult:
+def post_reel(video: Path, caption: str, *, publish: bool = True, progress=print,
+              sleep=time.sleep) -> PostResult:
     env = read_env()
     ig_user_id, token = require(env, "IG_USER_ID", "FB_PAGE_TOKEN")
 
     progress("creating the Reel")
-    container_id = _create_container(ig_user_id, token, caption)
-    progress(f"uploading {video.name} ({video.stat().st_size / 1_000_000:.1f} MB)")
-    _upload(container_id, token, video)
+    for attempt in range(1, UPLOAD_ATTEMPTS + 1):
+        container_id = _create_container(ig_user_id, token, caption)
+        progress(f"uploading {video.name} ({video.stat().st_size / 1_000_000:.1f} MB)")
+        try:
+            _upload(container_id, token, video)
+            break
+        except UploadRejected as error:
+            progress(f"{error} (try {attempt} of {UPLOAD_ATTEMPTS})")
+            sleep(UPLOAD_RETRY_SECONDS)
+            if graph_get(container_id, fields="status_code", access_token=token).get("status_code") == "FINISHED":
+                break
+            if attempt == UPLOAD_ATTEMPTS:
+                raise
     progress("waiting for Instagram to process it")
     _wait_until_processed(container_id, token)
 

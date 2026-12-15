@@ -12,10 +12,12 @@
     "schedule": {
       "timezone": "America/Los_Angeles",
       "post_times": [
-        "12:00"
+        "12:00",
+        "16:00",
+        "20:00"
       ],
       "min_hours_between_posts": 3,
-      "note": "Noon Pacific, like the other video accounts (2026-12-13: user asked for Reels 02 Sweden music box and 03 Last Christmas to be scheduled; 02 held to Dec 13 noon, 03 to Dec 14 noon by post.json)."
+      "note": "Noon Pacific, like the other video accounts (2026-12-13: user asked for Reels 02 Sweden music box and 03 Last Christmas to be scheduled; 02 held to Dec 13 noon, 03 to Dec 14 noon by post.json). 2026-12-15: user asked for 2-3 posts a day because there are so many videos, so 12:00, 16:00 and 20:00. Reels held by post.json not_before still wait for their date."
     }
   }
 }

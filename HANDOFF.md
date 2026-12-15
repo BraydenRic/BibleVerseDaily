@@ -48,7 +48,7 @@ The goal is growth from short videos that people watch to the end and send to fr
 | The Same Street (`samestreet/`) | clean, uniform dreamcore; **best performer** | 12:00, 18:00 | Dec 24 18:00 | Dec 24 18:00 |
 | The Endless Place (`endlessplace/`) | dreamcore worlds | 12:00 | Dec 22 | Dec 22 |
 | never.places (`neverplaces/`) | many themes | 12:00 | Dec 22 | Dec 22 |
-| **88chimes (`88chimes/`)** | satisfying 3D made in Blender | 12:00 | **Dec 17** | **Dec 15** |
+| **88chimes (`88chimes/`)** | satisfying 3D made in Blender | 12:00, 16:00, 20:00 (since Dec 15) | **Dec 17** | **Dec 15** |
 | Scripture accounts | daily verses, automatic | daily | about a year | none |
 
 The owner said not to worry about the scripture accounts. The Dec 22 TikTok dates come from the

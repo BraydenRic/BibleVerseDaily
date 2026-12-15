@@ -253,15 +253,59 @@ Third Christmas seasonal banger! Six faceted warm-amber and glacier-ice crystal 
 Tiffany chandelier bar beneath an 8-pointed Star of Bethlehem amidst softly drifting snowfall (`768 f`, `12.80 s`,
 public domain), played note-for-note by a glowing starlight pearl orb.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 05:15 (42-video vault!):**
+## vortex/ "120 marbles vs the golden funnel" (3D hyperbolic gravity-well coin vortex)
+Elevated 43° museum macro of a sculpted 3D spun-bronze & brushed-gold hyperbolic gravity-well funnel with
+5 inlaid elevation contour rings (`720 f`, `12.00 s`, `seam_err=0.00000`). 120 jewel crystal marbles conserve
+angular momentum whipping faster and faster down the golden throat (`120 -> 1 LEFT! -> VORTEX CLEARED!`)
+before a champagne-fountain rebirth returns every marble to its exact frame-0 rim ring.
+
+## gymno/ "can you guess the song?" (Erik Satie's Gymnopédie No. 1, 1888)
+7 suspended translucent opal-rose-champagne faceted crystal wind-chime prisms hanging from a curved brushed-gold
+Art-Nouveau arch over twin resonant `Gmaj7` / `Dmaj7` crystal bowls (`780 f`, `13.00 s`, exact 6-bar 3/4 waltz,
+public domain). A luminous pearl orb glides in dreamy waltz arcs swaying each struck prism amidst warm Parisian
+marimba & felt-bell chords.
+
+## gears/ "10 gears · wait for the vault to unlock" (10-gear precision clockwork iris vault)
+10 physically meshing 3D toothed brushed-gold & jewel-hub clockwork gears (`exact Rp_a + Rp_b`, zero tooth
+overlap, exact tooth-modulo `seam_err=0.000002`, `720 f`, `12.00 s`). Engages sequentially `1/10 -> 10/10`
+with accelerating Swiss brass ratchet clicks until 6 brushed-gold iris blades retract (`VAULT UNLOCKED!`) to
+reveal a spinning diamond star core.
+
+## prism/ "1 beam of light · 7 pure colors" (3D optical crystal prism dispersion)
+Monumental beveled 3D equilateral crystal glass prism framed in brushed-gold edges (`720 f`, `12.00 s`,
+`seam_err=0.00000`). One pure white laser splits one spectral beam at a time (`RED -> ORANGE -> GOLD -> EMERALD
+-> CYAN -> SAPPHIRE -> VIOLET`), each beam striking a rotating faceted gemstone diamond bell in an ascending
+C-Lydian symphony (`FULL SPECTRUM!`).
+
+## hourglass/ "600 crystal grains · wait for the last grain" (180°-flipping crystal hourglass)
+Luxury blown-glass & 4-pillar brushed-gold 3D hourglass draining 600 luminous crystal-sand pearls through a
+glowing golden waist neck (`720 f`, `12.00 s`, `bijective_seam_err=0.000000`). Builds breathless suspense on
+`1 GRAIN LEFT...` -> `TIME'S UP!` chime explosion -> the ENTIRE 3D hourglass + sand pyramid smoothly flips
+180° upside-down in mid-air to loop forever.
+
+## honeycomb/ "1 crystal · 169 honeycomb" (8-ring 3D golden crystal honeycomb)
+Centered axial hexagonal crystal lattice (`R = 0..7` rings: `1 -> 7 -> 19 -> 37 -> 61 -> 91 -> 127 -> 169`
+beveled jewel hexagons, `720 f`, `12.00 s`, `seam_err=0.00000`) rising over a hexagonal obsidian-gold mirror
+tray in liquid honey-amber, sunset topaz, ruby, amethyst, sapphire, and emerald rings (`PURE HONEYCOMB!`).
+
+## turkish/ "can you guess the song?" (Mozart's Turkish March / Rondo Alla Turca, 1783)
+14 beveled ruby-crimson, molten-amber, and champagne-gold crystal xylophone steps arranged along a 3D Viennese
+curved staircase over golden acoustic pillars (`768 f`, `12.80 s`, 2 verbatim passes @ 150 BPM, public domain),
+played by a bouncy fiery-gold pearl orb with razor-sharp 16th-note runs and Viennese oom-pah bass.
+
+## fractal/ "watch 1 pyramid split 5 times" (1 -> 1,024 3D Crystal Sierpiński Tetrahedron)
+Milestone #50 crown jewel! One monumental solid brushed-gold regular tetrahedron rotates a full 360° while
+recursively splitting 5 times in true 3D (`1 -> 4 -> 16 -> 64 -> 256 -> 1,024` glowing rainbow crystal
+tetrahedra, `720 f`, `12.00 s`, `seam_err=0.00000`) paired with exponential F-Lydian crystal cascades.
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 05:42 (50-VIDEO VAULT!):**
 - **Completed, audited, watched/listened & in Downloads (`FINAL 1–14` — 14/14 PASS!):**
   `double` (1), `bell` v2 (2), `faster` v2 (3), `bestie` (4), `shatter` (5), `race` (6), `escape` (7),
   `grow` (8), `sync` (9), `gravity` (10), `sides` (11), `magnet` (12), `song` (13), `infect` (14).
-- **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Rendering
-  `domino` (15) now, followed automatically by `FINAL 16–40` (`survive`, `laser`, `chaos`, `canon`, `rose`,
-  `orbit`, `moonlight`, `duel`, `wave`, `sugarplum`, `plinko`, `heart`, `maze`, `golden`, `dvd`, `sort`,
-  `bach`, `newton`, `spiral`, `fit`, `ode`, `dna`, `clock`, `breathe`, `clair` — ALL 10/10 audio + stills
-  QA-verified!); `mirror` (41) and `silent` (42) ready to confirm polish stills and append next!
+- **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Finishing
+  `domino` (15) now, followed automatically by `FINAL 16–40` (`survive` through `clair` — ALL 10/10 audio
+  + stills QA-verified!); `FINAL 41–50` (`mirror`, `silent`, `vortex`, `gymno`, `gears`, `prism`, `hourglass`,
+  `honeycomb`, `turkish`, `fractal` — all audio-verified!) queued for quick stills QA in `domino`'s encode window!
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

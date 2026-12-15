@@ -94,6 +94,14 @@ video a "this is us" (two characters: you + your best friend), a bet, or an "I c
 40. **"can you guess the song?" (`lab/clair`)**: Debussy's *Clair de Lune* (1905, public domain) played by falling moonlight crystal raindrops spawning glowing concentric water ripples on a gold-rimmed mirror pond.
 41. **"symmetry doubles every second" (`lab/mirror`)**: brushed-gold kaleidoscope mirror doubling fold symmetry `1x -> 2x -> 4x -> 8x -> 16x -> 32x -> 64x MANDALA COMPLETE!` across 1,408 iridescent crystal spheres.
 42. **"can you guess the song?" (`lab/silent`)**: Franz Xaver Gruber's *Silent Night* (1818, public domain — 3rd Dec Christmas seasonal banger!) on 6 floating candlelight crystal lanterns beneath the Star of Bethlehem amidst snowfall.
+43. **"120 marbles vs the golden funnel" (`lab/vortex`)**: sculpted 3D spun-gold hyperbolic charity coin-vortex funnel accelerating 120 jewel marbles (`120 -> 1 LEFT! -> VORTEX CLEARED!`) into a champagne fountain rebirth.
+44. **"can you guess the song?" (`lab/gymno`)**: Erik Satie's *Gymnopédie No. 1* (1888, public domain — ultra-saved cozy melancholic classic) on 7 swaying opal crystal wind-chime prisms over twin `Gmaj7`/`Dmaj7` waltz bowls.
+45. **"10 gears · wait for the vault to unlock" (`lab/gears`)**: 10 exact-meshing 3D brushed-gold clockwork gears engaging sequentially (`1/10 -> 10/10`) to iris-open a golden vault & reveal a blazing diamond star core.
+46. **"1 beam of light · 7 pure colors" (`lab/prism`)**: 3D triangular crystal glass prism refracting pure white light into 7 rainbow laser beams striking rotating gemstone diamond bells (`FULL SPECTRUM!`).
+47. **"600 crystal grains · wait for the last grain" (`lab/hourglass`)**: 3D luxury blown-glass & brushed-gold hourglass draining 600 crystal pearls (`600 -> 1 GRAIN LEFT -> TIME'S UP!`) before smoothly flipping 180° upside-down (`0.000000` bijective loop!).
+48. **"1 crystal · 169 honeycomb" (`lab/honeycomb`)**: 8 concentric hexagonal rings (`1 -> 7 -> 19 -> 37 -> 61 -> 91 -> 127 -> 169` beveled honey-gold & gemstone crystal columns) blooming over a hexagonal obsidian mirror tray.
+49. **"can you guess the song?" (`lab/turkish`)**: Mozart's *Turkish March / Rondo Alla Turca* (1783, public domain) played at 150 BPM on 14 beveled ruby-crimson & molten-gold Viennese staircase crystal chimes.
+50. **"watch 1 pyramid split 5 times" (`lab/fractal`)**: Milestone #50 — 1 solid golden tetrahedron rotating 360° while splitting 5 times in true 3D (`1 -> 4 -> 16 -> 64 -> 256 -> 1,024` glowing rainbow crystal Sierpiński pyramids!).
 
 ## Additional Viral Mechanics Sweep (2026-12-15)
 Web sweep across TikTok / Reels / Shorts physics-sim meta confirms:

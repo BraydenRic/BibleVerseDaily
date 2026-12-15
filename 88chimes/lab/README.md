@@ -143,8 +143,7 @@ its cosmic Eb-maj9#11 chime until all 8 snap into a blazing vertical `100% GRAND
 - `faster/` v2 (FINAL 3): 1440×2560 verified (16.5 s, 31.2 MB, peak 20.22 Mbps, full 24-note Jingle Bells chorus, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads (`88CHIMES FINAL 3 - Jingle Bells v2.mp4`).
 - `bestie/` (FINAL 4): 1440×2560 verified (14.80 s, 14.96 MB, peak 15.38 Mbps, loop 2.06/255, watched/listened 10/10!). Saved in `~/88lab/bestie/final.mp4` and Downloads (`88CHIMES FINAL 4 - you and your best friend.mp4`).
 - `shatter/`, `race/`, `escape/`, `grow/`, `sync/`, `gravity/`, `sides/`, `magnet/` (FINAL 5–12): All 8 QA-verified; rendering sequentially at 1440×2560 @ 56 spp via detached `~/88lab/overnight_queue.sh` (`shatter` >92% done!).
-- `song/`, `infect/`, `domino/` (FINAL 13–15): All 3 audio + GPU stills QA-verified (10/10); armed in detached dynamic `~/88lab/overnight_queue_part2.sh` (`~/88lab/part2_jobs.txt`).
-- `survive/`, `laser/`, `chaos/`, `canon/`, `rose/`, `orbit/` (FINAL 16–21): All 6 built, simulated, and audio-verified; queued for fast GPU stills QA right as `shatter` enters CPU encode, then appended to `~/88lab/part2_jobs.txt`.
+- `song/`, `infect/`, `domino/`, `survive/`, `laser/`, `chaos/`, `canon/`, `rose/`, `orbit/` (FINAL 13–21): All 9 audio + 4-panel GPU stills QA-verified (10/10); armed in detached dynamic `~/88lab/overnight_queue_part2.sh` (`~/88lab/part2_jobs.txt`) to run sequentially right after Part 1 completes!
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

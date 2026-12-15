@@ -162,16 +162,12 @@ gi, go = gn.new("NodeGroupInput"), gn.new("NodeGroupOutput")
 m2c = gn.new("GeometryNodeMeshToCurve")
 c_prof = gn.new("GeometryNodeCurvePrimitiveCircle")
 c_prof.inputs["Resolution"].default_value = 6
-c_prof.inputs["Radius"].default_value = 1.0
-rad_a = gn.new("GeometryNodeInputNamedAttribute"); rad_a.data_type = "FLOAT"; rad_a.inputs["Name"].default_value = "prad"
-set_r = gn.new("GeometryNodeSetCurveRadius")
+c_prof.inputs["Radius"].default_value = 0.0058
 c2m = gn.new("GeometryNodeCurveToMesh")
 c2m.inputs["Fill Caps"].default_value = True
 sm = gn.new("GeometryNodeSetMaterial"); sm.inputs["Material"].default_value = beam_mat
 gl.new(gi.outputs["Geometry"], m2c.inputs["Mesh"])
-gl.new(m2c.outputs["Curve"], set_r.inputs["Curve"])
-gl.new(rad_a.outputs["Attribute"], set_r.inputs["Radius"])
-gl.new(set_r.outputs["Curve"], c2m.inputs["Curve"])
+gl.new(m2c.outputs["Curve"], c2m.inputs["Curve"])
 gl.new(c_prof.outputs["Curve"], c2m.inputs["Profile Curve"])
 gl.new(c2m.outputs["Mesh"], sm.inputs["Geometry"])
 gl.new(sm.outputs["Geometry"], go.inputs["Geometry"])

@@ -153,15 +153,46 @@ Elevated 3D isometric view of a 16×16 grid of 256 beveled rainbow crystal pilla
 obsidian stage (`720 f`, `12.00 s`). Morphs from disorganized phase jitter (`1%`) into a mesmerizing
 synchronized double-arm 3D spiral ocean wave (`100% PURE HARMONY!`) with quantized ocean chimes.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 02:44 (24-video vault!):**
-- `double/` (FINAL 1): 1440×2560 verified (11.85 s, 19.9 MB, peak 23.14 Mbps, loop 0.41/255). Staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00).
+## sugarplum/ "can you guess the song?" (Tchaikovsky's Dance of the Sugar Plum Fairy, 1892)
+Elevated 36° winter Fabergé crystal music-box carousel: 8 faceted sapphire/amethyst/ice crystal spires
+and 4 inner champagne-gold bass pillars around a levitating diamond core over a midnight mirror floor
+(`768 f`, `12.80 s`, `75 BPM` authentic E-minor celesta theme, public domain). Pass 1 delicate solo
+gold orb + pizzicato bass -> Pass 2 twin frost-cyan harmony orb + upper-octave winter bell halo!
+
+## plinko/ "128 balls vs the golden pyramid" (3D Galton Bell-Curve Chime Board)
+Real 2D elastic peg-bounce physics dropping 128 saturated jewel spheres through 10 rows (55 brushed-gold
+pins) into 11 collector bins (`720 f`, `12.00 s`, `vis0=0, vis_end=0`). Builds an exact symmetric Gaussian
+Bell Curve (`[1,3,7,14,23,32,23,14,7,3,1]`) crowned by a sweeping glowing golden Gaussian arch + D-maj9
+chime cascade before a hinged golden trapdoor releases all 128 balls for a seamless loop.
+
+## heart/ "send this to your favorite person" (ultra-sendable 3D crystal heart duet)
+Two glowing crystal orbs (deep Ruby-Rose & Molten Gold) begin on separate leaning orbits inside a
+brushed-gold celestial halo (`720 f`, `12.00 s`, `loop_err=0.0004`), then dive together to weave a twin
+3D parametric crystal heart ribbon meeting at the top cusp in a romantic F-Major-9th chord + diamond
+spark aurora (`"some orbits were meant to meet"`) before unfurling cleanly back to frame 0.
+
+## maze/ "watch light solve a crystal maze" (17×17 3D BFS flood-fill + golden solution surge)
+Elevated architectural view of a 17×17 raised brushed-gold crystal labyrinth (`720 f`, `12.00 s`,
+`seam_err=0.0000`). Electric cyan light floods every corridor via true Breadth-First Search (cooling dead
+ends to deep sapphire) until reaching the Golden Exit Diamond, dimming dead ends and rocketing a blazing
+65-step molten-gold ribbon + runner orb along the exact shortest path (`SOLVED!`).
+
+## golden/ "changing the angle by 0.1°" (260-crystal 137.508° Golden Angle phyllotaxis)
+260 beveled rainbow-gold crystal seeds on a sculpted 3D domed astrolabe medallion with 36 gold compass
+notches (`720 f`, `12.00 s`). Divergence angle sweeps `136.70° -> 137.508°`, snapping through wild
+rational spoke-pinwheels into nature's exact 13/21/34 Fibonacci sunflower (`137.508° THE GOLDEN ANGLE!`)
+as micro-detuned pulses resolve into a pure G-Major-9th cathedral chord.
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 03:13 (29-video vault!):**
+- `double/` (FINAL 1): 1440×2560 verified (11.85 s, 19.93 MB, peak 23.14 Mbps, loop 0.41/255). Staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00).
 - `bell/` v2 (FINAL 2): 1440×2560 verified (11.40 s, 11.21 MB, peak 11.02 Mbps, loop 1.56/255). Saved in `~/88lab/bell/final.mp4` and Downloads.
-- `faster/` v2 (FINAL 3): 1440×2560 verified (16.5 s, 31.18 MB, peak 20.22 Mbps, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads.
-- `bestie/` (FINAL 4): 1440×2560 verified (14.80 s, 14.96 MB, peak 15.38 Mbps, loop 2.06/255). Saved in `~/88lab/bestie/final.mp4` and Downloads.
-- `shatter/` (FINAL 5): 1440×2560 verified (13.45 s, 14.56 MB, peak 13.10 Mbps, loop 1.01/255, watched/listened 10/10!). Saved in `~/88lab/shatter/final.mp4` and Downloads.
-- `race/`, `escape/`, `grow/`, `sync/`, `gravity/`, `sides/`, `magnet/` (FINAL 6–12): All 7 QA-verified; rendering sequentially at 1440×2560 @ 56 spp via detached `~/88lab/overnight_queue.sh` (`race` >52% done!).
-- `song/`, `infect/`, `domino/`, `survive/`, `laser/`, `chaos/`, `canon/`, `rose/`, `orbit/` (FINAL 13–21): All 9 audio + 4-panel GPU stills QA-verified (10/10); armed in detached `~/88lab/overnight_queue_part2.sh`.
-- `moonlight/`, `duel/`, `wave/` (FINAL 22–24): All 3 built, simulated, and audio-verified; queued for 12s GPU stills QA right as `race` enters CPU encode, then appended to `~/88lab/part2_jobs.txt`.
+- `faster/` v2 (FINAL 3): 1440×2560 verified (16.50 s, 31.18 MB, peak 20.22 Mbps, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads.
+- `bestie/` (FINAL 4): 1440×2560 verified (14.80 s, 14.96 MB, peak 15.38 Mbps, loop 2.06/255, watched 10/10). Saved in `~/88lab/bestie/final.mp4` and Downloads.
+- `shatter/` (FINAL 5): 1440×2560 verified (13.45 s, 14.56 MB, peak 13.10 Mbps, loop 1.01/255, watched 10/10). Saved in `~/88lab/shatter/final.mp4` and Downloads.
+- `race/` (FINAL 6): 1440×2560 verified (11.60 s, 22.76 MB, peak 21.39 Mbps, loop 2.02/255, watched 10/10). Saved in `~/88lab/race/final.mp4` and Downloads.
+- `escape/` (FINAL 7): 1440×2560 verified (12.78 s, 24.12 MB, peak 20.19 Mbps, loop 2.05/255, watched 10/10). Saved in `~/88lab/escape/final.mp4` and Downloads.
+- `grow/`, `sync/`, `gravity/`, `sides/`, `magnet/` (FINAL 8–12): All 5 QA-verified; rendering sequentially at 1440×2560 @ 56 spp via detached `~/88lab/overnight_queue.sh` (`grow` active now!).
+- `song/`, `infect/`, `domino/`, `survive/`, `laser/`, `chaos/`, `canon/`, `rose/`, `orbit/`, `moonlight/`, `duel/`, `wave/`, `sugarplum/`, `plinko/`, `heart/`, `maze/`, `golden/` (FINAL 13–29): All 17 audio + 4-panel GPU stills QA-verified (10/10); armed in detached `~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`.
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

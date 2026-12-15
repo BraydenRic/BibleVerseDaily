@@ -422,14 +422,48 @@ teardrop crystal prisms (`720 f`, `12.00 s`, verbatim 16-bar 3/4 waltz) orbited 
 22,557 ATM white-hot -> 50,000 ATM DIAMOND!`, `720 f`, `12.00 s`). Crystallizes into a refractive IOR 2.417
 solid brilliant-cut diamond blazing with spectral prism fire as the hydraulic ring springs open.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 07:08 (75-VIDEO VAULT!):**
-- **Completed, audited, watched/listened & in Downloads (`FINAL 1–18` — 18/18 PASS!):**
+## holynight/ "can you guess the song?" (Adolphe Adam's O Holy Night, 1847 PD)
+5th Christmas seasonal banger! Towering brushed-gold Gothic cathedral arch & sill framing 8 stained-glass jewel
+lancet crystal chimes topped with golden pyramids beneath a blazing 8-pointed Star of Bethlehem (`720 f`,
+`12.00 s`, verbatim 12/8 verse + rolling cathedral harp triplets).
+
+## cardioid/ "straight lines weaving pure math" (96-Chord Times-Table Golden Cardioid)
+96 glowing diamond pins around a double brushed-gold medallion connected by straight iridescent silk laser
+chords (`n -> m*n mod 96`, `720 f`, `12.00 s`), smoothly morphing through `x2 HEART` -> `x3 NEPHROID` ->
+`x4 TREFOIL` -> `x5 LOTUS!` paired with plucked crystalline harp glissandos.
+
+## tesseract/ "what a 4D hypercube looks like" (True 4D Rotating Crystal Tesseract)
+16-vertex, 32-edge true 4-dimensional stereographic projection (`XW` + `YZ` double-plane rotation, `720 f`,
+`12.00 s`) where the glowing cyan inner cube turns smoothly inside-out (`90° INSIDE-OUT! -> 180° INVERTED ->
+270° 4TH DIMENSION`) through the outer brushed-gold cube.
+
+## solar/ "all 8 planets · wait for alignment" (175-Year Royal Brass Orrery Grand Alignment)
+Royal museum brass-gold planetarium orrery featuring a molten-gold Sun and all 8 sculpted gemstone planets
+(including tilted ringed Saturn!) on 8 harmonic orbital rings (`8:7:6:5:4:3:2:1`, `720 f`, `12.00 s`),
+climbing `YEAR 0 -> YEAR 175` into one razor-straight blazing `GRAND ALIGNMENT!` syzygy beam.
+
+## wings/ "send this to someone who lifts you up" (Milestone #80 — 5th Ultra-Sendable Loop)
+144 sculpted 3-tier diamond-pearl, molten-gold & sapphire crystal angel feathers folded quietly around a heart
+core (`"WHEN IT FEELS HEAVY"`), majestically unfurling wide over an expanding golden halo (`"THEY GIVE YOU
+WINGS · thank you for always lifting me up"`, `720 f`, `12.00 s`).
+
+## chess/ "1 knight · all 64 squares · no repeats" (Closed 64-Square Knight's Tour)
+Elevated 8×8 luxury obsidian & brushed-gold chessboard (`720 f`, `12.00 s`, `seam_err=0.000000`). A sculpted
+liquid-gold crystal Chess Knight leaps across a verified closed Euler Hamiltonian cycle (`1/64 -> 64/64 SOLVED!`),
+lighting every tile and weaving a symmetrical golden silk constellation without repeating a single square.
+
+## minuet/ "can you guess the song?" (Petzold / J.S. Bach's Minuet in G, 1725 PD)
+Versailles royal baroque harpsichord bridge holding 9 beveled emerald-mint-to-champagne crystal resonator chimes
+capped with brushed-gold finial pearls over a dark emerald marble mirror pedestal (`720 f`, `12.00 s`, verbatim
+8-bar 3/4 minuet + authentic Anna Magdalena counterpoint bass).
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 07:31 (82-VIDEO VAULT — 82/82 VERIFIED & QUEUED!):**
+- **Completed, audited, watched/listened & in Downloads (`FINAL 1–19` — 19/19 PASS!):**
   `double` (1), `bell` v2 (2), `faster` v2 (3), `bestie` (4), `shatter` (5), `race` (6), `escape` (7),
   `grow` (8), `sync` (9), `gravity` (10), `sides` (11), `magnet` (12), `song` (13), `infect` (14), `domino` (15),
-  `survive` (16), `laser` (17), `chaos` (18).
+  `survive` (16), `laser` (17), `chaos` (18), `canon` (19).
 - **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Rendering
-  `canon` (19) now, with **73 / 75 verified concepts queued** (every concept except `swan` #62 & `cancan` #73,
-  which are audio-verified and have their `transform_apply` fix ready for 8-second confirmation stills in `canon`'s encode window!).
+  `rose` (20) now, with **ALL 82 / 82 AUDIO + GPU STILLS VERIFIED CONCEPTS QUEUED (`FINAL 1–82`)**!
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

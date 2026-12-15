@@ -36,8 +36,10 @@ simulation) -> `sound.py S/bell.wav` -> `overlay.py S/rule.png` -> `assemble.sh`
 To improve before posting: 10-50% barely looks softer; the ball covers the percentage at the top of
 its bounce; the rule text starts 128 px from the top (Instagram header).
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15:** see `HANDOFF.md`. Previews in Downloads ("88CHIMES demo 1/2/3 - ..."), shown to the
-user, waiting for their pick. Nothing posted. Final versions: render at 100 % (1440x2560).
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 00:52:**
+- `double/`: Final 1440×2560 @ 60 fps verified (11.85 s, 711 frames, 19.9 MB, peak 23.14 Mbps, loop diff 0.22/255). Saved in `~/88lab/double/final.mp4`, Downloads ("88CHIMES FINAL 1 - doubling balls.mp4"), and staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00, cover at 7.8 s showing `4,096`).
+- `faster/` v2: Final 1440×2560 @ 60 fps (991 frames) currently rendering.
+- `bell/`: Upgrading to v2 (1440×2560, visible 10–50% softness + progressive slump, clean ball/percentage separation, safe-zone rule text) while `faster` finishes.
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

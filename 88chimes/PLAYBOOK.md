@@ -254,14 +254,17 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   * **User approved 2026-12-14** ("I like the Xmas Tree Bells Final"). `reels/05`: re-encoded
     `-crf 16 -maxrate 22M -bufsize 11M` (52 MB, peak 23.9 Mbps), cover = 7.0 s (a bell glowing on
     the strike), caption "guess the song 🎄", not_before **Dec 16 12:00** (Instagram + Facebook).
-    **TikTok: NOT scheduled as far as Studio shows; check on Dec 15, before Dec 16 noon.** Three
+    **TikTok: NOT scheduled as far as Studio shows; check on Dec 15, before Dec 16 noon.** Four
     attempts on Dec 14 (21:13, 21:22, 23:07) for Dec 16 12:00, both checks clear (attempt 2: only
     the content check; the music switch was off). The server answers 200 with a project id
     (`/tiktok/web/project/post/v1/`, "Video published"), but the post never appears in the content
     list, its search or the profile, while 16 Soft Spots posts scheduled the same hour appeared at
-    once. Cause unknown (49.8 MB file? a new account's limit?). **Look first:** if copies turn up
-    late, keep one and delete the rest (otherwise up to 3 identical posts at noon). If none: try a
-    smaller encode, or "Post now" by hand at noon on Dec 16.
+    once. A 4th try at 23:13 with a smaller encode (34 MB) gave the same: `status_code 0`, item id
+    7719425241100913933 with the right `schedule_time`, but opening that id says 10204 "item
+    doesn't exist" (Carol, scheduled Dec 13, opens fine). So not the file size; no violation notice
+    on the account. Probably a limit on this new account (4 posts old). **Look first:** if copies turn up
+    late, keep one and delete the rest (otherwise up to 3 identical posts at noon). If none: try once
+    more after Carol posts (Dec 15 noon), else "Post now" at noon on Dec 16.
 
 ## Posting defaults
 

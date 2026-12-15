@@ -254,7 +254,12 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   * **User approved 2026-12-14** ("I like the Xmas Tree Bells Final"). `reels/05`: re-encoded
     `-crf 16 -maxrate 22M -bufsize 11M` (52 MB, peak 23.9 Mbps), cover = 7.0 s (a bell glowing on
     the strike), caption "guess the song 🎄", not_before **Dec 16 12:00** (Instagram + Facebook).
-    **TikTok still to schedule** (Chrome must be on the 88chimes TikTok).
+    **TikTok: UNCONFIRMED, check on Dec 15.** Two schedule attempts for Dec 16 12:00 (21:13 and
+    21:22 PT): the first had both checks clear; on the second the music check switch would not
+    turn on (tile clicks and `.Switch__root`), but it was the same file. After the second click
+    TikTok said "Video published" and opened the content list, yet neither attempt is listed there
+    or on the public profile. **Don't upload again before looking at the list:** 2 entries → delete
+    one; 1 → done; 0 → schedule once more.
 
 ## Posting defaults
 

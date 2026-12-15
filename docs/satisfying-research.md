@@ -102,6 +102,13 @@ video a "this is us" (two characters: you + your best friend), a bet, or an "I c
 48. **"1 crystal · 169 honeycomb" (`lab/honeycomb`)**: 8 concentric hexagonal rings (`1 -> 7 -> 19 -> 37 -> 61 -> 91 -> 127 -> 169` beveled honey-gold & gemstone crystal columns) blooming over a hexagonal obsidian mirror tray.
 49. **"can you guess the song?" (`lab/turkish`)**: Mozart's *Turkish March / Rondo Alla Turca* (1783, public domain) played at 150 BPM on 14 beveled ruby-crimson & molten-gold Viennese staircase crystal chimes.
 50. **"watch 1 pyramid split 5 times" (`lab/fractal`)**: Milestone #50 — 1 solid golden tetrahedron rotating 360° while splitting 5 times in true 3D (`1 -> 4 -> 16 -> 64 -> 256 -> 1,024` glowing rainbow crystal Sierpiński pyramids!).
+51. **"can you guess the song?" (`lab/snowglobe`)**: *We Wish You a Merry Christmas* (16th-c. PD — 4th Christmas seasonal banger!) inside a luxury blown-glass snowglobe with a glowing crystal tree & 7 singing ornament bells amidst snowfall.
+52. **"what sound looks like at 432 Hz" (`lab/cymatics`)**: 1,600 champagne-gold crystal sand grains jumping across a brushed-gold Chladni resonance plate into exact nodal geometry (`144 Hz -> 216 Hz -> 324 Hz -> 432 Hz PURE RESONANCE!`).
+53. **"12 spinning rings · wait for alignment" (`lab/rings`)**: 12 nested 3D golden gimbal gyroscope rings tumbling at harmonic frequencies `1..12` before snapping dead-flat coplanar (`100% ALIGNED!`) into a blazing portal.
+54. **"what musical harmony looks like" (`lab/lissajous`)**: 3D glowing iridescent crystal ribbon morphing smoothly through exact just-intonation Pythagorean intervals (`1:1 -> 2:1 -> 3:2 -> 4:3 -> 5:4 MAJOR THIRD!`).
+55. **"can you guess the song?" (`lab/vivaldi`)**: Antonio Vivaldi's *Spring* (*The Four Seasons*, 1725 PD) on 5 sculpted emerald & sakura-rose crystal cherry-blossom bells perched along a curved golden botanical branch.
+56. **"3 waves · wait for interference" (`lab/ripple`)**: 325 beveled crystal pillars in a circular brushed-gold pool escalating `1 WAVE -> 2 WAVES -> 3 WAVES` into dazzling standing-wave constructive interference crests.
+57. **"send this to who calms your chaos" (`lab/soulmate`)**: 3rd ultra-sendable emotional loop — 180 frantic crimson chaos spheres melt into a serene concentric golden-teal lotus mandala as a calm sapphire-gold peace orb glides in.
 
 ## Additional Viral Mechanics Sweep (2026-12-15)
 Web sweep across TikTok / Reels / Shorts physics-sim meta confirms:

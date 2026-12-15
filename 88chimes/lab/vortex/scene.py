@@ -103,7 +103,7 @@ cam_d = bpy.data.cameras.new("Cam")
 cam_d.lens = 50.0
 cam_ob = bpy.data.objects.new("Cam", cam_d)
 sc.collection.objects.link(cam_ob)
-cam_ob.location = (0.0, -8.55, 6.95)
+cam_ob.location = (0.0, -9.20, 7.45)
 cam_ob.rotation_euler = (Vector((0.0, 0.0, -0.15)) - cam_ob.location).to_track_quat("-Z", "Y").to_euler()
 sc.camera = cam_ob
 

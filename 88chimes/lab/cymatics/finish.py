@@ -1,0 +1,106 @@
+"""Selective golden Chladni bloom, live Hz readout ("144 Hz -> 216 Hz -> 324 Hz -> 432 Hz") & encode.
+
+    python3 finish.py <sim.npz> <frames_dir> <sound.wav> <out.mp4> [frame_num out.png]
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+d = np.load(sys.argv[1]); frames = Path(sys.argv[2]); wav, out = sys.argv[3], sys.argv[4]
+FPS = int(d["fps"])
+freq_disp = d["freq_disp"]
+mode_disp = d["mode_disp"]
+TOTAL = len(freq_disp)
+
+MODE_SUB = [
+    "mode (1, 2) · harmonic base",
+    "mode (2, 3) · perfect fifth",
+    "mode (3, 5) · sacred rosette",
+    "mode (4, 7) · PURE RESONANCE!",
+]
+
+files = sorted(frames.glob("f_*.png"))
+if len(sys.argv) <= 6 and len(files) != TOTAL:
+    sys.exit(f"ERROR: expected {TOTAL} frames in {frames}, found {len(files)}")
+W, H = Image.open(files[0]).size
+K = W / 1080
+FONT = Path("/home/lm1/BibleVerseDaily/softspots/assets/fonts/Fraunces-Variable.ttf")
+
+
+def font(size, weight=700):
+    f = ImageFont.truetype(str(FONT), round(size * K))
+    f.set_variation_by_axes([72, weight, 100, 0])
+    return f
+
+
+def glow_text(size, draw_fn, blur, alpha):
+    im = Image.new("RGBA", size, (0, 0, 0, 0))
+    draw_fn(ImageDraw.Draw(im), (2, 3, 12, 255))
+    a = im.getchannel("A").filter(ImageFilter.GaussianBlur(blur * K)).point(lambda v: min(255, int(v * alpha)))
+    im = Image.new("RGBA", size, (2, 3, 12, 0))
+    im.putalpha(a)
+    return im
+
+
+f_rule = font(52, 680)
+RULE = "what sound looks like at 432 Hz"
+rule = Image.new("RGBA", (W, round(130 * K)), (0, 0, 0, 0))
+rpos = (W / 2, 65 * K)
+rule.alpha_composite(glow_text(rule.size, lambda dr, c: dr.text(rpos, RULE, font=f_rule, fill=c, anchor="mm"), 10, 1.4))
+ImageDraw.Draw(rule).text(rpos, RULE, font=f_rule, fill=(255, 255, 255, 255), anchor="mm")
+f_big = font(78, 760)
+f_sub = font(36, 640)
+
+
+def frame(i):
+    im = Image.open(files[i]).convert("RGB")
+    f = int(files[i].stem[2:])
+    a = np.asarray(im.resize((W // 4, H // 4), Image.BILINEAR)).astype(np.float32)
+    lum = a.max(2, keepdims=True)
+    sat = lum - a.min(2, keepdims=True)
+    h = np.clip((lum - 140) / 115, 0, 1) * np.clip((sat - 16) / 52, 0, 1)
+    h1 = Image.fromarray(np.clip(a * h, 0, 255).astype(np.uint8))
+    g = np.asarray(h1.filter(ImageFilter.GaussianBlur(10 * K)).resize((W, H), Image.BICUBIC)).astype(np.float32) * 0.78
+    base = np.asarray(im, dtype=np.float32)
+    im = Image.fromarray(np.clip(base + g, 0, 255).astype(np.uint8)).convert("RGBA")
+
+    im.alpha_composite(rule, (0, round(155 * K)))
+
+    hz = int(round(float(freq_disp[f])))
+    md = int(mode_disp[f])
+    big = f"{hz} Hz"
+    col = (255, 226, 98, 255) if (md == 3 and hz >= 425) else (130, 232, 255, 255)
+    sub = MODE_SUB[md]
+    scol = (146, 252, 206, 245) if (md == 3 and hz >= 425) else (220, 232, 248, 232)
+
+    ov = Image.new("RGBA", (W, round(170 * K)), (0, 0, 0, 0))
+    bpos = (W / 2, 56 * K)
+    spos = (W / 2, 118 * K)
+    ov.alpha_composite(glow_text(ov.size, lambda dr, c: dr.text(bpos, big, font=f_big, fill=c, anchor="mm"), 12, 1.5))
+    dr = ImageDraw.Draw(ov)
+    dr.text(bpos, big, font=f_big, fill=col, anchor="mm")
+    dr.text(spos, sub, font=f_sub, fill=scol, anchor="mm")
+    im.alpha_composite(ov, (0, round(272 * K)))
+    return im.convert("RGB")
+
+
+if len(sys.argv) > 6:
+    fnum = int(sys.argv[5])
+    idx = next(j for j, p in enumerate(files) if int(p.stem[2:]) == fnum)
+    frame(idx).save(sys.argv[6])
+    sys.exit(0)
+
+cmd = [
+    "ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+    "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a",
+    "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", "20M", "-bufsize", "24M",
+    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", out,
+]
+p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+for i in range(len(files)):
+    p.stdin.write(frame(i).tobytes())
+p.stdin.close()
+sys.exit(p.wait())

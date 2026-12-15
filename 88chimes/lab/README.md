@@ -298,14 +298,49 @@ Milestone #50 crown jewel! One monumental solid brushed-gold regular tetrahedron
 recursively splitting 5 times in true 3D (`1 -> 4 -> 16 -> 64 -> 256 -> 1,024` glowing rainbow crystal
 tetrahedra, `720 f`, `12.00 s`, `seam_err=0.00000`) paired with exponential F-Lydian crystal cascades.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 05:42 (50-VIDEO VAULT!):**
-- **Completed, audited, watched/listened & in Downloads (`FINAL 1–14` — 14/14 PASS!):**
+## snowglobe/ "can you guess the song?" (We Wish You a Merry Christmas, 16th-c. PD)
+4th Christmas seasonal banger! Luxury blown-glass & brushed-gold snowglobe on a crimson-velvet pedestal
+housing a faceted emerald-crystal Christmas tree ringed by 7 jewel ornament bells (`720 f`, `12.00 s`,
+exact 8-bar 3/4 carol @ 120 BPM) struck by a swirling golden star-comet amidst 220 snowflakes.
+
+## cymatics/ "what sound looks like at 432 Hz" (3D Golden Chladni Crystal Sand Plate)
+1,600 sparkling champagne-gold crystal sand grains vibrating across a brushed-gold & obsidian square
+Chladni plate (`720 f`, `12.00 s`), jumping off antinodes and locking onto exact analytical nodal curves
+across pure Pythagorean fifths: `144 Hz (1,2) -> 216 Hz (2,3) -> 324 Hz (3,5) -> 432 Hz (4,7) PURE RESONANCE!`.
+
+## rings/ "12 spinning rings · wait for alignment" (3D Nested Golden Gimbal Gyroscope)
+12 nested concentric brushed-gold & rainbow-crystal 3D gimbal rings tumbling around X & Z axes at exact
+harmonic frequencies (`1..12`, `720 f`, `12.00 s`, `seam_err=0.00138`). Sweeps through a crisp `50% mirror
+symmetry` cross before snapping dead-flat coplanar (`100% ALIGNED!`) to ignite a blazing central portal core.
+
+## lissajous/ "what musical harmony looks like" (3D Pythagorean Lissajous Knot)
+Continuous 480-bead iridescent 3D crystal ribbon morphing smoothly through exact just-intonation musical
+harmony ratios (`1:1 UNISON -> 2:1 OCTAVE -> 3:2 PERFECT FIFTH -> 4:3 PERFECT FOURTH -> 5:4 MAJOR THIRD!`,
+`720 f`, `12.00 s`) paired with exact just-intonation VSCO chimes so you see the sound wave you hear.
+
+## vivaldi/ "can you guess the song?" (Vivaldi's Spring, The Four Seasons, 1725 PD)
+5 sculpted 6-petal emerald & sakura-rose crystal cherry-blossom bells arranged along a curved brushed-gold
+botanical branch over a dark mirror pond (`720 f`, `12.00 s`, verbatim 6-bar 4/4 Allegro @ 120 BPM) played
+by a leaping sunbeam-gold pearl orb shedding drifting sakura petals.
+
+## ripple/ "3 waves · wait for interference" (3-Source Standing-Wave Crystal Pool)
+325 beveled ocean-sapphire & molten-gold crystal pillars inside a brushed-gold circular pool (`720 f`,
+`12.00 s`). Escalates `1 WAVE -> 2 WAVES (double-slit fringes) -> 3 WAVES! (standing interference)` beneath
+3 floating golden harmonic wave emitter orbs.
+
+## soulmate/ "send this to who calms your chaos" (3rd ultra-sendable emotional loop)
+180 erratic coral-crimson crystal spheres swirl frantically (`"when life feels like chaos..."`) until a calm
+sapphire-gold peace orb glides in (`"then they walk in..."`), sending a golden serenity shockwave outward
+that melts every storm bead into a tranquil concentric golden-teal lotus mandala (`"some people feel like peace"`).
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 06:06 (57-VIDEO VAULT!):**
+- **Completed, audited, watched/listened & in Downloads (`FINAL 1–15` — 15/15 PASS!):**
   `double` (1), `bell` v2 (2), `faster` v2 (3), `bestie` (4), `shatter` (5), `race` (6), `escape` (7),
-  `grow` (8), `sync` (9), `gravity` (10), `sides` (11), `magnet` (12), `song` (13), `infect` (14).
+  `grow` (8), `sync` (9), `gravity` (10), `sides` (11), `magnet` (12), `song` (13), `infect` (14), `domino` (15).
 - **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Finishing
-  `domino` (15) now, followed automatically by `FINAL 16–40` (`survive` through `clair` — ALL 10/10 audio
-  + stills QA-verified!); `FINAL 41–50` (`mirror`, `silent`, `vortex`, `gymno`, `gears`, `prism`, `hourglass`,
-  `honeycomb`, `turkish`, `fractal` — all audio-verified!) queued for quick stills QA in `domino`'s encode window!
+  `survive` (16) now, with **47 verified concepts** queued (`FINAL 16–42, 44, 46, 47, 49, 50`) and 10 more
+  (`vortex`, `gears`, `honeycomb` polishes + `snowglobe`, `cymatics`, `rings`, `lissajous`, `vivaldi`, `ripple`,
+  `soulmate` — all audio-verified!) queued for quick stills QA in `survive`'s encode window!
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

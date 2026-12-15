@@ -94,7 +94,7 @@ cam_d = bpy.data.cameras.new("Cam")
 cam_d.lens = 50.0
 cam_ob = bpy.data.objects.new("Cam", cam_d)
 sc.collection.objects.link(cam_ob)
-cam_ob.location = (0.0, -7.85, 8.65)
+cam_ob.location = (0.0, -8.35, 9.15)
 cam_ob.rotation_euler = (Vector((0.0, 0.0, 0.45)) - cam_ob.location).to_track_quat("-Z", "Y").to_euler()
 sc.camera = cam_ob
 
@@ -121,7 +121,7 @@ bg.inputs["Roughness"].default_value = 0.15
 
 # Finite hexagonal dark obsidian mirror tray right under the 169 honeycomb cells!
 bm_tray = bmesh.new()
-R_TRAY = 2.18
+R_TRAY = 2.28
 v_t = [bm_tray.verts.new((R_TRAY * math.cos(k * math.pi / 3), R_TRAY * math.sin(k * math.pi / 3), 0.0)) for k in range(6)]
 v_b = [bm_tray.verts.new((R_TRAY * math.cos(k * math.pi / 3), R_TRAY * math.sin(k * math.pi / 3), -0.14)) for k in range(6)]
 bm_tray.faces.new(v_t)
@@ -153,7 +153,7 @@ for k in range(6):
 
 # Single Beveled Pointy-Top Hexagonal Crystal Column Prototype (pure bmesh, anchored Z in [0, 1]!)
 bm_hex = bmesh.new()
-R_CELL = 0.130
+R_CELL = 0.092
 bot = [bm_hex.verts.new((R_CELL * math.cos(k * math.pi / 3 + math.pi / 6), R_CELL * math.sin(k * math.pi / 3 + math.pi / 6), 0.0)) for k in range(6)]
 top = [bm_hex.verts.new((R_CELL * math.cos(k * math.pi / 3 + math.pi / 6), R_CELL * math.sin(k * math.pi / 3 + math.pi / 6), 1.0)) for k in range(6)]
 bm_hex.faces.new(bot[::-1])
@@ -161,7 +161,7 @@ bm_hex.faces.new(top)
 for k in range(6):
     k2 = (k + 1) % 6
     bm_hex.faces.new((bot[k], bot[k2], top[k2], top[k]))
-bmesh.ops.bevel(bm_hex, geom=bm_hex.edges[:], offset=0.014, segments=2, affect="EDGES")
+bmesh.ops.bevel(bm_hex, geom=bm_hex.edges[:], offset=0.010, segments=2, affect="EDGES")
 me_proto = bpy.data.meshes.new("HexCellProto"); bm_hex.to_mesh(me_proto); bm_hex.free()
 ob_proto = bpy.data.objects.new("HexCellProto", me_proto)
 

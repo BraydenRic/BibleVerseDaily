@@ -36,8 +36,8 @@ def main():
     rng = np.random.default_rng(4801)
 
     # Exact axial-coordinate centered hexagonal grid (rings 0..7 -> exact 169 hexagons!)
-    # Spacing S = 0.255 so outer diameter across 15 cells spans ~3.82 units (clean framing!)
-    CELL_S = 0.242
+    # Spacing S = 0.168 so all 8 rings (169 cells, max R = 7*sqrt(3)*0.168 = 2.037) fit 100% INSIDE the R=2.25 gold tray!
+    CELL_S = 0.168
     cells = []
     for q in range(-MAX_RING, MAX_RING + 1):
         for r in range(-MAX_RING, MAX_RING + 1):
@@ -102,7 +102,7 @@ def main():
                 # Center master gold hexagon stays majestically raised all 12s, pulsing gently!
                 wave_z = 0.24 * math.sin(2 * math.pi * 2.5 * (t - T_COMPLETE)) if (T_COMPLETE <= t < T_FADE0) else 0.0
                 hex_h[f, i] = 0.62 + wave_z
-                hex_emit[f, i] = 0.85 + (1.6 * math.exp(-(t - T_COMPLETE) / 0.50) if T_COMPLETE <= t < T_FADE0 else 0.0)
+                hex_emit[f, i] = 0.55 + (0.75 * math.exp(-(t - T_COMPLETE) / 0.50) if T_COMPLETE <= t < T_FADE0 else 0.0)
             elif t < tc:
                 hex_h[f, i] = 0.0
                 hex_emit[f, i] = 0.0
@@ -120,9 +120,9 @@ def main():
                     dt_w = t - T_COMPLETE
                     phase = dt_w * 5.2 - rn * 0.55
                     ripple = 0.22 * math.sin(phase) * math.exp(-dt_w / 1.8)
-                    r_emit = 2.4 * math.exp(-((dt_w * 6.5 - rn) / 1.15) ** 2)
+                    r_emit = 0.90 * math.exp(-((dt_w * 6.5 - rn) / 1.15) ** 2)
                 hex_h[f, i] = max(0.02, base_h * spring + ripple)
-                hex_emit[f, i] = 0.42 + 2.2 * math.exp(-dt_c / 0.24) + r_emit
+                hex_emit[f, i] = 0.28 + 1.15 * math.exp(-dt_c / 0.24) + r_emit
             else:
                 # Reverse outer-to-inner crystal fold (Ring 7 -> Ring 1) back to lone Center Hexagon!
                 rev_delay = (MAX_RING - rn) * 0.13

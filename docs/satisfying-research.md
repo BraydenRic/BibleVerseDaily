@@ -59,6 +59,19 @@ video a "this is us" (two characters: you + your best friend), a bet, or an "I c
 7. **"16 chimes — wait for 100% sync" (`lab/sync`)**: 3D gold-and-glass pendulum/orbital wave starting aligned,
    dissolving into hypnotic polyrhythmic waves with cascading real chime notes, then snapping mathematically back
    into a single unison chord at 100% (huge save/share/metaphor appeal: "chaos always aligns eventually").
+8. **"gravity doubles every second" (`lab/gravity`)**: 1× → 1,024× glass/gold anvil hammering until shattering into 1,885 shards.
+9. **"every bounce, it loses a side" (`lab/sides`)**: 24 → 3 shrinking brushed-gold polygon → triangle shatter.
+10. **"pick your color before it starts" (`lab/race`)**: 4-orb jewel duel (`GOLD`/`ROSE`/`CYAN`/`MINT`) through 6 spinning C-rings with 2 lead changes + upset finish (`"send this to whoever lost"`).
+11. **"1 ball vs 240 crystal tiles" (`lab/shatter`)**: multi-ball brick-breaker clearance (`1x -> 12x`) inside a gold showcase frame down to `0 CLEARED!`.
+12. **"the magnet doubles every second" (`lab/magnet`)**: 480-sphere Fibonacci nebula pulled (`1x -> 512x`) into a swirling pinwheel galaxy vortex → crystal planet → supernova.
+13. **"can you guess the song?" (`lab/song`)**: Beethoven's *Für Elise* (1810, public domain) on an infinite 3D descending crystal piano waterfall with real parabolic gravity arcs.
+14. **"every touch turns it to gold" (`lab/infect`)**: 1 gold orb vs 199 matte-obsidian orbs contagion sweep (`1/200 -> 200/200 PURE GOLD!`).
+15. **"500 crystal dominoes · wait for it" (`lab/domino`)**: elevated 54° 3D museum view over a reflective obsidian floor with 500 rainbow crystal dominoes toppling inward into a golden starburst core.
+16. **"100 balls enter. only 1 survives" (`lab/survive`)**: battle-royale spinning exit gate with nail-biting 3-second final-3 showdown.
+17. **"every bounce splits the laser" (`lab/laser`)**: 1 → 128 symmetrical CurveToMesh neon laser beams weaving a Sacred Geometry Mandala + doubling Lydian harp chords.
+18. **"120 pendulums · 0.0001° apart" (`lab/chaos`)**: exact RK4 double-pendulum Butterfly Effect explosion (`0% -> 100% PURE CHAOS`) + silky reverse-time harp rewind loop.
+19. **"can you guess the song?" (`lab/canon`)**: Pachelbel's *Canon in D* (1680, public domain) on a 32-peg golden chime star ring with woven glowing musical web + seamless cathedral loop.
+20. **"wait until it finishes drawing" (`lab/rose`)**: 3D glowing iridescent crystal flower spirograph drawn across 88 synced crystal harp notes (`@88chimes`).
 
 ## Additional Viral Mechanics Sweep (2026-12-15)
 Web sweep across TikTok / Reels / Shorts physics-sim meta confirms:

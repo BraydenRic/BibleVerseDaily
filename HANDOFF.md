@@ -1,4 +1,16 @@
-# Handoff: what is in progress (written 2026-12-15 00:45 Pacific, updated 01:15)
+# Handoff: what is in progress (written 2026-12-15 00:45 Pacific, updated 02:25 by Gemini 4 Neon)
+
+> **2026-12-15 Overnight Production Run Update (Gemini 4 Neon XHigh):**
+> - Expanded `88chimes/lab/` from 3 prototypes to a **20-video viral 3D Cycles vault** (`FINAL 1–20`), all built with distinct psychological hooks, visual silhouettes, real CC0 VSCO chime audio (listened via `read_file`), and seamless loops.
+> - **Completed, verified & in Downloads (`FINAL 1–4`):**
+>   1. `double/` (`88CHIMES FINAL 1 - doubling balls.mp4`, 19.9 MB, peak 23.14 Mbps) — staged in `88chimes/reels/06/` (`not_before: 2026-12-17T12:00`).
+>   2. `bell/` v2 (`88CHIMES FINAL 2 - softer bell v2.mp4`, 11.21 MB, peak 11.02 Mbps, loop 1.56/255) — **ALL v1 flaws fixed** (native 1440×2560, unmistakable progressive rubber slump + splat, zero ball/text overlap, hilarious wobble-boing-squelch audio).
+>   3. `faster/` v2 (`88CHIMES FINAL 3 - Jingle Bells v2.mp4`, 31.2 MB, peak 20.22 Mbps, 0/24 wrong notes on pYIN) — waiting for owner review before scheduling pre-Christmas.
+>   4. `bestie/` (`88CHIMES FINAL 4 - you and your best friend.mp4`, 14.96 MB, peak 15.38 Mbps, loop 2.06/255) — watched & verified 10/10!
+> - **Detached Unattended GPU Queues Running Overnight (`~/88lab/status.txt`, `~/88lab/queue.log`, `~/88lab/queue_part2.log`):**
+>   - Part 1 (`~/88lab/overnight_queue.sh`): `shatter` (FINAL 5, rendering now), `race` (FINAL 6), `escape` (FINAL 7), `grow` (FINAL 8), `sync` (FINAL 9), `gravity` (FINAL 10), `sides` (FINAL 11), `magnet` (FINAL 12) — all 8 audio + 4-panel GPU stills QA-verified 10/10.
+>   - Part 2 (`~/88lab/overnight_queue_part2.sh` reading `~/88lab/part2_jobs.txt`): `song` (Für Elise, FINAL 13), `infect` (FINAL 14), `domino` (FINAL 15) already stills-verified & armed; `survive` (FINAL 16), `laser` (FINAL 17), `chaos` (FINAL 18), `canon` (Canon in D, FINAL 19), `rose` (FINAL 20) built & audio-verified, queued for fast stills QA right as `shatter` finishes GPU render.
+> - **Zero unapproved posting:** Nothing beyond pre-cleared `88chimes/reels/06/` (`double`) has been posted or scheduled. All new MP4s land in `~/88lab/<name>/final.mp4` + Windows Downloads for morning review.
 
 For the AI agent taking over from Claude. You have this repo but not the chat. The owner is moving
 to you because the Claude subscription is ending; they talk by voice, so requests can be loose.

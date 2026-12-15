@@ -162,8 +162,8 @@ def overlay_clean_hud(
         f_hook = load_inter(int(round((40 if len(lines) > 1 else 43) * sc)), weight=600)
         h_col = (*pal.hook_rgba[:3], int(round(pal.hook_rgba[3] * max(0.0, min(1.0, hook_alpha)))))
         s_col = (*pal.shadow_rgba[:3], int(round(pal.shadow_rgba[3] * max(0.0, min(1.0, hook_alpha)))))
-        base_y = int(round((270 if len(lines) > 1 else 288) * sc))
-        step_y = int(round(48 * sc))
+        base_y = int(round((256 if len(lines) > 1 else 288) * sc))
+        step_y = int(round(46 * sc))
         for idx, line in enumerate(lines):
             draw_text_centered(draw, cx, base_y + idx * step_y, line, f_hook, h_col, s_col, tabular=False)
 

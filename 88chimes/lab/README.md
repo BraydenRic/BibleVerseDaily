@@ -57,11 +57,35 @@ helix + glowing heart-spark halo -> seamless loop). Designed specifically for se
 half-way split, and snaps back into a blazing `100% synced!` unison beam + 16-voice D-major-9th
 VSCO marimba/glockenspiel chord right at 13.6 s before looping seamlessly.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 01:15:**
+## gravity/ "gravity doubles every second" (1x -> 1,024x anvil shatter)
+A gleaming jewel sphere bounces on a brushed-gold & frosted-glass pedestal inside a midnight-violet
+studio (`780 f`, `13.0 s`, 64 bounces). Gravity literally doubles every integer second (`1x -> 2x -> 4x
+-> ... -> 512x -> 1,024x`) until crushing high-frequency hammer impacts shatter the pedestal into 1,885
+shards before re-forging seamlessly.
+
+## sides/ "every bounce, it loses a side" (24 -> 3 polygon -> triangle shatter)
+A luminous jewel orb bounces inside a rotating brushed-gold N-gon (`N=24 -> 23 -> ... -> 4 -> 3`,
+`663 f`, `11.05 s`, max hit gap `0.70 s`) in a deep emerald-midnight studio. Every bounce slices one side
+off and morphs the polygon smaller until 3 rapid final hits shatter the triangle into 420 shards before
+re-forging back into the 24-gon (`loop_err=0.0000`).
+
+## race/ "pick your color before it starts" (4-orb jewel duel + comment bait)
+4 vivid jewel orbs (`GOLD`, `ROSE`, `CYAN`, `MINT`) drop inside 6 concentric spinning brushed-gold
+C-rings (`696 f`, `11.60 s`). Real 2D gravity, elastic orb-orb jostling, 2 lead changes, and a photo-finish
+upset (`ROSE WINS!` at `8.77 s` with runner-up on Ring 5) triggering a 480-spark celebratory burst +
+`"send this to whoever lost"` banner before looping cleanly back to the starting diamond.
+
+## shatter/ "1 ball vs 240 crystal tiles" (multi-ball clearance perfection)
+A brushed-gold rounded-square showcase frame packed with 240 beveled rainbow jewel-glass tiles (`16x15`,
+instanced via Geometry Nodes, `807 f`, `13.45 s`). Starts with 1 pearl-gold orb and escalates through
+`2x -> 4x -> 8x -> 12x` multi-ball harp cascades down to `0 — CLEARED!` at `11.47 s`, followed by a
+radial wave crystal re-assembly for an exact `0.0000` seamless loop.
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 01:32:**
 - `double/` (FINAL 1): 1440×2560 verified (11.85 s, 19.9 MB, peak 23.14 Mbps, loop 0.22/255). Staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00).
 - `faster/` v2 (FINAL 3): 1440×2560 verified (16.5 s, 31.2 MB, peak 20.22 Mbps, full 24-note Jingle Bells chorus, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads for morning review.
-- `bell/` v2 (FINAL 2): Full 1440×2560 render actively running on GPU now (stills passed 10/10).
-- `escape/`, `grow/`, `bestie/`, `sync/`: All 4 built, audio-verified, sanity-stills checked & polished; queued sequentially on GPU right after `bell` v2.
+- `bell/` v2 (FINAL 2): Full 1440×2560 render nearing completion on GPU (~560/684 frames).
+- `bestie/`, `escape/`, `grow/`, `sync/`, `gravity/`, `sides/`, `race/`, `shatter/`: All 8 built, simulated, and audio-verified (listened via `read_file`). Queued for fast GPU stills QA + sequential 1440×2560 overnight rendering right after `bell` v2.
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

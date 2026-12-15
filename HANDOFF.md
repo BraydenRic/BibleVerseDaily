@@ -83,7 +83,11 @@ a payoff, then a seamless loop. Marble races were the weakest format found, so t
 |---|---|---|
 | 1. "every bounce, it doubles" (`lab/double`) | "extremely good" | **Done and queued:** `88chimes/reels/06`, Instagram + Facebook, Dec 17 12:00. TikTok not scheduled |
 | 2. "this bell gets 10% softer every hit" (`lab/bell`) | "not bad" | Preview only, needs fixes |
-| 3. "every lap, it goes faster", the ball plays Jingle Bells (`lab/faster`) | "could be improved" | Version 2 finished and checked: `~/88lab/faster/final.mp4`. **Waiting for the owner to watch it** |
+| 3. "every lap, it goes faster", the ball plays Jingle Bells (`lab/faster`) | "could be improved" | Version 2: owner said "mid, throw it out" (Dec 15). **Dropped** |
+
+**Owner feedback, Dec 15 morning:** FINAL 1 (`double`) and FINAL 2 (`bell` v2) approved; FINAL 2 is
+`88chimes/reels/07` (Dec 16 12:00). **Make future videos longer to keep watch time up**: the lab concepts
+are all ~12 s; aim for longer builds on new ones.
 
 Finished videos are in `~/88lab/<name>/final.mp4` and the owner's Downloads ("88CHIMES FINAL 1 ..." and
 "88CHIMES FINAL 3 ..."). The render frames were deleted; the saved inputs in `~/88lab/` and the commands in

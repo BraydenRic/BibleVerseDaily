@@ -254,13 +254,14 @@ recipe". Other Blender formats come later (user: "keep that in mind").
   * **User approved 2026-12-14** ("I like the Xmas Tree Bells Final"). `reels/05`: re-encoded
     `-crf 16 -maxrate 22M -bufsize 11M` (52 MB, peak 23.9 Mbps), cover = 7.0 s (a bell glowing on
     the strike), caption "guess the song 🎄", not_before **Dec 16 12:00** (Instagram + Facebook).
-    **TikTok: UNCONFIRMED, check on Dec 15.** Two schedule attempts for Dec 16 12:00 (21:13 and
-    21:22 PT): the first had both checks clear; on the second the music check switch would not
-    turn on (tile clicks and `.Switch__root`), but it was the same file. After the second click
-    TikTok said "Video published" and opened the content list, yet neither attempt is listed there
-    or on the public profile. **Don't upload again before looking at the list:** 2 entries → delete
-    one; 1 → done; 0 → schedule once more.
-    Still not listed at 22:27 (an hour later).
+    **TikTok: NOT scheduled as far as Studio shows; check on Dec 15, before Dec 16 noon.** Three
+    attempts on Dec 14 (21:13, 21:22, 23:07) for Dec 16 12:00, both checks clear (attempt 2: only
+    the content check; the music switch was off). The server answers 200 with a project id
+    (`/tiktok/web/project/post/v1/`, "Video published"), but the post never appears in the content
+    list, its search or the profile, while 16 Soft Spots posts scheduled the same hour appeared at
+    once. Cause unknown (49.8 MB file? a new account's limit?). **Look first:** if copies turn up
+    late, keep one and delete the rest (otherwise up to 3 identical posts at noon). If none: try a
+    smaller encode, or "Post now" by hand at noon on Dec 16.
 
 ## Posting defaults
 

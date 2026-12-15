@@ -133,7 +133,6 @@ As of **2026-12-06**:
   * **Order:** `17a`-`17h` sort after 17 and before 18: snowed in, stranded, sleepover, superpower,
     at 80, road trip, another life, one week here. Old 18-37 keep their names and follow, ~4 days
     later (2 a day: new ones to ~Dec 18, old ones to ~Dec 28) on Instagram + Facebook.
-  * **TikTok still has the old order** (18-37 at their old slots): needs soft.spots5 logged in.
 
 - **2026-12-14 21:27, by voice: "these text descriptions are pretty bad … make them more clear,
   extremely clear."** The shortened hooks had lost the instruction, and only 3 of 8 Reels had
@@ -157,8 +156,19 @@ As of **2026-12-06**:
     `gh workflow disable softspots.yml` is the safe pause. Commit finished videos only once
     approved (~320 MB a round).
     **17a posted 22:24** (https://www.instagram.com/reel/Dg9YJ8UP36J/ + Facebook), the first
-    `reel.mp4` folder through GitHub. 17b next. TikTok not swapped yet: soft.spots5 must be logged
-    in first (which Google account isn't recorded; asked the user).
+    `reel.mp4` folder through GitHub. 17b next. 
+  * **TikTok swapped the same night (23:05).** TikTok was ahead of Instagram (next was Reel 23).
+    New 17a-17h: Dec 15 12:00 → Dec 18 19:00. Old 31-37 unchanged (Dec 19 12:00 → Dec 22 12:00).
+    The displaced 23-30 moved to Dec 22 19:00 → **Dec 26 12:00** (last one).
+    **How to move a scheduled TikTok:** Studio can't change the time (the "..." menu only has
+    Delete), so schedule the new copy, confirm it in the list, compare thumbnails old vs new, and
+    only then delete the early copy by its video id. "..." opens with a real click (hover alone
+    is unreliable), then Delete → Delete in the dialog.
+    **Batch:** `explore/2026-12-13-bestie/tiktok_batch.py` (reelpost's script, AI label on), ~1 min
+    per Reel, 3 per Browser MCP call; 16 checks in one evening was within the limit. **The music
+    check is usually already on: read it before clicking**, a blind click turns it off. The list
+    loads while scrolling, so confirm by scrolling it all or searching the caption.
+    Instagram/Facebook and TikTok now show different Reels after Dec 18; that's fine.
 
 ## The user's decisions (with dates)
 

@@ -592,3 +592,21 @@ workflow retries every 30 min and may still fill a slot up to 24 h late.
 - **Budget:** user moved to the 20x Claude plan and a Google plan with ~25,000 Flow credits:
   "don't let the tokens be a limiting factor", but still don't waste credits. Not upgrading the
   Gemini $200 plan blindly: prove a format first.
+
+## The Same Street is the one that works (numbers 2026-12-14, Instagram)
+
+| Reel | views | likes | shares | saves | what |
+|---|---|---|---|---|---|
+| 04 | 1,580 | 174 | 16 | 7 | house on a grass pillar (animated) |
+| 07 | 1,320 | 153 | 1 | 18 | cloud pouring into a pool (beat-cut), **2 h 20 min after posting** |
+| 02 | 1,186 | 150 | 7 | 4 | house on a grass pillar (beat-cut) |
+| 01 / 05 | 553 / 423 | 30 / 77 | 0 / 1 | 1 / 6 | giant moon over the street at night |
+| 06 | 252 | 27 | 0 | 3 | cloud washing lines |
+| 03 | 138 | 13 | 0 | 1 | tiled pool interior |
+
+Every other account sits at ~100-165 views a Reel. The three Reels over 1,000 share one picture:
+**bright blue sky, white clouds, green grass and ONE impossible object in the middle, in
+daylight.** Night moons are second, the indoor pool last. Seven Reels is a small sample, so
+treat it as a strong hint: make more of that exact cover, and test it on other accounts. The new
+Soft Spots best-friend Reels use this look.
+

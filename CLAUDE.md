@@ -131,6 +131,12 @@ max-quality rule above). Chrome's TikTok **and Instagram** are logged in
 as **the.same.street** now (2026-12-11) (how to switch: `endlessplace/PLAYBOOK.md` →
 Status). Use the newest image model (Nano Banana 3) everywhere.
 
+**Update (2026-12-14):** Soft Spots' 8 animated best-friend Reels go first on every platform
+(`softspots/PLAYBOOK.md`); its TikTok is filled through Dec 26 noon, Instagram/Facebook through
+~Dec 28. Chrome's TikTok is logged in as **88chimes**; 88chimes' TikTok for Dec 16 (Reel 05) is
+**unresolved** (`88chimes/PLAYBOOK.md`). Which Google account each TikTok uses is in Claude's
+private memory on this PC.
+
 **Handoff (2026-12-09 evening, second PC done for the day):** never.places
 is scheduled through **Sun Dec 13** on all three platforms: 04 trip walker
 (Thu), 05 Snowman (Fri), 06 Runaway worlds (Sat, now a proven template), 07

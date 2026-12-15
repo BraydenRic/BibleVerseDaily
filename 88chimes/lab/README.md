@@ -132,14 +132,19 @@ A pearl-gold stylus orb draws a continuous 3D glowing neon guilloché crystal fl
 ring over deep emerald velvet (`708 f`, `11.80 s`, 88 synced crystal harp notes = `@88chimes`!), blooming
 at 100% `COMPLETE!` before gracefully unraveling cleanly back to frame 0.
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 02:20 (20-video vault!):**
+## orbit/ "8 planets · wait for alignment" (harmonic solar chime orrery)
+8 glossy jewel planets (including ringed Saturn!) orbit a glowing golden Sun on hairline gold rings with
+exact resonant periods (`10..3` orbits over `12.80 s`, `768 f`). Every 12-o'clock meridian crossing rings
+its cosmic Eb-maj9#11 chime until all 8 snap into a blazing vertical `100% GRAND ALIGNMENT!` syzygy beam.
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 02:29 (21-video vault!):**
 - `double/` (FINAL 1): 1440×2560 verified (11.85 s, 19.9 MB, peak 23.14 Mbps, loop 0.22/255). Staged as `88chimes/reels/06/` (`not_before` Dec 17 12:00).
 - `bell/` v2 (FINAL 2): 1440×2560 verified (11.40 s, 11.21 MB, peak 11.02 Mbps, loop 1.56/255). Saved in `~/88lab/bell/final.mp4` and Downloads (`88CHIMES FINAL 2 - softer bell v2.mp4`).
 - `faster/` v2 (FINAL 3): 1440×2560 verified (16.5 s, 31.2 MB, peak 20.22 Mbps, full 24-note Jingle Bells chorus, 0/24 wrong on pYIN). Saved in `~/88lab/faster/final.mp4` and Downloads (`88CHIMES FINAL 3 - Jingle Bells v2.mp4`).
 - `bestie/` (FINAL 4): 1440×2560 verified (14.80 s, 14.96 MB, peak 15.38 Mbps, loop 2.06/255, watched/listened 10/10!). Saved in `~/88lab/bestie/final.mp4` and Downloads (`88CHIMES FINAL 4 - you and your best friend.mp4`).
-- `shatter/`, `race/`, `escape/`, `grow/`, `sync/`, `gravity/`, `sides/`, `magnet/` (FINAL 5–12): All 8 QA-verified; rendering sequentially at 1440×2560 @ 56 spp via detached `~/88lab/overnight_queue.sh` (`shatter` >68% done!).
+- `shatter/`, `race/`, `escape/`, `grow/`, `sync/`, `gravity/`, `sides/`, `magnet/` (FINAL 5–12): All 8 QA-verified; rendering sequentially at 1440×2560 @ 56 spp via detached `~/88lab/overnight_queue.sh` (`shatter` >92% done!).
 - `song/`, `infect/`, `domino/` (FINAL 13–15): All 3 audio + GPU stills QA-verified (10/10); armed in detached dynamic `~/88lab/overnight_queue_part2.sh` (`~/88lab/part2_jobs.txt`).
-- `survive/`, `laser/`, `chaos/`, `canon/`, `rose/` (FINAL 16–20): All 5 built, simulated, and audio-verified; queued for 20s GPU stills QA right as `shatter` enters CPU encode, then appended to `~/88lab/part2_jobs.txt`.
+- `survive/`, `laser/`, `chaos/`, `canon/`, `rose/`, `orbit/` (FINAL 16–21): All 6 built, simulated, and audio-verified; queued for fast GPU stills QA right as `shatter` enters CPU encode, then appended to `~/88lab/part2_jobs.txt`.
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

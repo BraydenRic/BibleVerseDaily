@@ -457,13 +457,140 @@ Versailles royal baroque harpsichord bridge holding 9 beveled emerald-mint-to-ch
 capped with brushed-gold finial pearls over a dark emerald marble mirror pedestal (`720 f`, `12.00 s`, verbatim
 8-bar 3/4 minuet + authentic Anna Magdalena counterpoint bass).
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 07:31 (82-VIDEO VAULT — 82/82 VERIFIED & QUEUED!):**
-- **Completed, audited, watched/listened & in Downloads (`FINAL 1–19` — 19/19 PASS!):**
+## hanoi/ "Tower of Hanoi · 63 perfect moves" (6-Disk Recursive Jewel Sculpture)
+Luxury brushed-gold desk tray with 3 brass spindles & 6 graduated opal-glass crystal rings solving the exact
+63-move optimal Tower of Hanoi recursion (`MOVE 1/63 -> 63/63 SOLVED!`, `720 f`, `12.00 s`, `seam_err=0.000000`)
+paired with recursive fractal crystal chimes.
+
+## greensleeves/ "can you guess the song?" (Greensleeves / What Child Is This?, 1580 PD)
+6th seasonal medieval classic! Sculpted brushed-gold & deep emerald-velvet Celtic crystal harp with glowing
+jade-to-gold crystal chime strings traced by a radiant luminous pearl (`720 f`, `12.00 s`).
+
+## pi/ "watch a circle unroll to prove PI" (Visual Geometry Proof · PI = 3.14159...)
+Diameter-1.0 sapphire-gold spoked crystal wheel unrolling its blazing golden circumference ribbon along a
+precision dark-obsidian & crystal ruler (`0 -> 1 -> 2 -> 3 -> PI = 3.14159...`, `720 f`, `12.00 s`, `seam_err=0.000000`).
+
+## jellyfish/ "watch this crystal jellyfish pulse in deep space" (Bioluminescent Deep-Sea ASMR)
+32-rib translucent refractive crystal bell canopy, pulsing orchid heart core, 16 fluid-wave diamond-pearl
+tentacles & 80 abyssal stardust motes (`4` swim cycles over `12.00 s`, `720 f`, `seam_err=0.000000`) over
+lush submarine F#m9–Dmaj9–Amaj9–E6/9 crystal harp swells.
+
+## murmuration/ "watch 500 golden birds fly as 1 mind" (3D Origami Starling Ribbon)
+500 faceted swept-wing origami crystal starlings evolving from a scattered sapphire twilight flock (`0% SYNC`)
+into a single hypnotic 3D molten-gold infinity murmuration ribbon (`100% ONE MIND`, `720 f`, `12.00 s`,
+`seam_err=0.000000`).
+
+## chimes88/ "88 crystal chimes · wait for the final chord" (MILESTONE #88 — `@88chimes` Flagship!)
+Monumental 3-turn ascending golden-ratio helical amphitheater of EXACTLY 88 graduated faceted jewel crystal
+chime tubes suspended over a mirror obsidian-and-gold stage (`1/88 -> 88/88 · GRAND CHORD`, `720 f`, `12.00 s`).
+88 real 5-octave ascending crystal chime strikes erupting into the ultimate `@88chimes` cathedral chord!
+
+## dandelion/ "1 wish · 400 glowing golden seeds" (Fibonacci Twilight Wish Clock)
+400 glowing spun-gold Fibonacci-phyllotaxis crystal dandelion seeds peeling off in a swirling twilight wind
+vortex (`MAKE A WISH -> 400/400 -> WISH GRANTED`, `720 f`, `12.00 s`) with dreamy G-major chime cascades.
+
+## beethoven5/ "can you guess the song?" (Beethoven's Symphony No. 5 in C minor, 1808 PD)
+12 towering classical fluted crystal & brushed-gold colonnade pillars in a curved amphitheater struck by a
+blazing fate comet orb on the iconic `G-G-G-Eb! / F-F-F-D!` motif (`720 f`, `12.00 s`, micro-impact camera shake).
+
+## metronome/ "32 metronomes on a moving board · wait for sync" (Coupled Physics Classic)
+32 luxury brushed-gold & obsidian metronomes resting on a floating glass board atop 2 rolling crystal cylinders
+(`0% -> 100% LOCKED SYNC!`, `720 f`, `12.00 s`, `seam_err=0.000000`) as board recoil locks all 32 needles &
+1,149 escapement crystal ticks into one razor-sharp golden unison beat.
+
+## hilbert/ "1 single line fills every crystal · Hilbert curve" (Order-4 Space-Filling Math)
+Exact 16×16 Order-4 Hilbert Curve (`256` beveled spectrum crystal tiles + `255` unbroken golden laser segments,
+`720 f`, `12.00 s`) filling every single crystal (`256/256 · FILLED!`) without ever crossing its own path.
+
+## williamtell/ "can you guess the song?" (Rossini's William Tell Overture Finale, 1829 PD)
+12 royal ruby-to-gold crystal chime hurdles on a curved brushed-gold wave bridge leaped by a galloping golden
+comet orb in exact 16th-16th-8th equestrian rhythm (`720 f`, `12.00 s`).
+
+## ember/ "send this to who kept your light alive" (6th Emotional Sendable Loop)
+A fragile shivering amber ember amid 240 cold swirling indigo shards (`"ALMOST GONE..."`) embraced by a warm
+golden guardian orb (`"THEN YOU CAME..."`) whose warmth wave ignites all 240 shards into a golden candlelight
+constellation hearth (`"YOU KEPT IT ALIVE"`, `720 f`, `12.00 s`).
+
+## spirograph/ "3 gears · 1 unbroken crystal mandala" (Mechanical Clockwork Lace)
+Stationary brushed-gold toothed ring gear + 2 translucent crystal planetary gears drawing an exact 12-petal
+iridescent rainbow crystal lace mandala (`640` segments, `720 f`, `12.00 s`) with Swiss clockwork chime clicks.
+
+## rain/ "listen to crystal raindrops on a gold pond" (Infinite Sleep ASMR Loop)
+64 periodic crystal raindrops falling continuously onto a pitch-black mirror pond, each spawning dual concentric
+golden & turquoise glowing ripples + Db-major pentatonic water bells (`720 f`, `12.00 s`, `seam_err=0.000000`).
+
+## joyworld/ "can you guess the song?" (Joy to the World, 1719 PD — 7th Christmas Classic!)
+Descending 8-step royal ruby, emerald & gold crystal bell staircase crowned by a rotating golden Star of
+Bethlehem performing the complete iconic opening phrases of *Joy to the World* (`720 f`, `12.00 s`).
+
+## waterfall/ "watch 500 crystal drops cascade in slow motion" (5-Tier Golden Fountain ASMR)
+500 turquoise-sapphire & sunlit-gold crystal water beads leaping continuously across 5 stepped obsidian &
+brushed-gold fountain tiers into a mirror basin (`720 f`, `12.00 s`, `seam_err=0.000000`, infinite loop).
+
+## phoenix/ "from ashes to gold · watch it rise" (360-Feather 3D Golden Crystal Phoenix)
+360 glowing charcoal ash shards lifting in a fiery thermal vortex and physically assembling mid-air into a
+flapping, spread-winged 3D molten-gold & ruby Crystal Phoenix (`"RISE AGAIN"`, `720 f`, `12.00 s`, `seam_err=0.000000`).
+
+## universe/ "13.8 billion years in 12s · wait for the end" (MILESTONE #100 CENTURION FINALE!)
+600 cosmic crystal stars + sculpted Sapphire-Emerald Jewel Earth tracing Singularity -> Big Bang Inflation ->
+2-Arm Milky Way Galaxy -> Earth Born -> a glowing 3D Golden Celestial Heart Halo framing Earth (`"AND HERE YOU
+ARE · 13.8 billion years · just for this moment"`, `720 f`, `12.00 s`, `seam_err=0.000000`).
+
+## butterfly/ "watch 1 chrysalis bloom into 100 crystal butterflies" (Metamorphosis Bloom)
+Sculpted emerald-gold faceted chrysalis cracking open into 100 articulated 4-wing flapping morpho-sapphire,
+amethyst & 24K gold crystal butterflies spiraling upward (`1/100 -> 100/100 FREE!`, `720 f`, `12.00 s`).
+
+## nachtmusik/ "can you guess the song?" (Mozart's Eine kleine Nachtmusik, 1787 PD)
+Viennese sapphire & brushed-gold Baroque crystal arch with 12 faceted chandelier chimes struck by a leaping
+golden pearl orb performing Mozart's unmistakable Serenade No. 13 opening (`720 f`, `12.00 s`).
+
+## freeze/ "watch 1 drop freeze a crystal mirror" (Supercooled 6-Fold Dendritic Flash-Freeze)
+1 glowing diamond ice seed plunging onto a calm sapphire-black mirror pond, unleashing a 6-fold dendritic
+crystallization wave across 331 beveled hexagonal ice-crystal facets (`0% -> 100% FROZEN!`, `720 f`, `12.00 s`).
+
+## heartbeat/ "send this to who makes your heart beat faster" (7th Emotional Sendable Loop)
+240 faceted ruby & 24K gold crystal gems forming a pulsing 3D Crystal Heart above a live glowing 3D ECG pulse
+ribbon accelerating from `62 BPM` -> `111 BPM` (`"EVERY TIME I SEE YOU"`, `720 f`, `12.00 s`).
+
+## carmen/ "can you guess the song?" (Bizet's Carmen: Habanera, 1875 PD)
+13-rib Spanish crimson-ruby & brushed-gold articulated crystal fan harp sweeping rhythmically as a golden orb
+traces Bizet's chromatic descending Habanera melody (`720 f`, `12.00 s`).
+
+## nebula/ "from 1 atom to a golden nebula" (Powers-of-10 Cosmic Scale Shift)
+Seamless logarithmic zoom spanning 31 orders of magnitude (`10^-10m ATOM -> 10^12m SOLAR ORBITS -> 10^21m
+GOLDEN NEBULA · "AS ABOVE, SO BELOW"`, `720 f`, `12.00 s`).
+
+## valkyries/ "can you guess the song?" (Wagner's Ride of the Valkyries, 1856 PD)
+Twin sweeping brushed-gold Valkyrie winged harp arches (24 crystal spear-chimes) firing golden lightning crystal
+arcs between consecutive heroic B-minor leitmotif strikes (`720 f`, `12.00 s`).
+
+## harmonograph/ "watch 2 pendulums draw pure harmony" (3D Dual-Pendulum Lace Mandala)
+Museum brushed-gold dual-pendulum harmonograph tracing a glowing 3D rose-gold, champagne & cyan crystal lace
+mandala at an exact musical Perfect Fifth `3:2` ratio over an obsidian mirror table (`720 f`, `12.00 s`).
+
+## koi/ "2 golden koi · yin and yang" (Infinite Zen Breathing ASMR Loop)
+Twin 14-segment articulated 3D crystal Koi (24K liquid-gold Yang & moonlight-jade Yin) swimming a continuous
+Yin-Yang embrace with expanding crystal ripples and a 6s inhale / 6s exhale breathing cycle (`720 f`, `12.00 s`).
+
+## deckhalls/ "can you guess the song?" (Deck the Halls, 1862 PD — 8th Christmas Classic!)
+Sculpted emerald-crystal & ruby-gold holly wreath studded with 16 faceted Christmas star-bells played by a
+bouncing golden star-comet in sparkling G major (`720 f`, `12.00 s`).
+
+## northstar/ "send this to who always guides you home" (8th Emotional Sendable Loop)
+Ornate brushed-gold 3D celestial gimbal compass spinning lost through midnight constellations before magnetically
+locking onto a blazing golden Polaris North Star (`"YOU ARE MY NORTH STAR"`, `720 f`, `12.00 s`).
+
+## eclipse/ "total solar eclipse in 12 seconds" (Diamond Ring & Pearl-Gold Corona)
+Molten-gold 3D solar sphere eclipsed cleanly by an obsidian Moon -> 2nd-contact blazing Diamond Ring flash ->
+360° shimmering pearl-gold solar corona streamers (`"TOTALITY"`, `720 f`, `12.00 s`, `seam_err=0.000000`).
+
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 08:45 (112-VIDEO VIRAL VAULT BUILT!!):**
+- **Completed, audited, watched/listened & in Downloads (`FINAL 1–21` — 21/21 PASS!):**
   `double` (1), `bell` v2 (2), `faster` v2 (3), `bestie` (4), `shatter` (5), `race` (6), `escape` (7),
   `grow` (8), `sync` (9), `gravity` (10), `sides` (11), `magnet` (12), `song` (13), `infect` (14), `domino` (15),
-  `survive` (16), `laser` (17), `chaos` (18), `canon` (19).
-- **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Rendering
-  `rose` (20) now, with **ALL 82 / 82 AUDIO + GPU STILLS VERIFIED CONCEPTS QUEUED (`FINAL 1–82`)**!
+  `survive` (16), `laser` (17), `chaos` (18), `canon` (19), `rose` (20), `orbit` (21), with `moonlight` (22) encoding now.
+- **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Continuously
+  rendering & queuing through **ALL 112 VERIFIED 3D CYCLES CONCEPTS (`FINAL 1–112`)**!
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
 front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it

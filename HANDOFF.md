@@ -1,32 +1,14 @@
-# Handoff: what is in progress (written 2026-12-15 00:45 Pacific, updated 07:31 by Gemini 4 Neon)
+# Handoff: what is in progress (updated 2026-12-15 22:50 Pacific)
 
-> - **2026-12-15 Overnight Production Run Update (Gemini 4 Neon XHigh, 07:31 PT):**
->   - Expanded `88chimes/lab/` from 3 prototypes to an **82-VIDEO VIRAL 3D CYCLES VAULT** (`FINAL 1–82`), EVERY SINGLE ONE built with distinct psychological hooks, unique visual silhouettes, real CC0 VSCO chime audio (listened via `read_file`), 4-panel GPU stills QA-verified, and seamless loops.
->   - **Completed, audited, watched/listened & in Downloads (`FINAL 1–19` — 19/19 PASS!):**
->     1. `double/` (`88CHIMES FINAL 1 - doubling balls.mp4`, 19.93 MB, peak 23.14 Mbps, loop 0.41/255) — staged in `88chimes/reels/06/` (`not_before: 2026-12-17T12:00`).
->     2. `bell/` v2 (`88CHIMES FINAL 2 - softer bell v2.mp4`, 11.21 MB, peak 11.02 Mbps, loop 1.56/255).
->     3. `faster/` v2 (`88CHIMES FINAL 3 - Jingle Bells v2.mp4`, 31.18 MB, peak 20.22 Mbps, 0/24 wrong on pYIN).
->     4. `bestie/` (`88CHIMES FINAL 4 - you and your best friend.mp4`, 14.96 MB, peak 15.38 Mbps, loop 2.06/255).
->     5. `shatter/` (`88CHIMES FINAL 5 - 1 ball vs 240 crystal tiles.mp4`, 14.56 MB, peak 13.10 Mbps, loop 1.01/255).
->     6. `race/` (`88CHIMES FINAL 6 - pick your color marble duel.mp4`, 22.76 MB, peak 21.39 Mbps, loop 2.02/255).
->     7. `escape/` (`88CHIMES FINAL 7 - 10 escaping rings.mp4`, 24.12 MB, peak 20.19 Mbps, loop 2.05/255).
->     8. `grow/` (`88CHIMES FINAL 8 - every bounce it grows.mp4`, 21.29 MB, peak 19.25 Mbps, loop 0.79/255).
->     9. `sync/` (`88CHIMES FINAL 9 - 16 chimes 100 pct sync.mp4`, 20.99 MB, peak 18.91 Mbps).
->     10. `gravity/` (`88CHIMES FINAL 10 - gravity doubles every second.mp4`, 17.62 MB, peak 23.41 Mbps, loop 1.77/255).
->     11. `sides/` (`88CHIMES FINAL 11 - loses a side 24 to 3.mp4`, 14.27 MB, peak 18.87 Mbps, loop 1.88/255).
->     12. `magnet/` (`88CHIMES FINAL 12 - magnet doubles every second.mp4`, 18.59 MB, peak 19.55 Mbps, loop 4.36/255).
->     13. `song/` (`88CHIMES FINAL 13 - guess the song Fur Elise.mp4`, 12.79 MB, peak 10.30 Mbps, loop 8.91/255).
->     14. `infect/` (`88CHIMES FINAL 14 - every touch turns to gold.mp4`, 22.16 MB, peak 22.37 Mbps, loop 3.32/255).
->     15. `domino/` (`88CHIMES FINAL 15 - 500 crystal dominoes spiral.mp4`, 8.74 MB, peak 12.39 Mbps, loop 1.64/255).
->     16. `survive/` (`88CHIMES FINAL 16 - 100 balls enter only 1 survives.mp4`, 16.31 MB, peak 15.66 Mbps, loop 1.12/255).
->     17. `laser/` (`88CHIMES FINAL 17 - every bounce splits the laser.mp4`, 10.41 MB, peak 11.12 Mbps, loop 0.58/255).
->     18. `chaos/` (`88CHIMES FINAL 18 - 120 pendulums butterfly effect.mp4`, 20.74 MB, peak 22.98 Mbps, loop 1.29/255).
->     19. `canon/` (`88CHIMES FINAL 19 - guess the song Canon in D.mp4`, 13.0 MB, 12.17s — PASS!).
->   - **Detached Unattended GPU Queue Running Overnight (`~/88lab/status.txt`, `~/88lab/queue_part2.log`):**
->     - Part 1 (`~/88lab/overnight_queue.sh`) completed ALL 12 jobs cleanly and exited at 04:30:39 PT.
->     - Part 2 (`~/88lab/overnight_queue_part2.sh`, dynamically reading `~/88lab/part2_jobs.txt`): rendering `rose` (20) now, with **ALL 82 / 82 VERIFIED CONCEPTS QUEUED (`FINAL 1–82`)** for 22+ hours of continuous unattended Cycles OptiX production!
->   - **Audit helper:** Run `~/rifeenv/bin/python ~/88lab/audit_finals.py` anytime to check resolution, bitrate (<25 Mbps), and loop diff across all rendered MP4s.
->   - **Zero unapproved posting:** Nothing beyond pre-cleared `88chimes/reels/06/` (`double`) has been posted or scheduled. All new MP4s land in `~/88lab/<name>/final.mp4` + Windows Downloads for morning review.
+> **2026-12-15 Night Summary (all clean, queued & verified):**
+> - **@88chimes LIVE on IG, FB & TikTok (Reels `01–06`):** All 6 live posts (including `05` Xmas Tree Bells and `06` Doubling Balls) have their IG, FB, and TikTok URLs recorded in `88chimes/state.json`.
+> - **@88chimes TikTok PERMANENTLY UNLOCKED via Buffer Free:** TikTok Studio desktop web silently drops `@88chimes` posts even on `"Post now"` / Incognito (`POST /tiktok/web/project/post/v1/` returns `status_code: 0`, then deletes the item ~2 s later), while the account itself is healthy. Connected `@88chimes` to **Buffer Free** (official TikTok Content Posting API, channel `6b222fcdb77058c040e11d87`, schedule `12:00 / 16:00 / 20:00 PT`; login in `HANDOFF.private.md`). **Reels `07–16` (10/10 free rolling slots)** are scheduled in Buffer (`Dec 16 12:00` – `Dec 19 12:00 PT`), matching IG & FB slot-for-slot. Full repeatable Buffer upload recipe: `88chimes/PLAYBOOK.md`.
+> - **@88chimes IG + FB Queue Stacked Through Dec 23 (`22 Reels`, `07–28` at `12:00 / 16:00 / 20:00 PT`):**
+>   - `07–22`: owner-approved 3D Cycles lab renders (`bell` v2, `shatter`, `gravity`, `race`, `grow`, `magnet`, `escape`, `sides`, `infect`, `moonlight`, `domino`, `laser`, `canon`, `survive`, `orbit`, `wave`).
+>   - `23`: longer 3D `Moonlight Sonata v2` harp (`Dec 21 16:00`).
+>   - `24–28`: **Elevated-2.5D Studio** batch (`Sword vs Spear`, `Growing Ball Gap Trap`, `Red Grows vs Blue Shrinks`, `Axe vs Daggers 1-HP Clutch`, `1 Red vs 60 Blue Infection`; `Dec 21 20:00` – `Dec 23 12:00`). Additional staged Batch 2 scripts ready to render anytime: `double_2d`, `sync_2d`, `laser_2d` (plus Batch 1 prototypes in `88chimes/lab/`).
+> - **Cleanup complete:** Dropped History documentary pilot (removed from git, `~/88lab`, and Downloads), deleted all temp render frames and Downloads copies from this session, stopped stale overnight daemons & `tiktok-serve`. GPU is 100% idle.
+> - **Next action needed for `@88chimes`:** Around **Dec 17–19**, as Buffer slots free up, queue **Reels `17–28`** (`Dec 19 16:00` – `Dec 23 12:00 PT`) into Buffer Free using the GitHub-raw `DataTransfer` recipe in `88chimes/PLAYBOOK.md`.
 
 For the AI agent taking over from Claude. You have this repo but not the chat. The owner is moving
 to you because the Claude subscription is ending; they talk by voice, so requests can be loose.
@@ -44,31 +26,20 @@ The goal is growth from short videos that people watch to the end and send to fr
 
 | Account | What | Posts (Pacific) | Instagram/Facebook queue ends | TikTok ends |
 |---|---|---|---|---|
-| Soft Spots (`softspots/`) | "pick one" choice Reels | 12:00, 19:00 | about Dec 28 | Dec 26 12:00 |
-| The Same Street (`samestreet/`) | clean, uniform dreamcore; **best performer** | 12:00, 18:00 | Dec 24 18:00 | Dec 24 18:00 |
-| The Endless Place (`endlessplace/`) | dreamcore worlds | 12:00 | Dec 22 | Dec 22 |
-| never.places (`neverplaces/`) | many themes | 12:00 | Dec 22 | Dec 22 |
-| **88chimes (`88chimes/`)** | satisfying 3D made in Blender | 12:00, 16:00, 20:00 (since Dec 15) | **Dec 17** | **Dec 15** |
+| Soft Spots (`softspots/`) | "pick one" choice Reels | 12:00, 19:00 | Dec 28 (`26` ready) | Dec 26 12:00 |
+| The Same Street (`samestreet/`) | clean, uniform dreamcore; **best performer** | 12:00, 18:00 | Dec 24 18:00 (`18` ready) | Dec 24 18:00 |
+| The Endless Place (`endlessplace/`) | dreamcore worlds | 12:00 | Dec 22 12:00 (`7` ready) | Dec 22 |
+| never.places (`neverplaces/`) | many themes | 12:00 | Dec 22 12:00 (`7` ready) | Dec 22 |
+| **88chimes (`88chimes/`)** | satisfying 3D + Elevated-2.5D Blender | 12:00, 16:00, 20:00 | **Dec 23 12:00 (`22` ready, `07–28`)** | **Dec 19 12:00 (`10/10` in Buffer, `07–16`)** |
 | Scripture accounts | daily verses, automatic | daily | about a year | none |
 
-The owner said not to worry about the scripture accounts. The Dec 22 TikTok dates come from the
-docs; the Soft Spots, Same Street and 88chimes ones were checked in TikTok Studio on Dec 14.
+The owner said not to worry about the scripture accounts. All 4 `reelpost` accounts + Soft Spots were verified caught up on Dec 15 night (zero overdue slots).
 
-## 2. Do these first
+## 2. Immediate next actions (updated Dec 15 night)
 
-1. **Dec 15, after 12:00: 88chimes Reel 04 (Carol of the Bells).** Check it went out on Instagram,
-   Facebook and TikTok. Then the owner's Downloads copy "MUSIC BOX - Carol of the Bells FINAL.mp4"
-   can go.
-2. **Dec 15-16: the Christmas tree video is NOT scheduled on TikTok** (88chimes Reel 05; Instagram and
-   Facebook are queued for Dec 16 12:00). The owner asked for it to be there. Four attempts on Dec 14
-   were accepted by TikTok and then vanished, probably a limit on this new account.
-   - Look at the content list first. If several copies turned up late, keep one.
-   - If there are none, schedule it once more after Carol has posted.
-   - If it vanishes again, post it at noon on Dec 16 with "Post now"
-     (`python -m reelpost 88chimes tiktok 05 now` prints the steps).
-   - Details: `88chimes/PLAYBOOK.md`, search "NOT scheduled". Claude had reminders for both days; they
-     end with its session, so this is now yours.
-3. **Ask the owner about the new Jingle Bells video** (demo 3, section 3): finished and checked, not scheduled.
+- **Done (Dec 15):** Reel 04 (Carol), Reel 05 (Xmas Tree Bells), and Reel 06 (Doubling Balls) are all LIVE on Instagram, Facebook, and TikTok with all links recorded in `88chimes/state.json`. Jingle Bells `faster` v2 was dropped by the owner.
+- **Next for `@88chimes` TikTok (starting ~Dec 17–19):** Buffer Free holds 10 rolling scheduled posts (`07–16` through Dec 19 12:00 PT). As slots publish, queue **Reels `17–28`** (`Dec 19 16:00` – `Dec 23 12:00 PT`) into Buffer (`88chimes/PLAYBOOK.md` → Buffer upload recipe).
+- **Watch GitHub Actions `reels.yml`:** GitHub occasionally skips/delays cron runs. If a slot passes without posting on IG/FB, run `gh workflow run reels.yml -f mode=scheduled`.
 
 ## 3. In progress: short satisfying videos for 88chimes
 
@@ -97,20 +68,20 @@ Dropped: 3 faster, 4 bestie, 9 sync, 13 song (Fur Elise), 18 chaos, 20 rose. Sta
 look (the balls, materials, overall style), 15 felt too bright. **Idea:** the owner loves Moonlight Sonata;
 make a longer, more in-depth video built around it later.
 
-Finished videos are in `~/88lab/<name>/final.mp4` and the owner's Downloads ("88CHIMES FINAL 1 ..." and
-"88CHIMES FINAL 3 ..."). The render frames were deleted; the saved inputs in `~/88lab/` and the commands in
-`88chimes/lab/README.md` rebuild them in 10-20 minutes each.
+**Elevated-2.5D Studio upgrade (Dec 15 afternoon/evening):** built `88chimes/lab/elevated_2d_kit.py`,
+`elevated_hud.py`, and `lookdev_2d_themes.py` (3 approved themes: `travertine_studio`, `midnight_jewel`,
+`obsidian_gold`; minimal HUD; longer ~20–35 s escalating tension). Approved and queued as `88chimes/reels/23–28`
+(`Dec 21 16:00` – `Dec 23 12:00 PT`): `23` Moonlight Sonata v2 (3D harp), `24` Sword vs Spear Duel,
+`25` Growing Ball Gap Trap, `26` Red Grows vs Blue Shrinks, `27` Axe vs Daggers 1-HP Clutch, `28` 1 Red vs
+60 Blue Infection. Ready-to-render Batch 2 scripts in `88chimes/lab/`: `double_2d`, `sync_2d`, `laser_2d`
+(plus Batch 1 prototypes `race_2d`, `turf_war_2d`, `escape_2d`, `survive_2d`, `dvd_2d`).
 
-**Next steps**
-1. **Demo 3:** if the owner likes version 2, queue it as `88chimes/reels/07` (next free day: Friday Dec 18,
-   12:00), made like `reels/06`. It only makes sense before Christmas. Cover: about 9.2 s.
-2. **Demo 1:** queued after Claude told the owner twice and they did not object. If they change their mind
-   before Thursday noon, move the date in `88chimes/reels/06/post.json`. Put it on TikTok too once 88chimes
-   can schedule there again (section 2, item 2).
-3. **Demo 2:** from 10 % to 50 % it barely looks softer, and the ball hides the percentage at the top of
-   its bounce. Fix both, then show it. The owner has to judge whether the sound is funny.
-4. More ideas are in the research doc. The strongest unused one is "you and your best friend" as two
-   marbles that always follow each other. Judge by average watch time and sends after 3-4 posts.
+**Dropped (Dec 15):** History documentary pilot (`history_pilot/`) was tested and thrown out by the owner;
+all repo, lab, and Downloads copies were removed.
+
+**Next steps for `@88chimes`**
+1. Top up Buffer Free with Reels `17–28` as slots open after Dec 16–18 (10 rolling slots max on free tier).
+2. Review engagement (watch time, sends, comments) on the first Elevated-2.5D posts (`24–28`) and Moonlight v2 (`23`), then render the next winners (`double_2d`, `sync_2d`, `laser_2d`, or fresh variations) before Dec 23.
 
 ## 4. Other work that is waiting
 
@@ -123,7 +94,7 @@ Finished videos are in `~/88lab/<name>/final.mp4` and the owner's Downloads ("88
 - **The Endless Place and never.places** need new Reels after Dec 22. Try that blue-sky look on a few.
 - **Stats:** `python scripts/reel_stats.py` prints Instagram numbers for every Reel and saves a snapshot
   in `stats/`.
-- Not urgent: the TikTok links of 88chimes Reels 02 and 03 are missing from `88chimes/state.json`.
+- All `@88chimes` TikTok links (`01–06`) are now recorded in `88chimes/state.json`.
 
 ## 5. How posting works
 
@@ -135,9 +106,10 @@ Finished videos are in `~/88lab/<name>/final.mp4` and the owner's Downloads ("88
   `gh workflow run reels.yml -f mode=scheduled` or `gh workflow run softspots.yml -f scheduled=true`.
   Both post only if a slot is due.
 - Instagram randomly rejects uploads. Since Dec 14 the code retries up to 10 times.
-- **TikTok:** one account at a time in Chrome. How to switch, upload and confirm is in
-  `softspots/PLAYBOOK.md` (Dec 14) and `reelpost/README.md`. Check which account is logged in before
-  you schedule. It was left on 88chimes.
+- **TikTok:** one account at a time in Chrome via TikTok Studio (`softspots/PLAYBOOK.md` and
+  `reelpost/README.md`), EXCEPT **@88chimes** which uses **Buffer Free** (official TikTok Content
+  Posting API, `88chimes/PLAYBOOK.md`) because TikTok Studio desktop web silently drops `@88chimes`
+  uploads. Check which account is logged in before scheduling in TikTok Studio.
 - Pause a workflow with `gh workflow disable <file>`, resume with `enable`.
 
 ## 6. Rules that matter most

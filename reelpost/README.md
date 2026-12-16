@@ -48,6 +48,12 @@ captions: the batch types them as-is (`ensure_ascii=False`); escaped
 (`"tiktok"`) after posting. First-time-on-a-PC notes are at the top of
 `reelpost/tiktok_studio.py`.
 
+**Buffer Free fallback (Dec 15 2026, used for `@88chimes`):** If TikTok Studio desktop web silently
+drops posts on an account (returns `status_code: 0` then deletes the `item_id`, even on `"Post now"`),
+connect that TikTok account to **Buffer Free** (official TikTok Content Posting API, 10 rolling
+scheduled posts/channel, unlimited monthly posts) and upload pushed GitHub-raw MP4s with explicit
+`{ type: 'video/mp4' }` via `DataTransfer` — exact steps in `88chimes/PLAYBOOK.md`.
+
 On GitHub: `gh workflow run reels.yml` (posts if a slot is due),
 `-f mode=now -f account=endlessplace` (post now), `-f mode=check` (test only).
 

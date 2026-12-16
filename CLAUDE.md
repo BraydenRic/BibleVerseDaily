@@ -18,7 +18,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | Style library (formats for the multi-theme account, reference research) | `docs/style-library.md` |
 | never.places (@never.places, multi-theme; posts daily at noon when a Reel is ready) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`**; every style's recipe: **`neverplaces/styles/`** |
 | The Same Street (@the.same.street, uniform dreamcore; Facebook Page + TikTok; started 2026-12-11; **2 posts a day, queued through Dec 24 (both slots)**) | `samestreet/PLAYBOOK.md`, `endlessplace/PLAYBOOK.md` → "Uniform dreamcore" |
-| 88chimes (@88chimes, satisfying 3D made in Blender, multi-template; started 2026-12-12; template 1 = marble music) | `88chimes/PLAYBOOK.md`, `marble/README.md` → "NEW SONG: the exact recipe" |
+| 88chimes (@88chimes, satisfying 3D & Elevated-2.5D made in Blender, multi-template; **3 posts/day `12:00/16:00/20:00 PT`, IG/FB queued through Dec 23 (`07–28`), TikTok via Buffer Free through Dec 19 noon (`07–16`)**) | `88chimes/PLAYBOOK.md`, `88chimes/lab/README.md`, `marble/README.md` |
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:
@@ -133,11 +133,7 @@ max-quality rule above). Chrome's TikTok **and Instagram** are logged in
 as **the.same.street** now (2026-12-11) (how to switch: `endlessplace/PLAYBOOK.md` →
 Status). Use the newest image model (Nano Banana 3) everywhere.
 
-**Update (2026-12-14):** Soft Spots' 8 animated best-friend Reels go first on every platform
-(`softspots/PLAYBOOK.md`); its TikTok is filled through Dec 26 noon, Instagram/Facebook through
-~Dec 28. Chrome's TikTok is logged in as **88chimes**; 88chimes' TikTok for Dec 16 (Reel 05) is
-**unresolved** (`88chimes/PLAYBOOK.md`). Which Google account each TikTok uses is in Claude's
-private memory on this PC.
+**Update (2026-12-15 night):** **88chimes** now posts 3×/day (`12:00, 16:00, 20:00 PT`). Reels `01–06` are live across Instagram, Facebook, and TikTok (all links recorded in `88chimes/state.json`). Reels `07–28` (`22` Reels, including the new Elevated-2.5D Studio batch `24–28` and Moonlight Sonata v2 `23`) are queued on IG/FB through **Dec 23 12:00 PT**. TikTok for `@88chimes` was permanently moved off TikTok Studio web (which silently drops uploads for `@88chimes`) onto **Buffer Free** (official TikTok Content Posting API; `07–16` filled `10/10` rolling slots through **Dec 19 12:00 PT**; upload recipe in `88chimes/PLAYBOOK.md`, login in `HANDOFF.private.md`). Top up Buffer with Reels `17–28` as slots open after Dec 16–18. The History pilot idea was dropped and cleaned up.
 
 **Handoff (2026-12-09 evening, second PC done for the day):** never.places
 is scheduled through **Sun Dec 13** on all three platforms: 04 trip walker

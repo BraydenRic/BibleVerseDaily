@@ -584,14 +584,27 @@ locking onto a blazing golden Polaris North Star (`"YOU ARE MY NORTH STAR"`, `72
 Molten-gold 3D solar sphere eclipsed cleanly by an obsidian Moon -> 2nd-contact blazing Diamond Ring flash ->
 360° shimmering pearl-gold solar corona streamers (`"TOTALITY"`, `720 f`, `12.00 s`, `seam_err=0.000000`).
 
-**Saved inputs** (sim.npz, wavs, font): `~/88lab/`. **Status 2026-12-15 08:45 (112-VIDEO VIRAL VAULT BUILT!!):**
-- **Completed, audited, watched/listened & in Downloads (`FINAL 1–21` — 21/21 PASS!):**
-  `double` (1), `bell` v2 (2), `faster` v2 (3), `bestie` (4), `shatter` (5), `race` (6), `escape` (7),
-  `grow` (8), `sync` (9), `gravity` (10), `sides` (11), `magnet` (12), `song` (13), `infect` (14), `domino` (15),
-  `survive` (16), `laser` (17), `chaos` (18), `canon` (19), `rose` (20), `orbit` (21), with `moonlight` (22) encoding now.
-- **Part 2 Dynamic Daemon (`~/88lab/overnight_queue_part2.sh` via `~/88lab/part2_jobs.txt`):** Continuously
-  rendering & queuing through **ALL 112 VERIFIED 3D CYCLES CONCEPTS (`FINAL 1–112`)**!
+**Saved inputs** (sim.npz, wavs, font): `~/88lab/`.
+
+## Elevated-2.5D Studio Kit (`*_2d/`, added 2026-12-15)
+Built after the owner's Dec 15 feedback ("longer builds for watch time, cleaner professional look, stronger
+psychological hooks"). Orthographic Cycles OptiX rig with physical micro-relief lighting, 3 approved studio
+themes (`travertine_studio`, `midnight_jewel`, `obsidian_gold` in `elevated_2d_kit.py` & `lookdev_2d_themes.py`),
+and minimal uncluttered HUD compositing (`elevated_hud.py`, `-14 LUFS linear` loudness QA).
+- **Queued & approved (Reels 24–28, plus longer 3D `moonlight_v2` as Reel 23):**
+  - `weapon_duel_2d/` (`reels/24`, Dec 21 20:00): Sword vs Spear 1v1 arena duel (`who did you pick? ⚔️`)
+  - `grow_2d/` (`reels/25`, Dec 22 12:00): Growing ball vs shrinking escape gap (`wait for the last second 👀`)
+  - `twins_2d/` (`reels/26`, Dec 22 16:00): Red grows vs Blue shrinks duel (`red or blue? 🔴🔵`)
+  - `axe_vs_daggers_2d/` (`reels/27`, Dec 22 20:00): Heavy Battle Axe vs Twin Daggers 1-HP clutch (`axe or daggers? ⚔️`)
+  - `infect_2d/` (`reels/28`, Dec 23 12:00): 1 Red vs 60 Blue last-survivor infection (`can 1 blue survive? 🔴🔵`)
+- **Staged & ready to render (code, sim, audio & GPU hero stills verified):**
+  - Batch 2: `double_2d/`, `sync_2d/`, `laser_2d/`
+  - Batch 1 prototypes: `race_2d/`, `turf_war_2d/`, `escape_2d/`, `survive_2d/`, `dvd_2d/`
+- **Note on v1 overnight daemon:** Stopped cleanly after rendering `FINAL 1–24`; owner-approved picks from
+  that run are queued as `88chimes/reels/06–22`. All `*_2d` temp render frames in Windows Temp were cleaned up.
 
 Faults: a flat gold band looks black from the front (it mirrors the dark room) -> round tube + a big
-front light card. Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it
-grew -> less level cut per density, pads rising under it.
+front light card. On dark `obsidian_gold`, mirror-smooth metallic weapons (`roughness 0.09–0.16`) also
+reflected the dark ceiling -> satin-brushed roughness `0.22–0.34` + brighter base tints fixed it cleanly.
+Trapdoor angle sign was flipped (doors swung inwards). The crowd got quieter as it grew -> less level cut
+per density, pads rising under it.

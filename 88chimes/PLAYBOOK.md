@@ -279,6 +279,67 @@ recipe". Other Blender formats come later (user: "keep that in mind").
     Reel 05 for Dec 15 16:00 with ZERO pending scheduled posts — both checks clear, Schedule clicked,
     still vanished after 10 s + reload! Rules out 1-pending-post theory (likely 1-scheduled-post/day
     or new-account scheduling cap). Plan: use **"Post now"** on TikTok at 16:00 (`05`) and 20:00 (`06`).
+  - **Dec 15, 16:00–22:50 — TikTok Studio web root cause & PERMANENT FIX via Buffer Free:**
+    - **Root cause (proven):** Even `"Post now"` on TikTok Studio desktop web (including in a clean
+      Chrome Incognito window with zero extensions) silently drops `@88chimes` uploads: `POST
+      /tiktok/web/project/post/v1/` returns `status_code: 0, project_status: 1, item_id`, then
+      TikTok's async web backend deletes that `item_id` ~2 s later (`"Video currently unavailable"`).
+      Meanwhile a 3 s private test video uploaded from the owner's phone app appeared instantly in
+      Studio, and System Notifications showed zero strikes/restrictions — proving `@88chimes` is
+      healthy and ONLY TikTok's desktop web uploader is dropping posts for this account.
+    - **Permanent fix — Buffer Free (Official TikTok Content Posting API, `video.publish`):**
+      Connected `@88chimes` TikTok via OAuth inside Buffer Free (login & exact channel URL in
+      `HANDOFF.private.md`; channel id `6b222fcdb77058c040e11d87`). Free tier gives **unlimited
+      monthly posts**, **10 rolling scheduled posts** per channel, up to 3 channels, zero credit
+      card. Custom Buffer Posting Schedule set to **Every Day `12:00 PM`, `04:00 PM`, `08:00 PM`
+      (America/Los_Angeles)** to match `account.json`.
+    - **Verified live results (12/12 clean):** Published **Reel 05** (`7719787318504115469`, public
+      `Everyone`) and **Reel 06** (`7719788497707552014`, public `Everyone`) via Buffer (both links
+      recorded in `88chimes/state.json`), and filled all **10 / 10** rolling Buffer queue slots with
+      **Reels 07–16** (`Dec 16 12:00 PM` through `Dec 19 12:00 PM` PT), matching IG & FB slot-for-slot.
+    - **Repeatable Buffer upload recipe (and faults fixed):**
+      - *Fault 1:* Browser MCP `upload <local_path>` fails on Buffer's TUS uploader (`"the upload
+        service reported video and the upload is unsupported"`) because Playwright sends an empty
+        MIME type (`filetype` missing from `upload-metadata`).
+      - *Fault 2:* `fetch('http://localhost:8765/...')` from `https://publish.buffer.com` times out
+        due to browser mixed-content / Private Network Access blocking.
+      - *Working method:* After `88chimes/reels/NN/reel.mp4` is pushed to `main`, inside the Buffer
+        composer on `publish.buffer.com`, fetch directly from GitHub raw (`HTTPS`, `CORS *`):
+        `https://raw.githubusercontent.com/BraydenRic/BibleVerseDaily/main/88chimes/reels/NN/reel.mp4`,
+        wrap the blob in `new File([blob], 'reelNN.mp4', { type: 'video/mp4' })`, attach via
+        `DataTransfer` to `document.querySelector('input[type=file]')` and dispatch `change`, fill
+        caption from `caption.txt`, wait for `Schedule Post` to enable, and click `Schedule Post`
+        (default `Next Available` fills the next `12:00 / 16:00 / 20:00 PT` slot automatically).
+        Native `1440x2560 @ 60 fps` masters upload and publish cleanly once `{ type: 'video/mp4' }`
+        is explicitly set.
+    - **Next Buffer top-up:** As Reels `07–16` publish (starting Dec 16–18), top up Buffer with
+      **Reels 17–28** (`Dec 19 16:00` through `Dec 23 12:00 PT`).
+
+- **2026-12-15: Elevated-2.5D Studio style & queue stacked through Dec 23 (Reels 07–28):**
+  - **Reels 06–22** queued from owner-approved overnight 3D Cycles lab renders (`double`, `bell` v2,
+    `shatter`, `gravity`, `race`, `grow`, `magnet`, `escape`, `sides`, `infect`, `moonlight`,
+    `domino`, `laser`, `canon`, `survive`, `orbit`, `wave`; Dec 15 20:00 through Dec 21 12:00 PT).
+  - **Direction upgrade (owner feedback Dec 15):** longer builds (~20–35 s) for watch time, cleaner
+    minimal HUD, sharper psychological hooks, and a more professional studio aesthetic. Built the
+    **Elevated-2.5D Studio Kit** (`88chimes/lab/elevated_2d_kit.py`, `elevated_hud.py`,
+    `lookdev_2d_themes.py`) with 3 owner-approved studio themes (`travertine_studio`,
+    `midnight_jewel`, `obsidian_gold` — 4th theme skipped).
+  - **Reels 23–28** approved, QA'd, and queued (`Dec 21 16:00` through `Dec 23 12:00 PT`):
+    - `23`: Moonlight Sonata v2 — longer 3D crystal harp (`guess the song 🌙`, `Dec 21 16:00`)
+    - `24`: Sword vs Spear Duel (`weapon_duel_2d`, `who did you pick? ⚔️`, `Dec 21 20:00`)
+    - `25`: Growing Ball Gap Trap (`grow_2d`, `wait for the last second 👀`, `Dec 22 12:00`)
+    - `26`: Red Grows vs Blue Shrinks (`twins_2d`, `red or blue? 🔴🔵`, `Dec 22 16:00`)
+    - `27`: Battle Axe vs Twin Daggers 1-HP Clutch (`axe_vs_daggers_2d`, `axe or daggers? ⚔️`, `Dec 22 20:00`)
+    - `28`: 1 Red vs 60 Blue Infection (`infect_2d`, `can 1 blue survive? 🔴🔵`, `Dec 23 12:00`)
+  - **Fault fixed:** On dark `obsidian_gold`, low-roughness metallic blades (`r_range=(0.09, 0.16)`)
+    mirrored the dark ceiling and read nearly black; switching to satin-brushed roughness
+    (`0.22–0.34`) + brighter metal albedo fixed readability cleanly.
+  - **Ready to render next (staged in `88chimes/lab/`):** Batch 2 concepts `double_2d`, `sync_2d`,
+    `laser_2d` (all sim + audio + hero stills verified), plus Batch 1 prototypes `race_2d`,
+    `turf_war_2d`, `escape_2d`, `survive_2d`, `dvd_2d`.
+  - **Dropped experiment (Dec 15):** A separate History documentary pilot (`history_pilot/`) was
+    prototyped and rejected by the owner as not strong enough; removed cleanly from the repo and
+    local folders.
 
 ## Posting defaults
 

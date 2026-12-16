@@ -375,7 +375,7 @@ def make_battle_axe_rig(
     collar.parent = pivot
 
     m_axe_blade = e2d.mat_anodized_metal_fast(
-        "AxeBladeSteelMat", "#C8B8A6", "#FFF2E2", r_range=(0.09, 0.16), anisotropy=0.76, gabor_scale=125.0, bump_s=0.011
+        "AxeBladeSteelMat", "#E4CEB2", "#FFF8EC", r_range=(0.24, 0.34), anisotropy=0.65, gabor_scale=125.0, bump_s=0.011
     )
     m_bronze = e2d.mat_anodized_metal_fast(
         "AxeBronzeCollarMat", "#C98C47", "#FAD89E", r_range=(0.13, 0.21), anisotropy=0.64, gabor_scale=110.0, bump_s=0.012
@@ -798,7 +798,7 @@ def make_twin_daggers_rig(
     collar.parent = pivot
 
     m_blade = e2d.mat_anodized_metal_fast(
-        "DaggerBladeSteelMat", "#95EBCE", "#F2FFFA", r_range=(0.07, 0.14), anisotropy=0.78, gabor_scale=130.0, bump_s=0.009
+        "DaggerBladeSteelMat", "#B2F5DE", "#FFFFFF", r_range=(0.22, 0.32), anisotropy=0.65, gabor_scale=130.0, bump_s=0.009
     )
     m_guard = e2d.mat_anodized_metal_fast(
         "DaggerGuardGoldMat", "#E2C17A", "#FFF6DC", r_range=(0.11, 0.19), anisotropy=0.66, gabor_scale=115.0, bump_s=0.010

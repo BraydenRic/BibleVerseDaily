@@ -15,6 +15,37 @@
 >   folders (`10–16`) were moved cleanly to `neverplaces/pre_rebrand_queue/` so no off-brand posts
 >   fire. Start new sunlit liminal-waters Reels at `neverplaces/reels/10/`.
 
+## Production Pipeline & Queued Lineup (`10–29`, 2026-12-16 Overnight Sprint)
+- **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Never Places Waters` (`a0422976-9f67-4982-9a91-67f00c869348`)
+- **Two alternating max-quality (`1440×2560 @ 30fps`) formats:**
+  1. **4-Shot Animated Water Worlds (`15` Reels):** `Nano Banana 3` (`0 cr`, native `1530×2720`) or `Nano Banana 2.1` (`0 cr`, unlimited `768×1376` upscaled locally via `~/rifeenv/bin/python architecture/sr_image.py` to `1520×2720`) → `Omni 1.2 Flash · 9:16 · 720p · 3s · x1` (`9 cr`/shot = **`36 cr`/Reel**; reset Length slider to `3 Sec` after animal batches!) → local GPU `architecture/build_tour.py` (Real-ESRGAN `1440×2560` + RIFE v4.26 slow-mo lock to song cuts).
+  2. **22-Image Melody Beat-Cuts (`5` Reels — `0 credits` each!):** 22 distinct sunlit coastal/poolroom/bioluminescent stills → `samestreet/build_beats.py` locked to `endlessplace/sounds/main.m4a` exact 21 melody cuts (`zoom_per_second: 0.015`, `zoom_max: 0.025`, `1440×2560`).
+- **Sound rotation:** `neverplaces/sounds/20-lagoon-hotel-pools.m4a` (`12.0s`), `endlessplace/sounds/main.m4a` (`14.5s`), `endlessplace/sounds/heavens.m4a` (`13.6s`), `neverplaces/sounds/26-snowfall-oneheart.m4a` (`13.9s`).
+- **Queued `10–29` (10 Full Days, Dec 16–25 PT):**
+
+| # | Slot (PT) | Format | Sound | Hook / Theme |
+|---|---|---|---|---|
+| 10 | Dec 16 11:00 | 4-shot Animated | Lagoon (`12.0s`) | `would you walk through it? 🌊` (sunlit turquoise arches & glass walkways) |
+| 11 | Dec 16 17:00 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `pick one place to swim forever 🌊🫧` (sunlit pools & water horizons) |
+| 12 | Dec 17 11:00 | 4-shot Animated | Main (`14.5s`) | `would you swim here forever? 🫧🌊` (crystal tiled poolrooms & sunlit lagoons) |
+| 13 | Dec 17 17:00 | 4-shot Animated | Lagoon (`12.0s`) | `the glass hotel at the end of the sea 🌊✨` (floating glass atrium & piers) |
+| 14 | Dec 18 11:00 | 4-shot Animated | Snowfall (`13.9s`) | `the water glows after sunset 🌙🌊` (twilight glowing waters & starlight pools) |
+| 15 | Dec 18 17:00 | 4-shot Animated | Main (`14.5s`) | `somewhere past the last buoy 🌊☁️` (open turquoise sea & floating architecture) |
+| 16 | Dec 19 11:00 | 4-shot Animated | Heavens (`13.6s`) | `golden hour on the quietest sea 🌅🌊` (amber sunset reflections & glass decks) |
+| 17 | Dec 19 17:00 | 4-shot Animated | Snowfall (`13.9s`) | `midnight poolrooms under the stars 🌙🫧` (lantern-lit night poolrooms) |
+| 18 | Dec 20 11:00 | 4-shot Animated | Lagoon (`12.0s`) | `would you swim here all summer? 🌊🏛️` (white colonnades & infinity pools) |
+| 19 | Dec 20 17:00 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `pick one place to float forever 🌊🫧` (daylight ocean portals & glass docks) |
+| 20 | Dec 21 11:00 | 4-shot Animated | Main (`14.5s`) | `open the door in the middle of the sea 🚪🌊` (solitary ocean doors & piers) |
+| 21 | Dec 21 17:00 | 4-shot Animated | Heavens (`13.6s`) | `sunset on a sea that doesn't exist 🌅🌊` (pastel twilight ocean horizons) |
+| 22 | Dec 22 11:00 | 4-shot Animated | Snowfall (`13.9s`) | `where the water glows after midnight 🌌🫧` (bioluminescent nocturnal tides) |
+| 23 | Dec 22 17:00 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `which horizon would you wake up to? 🌅🌌` (golden-hour to starlight water worlds) |
+| 24 | Dec 23 11:00 | 4-shot Animated | Lagoon (`12.0s`) | `walk through the arches into the turquoise sea 🌊🏛️` (arches bridge, oculus poolroom, cabana) |
+| 25 | Dec 23 17:00 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `which ocean world would you pick? 🌊✨` (22 NB2.1+SR sunlit ocean worlds) |
+| 26 | Dec 24 11:00 | 4-shot Animated | Main (`14.5s`) | `a quiet island in the middle of nowhere 🌊☁️` (clock tower, sunken chessboard, floating ring) |
+| 27 | Dec 24 17:00 | 4-shot Animated | Heavens (`13.6s`) | `mirror water at golden hour 🌅🌊` (spiral lighthouse, sunset infinity terrace, sailboat + lamp) |
+| 28 | Dec 25 11:00 | 4-shot Animated | Snowfall (`13.9s`) | `walk straight to the moon across the water 🌙🌊` (moonlit lantern jetty, glowing poolroom, bio bridge) |
+| 29 | Dec 25 17:00 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `when the water turns electric after midnight 🌌🫧` (22 NB2.1+SR sunset-to-bioluminescent worlds) |
+
 The multi-theme account (historical notes below): one account, several distinct styles in rotation
 (the user's call, 2026-12-07: "a number of different themes, not as specific"
 as The Endless Place). Style formulas and the reference research live in

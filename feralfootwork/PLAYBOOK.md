@@ -20,3 +20,39 @@ Rebranded **2026-12-15 night** from `bibleatnoon` (IG ID `17841458868136012`; ol
   3. Commit and push to `main` (**required** before posting because `instagram_login` serves the video via GitHub raw URL).
   4. Verify with `python3 -m reelpost feralfootwork queue` and `python3 -m pytest -q reelpost`.
   5. Optional dry run: `gh workflow run reels.yml -f account=feralfootwork -f mode=check`.
+
+## Production Pipeline & Lessons Learned (2026-12-16 Overnight Sprint)
+- **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Animal Dance Lab` (`1e10e7ca-356a-408f-b847-f32e9c297f8e`)
+- **Video settings:** `Omni 1.2 Flash · 9:16 · 720p · 12s · x1` (`42 credits`/clip; 15s Pexels duo clip = `60 credits`).
+- **Two proven generation modes (mix both for variety):**
+  1. **Licensed Pexels Adult Motion Transfer:** Upload trimmed 12s Pexels dance clips (`pexels_hiphop_12s.mp4`, `pexels_groove_12s.mp4`, `pexels_duo_15s.mp4` — worldwide free commercial + modification license; NEVER upload third-party IG Reels or minors) as an ingredient and prompt *"Replace the human dancer in the reference video with [animal]..."*. Delivers uncanny human-choreo footwork cadence.
+  2. **Direct 12s `Omni 1.2 Flash` Prompting:** Raw handheld vertical smartphone 2 AM flash aesthetic (wet gas stations, neon alleys, subways, parking garages, living rooms) with explicit continuous single-shot dance choreography.
+- **Max-quality local finishing (`1440×2560 @ 30fps`):**
+  1. Upscale 720p Flow original via local GPU **Real-ESRGAN** (`~/rifeenv/bin/python architecture/sr_upscale.py`, `--size 1440x2560`) — eliminates Flow 720p softness and watermark/worm artifacts.
+  2. **Constant-tempo beat-lock (NEVER variable-speed beat-warping!):** Find the single optimal constant stretch factor in `[0.94×, 1.06×]` + optimal song start offset maximizing correlation between motion peaks and song onsets, then resample cleanly to 30fps via GPU **RIFE v4.26** (`architecture/rife_slowmo.py`). Zero choppy slow-mo ghosting.
+  3. Normalize viral audio to `-16.5 LUFS`, AAC 48 kHz 192k, H.264 `-crf 17 -maxrate 18M -bufsize 9M -movflags +faststart`.
+  4. Always visually QA a 4-frame contact sheet before building (check for hallucinated corner watermarks; clean-crop if present).
+
+## Queued Lineup (`01–20`, Dec 16–25 PT — 10 Full Days)
+| # | Slot (PT) | Concept | Mode | Viral Audio |
+|---|---|---|---|---|
+| 01 | Dec 16 10:30 | 3 upright kittens in 2 AM wet strip-mall lot | Direct | MJ — *Wanna Be Startin' Somethin'* |
+| 02 | Dec 16 16:30 | 2 upright kittens in 2 AM gas-station rain | Pexels duo transfer (15s) | Rihanna — *Lovin'* |
+| 03 | Dec 17 10:30 | Fluffy tuxedo cat in sunlit NYC crosswalk | Direct | Diana Ross — *Upside Down* |
+| 04 | Dec 17 16:30 | 3 chubby raccoons V-formation outside convenience store | Direct | Viral Swiss dance mix |
+| 05 | Dec 18 10:30 | Siberian husky in late-night fluorescent gym | Direct | Jackson 5 — *ABC* |
+| 06 | Dec 18 16:30 | Silverback gorilla pointing at camera in 2 AM parking garage | Direct | Shadowbox beat |
+| 07 | Dec 19 10:30 | 2 golden retriever puppies synced in 2 AM kitchen flash | Direct | MJ — *Wanna Be Startin' Somethin'* |
+| 08 | Dec 19 16:30 | Red fox street-shuffling on rain-wet neon sidewalk | Direct | Highway kittens beat |
+| 09 | Dec 20 10:30 | Black bear full hip-hop footwork at 2 AM gas station | Pexels hip-hop transfer | Yuki Chiba — *Annyeonghaseyo* |
+| 10 | Dec 20 16:30 | Calico cat smooth popping in 2 AM coin laundromat | Pexels groove transfer | Viral 25.2M dance track |
+| 11 | Dec 21 10:30 | 2 fluffy corgis synced arms-up in parking garage | Pexels duo transfer (15s) | Silk Sonic Intro |
+| 12 | Dec 21 16:30 | German Shepherd + orange tabby street cypher in neon alley | Direct | Red Bull Dance cypher beat |
+| 13 | Dec 22 10:30 | Muscular red kangaroo boxing footwork on 2 AM subway | Direct | Shadowbox beat |
+| 14 | Dec 22 16:30 | Chubby Shiba Inu upright footwork in 2 AM living room flash | Direct | Diana Ross — *Upside Down* |
+| 15 | Dec 23 10:30 | Giant panda full street footwork at 2 AM convenience store | Pexels hip-hop transfer | Red Bull Dance cypher beat |
+| 16 | Dec 23 16:30 | Siamese cat smooth choreography on neon bowling lane | Pexels groove transfer | Silk Sonic Intro |
+| 17 | Dec 24 10:30 | Fluffy white Samoyed explosive footwork on 2 AM basketball court | Pexels hip-hop transfer | MJ — *Wanna Be Startin' Somethin'* |
+| 18 | Dec 24 16:30 | 2 Doberman Pinschers synced footwork in wet underpass | Direct | Yuki Chiba — *Annyeonghaseyo* |
+| 19 | Dec 25 10:30 | 3 tuxedo kittens V-formation under 2 AM gas station lights | Direct | Jackson 5 — *ABC* |
+| 20 | Dec 25 16:30 | Brown grizzly cub + Siberian husky snow-day duet | Direct | Viral Swiss dance mix |

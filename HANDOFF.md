@@ -1,14 +1,14 @@
-# Handoff: what is in progress (updated 2026-12-15 late night Pacific)
+# Handoff: what is in progress (updated 2026-12-16 early morning Pacific)
 
-> **2026-12-15 Late Night Rebrand & 2×/day Upgrade — FULL DETAILS IN `REBRAND_HANDOFF.md`:**
-> - **4 Accounts Fully Rebranded LIVE & Wired to `reelpost` at 2×/day:**
->   1. **`@feral.footwork`** (`feralfootwork/`, ex-`bibleatnoon`): **Animal Dancing #1** (street/hype), `10:30 / 16:30 PT` (IG-only via `instagram_login`).
->   2. **`@offbeat.zoo`** (`offbeatzoo/`, ex-`quranatnoon`): **Animal Dancing #2** (deadpan/smooth/exotic), `13:00 / 19:30 PT` (IG-only via `instagram_login`).
->   3. **`@never.places`** (`neverplaces/`, handle kept): **Dreamcore #1** (sunlit liminal waters & glass horizons), `11:00 / 17:00 PT` (IG + FB Page avatar refreshed, old mixed-theme Reels parked in `neverplaces/pre_rebrand_queue/`).
->   4. **`@past.the.hill`** (`pastthehill/`, ex-`gitaatnoon`): **Dreamcore #2** (sunlit skyward meadows & solitary horizons), `11:30 / 17:30 PT` (IG-only via `instagram_login`).
+> **2026-12-16 Overnight Production Sprint COMPLETE — FULL WORK-LAPTOP GUIDE IN `OVERNIGHT_HANDOFF.md` (see also `REBRAND_HANDOFF.md`):**
+> - **80 Brand-New Max-Quality (`1440×2560`, Real-ESRGAN + RIFE v4.26) Reels Built, QA'd & Queued (`20` per account = 10 FULL DAYS, Dec 16–25 PT):**
+>   1. **`@feral.footwork`** (`feralfootwork/reels/01..20`, ex-`bibleatnoon`): **Animal Dancing #1** (street/hype), `10:30 / 16:30 PT` (IG-only via `instagram_login`) — **20 ready through Dec 25 16:30 PT**.
+>   2. **`@offbeat.zoo`** (`offbeatzoo/reels/01..20`, ex-`quranatnoon`): **Animal Dancing #2** (deadpan/smooth/exotic + 2 AM flash), `13:00 / 19:30 PT` (IG-only via `instagram_login`) — **20 ready through Dec 25 19:30 PT**.
+>   3. **`@never.places`** (`neverplaces/reels/10..29`, handle kept): **Dreamcore #1** (sunlit liminal waters & glass horizons), `11:00 / 17:00 PT` (IG + FB Page) — **20 ready through Dec 25 17:00 PT** (`15` animated + `5` beat-cut).
+>   4. **`@past.the.hill`** (`pastthehill/reels/01..20`, ex-`gitaatnoon`): **Dreamcore #2** (sunlit skyward meadows & solitary horizons), `11:30 / 17:30 PT` (IG-only via `instagram_login`) — **20 ready through Dec 25 17:30 PT** (`15` animated + `5` beat-cut).
+> - **Flow Credit Spend:** **`2,745 / 3,000` credits** (`24,362` → **`21,617`** live verified in Chrome; `255 cr` under cap).
 > - **Old scripture posting disabled** (`accounts/{christianity,islam,hinduism}.json` set to `"enabled": false`); weekly token refresh (`refresh-token.yml`) stays active so `IG_ACCESS_TOKEN_*` tokens never expire.
-> - **ALL active accounts now post ≥ 2×/day** (staggered across the day): `@the.endless.place` upgraded to `12:30 / 18:30 PT` (`10–16` now run through **Dec 19 12:30 PT**).
-> - **@88chimes LIVE on IG, FB & TikTok (Reels `01–06`):** All 6 links recorded in `88chimes/state.json`. IG + FB queued `07–28` (`3×/day` through **Dec 23 12:00 PT**); TikTok queued `07–16` (`10/10` rolling slots through **Dec 19 12:00 PT**) in **Buffer Free** (`88chimes/PLAYBOOK.md`). Next Buffer top-up (`17–28`) starting ~Dec 17–19.
+> - **ALL active accounts post ≥ 2×/day** (staggered across the day): `@the.endless.place` runs through **Dec 19 12:30 PT** (`7` ready, `10–16`); `@88chimes` IG/FB runs through **Dec 23 12:00 PT** (`22` ready, `07–28`) with TikTok Buffer Free (`07–16`) through **Dec 19 12:00 PT** (top up `17–28` Dec 17–19).
 
 For the AI agent taking over from Claude. You have this repo but not the chat. The owner is moving
 to you because the Claude subscription is ending; they talk by voice, so requests can be loose.
@@ -30,10 +30,10 @@ The goal is growth from short videos that people watch to the end and send to fr
 | The Same Street (`samestreet/`) | clean, uniform dreamcore; **best performer** | 12:00, 18:00 | Dec 24 18:00 (`18` ready) | Dec 24 18:00 |
 | The Endless Place (`endlessplace/`) | dreamcore worlds | **12:30, 18:30** | **Dec 19 12:30** (`7` ready) | Dec 22 (1×/day) |
 | **88chimes (`88chimes/`)** | satisfying 3D + Elevated-2.5D Blender | 12:00, 16:00, 20:00 | **Dec 23 12:00 (`22` ready, `07–28`)** | **Dec 19 12:00 (`10/10` in Buffer, `07–16`)** |
-| **Feral Footwork (`feralfootwork/`)** | Animal Dancing #1 (street/hype, ex-`bibleatnoon`) | **10:30, 16:30** | Ready for Reel `01` (IG-only) | none |
-| **Offbeat Zoo (`offbeatzoo/`)** | Animal Dancing #2 (deadpan/exotic, ex-`quranatnoon`) | **13:00, 19:30** | Ready for Reel `01` (IG-only) | none |
-| **never.places (`neverplaces/`)** | Dreamcore #1 (sunlit liminal waters) | **11:00, 17:00** | Ready for Reel `10` (IG + FB) | Dec 22 (pre-rebrand) |
-| **past the hill (`pastthehill/`)** | Dreamcore #2 (sunlit skyward meadows, ex-`gitaatnoon`) | **11:30, 17:30** | Ready for Reel `01` (IG-only) | none |
+| **Feral Footwork (`feralfootwork/`)** | Animal Dancing #1 (street/hype, ex-`bibleatnoon`) | **10:30, 16:30** | **Dec 25 16:30 (`20` ready, `01–20`)** | none |
+| **Offbeat Zoo (`offbeatzoo/`)** | Animal Dancing #2 (deadpan/exotic, ex-`quranatnoon`) | **13:00, 19:30** | **Dec 25 19:30 (`20` ready, `01–20`)** | none |
+| **never.places (`neverplaces/`)** | Dreamcore #1 (sunlit liminal waters) | **11:00, 17:00** | **Dec 25 17:00 (`20` ready, `10–29`)** | Dec 22 (pre-rebrand) |
+| **past the hill (`pastthehill/`)** | Dreamcore #2 (sunlit skyward meadows, ex-`gitaatnoon`) | **11:30, 17:30** | **Dec 25 17:30 (`20` ready, `01–20`)** | none |
 | Scripture (`dailyverse/`) | retired Dec 15 night (accounts rebranded above) | disabled | off (`refresh-token.yml` stays active) | none |
 
 The owner said not to worry about the scripture accounts. All 4 `reelpost` accounts + Soft Spots were verified caught up on Dec 15 night (zero overdue slots).

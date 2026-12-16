@@ -22,3 +22,34 @@ Rebranded **2026-12-15 night** from `gitaatnoon` (IG ID `17841415865939791`; old
   3. Commit and push to `main` (required before posting so `video_url` is live on GitHub raw).
   4. Verify with `python3 -m reelpost pastthehill queue` and `python3 -m pytest -q reelpost`.
   5. Optional dry run: `gh workflow run reels.yml -f account=pastthehill -f mode=check`.
+
+## Production Pipeline & Queued Lineup (`01–20`, 2026-12-16 Overnight Sprint)
+- **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Past The Hill` (`d3e762b0-b968-42c2-96d5-465c87e305fb`)
+- **Two alternating max-quality (`1440×2560 @ 30fps`) formats:**
+  1. **4-Shot Animated Skyward Meadows (`15` Reels):** `Nano Banana 3` (`0 cr`) or `Nano Banana 2.1` (`0 cr` + local Real-ESRGAN `architecture/sr_image.py` → `1520×2720`) → `Omni 1.2 Flash · 9:16 · 720p · 3s · x1` (`9 cr`/shot = **`36 cr`/Reel**) → local GPU `architecture/build_tour.py` (Real-ESRGAN `1440×2560` + RIFE v4.26 slow-mo lock to song cuts).
+  2. **22-Image Melody Beat-Cuts (`5` Reels — `0 credits` each!):** 22 distinct emerald hilltop/cloud-staircase/moonlit-meadow stills → `samestreet/build_beats.py` locked to `endlessplace/sounds/main.m4a` exact 21 melody cuts (`zoom_per_second: 0.015`, `zoom_max: 0.025`, `1440×2560`).
+- **Sound rotation:** `endlessplace/sounds/heavens.m4a` (`13.6s`), `endlessplace/sounds/main.m4a` (`14.5s`), `neverplaces/sounds/20-lagoon-hotel-pools.m4a` (`12.0s`), `neverplaces/sounds/26-snowfall-oneheart.m4a` (`13.9s`).
+- **Queued `01–20` (10 Full Days, Dec 16–25 PT):**
+
+| # | Slot (PT) | Format | Sound | Hook / Theme |
+|---|---|---|---|---|
+| 01 | Dec 16 11:30 | 4-shot Animated | Heavens (`13.6s`) | `would you climb it? ☁️` (skyward white spiral staircases & ridge portals) |
+| 02 | Dec 16 17:30 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `pick one hill to wake up on ☁️🌿` (sunlit emerald meadows & impossible hills) |
+| 03 | Dec 17 11:30 | 4-shot Animated | Main (`14.5s`) | `pick one hill to stay on forever 🌿☁️` (endless rolling pastures & cloud bridges) |
+| 04 | Dec 17 17:30 | 4-shot Animated | Lagoon (`12.0s`) | `would you cross to the other side? 🌿☁️` (ridge walkways & hilltop pavilions) |
+| 05 | Dec 18 11:30 | 4-shot Animated | Snowfall (`13.9s`) | `the hill after sunset 🌅🌙` (dusk silhouettes & glowing hilltop lanterns) |
+| 06 | Dec 18 17:30 | 4-shot Animated | Heavens (`13.6s`) | `built on a hill nobody remembers 🏛️☁️` (solitary marble domes & white arches) |
+| 07 | Dec 19 11:30 | 4-shot Animated | Main (`14.5s`) | `golden hour above the clouds 🌅☁️` (amber sunlit ridges over cumulus seas) |
+| 08 | Dec 19 17:30 | 4-shot Animated | Snowfall (`13.9s`) | `when the hills go quiet at 3am 🌙✨` (starlit hills & floating night beacons) |
+| 09 | Dec 20 11:30 | 4-shot Animated | Heavens (`13.6s`) | `walk through the arch at the top of the hill 🏛️☁️` (hilltop white portals & sunlit grass) |
+| 10 | Dec 20 17:30 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `pick one hill to stay on forever ☁️🌿` (daylight meadow landmarks & observatories) |
+| 11 | Dec 21 11:30 | 4-shot Animated | Lagoon (`12.0s`) | `the hill you remember from childhood 🌿☁️` (lone oak, swing, breezy sunlit hilltop) |
+| 12 | Dec 21 17:30 | 4-shot Animated | Main (`14.5s`) | `pastel twilight past the last hill 🌅☁️` (pink-blue twilight horizons & grass ridges) |
+| 13 | Dec 22 11:30 | 4-shot Animated | Snowfall (`13.9s`) | `stairs to the moon after midnight 🌙✨` (moonlit staircases & starry sky meadows) |
+| 14 | Dec 22 17:30 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `which door would you open at 3am? 🚪🌙` (twilight & moonlit hilltop doors) |
+| 15 | Dec 23 11:30 | 4-shot Animated | Lagoon (`12.0s`) | `cross the bridge above the clouds ☁️🌿` (cloud bridge, hilltop gate, stone stairs) |
+| 16 | Dec 23 17:30 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `pick one hill to explore all afternoon ☁️🌿` (22 NB2.1+SR sunlit emerald hilltop relics) |
+| 17 | Dec 24 11:30 | 4-shot Animated | Main (`14.5s`) | `floating over a hill nobody can find ☁️✨` (floating meadow island, marble temple, grass spiral) |
+| 18 | Dec 24 17:30 | 4-shot Animated | Heavens (`13.6s`) | `sunset from the quietest hill 🌅☁️` (amber hill bench, golden arch, clouds below ridge) |
+| 19 | Dec 25 11:30 | 4-shot Animated | Snowfall (`13.9s`) | `lantern stairs all the way to the moon 🌙✨` (lantern staircase, glowing hill gazebo, full moon) |
+| 20 | Dec 25 17:30 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `when the hills glow after midnight 🌙✨` (22 NB2.1+SR sunset-to-starlight meadows) |

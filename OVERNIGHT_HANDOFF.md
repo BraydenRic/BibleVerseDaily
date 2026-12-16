@@ -10,8 +10,8 @@ Everything from the overnight production sprint is **built, visually QA'd, audit
 | **Coverage Window** | **10 full days (`Tue Dec 16 – Fri Dec 25, 2026 PT`)** at **2×/day** per account |
 | **Video Spec (verified `80/80`)** | **`1440×2560` @ 30fps**, H.264, AAC 48 kHz (`-16.5 LUFS`), Real-ESRGAN 2K upscale + RIFE v4.26, `9.57–16.00s`, `1.67 GB` total (`20.9 MB` avg, all `< 29 MB` & `< 22 Mbps`) |
 | **Google Flow Credit Budget** | **`2,745 / 3,000` credits spent** (`24,362` → **`21,617`** live-verified balance on `/u/5/`; **`255 credits` under hard cap**) |
-| **Repo & Tests** | `pytest reelpost` (`34/34` PASS) + `pytest tests/` (`123/123` PASS) + all 4 `reelpost <account> queue` verified |
-| **Live GitHub Actions Dry-Runs (`mode=check`)** | See Section 3 below (all 4 accounts verified end-to-end against Meta Graph API / `graph.instagram.com`) |
+| **Repo & Tests** | `pytest reelpost` (`35/35` PASS) + `pytest tests/` (`123/123` PASS) + all 4 `reelpost <account> queue` verified |
+| **Live GitHub Actions Dry-Runs (`mode=check`)** | **4/4 GREEN on try 1** ([Run `49784383281`](https://github.com/BraydenRic/BibleVerseDaily/actions/runs/49784383281)) — Instagram accepted all 4 `1440×2560` Reels & covers without publishing |
 
 ---
 
@@ -43,7 +43,16 @@ Watch these go live automatically via `.github/workflows/reels.yml`:
 
 ## 3. Live GitHub Actions Verification (`mode=check`)
 
-Pending live verification immediately after pushing the final Wave-5 commit (will be updated with exact run IDs & URLs below).
+**ALL 4 ACCOUNTS PASSED LIVE ON TRY 1** in combined dry-run **[Run `49784383281`](https://github.com/BraydenRic/BibleVerseDaily/actions/runs/49784383281)** (`2026-12-16 11:33–11:35 UTC`, `conclusion=success`, nothing published, `state.json` untouched):
+
+| Account | Auth Path | Verified Reel + Cover | Result |
+|---|---|---|---|
+| **`@feral.footwork`** | `instagram_login` (`IG_ACCESS_TOKEN_CHRISTIANITY`) | `01/reel.mp4` + `01/cover.jpg` via GitHub raw | **PASS (try 1/3)** — `checked: Instagram accepted the video (not published)` |
+| **`@offbeat.zoo`** | `instagram_login` (`IG_ACCESS_TOKEN_ISLAM`) | `01/reel.mp4` + `01/cover.jpg` via GitHub raw | **PASS (try 1/3)** — `checked: Instagram accepted the video (not published)` |
+| **`@never.places`** | Meta Graph API (`NEVERPLACES_FB_PAGE_TOKEN`) | `10/reel.mp4` (`18.7 MB`) + `10/cover.jpg` | **PASS** — `checked: Instagram accepted the video (not published)` |
+| **`@past.the.hill`** | `instagram_login` (`IG_ACCESS_TOKEN_HINDUISM`) | `01/reel.mp4` + `01/cover.jpg` via GitHub raw | **PASS (try 1/3)** — `checked: Instagram accepted the video (not published)` |
+
+> Also fixed `mode=check` in `a22c123` (`reelpost/cli.py`, `.github/workflows/reels.yml`) so `mode=check` validates upcoming `not_before`-held Reels without publishing (and supports comma-separated multi-account lists), while `mode=scheduled` and `mode=now` strictly preserve `not_before` holds (`35/35` `reelpost` tests PASS).
 
 ---
 

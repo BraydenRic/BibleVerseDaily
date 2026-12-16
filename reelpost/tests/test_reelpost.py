@@ -491,3 +491,26 @@ def test_wait_ignores_open_slot_on_empty_account(tmp_path, monkeypatch):
     args = cli.argparse.Namespace(up_to=330)
     assert cli._wait(args, now=at(16, 11, 30), sleep=slept.append) == 0
     assert slept == [30 * 60 + 30]
+
+
+def test_check_mode_tests_held_reels_without_publishing_while_next_waits(fake_meta, account_on_disk, tmp_path, monkeypatch):
+    (account_on_disk / "reels" / "01" / "post.json").write_text(json.dumps({"not_before": "2099-01-01T12:00"}))
+    # Regular next still respects not_before and makes zero Meta API calls.
+    assert cli.main(["dreamy", "next"]) == 0
+    assert fake_meta == []
+    assert not (account_on_disk / "state.json").exists()
+
+    # next --check uploads and processes the held Reel without publishing or recording state.
+    assert cli.main(["dreamy", "next", "--check"]) == 0
+    assert any(call[0] == "post" and call[1].endswith("/media") for call in fake_meta)
+    assert not any(call[1].endswith("/media_publish") for call in fake_meta)
+    assert not (account_on_disk / "state.json").exists()
+
+    # due --force respects not_before, while due --force --ignore-hold includes held accounts (and supports lists).
+    out_file = tmp_path / "gh_out.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out_file))
+    assert cli.main(["due", "--account", "dreamy", "--force"]) == 0
+    assert out_file.read_text().strip() == "accounts="
+    out_file.write_text("")
+    assert cli.main(["due", "--account", "dreamy,dreamy", "--force", "--ignore-hold"]) == 0
+    assert out_file.read_text().strip() == "accounts=dreamy dreamy"

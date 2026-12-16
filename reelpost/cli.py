@@ -34,11 +34,11 @@ from . import tiktok_studio
 from .schedule import is_due, load_state, next_slot, posted_folders, record_extra, record_post
 
 
-def _next_reel(account: Account, now: datetime | None = None):
+def _next_reel(account: Account, now: datetime | None = None, ignore_hold: bool = False):
     """The first unposted folder that has its video, plus the folders skipped on the way.
 
     A Reel held by its post.json "not_before" stops the queue (None): later
-    Reels never jump ahead of it.
+    Reels never jump ahead of it, unless ignore_hold is True (used by --check).
     """
     done = posted_folders(load_state(account.state_path))
     skipped = []
@@ -49,7 +49,7 @@ def _next_reel(account: Account, now: datetime | None = None):
         if reel is None:
             skipped.append(folder.name)
             continue
-        if reel.not_before and (now or datetime.now(reel.not_before.tzinfo)) < reel.not_before:
+        if not ignore_hold and reel.not_before and (now or datetime.now(reel.not_before.tzinfo)) < reel.not_before:
             skipped.append(f"{folder.name} (held until {reel.not_before:%b %d %H:%M})")
             return None, skipped
         return reel, skipped
@@ -65,7 +65,7 @@ def _require(values: dict[str, str], account: Account, *keys: str) -> list[str]:
 
 
 def _due(args: argparse.Namespace) -> int:
-    names = [args.account] if args.account else discover_accounts()
+    names = [n for n in args.account.replace(",", " ").split() if n] if args.account else discover_accounts()
     due_accounts = []
     for name in names:
         account = load_account(name)
@@ -74,7 +74,7 @@ def _due(args: argparse.Namespace) -> int:
             continue
         due, reason = (True, "asked for by name") if args.force else \
             is_due(load_state(account.state_path), account.schedule)
-        reel, _ = _next_reel(account)
+        reel, _ = _next_reel(account, ignore_hold=getattr(args, "ignore_hold", False))
         if due and reel is None:
             held = [entry for entry in _ if "held until" in entry]
             if held:
@@ -206,7 +206,7 @@ def _next(account: Account, args: argparse.Namespace) -> int:
         if not due:
             print(f"not due: {reason}")
             return 0
-    reel, skipped = _next_reel(account)
+    reel, skipped = _next_reel(account, ignore_hold=bool(args.check))
     for name in skipped:
         if "held until" in name:
             print(f"waiting: {name}")
@@ -266,8 +266,9 @@ def main(argv: list[str] | None = None) -> int:
         return _run(lambda: _wait(parser.parse_args(argv[1:])))
     if argv[:1] == ["due"]:
         parser = argparse.ArgumentParser(prog="python -m reelpost due")
-        parser.add_argument("--account", help="only this account (also when it's off)")
+        parser.add_argument("--account", help="only this account or comma/space-separated accounts (also when off)")
         parser.add_argument("--force", action="store_true", help="treat it as due now")
+        parser.add_argument("--ignore-hold", action="store_true", help="include Reels held by post.json not_before")
         return _run(lambda: _due(parser.parse_args(argv[1:])))
 
     parser = argparse.ArgumentParser(prog="python -m reelpost", description=__doc__,

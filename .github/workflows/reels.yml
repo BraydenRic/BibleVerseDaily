@@ -81,6 +81,7 @@ jobs:
           args=()
           if [ -n "$ACCOUNT" ]; then args+=(--account "$ACCOUNT"); fi
           if [ "$MODE" != "scheduled" ]; then args+=(--force); fi
+          if [ "$MODE" = "check" ]; then args+=(--ignore-hold); fi
           python -m reelpost due "${args[@]}"
 
       - name: Post

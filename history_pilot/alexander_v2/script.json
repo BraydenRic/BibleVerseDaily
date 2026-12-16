@@ -1,0 +1,511 @@
+{
+  "episode_id": "alexander_forged_seal_v2",
+  "title": "The Forged Seal of Babylon",
+  "subtitle": "Babylon, June 323 BCE",
+  "hook_note": "Opens directly inside the stifling, torchlit death chamber of Nebuchadnezzar's palace in June 323 BCE — zero biography recap, zero timeline speedrunning. Immediate sensory immersion and colossal stakes in 9 words ('Babylon, June 323 BC. Alexander is dead at thirty-two.'), cutting tightly from the deathbed vigil to the golden signet ring, then locking the entire 75-second film inside one shadowed mud-brick palace as Roxana and Perdiccas trap Stateira and Drypetis.",
+  "sources": [
+    "Plutarch, Life of Alexander 77.3–4 (Alexander's body lying unburied for days in stifling heat during commanders' quarrels; pregnant Roxana fearing Stateira, sending a forged letter as if Alexander were still alive, luring Stateira and her sister, killing both with Perdiccas privy and partner, casting their bodies into a well and filling it with earth)",
+    "Diodorus Siculus, Bibliotheca Historica 17.117.3–4 & 18.2.4 (Alexander dying at age 32 in Babylon, removing his royal signet ring and handing it to Perdiccas, replying 'to the strongest' — tôi kratistôi)",
+    "Quintus Curtius Rufus, History of Alexander 10.5.4, 10.6.4 & 10.10.9 (Transfer of the royal signet ring to Perdiccas; body lying unembalmed for seven days in Babylon while generals disputed the succession)",
+    "Arrian, Anabasis of Alexander 7.4.4–5 & 7.25–28 (Alexander's marriage to Stateira, eldest daughter of Darius III, and Hephaestion's marriage to her sister Drypetis at Susa in 324 BCE; Royal Diaries of Alexander's final fever and death in Babylon, June 323 BCE)",
+    "Justin, Epitome of Pompeius Trogus 12.15.12 (Alexander handing his royal signet ring to Perdiccas before his death)"
+  ],
+  "estimated_duration_s": 75.6,
+  "total_words": 150,
+  "total_spoken_words": 153,
+  "pacing_summary": {
+    "target_window_s": "70-78",
+    "lead_in_s": 0.35,
+    "estimated_speech_s": 62.05,
+    "total_post_pause_s": 13.2,
+    "effective_overall_wpm": 121.4,
+    "articulation_speech_wpm": 148.0,
+    "shot_count": 14,
+    "reused_clips_count": 6,
+    "new_clips_count": 8,
+    "new_clips_breakdown": "3 x 3s (27 cr) + 5 x 4s (60 cr)",
+    "nb3_stills_credits": 0,
+    "estimated_flow_credits": 87,
+    "credits_saved_by_reuse": 66
+  },
+  "visual_bible": {
+    "format": "9:16 vertical (1440x2560 final via Real-ESRGAN + RIFE v4.26)",
+    "look": "Kodak Vision3 500T 35mm film aesthetic, Caravaggio chiaroscuro lighting, crushed ink-black shadows, warm honey-amber oil-lamp and brazier highlights, pale moonlight accents, fine organic celluloid grain, zero CGI sheen or modern makeup",
+    "reused_clips_dir": "/home/lm1/88lab/history_alexander/clips",
+    "character_continuity": {
+      "roxana": "Matches 11.mp4: early-20s Bactrian / Central Asian woman, olive-ivory skin, fine dark eyebrows, sharp haunted dark eyes, heavy draped dark indigo-charcoal coarse woven wool headscarf/shawl over dark patterned tunic",
+      "stateira": "Matches 07.mp4 (left): early-20s Achaemenid Persian noblewoman, dark parted hair, deep crimson-burgundy silk robe intricately embroidered with antique gold thread, layered antique gold necklaces, sheer pale cream-gold veil",
+      "drypetis": "Matches 07.mp4 (right): slightly younger Persian princess, deep royal cobalt-blue silk robe with antique gold embroidery, gold collar jewelry, sheer pale cream-gold veil",
+      "perdiccas": "Matches Macedonian officers in 09.mp4: early-40s weathered Macedonian general, close-cropped dark beard flecked with grey, weathered bronze breastplate under charcoal wool cloak, wearing the heavy hammered-gold lion signet ring from 10.mp4 / 11.mp4"
+    }
+  },
+  "tts_pronunciation_hints": {
+    "323 BC": "three twenty-three BC",
+    "Babylon": "BAB-ih-lon",
+    "Bactrian": "BAK-tree-un",
+    "Roxana": "rock-SAH-nah",
+    "Stateira": "stah-TYE-rah",
+    "Perdiccas": "per-DIK-us",
+    "Drypetis": "dry-PEE-tis"
+  },
+  "voice_config": {
+    "style_reference": "Fall of Civilizations / LEMMiNO / A24 quiet prestige documentary",
+    "target_cadence_wpm": "120-135 overall (unhurried storyteller with genuine silence beats)",
+    "lead_in_s": 0.35,
+    "notes": "Use expressive human-inflection TTS guided per shot by director_tone (do not rush at 1.12x speed like v1; let internal em-dashes, ellipses, and 0.50-1.50s post_pause_s breathe fully)."
+  },
+  "audio_mastering": {
+    "sample_rate": 48000,
+    "target_lufs": -14.0,
+    "true_peak_db": -1.0,
+    "target_lra": 10.5,
+    "music_under_voice_db": -23.5,
+    "music_in_pause_db": -14.5,
+    "instrumentation": "Solo dry-bowed cello, dark contrabass drone, whisper-soft Persian duduk motif for Stateira, grounded Babylonian room tone (oil lamp crackle, torch air, distant flagstones, hollow well resonance, dusk wind)"
+  },
+  "shots": [
+    {
+      "id": 1,
+      "slug": "babylon_deathbed_vigil",
+      "scene": "Nebuchadnezzar's Palace, Babylon — The King's Deathbed Vigil",
+      "era_date": "June 323 BCE",
+      "reuse_clip": "09.mp4",
+      "reuse_clip_path": "/home/lm1/88lab/history_alexander/clips/09.mp4",
+      "nb3_prompt": null,
+      "motion_prompt": null,
+      "flow_len_s": 4,
+      "flow_credits": 0,
+      "narration_text": "Babylon, June 323 BC. Alexander is dead at thirty-two.",
+      "director_tone": "Intimate, low, unhurried stage-setting. Give a gentle reflective pause after '323 BC' so the date sinks in, then let 'dead at thirty-two' land softly with quiet historical gravity — never theatrical or announcer-like.",
+      "phrases": [
+        "Babylon, June 323 BC.",
+        "Alexander is dead at thirty-two."
+      ],
+      "highlight_words": [
+        "Babylon",
+        "323 BC",
+        "thirty-two"
+      ],
+      "post_pause_s": 0.75,
+      "estimated_speech_s": 5.48,
+      "estimated_slot_s": 6.23,
+      "sfx": [
+        "palace_hall_ambience",
+        "distant_brazier_crackle",
+        "low_cello_swell"
+      ],
+      "musical_act": "act1_vigil"
+    },
+    {
+      "id": 2,
+      "slug": "signet_ring_whisper",
+      "scene": "Deathbed Macro — Alexander's Hand and Golden Signet Ring",
+      "era_date": "June 323 BCE",
+      "reuse_clip": "10.mp4",
+      "reuse_clip_path": "/home/lm1/88lab/history_alexander/clips/10.mp4",
+      "nb3_prompt": null,
+      "motion_prompt": null,
+      "flow_len_s": 3,
+      "flow_credits": 0,
+      "narration_text": "No named heir. Just his ring... and a whisper: 'to the strongest.'",
+      "director_tone": "Drop slightly closer to the microphone and lower pitch. Keep 'No named heir' stark and dry; linger delicately on 'Just his ring...' then soften into an eerie, breathy half-whisper on 'to the strongest.'",
+      "phrases": [
+        "No named heir.",
+        "Just his ring...",
+        "and a whisper:",
+        "'to the strongest.'"
+      ],
+      "highlight_words": [
+        "heir",
+        "ring",
+        "the strongest"
+      ],
+      "post_pause_s": 0.9,
+      "estimated_speech_s": 4.64,
+      "estimated_slot_s": 5.54,
+      "sfx": [
+        "subtle_gold_ring_clink",
+        "candle_flame_air"
+      ],
+      "musical_act": "act1_whisper"
+    },
+    {
+      "id": 3,
+      "slug": "palace_corridor_night",
+      "scene": "Shadowed Mud-Brick Corridor of Babylon at Midnight",
+      "era_date": "June 323 BCE",
+      "reuse_clip": null,
+      "reuse_clip_path": null,
+      "nb3_prompt": "Vertical 9:16 35mm film still on Kodak Vision3 500T, Caravaggio chiaroscuro lighting. Deep interior perspective looking down a towering, cavernous mud-brick and cobalt-glazed-brick corridor of Nebuchadnezzar's palace in ancient Babylon at midnight. Massive weathered stone columns cast long jagged shadows across worn limestone flagstones. Dim amber oil braziers flicker along the left wall, sending thin curls of warm smoke into deep indigo-black vaulted darkness. Far down the corridor beneath a distant torchlit archway, three blurred Macedonian officers in weathered bronze armor and dark cloaks stand huddled in hushed, tense silhouettes. Foreground remains empty, heavy with shadow and dread. Naturalistic historical production design, subtle halation on flames, shallow depth of field, organic 35mm grain, zero text, zero modern elements.",
+      "motion_prompt": "Slow, ominous creeping camera push-in down the shadowed Babylonian palace corridor. Amber brazier flames flicker gently along the stone columns, thin wisps of torch smoke drift lazily upward through the dark air, and the distant silhouetted Macedonian officers shift subtly in hushed conversation while heavy shadows breathe across the flagstones. Calm, deliberate, atmospheric cinema motion, 35mm film cadence.",
+      "flow_len_s": 4,
+      "flow_credits": 12,
+      "narration_text": "From Greece to India, his generals circled. Inside these walls, a quieter war began.",
+      "director_tone": "Widen slightly in vocal warmth on 'From Greece to India' to convey empire scale, then pull tight, hush, and darken on 'Inside these walls, a quieter war began.'",
+      "phrases": [
+        "From Greece to India,",
+        "his generals circled.",
+        "Inside these walls,",
+        "a quieter war began."
+      ],
+      "highlight_words": [
+        "Greece to India",
+        "quieter war"
+      ],
+      "post_pause_s": 0.75,
+      "estimated_speech_s": 6.36,
+      "estimated_slot_s": 7.11,
+      "sfx": [
+        "distant_hushed_voices_reverb",
+        "torch_wall_flicker",
+        "contrabass_pulse_enter"
+      ],
+      "musical_act": "act1_tension"
+    },
+    {
+      "id": 4,
+      "slug": "roxana_alone_dread",
+      "scene": "Roxana Alone in a Candlelit Alcove — Pregnant and Isolated",
+      "era_date": "June 323 BCE",
+      "reuse_clip": null,
+      "reuse_clip_path": null,
+      "nb3_prompt": "Vertical 9:16 35mm film still on Kodak Vision3 500T, dramatic Caravaggio chiaroscuro. Intimate medium portrait inside a dark, quiet mud-brick chamber of Babylon at night: Roxana, a young Bactrian woman in her early twenties with olive-ivory skin, fine dark arched eyebrows, and haunted intelligent dark eyes, wearing a heavy dark indigo-charcoal coarse woven wool headscarf and shawl draped loosely over her dark hair and shoulders, austere historical styling with zero modern makeup. She stands half-turned beside a narrow recessed mud-brick archway lit from below by a single small terracotta oil lamp; one slender hand rests protectively, subtly against her visibly pregnant belly beneath the dark heavy woven folds of her tunic. Warm amber lamplight sculpts one cheekbone and catches the quiet fear and steel in her eyes as she gazes off-frame into the pitch-black corridor; the surrounding room dissolves into rich ink-black shadow. Shallow depth of field, subtle 35mm grain, naturalistic skin texture, zero text.",
+      "motion_prompt": "Extremely slow, intimate camera drift gently pushing closer to Roxana's candlelit face. Warm amber light from the low terracotta oil lamp flickers softly across her cheek and dark eyes; her chest rises in one quiet, tense breath as her hand rests steadily over her pregnant belly and her dark gaze shifts subtly deeper into the shadowed archway with growing resolve. Slow, restrained A24 cinema stillness.",
+      "flow_len_s": 4,
+      "flow_credits": 12,
+      "narration_text": "His Bactrian wife, Roxana, was pregnant — without Persian blood.",
+      "director_tone": "Quiet human empathy with an undercurrent of peril. Say 'His Bactrian wife, Roxana, was pregnant' gently, then let the em-dash pause turn the voice cooler and heavier on 'without Persian blood.'",
+      "phrases": [
+        "His Bactrian wife, Roxana,",
+        "was pregnant — without Persian blood."
+      ],
+      "highlight_words": [
+        "Roxana",
+        "pregnant",
+        "Persian blood"
+      ],
+      "post_pause_s": 0.8,
+      "estimated_speech_s": 4.54,
+      "estimated_slot_s": 5.34,
+      "sfx": [
+        "oil_lamp_soft_hum",
+        "subtle_cloth_rustle"
+      ],
+      "musical_act": "act2_roxana"
+    },
+    {
+      "id": 5,
+      "slug": "stateira_drypetis_silk",
+      "scene": "Stateira & Her Sister Drypetis in Crimson and Cobalt Persian Silk",
+      "era_date": "June 323 BCE",
+      "reuse_clip": "07.mp4",
+      "reuse_clip_path": "/home/lm1/88lab/history_alexander/clips/07.mp4",
+      "nb3_prompt": null,
+      "motion_prompt": null,
+      "flow_len_s": 3,
+      "flow_credits": 0,
+      "narration_text": "His other wife, Stateira, was daughter of Persia's last king.",
+      "director_tone": "Measured, poised, slightly luminous contrast against Shot 4. Give 'Stateira' and 'Persia's last king' understated regal weight so the listener feels why her very existence threatens Roxana.",
+      "phrases": [
+        "His other wife, Stateira,",
+        "was daughter of",
+        "Persia's last king."
+      ],
+      "highlight_words": [
+        "Stateira",
+        "Persia's last king"
+      ],
+      "post_pause_s": 0.8,
+      "estimated_speech_s": 4.04,
+      "estimated_slot_s": 4.84,
+      "sfx": [
+        "distant_duduk_overtone",
+        "warm_chamber_air"
+      ],
+      "musical_act": "act2_rival"
+    },
+    {
+      "id": 6,
+      "slug": "perdiccas_silent_pact",
+      "scene": "Candlelit Stone Alcove — Perdiccas Slides Alexander's Ring to Roxana",
+      "era_date": "June 323 BCE",
+      "reuse_clip": null,
+      "reuse_clip_path": null,
+      "nb3_prompt": "Vertical 9:16 35mm film still on Kodak Vision3 500T, Caravaggio chiaroscuro lighting. Tight, claustrophobic two-shot inside a shadowy vaulted mud-brick alcove of Babylon's palace at night, lit solely by a single smoking terracotta oil lamp resting on a scarred rough-hewn dark timber table between two figures. On the left in tense dark three-quarter profile stands Perdiccas, a weathered Macedonian general in his early forties with a close-cropped dark beard flecked with grey and stern shadowed eyes, wearing a dark weathered bronze breastplate beneath a heavy charcoal wool cloak; his weathered fingers rest beside the heavy antique hammered-gold signet ring engraved with a heraldic lion crest laid flat on the dark wood between them. Facing him on the right in deep half-shadow sits Roxana, early-twenties Bactrian woman in her dark indigo-charcoal coarse woven wool headscarf and shawl, her dark eyes locked steadily on Perdiccas across the flame. Thick conspiratorial tension, deep crushed shadows, warm amber rim-light on bronze and gold, organic 35mm film grain, zero text.",
+      "motion_prompt": "Slow, subtle camera push toward the rough timber table between them. Perdiccas's weathered hand slowly slides the heavy antique gold lion signet ring a few inches across the scarred dark wood toward Roxana beside the flickering terracotta oil lamp, then withdraws slightly into shadow as thin lamp smoke curls upward between their locked, silent gazes. Minimal, tense, physically grounded motion.",
+      "flow_len_s": 4,
+      "flow_credits": 12,
+      "narration_text": "She feared a rival heir. Perdiccas held the ring — and helped her.",
+      "director_tone": "Cooler, tighter, matter-of-fact realism. Deliver 'She feared a rival heir' crisply; pause subtly on the dash before '— and helped her,' landing those last three words with chilling, quiet understatement.",
+      "phrases": [
+        "She feared a rival heir.",
+        "Perdiccas held the ring —",
+        "and helped her."
+      ],
+      "highlight_words": [
+        "rival heir",
+        "Perdiccas",
+        "helped her"
+      ],
+      "post_pause_s": 0.85,
+      "estimated_speech_s": 4.35,
+      "estimated_slot_s": 5.2,
+      "sfx": [
+        "ring_slide_on_wood",
+        "low_cello_tremolo"
+      ],
+      "musical_act": "act2_conspiracy"
+    },
+    {
+      "id": 7,
+      "slug": "forged_letter_ink",
+      "scene": "Rough Timber Table by Oil Lamp — Reed Pen Forging the Letter",
+      "era_date": "June 323 BCE",
+      "reuse_clip": null,
+      "reuse_clip_path": null,
+      "nb3_prompt": "Vertical 9:16 35mm film still on Kodak Vision3 500T, tight Caravaggio chiaroscuro close-up. High over-the-shoulder angle looking down at a scarred, dark rough-hewn timber table inside a dark Babylonian chamber at night. Beside a small glowing terracotta oil lamp on the left with a delicate curl of warm smoke and a small ceramic inkwell, Roxana's slender olive-skinned hands—dark indigo-charcoal coarse wool shawl cuff visible at her wrists—steady a sheet of weathered heavy cream parchment while her right hand holds a sharpened ancient reed pen dipped in dark black ink, mid-stroke writing crisp ancient Greek script lines across the page. Beside the parchment rests the heavy antique hammered-gold lion signet ring and a stick of deep crimson sealing wax waiting in the amber glow. Shallow depth of field, rich tactile wood grain and parchment fibers, warm tungsten-amber lamplight falling off into deep black shadow, fine 35mm film grain, zero modern objects.",
+      "motion_prompt": "Delicate, steady close-up motion: Roxana's slender hand guides the sharpened reed pen smoothly across the textured cream parchment, ink gliding slowly across the page while the small terracotta oil lamp flame flickers gently and a thin wisp of smoke drifts upward beside the waiting gold lion signet ring. Ultra-subtle downward camera drift, calm realistic hand motion.",
+      "flow_len_s": 3,
+      "flow_credits": 9,
+      "narration_text": "By lamplight, she wrote a warm letter — in her dead husband's name.",
+      "director_tone": "Hushed, close-to-the-ear storyteller cadence. Let 'a warm letter' carry ironic gentleness, then drop all warmth out of the voice on '— in her dead husband's name.'",
+      "phrases": [
+        "By lamplight, she wrote",
+        "a warm letter —",
+        "in her dead husband's name."
+      ],
+      "highlight_words": [
+        "warm letter",
+        "dead husband's name"
+      ],
+      "post_pause_s": 0.5,
+      "estimated_speech_s": 4.17,
+      "estimated_slot_s": 4.67,
+      "sfx": [
+        "reed_pen_scratch_parchment",
+        "oil_lamp_crackle"
+      ],
+      "musical_act": "act2_forgery"
+    },
+    {
+      "id": 8,
+      "slug": "pressing_crimson_wax",
+      "scene": "Roxana Presses the Gold Seal into Molten Crimson Wax and Looks Up",
+      "era_date": "June 323 BCE",
+      "reuse_clip": "11.mp4",
+      "reuse_clip_path": "/home/lm1/88lab/history_alexander/clips/11.mp4",
+      "nb3_prompt": null,
+      "motion_prompt": null,
+      "flow_len_s": 4,
+      "flow_credits": 0,
+      "narration_text": "Sealed in crimson wax... she summoned Stateira — as if he lived.",
+      "director_tone": "Slow, hypnotic, icy calm. Linger briefly on 'crimson wax...' as the seal presses down, then lower the voice into dark, eerie stillness on '— as if he lived,' letting the 1.15s silence hang over Roxana's rising gaze.",
+      "phrases": [
+        "Sealed in crimson wax...",
+        "she summoned Stateira —",
+        "as if he lived."
+      ],
+      "highlight_words": [
+        "crimson wax",
+        "Stateira",
+        "lived"
+      ],
+      "post_pause_s": 1.15,
+      "estimated_speech_s": 4.6,
+      "estimated_slot_s": 5.75,
+      "sfx": [
+        "hot_wax_seal_press",
+        "oil_lamp_crackle",
+        "tense_harmonic_swell"
+      ],
+      "musical_act": "act2_forgery_peak"
+    },
+    {
+      "id": 9,
+      "slug": "stateira_breaking_seal",
+      "scene": "Stateira's Hands Breaking the Familiar Crimson Lion Seal",
+      "era_date": "June 323 BCE",
+      "reuse_clip": null,
+      "reuse_clip_path": null,
+      "nb3_prompt": "Vertical 9:16 35mm film still on Kodak Vision3 500T, warm Caravaggio chiaroscuro. Intimate close-up in a shadowed, silk-draped Persian-Babylonian chamber lit by warm amber oil lamps. In sharp foreground focus, Stateira's delicate hands—framed by cuffs of her deep crimson-burgundy silk robe intricately embroidered in antique gold thread and a slender hammered-gold bracelet—gently hold a folded cream parchment letter sealed with a glossy crimson wax impression of a heraldic lion crest; her thumb carefully lifts the parchment edge to crack the familiar wax seal. Softly visible in shallow-focus upper frame beneath a sheer pale cream-gold veil and dark parted hair, Stateira's poised young Persian face tilts downward toward the scroll, a fleeting expression of quiet relief and fragile trust softening her dark eyes. Warm amber glow against deep shadowed stone walls, tactile silk embroidery and parchment fibers, organic 35mm grain, zero text.",
+      "motion_prompt": "Gentle, intimate slow motion: Stateira's delicate fingers carefully crack open the glossy crimson wax lion seal and begin unfolding the cream parchment letter in warm amber lamplight, while in the soft upper frame her dark eyes lower attentively over the scroll with a subtle, trusting blink and slight exhalation of relief. Almost imperceptible slow push-in, calm natural realism.",
+      "flow_len_s": 3,
+      "flow_credits": 9,
+      "narration_text": "Stateira broke the familiar seal — trusting a living king.",
+      "director_tone": "Tender, aching dramatic irony. Let real human pity soften 'familiar seal' and 'trusting a living king' — make the listener wish they could warn her.",
+      "phrases": [
+        "Stateira broke the familiar seal —",
+        "trusting a living king."
+      ],
+      "highlight_words": [
+        "familiar seal",
+        "living king"
+      ],
+      "post_pause_s": 0.8,
+      "estimated_speech_s": 4.05,
+      "estimated_slot_s": 4.85,
+      "sfx": [
+        "wax_seal_crack_delicate",
+        "parchment_unfold_soft"
+      ],
+      "musical_act": "act3_irony"
+    },
+    {
+      "id": 10,
+      "slug": "sisters_night_courtyard",
+      "scene": "Stateira & Drypetis Walking Quietly Through Moonlit Palace Arches",
+      "era_date": "June 323 BCE",
+      "reuse_clip": null,
+      "reuse_clip_path": null,
+      "nb3_prompt": "Vertical 9:16 35mm film still on Kodak Vision3 500T, moody nocturnal Caravaggio chiaroscuro. Medium-wide cinematic frame inside an empty, shadowed mud-brick arched colonnade of Babylon's palace deep at night. Walking quietly away from the foreground toward a dim archway deeper down the corridor, two young Persian royal sisters move side by side, unarmed and completely unguarded: on the left, Stateira in her deep crimson-burgundy gold-embroidered Persian robe and sheer pale cream-gold veil; on the right beside her, her sister Drypetis in her deep royal cobalt-blue gold-embroidered Persian robe and sheer cream-gold veil. Cool pale moonlight slants diagonally through high narrow mud-brick arches across worn limestone flagstones, mingling with faint warm amber glow from distant wall torches; towering empty shadows swallow the corridor ahead. No guards, eerie stillness, subtle dust motes in moonlight, rich 35mm celluloid grain, zero text.",
+      "motion_prompt": "Slow, hushed tracking follow behind and slightly to the side as Stateira and her sister Drypetis walk steadily, quietly forward down the moonlit Babylonian colonnade into the deeper shadows ahead; their sheer cream-gold veils and embroidered crimson and cobalt hems sway gently with their measured steps while distant wall torches flicker faintly across the towering mud-brick arches. Unhurried, suspenseful cinema movement.",
+      "flow_len_s": 4,
+      "flow_credits": 12,
+      "narration_text": "She came by night with her sister Drypetis — unguarded.",
+      "director_tone": "Hushed, taut suspense paced like quiet footsteps in the dark. Hold a brief breath before the lone final word '— unguarded,' letting it hang in the night air.",
+      "phrases": [
+        "She came by night",
+        "with her sister Drypetis — unguarded."
+      ],
+      "highlight_words": [
+        "by night",
+        "Drypetis",
+        "unguarded"
+      ],
+      "post_pause_s": 0.9,
+      "estimated_speech_s": 3.79,
+      "estimated_slot_s": 4.69,
+      "sfx": [
+        "soft_footsteps_stone_echo",
+        "silk_hem_whisper",
+        "slow_heartbeat_bass"
+      ],
+      "musical_act": "act3_walk_to_trap"
+    },
+    {
+      "id": 11,
+      "slug": "heavy_doors_closing",
+      "scene": "Enclosed Mud-Brick Courtyard — Towering Cedar Doors Swinging Shut",
+      "era_date": "June 323 BCE",
+      "reuse_clip": null,
+      "reuse_clip_path": null,
+      "nb3_prompt": "Vertical 9:16 35mm film still on Kodak Vision3 500T, ominous Caravaggio chiaroscuro. Low-angle interior view looking toward the towering entrance of an enclosed Babylonian mud-brick courtyard at night. Massive, weathered dark cedarwood double doors banded in tarnished hammered bronze straps are partway through swinging shut, leaving only a shrinking vertical ribbon of cold midnight-blue moonlit sky slicing between the heavy door leaves. Inside the shadowy stone courtyard on either side of the archway, faint dark silhouettes of two armored palace guards stand completely motionless in deep amber torchlight shadow, facing straight ahead, doing nothing. Oppressive masonry walls, dusty air catching a last blade of blue moonlight, heavy tactile wood grain and hammered bronze studs, fine 35mm film grain, zero text.",
+      "motion_prompt": "Slow, weighty, inevitable motion: the towering bronze-banded dark cedarwood double doors swing steadily inward until they meet with finality, pinching out the narrow vertical blade of cold midnight moonlight until only dim, suffocating amber torchlight remains inside the enclosed courtyard, while the shadowy silhouettes of the palace guards remain utterly motionless in the corners. Subtle locked-off tripod stillness with faint torchlight flicker.",
+      "flow_len_s": 4,
+      "flow_credits": 12,
+      "narration_text": "The courtyard doors swung shut behind them. No guards moved.",
+      "director_tone": "Bone-dry, stripped-down dread. Steady matter-of-fact cadence on the doors swinging shut; take a cold half-second beat, then deliver 'No guards moved.' flatly and quietly as the music cuts to near-silence.",
+      "phrases": [
+        "The courtyard doors",
+        "swung shut behind them.",
+        "No guards moved."
+      ],
+      "highlight_words": [
+        "swung shut",
+        "No guards moved"
+      ],
+      "post_pause_s": 1.35,
+      "estimated_speech_s": 3.34,
+      "estimated_slot_s": 4.69,
+      "sfx": [
+        "heavy_cedar_door_boom",
+        "bronze_latch_thud",
+        "sudden_room_silence"
+      ],
+      "musical_act": "act3_trap_shuts"
+    },
+    {
+      "id": 12,
+      "slug": "dark_stone_well",
+      "scene": "Deep Dark Limestone Well Shaft — Rippling Black Water Below",
+      "era_date": "June 323 BCE",
+      "reuse_clip": "12.mp4",
+      "reuse_clip_path": "/home/lm1/88lab/history_alexander/clips/12.mp4",
+      "nb3_prompt": null,
+      "motion_prompt": null,
+      "flow_len_s": 4,
+      "flow_credits": 0,
+      "narration_text": "Before dawn, both were dead — cast down a stone well...",
+      "director_tone": "Bleak, hushed, almost reluctant grief. Soften gently downward across 'cast down a stone well...' leaving the sentence open over 1.20 seconds of hollow rippling silence.",
+      "phrases": [
+        "Before dawn, both were dead —",
+        "cast down a stone well..."
+      ],
+      "highlight_words": [
+        "Before dawn",
+        "dead",
+        "stone well"
+      ],
+      "post_pause_s": 1.2,
+      "estimated_speech_s": 3.15,
+      "estimated_slot_s": 4.35,
+      "sfx": [
+        "stone_well_droplet_echo",
+        "hollow_sub_bass_hum"
+      ],
+      "musical_act": "act3_the_well"
+    },
+    {
+      "id": 13,
+      "slug": "earth_filling_well",
+      "scene": "Pre-Dawn Well Rim — Dry Mesopotamian Earth Burying the Shaft",
+      "era_date": "June 323 BCE",
+      "reuse_clip": null,
+      "reuse_clip_path": null,
+      "nb3_prompt": "Vertical 9:16 35mm film still on Kodak Vision3 500T, stark austere chiaroscuro at cold pre-dawn. Low ground-level medium close-up at the worn, circular dark-limestone rim of an ancient Babylonian courtyard well matching weathered dark stone courses. Cold pale slate-blue pre-dawn light mixes with the last dying amber flicker of a low distant torch. Dry, pale Mesopotamian earth, fine desert sand, and crumbled mud-brick clods cascade steadily over the dark stone lip down into the pitch-black circular well shaft, raising a soft ghostly cloud of fine pale dust across the ancient flagstones. No faces visible—only stark empty stone, falling soil, and bleak silent finality. Tactile grit and weathered stone texture, shallow depth of field, organic 35mm film grain, zero text.",
+      "motion_prompt": "Slow, hypnotic, somber motion: dry pale Mesopotamian earth and crumbled dust pour steadily in a heavy quiet cascade over the weathered dark limestone rim down into the black well shaft, fine clouds of pale dust drifting slowly upward and dissolving into the cold pre-dawn air over the silent flagstones. Subtle slow camera tilt slightly downward toward the disappearing shaft.",
+      "flow_len_s": 3,
+      "flow_credits": 9,
+      "narration_text": "...buried beneath earth, until the courtyard looked untouched.",
+      "director_tone": "Hollow, quiet finality continuing straight out of Shot 12's silence. Unhurried, almost weary tone, fading gently on 'looked untouched.'",
+      "phrases": [
+        "...buried beneath earth,",
+        "until the courtyard looked untouched."
+      ],
+      "highlight_words": [
+        "buried",
+        "untouched"
+      ],
+      "post_pause_s": 0.95,
+      "estimated_speech_s": 3.41,
+      "estimated_slot_s": 4.36,
+      "sfx": [
+        "dry_earth_pouring_into_stone",
+        "faint_predawn_breeze"
+      ],
+      "musical_act": "act3_erasure"
+    },
+    {
+      "id": 14,
+      "slug": "babylon_ruins_coda",
+      "scene": "Silent Mud-Brick Ruins of Ancient Babylon at Dusk — Haunting Coda",
+      "era_date": "June 323 BCE",
+      "reuse_clip": "13.mp4",
+      "reuse_clip_path": "/home/lm1/88lab/history_alexander/clips/13.mp4",
+      "nb3_prompt": null,
+      "motion_prompt": null,
+      "flow_len_s": 4,
+      "flow_credits": 0,
+      "narration_text": "It didn't fall in battle. His empire rotted in darkness — before its king was buried.",
+      "director_tone": "Deep, reflective Fall-of-Civilizations elegy. Firm quiet clarity on 'It didn't fall in battle.' Take a full natural breath, then slow perceptibly across 'His empire rotted in darkness — before its king was buried,' letting the final syllable dissolve softly into 1.50 seconds of dusk wind and dying cello.",
+      "phrases": [
+        "It didn't fall in battle.",
+        "His empire rotted in darkness —",
+        "before its king was buried."
+      ],
+      "highlight_words": [
+        "battle",
+        "rotted in darkness",
+        "buried"
+      ],
+      "post_pause_s": 1.5,
+      "estimated_speech_s": 6.12,
+      "estimated_slot_s": 7.62,
+      "sfx": [
+        "dusk_desert_wind",
+        "solo_cello_unresolved_fade"
+      ],
+      "musical_act": "act4_haunting_coda"
+    }
+  ]
+}

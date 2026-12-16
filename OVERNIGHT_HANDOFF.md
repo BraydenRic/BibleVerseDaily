@@ -1,6 +1,6 @@
 # Overnight Production Handoff (2026-12-16 — Ready for Work Laptop)
 
-> **✅ 2026-12-16 AFTERNOON STATUS — FALSE-POSITIVE HIJACK LOCK RESOLVED & ALL 8 TOKENS VERIFIED GREEN (WORKFLOWS READY TO RE-ENABLE):** All 80 queued Reels (`feralfootwork/01–20`, `offbeatzoo/01–20`, `neverplaces/10–29`, `pastthehill/01–20`) are intact in git. Meta **lifted the `@never.places` restriction** ~30 min after ID verification (`~14:52 PT`), the Facebook checkpoint was cleared (`~15:01 PT`), and **all 8 posting tokens + GitHub Secrets were refreshed and verified live (`8/8` green at `15:35 PT`; details at the top of `HANDOFF.md`)**. `reels.yml` and `softspots.yml` remain paused until the owner says to re-enable.
+> **✅ 2026-12-16 AFTERNOON STATUS — RESOLVED & BACK ONLINE (`reels.yml` & `softspots.yml` RE-ENABLED):** All 80 queued Reels (`feralfootwork/01–20`, `offbeatzoo/01–20`, `neverplaces/10–29`, `pastthehill/01–20`) are intact in git. Meta **lifted the `@never.places` restriction** ~30 min after ID verification (`~14:52 PT`), the Facebook checkpoint was cleared (`~15:01 PT`), **all 8 posting tokens + GitHub Secrets were refreshed and verified live (`8/8` green)**, and both `reels.yml` and `softspots.yml` were **re-enabled (`15:37 PT`; details at the top of `HANDOFF.md`)**.
 
 Everything from the overnight production sprint is **built, visually QA'd, audited (`80/80` zero-error `ffprobe` + `PIL` + `pytest`), committed, and pushed to `origin/main`**. You can safely shut down the home PC and run everything from your work laptop with `git pull origin main`.
 

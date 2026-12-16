@@ -1,18 +1,18 @@
 # Handoff: what is in progress (updated 2026-12-16 afternoon Pacific)
 
-> **✅ 2026-12-16 META HIJACK-LOCK FALSE POSITIVE — RESOLVED & ALL 8 TOKENS VERIFIED GREEN (WORKFLOWS READY TO RE-ENABLE):**
-> - **Both `.github/workflows/reels.yml` and `.github/workflows/softspots.yml` are currently DISABLED on GitHub** (disabled `2026-12-16 ~13:08 PT`) — ready to re-enable as soon as the owner gives the word.
+> **✅ 2026-12-16 META HIJACK-LOCK FALSE POSITIVE — RESOLVED; ALL 8 ACCOUNTS BACK ONLINE:**
+> - **Both `.github/workflows/reels.yml` and `.github/workflows/softspots.yml` are RE-ENABLED and active on GitHub** (`2026-12-16 ~15:37 PT`).
 > - **What happened (`2026-12-16` morning PT, between `06:21` and `10:35 PT`):** After the Dec 15 late-night session rebranded 4 linked accounts and bulk-deleted **172 Reels** (`feral.footwork` 53, `offbeat.zoo` 53, `past.the.hill` 57, `never.places` 9), Meta's automated compromise/hijack detector treated it as a suspected account takeover/flipping hack (false positive — not a real policy ban) and:
 >   1. **Split all 9 profiles** (the owner's personal account + all 8 content accounts) out of the shared Accounts Center into **separate standalone Meta accounts**.
 >   2. **Security-locked `@feral.footwork` and `@past.the.hill`** (*"suspicious activity, locked to keep it safe"* — email verification + password reset required). All accounts were unlocked by the owner on Dec 16 afternoon.
 >   3. **Put a 30-day messaging restriction on `@never.places`** under *"prohibited commercial practices"* (spilled over to the owner's personal main account via the shared Accounts Center). **Lifted ~30 minutes after ID verification (`~14:52 PT`)**, confirming it was a false-positive hijack lock.
 >   4. **Invalidated all OAuth tokens** (`code 190` on `@feral.footwork` in [Run `49871750118`](https://github.com/BraydenRic/BibleVerseDaily/actions/runs/49871750118) at `10:35 PT`, and on all Facebook Page tokens after clearing the Facebook checkpoint + resetting the Facebook password at `~15:01 PT`).
-> - **Current status (`2026-12-16` ~15:35 PT):**
+> - **Resolution (`2026-12-16` ~15:37 PT):**
 >   - **All restrictions and checkpoints are cleared** (`@never.places` restriction lifted, all accounts unlocked, Facebook checkpoint cleared). Keep all accounts in their **separate standalone Meta accounts** — **NEVER re-link them** to each other or to the owner's personal Accounts Center.
 >   - **All 8 accounts' tokens & GitHub Secrets refreshed and verified live (`8/8` GREEN on `content_publishing_limit` + username/Page checks):**
 >     1. **5 Facebook-Page accounts** (`@softspots3`, `@the.endless.place`, `@never.places`, `@the.same.street`, `@88chimes`): fresh extended `FB_USER_TOKEN` (app **Soft Spots Poser**, all 5 Pages + 5 IG accounts intact) → all 5 Page tokens confirmed **`expires: never`**, saved to local git-ignored `.env` files (plus `FB_INSIGHTS_TOKEN` in `endlessplace/.env` for `scripts/reel_stats.py`) and pushed to GitHub Secrets.
 >     2. **3 `instagram_login` accounts** (`@feral.footwork`, `@offbeat.zoo`, `@past.the.hill`): fresh 60-day tokens generated in **`Bible at Noon Poster`**, verified live via `graph.instagram.com/v26.0/me` + `content_publishing_limit`, saved to local git-ignored `.env` files, and pushed to `IG_ACCESS_TOKEN_{CHRISTIANITY,ISLAM,HINDUISM}` (Monday's `refresh-token.yml` stays active).
->   - **TikTok & Buffer (`@88chimes`) are unaffected** (separate from Meta); pre-scheduled TikToks keep posting normally.
+>   - **TikTok & Buffer (`@88chimes`) were unaffected** (separate from Meta); pre-scheduled TikToks continued normally.
 
 > **2026-12-16 Overnight Production Sprint COMPLETE — FULL WORK-LAPTOP GUIDE IN `OVERNIGHT_HANDOFF.md` (see also `REBRAND_HANDOFF.md`):**
 > - **80 Brand-New Max-Quality (`1440×2560`, Real-ESRGAN + RIFE v4.26) Reels Built, QA'd & Queued (`20` per account = 10 FULL DAYS, Dec 16–25 PT):**

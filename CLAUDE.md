@@ -7,18 +7,22 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 
 | Part | Read first |
 |---|---|
-| **What is in progress right now (2026-12-15 handoff to another agent)** | **`HANDOFF.md`** |
-| Scripture accounts (christianity, islam, hinduism) | `README.md`, `SPEC.md` |
-| Soft Spots (@softspots3, Facebook Page, TikTok @soft.spots5) | `softspots/README.md`, `softspots/PLAYBOOK.md` |
+| **4-account rebrand + 2×/day handoff (2026-12-15 late night)** | **`REBRAND_HANDOFF.md`** |
+| **What is in progress right now** | **`HANDOFF.md`** |
+| Scripture accounts (retired 2026-12-15; IG accounts rebranded to `feralfootwork`, `offbeatzoo`, `pastthehill`) | `README.md`, `SPEC.md`, `REBRAND_HANDOFF.md` |
+| Soft Spots (@softspots3, Facebook Page, TikTok @soft.spots5; **2×/day `12:00/19:00 PT`**) | `softspots/README.md`, `softspots/PLAYBOOK.md` |
 | Google Flow (images free, video credits, 2K/1080p downloads) | `docs/google-flow.md` |
-| The Endless Place (@the.endless.place, dreamcore; Facebook Page + TikTok) | `endlessplace/PLAYBOOK.md`, `docs/dreamcore-account.md` |
-| Posting for the video accounts (Endless Place and later ones) | `reelpost/README.md` |
+| The Endless Place (@the.endless.place, dreamcore; Facebook Page + TikTok; **2×/day `12:30/18:30 PT`**) | `endlessplace/PLAYBOOK.md`, `docs/dreamcore-account.md` |
+| Posting for the video accounts (`facebook_page` + `instagram_login` modes) | `reelpost/README.md` |
 | Adding more video accounts (rules, ideas) | `docs/growth-plan.md` |
 | What makes satisfying/simulation Reels work (stay + send, real numbers, 88chimes concepts) | `docs/satisfying-research.md` |
 | Style library (formats for the multi-theme account, reference research) | `docs/style-library.md` |
-| never.places (@never.places, multi-theme; posts daily at noon when a Reel is ready) | `neverplaces/PLAYBOOK.md`, `docs/style-library.md`; walker Reels: **`neverplaces/WALKER.md`**; every style's recipe: **`neverplaces/styles/`** |
-| The Same Street (@the.same.street, uniform dreamcore; Facebook Page + TikTok; started 2026-12-11; **2 posts a day, queued through Dec 24 (both slots)**) | `samestreet/PLAYBOOK.md`, `endlessplace/PLAYBOOK.md` → "Uniform dreamcore" |
-| 88chimes (@88chimes, satisfying 3D & Elevated-2.5D made in Blender, multi-template; **3 posts/day `12:00/16:00/20:00 PT`, IG/FB queued through Dec 23 (`07–28`), TikTok via Buffer Free through Dec 19 noon (`07–16`)**) | `88chimes/PLAYBOOK.md`, `88chimes/lab/README.md`, `marble/README.md` |
+| never.places (@never.places, **rebranded 2026-12-15: Sunlit Liminal Waters Dreamcore**, **2×/day `11:00/17:00 PT`**) | `neverplaces/PLAYBOOK.md`, `REBRAND_HANDOFF.md` |
+| Feral Footwork (@feral.footwork, **Animal Dancing #1 — street/hype**, ex-`bibleatnoon`, **2×/day `10:30/16:30 PT`**, IG-only) | `feralfootwork/PLAYBOOK.md`, `REBRAND_HANDOFF.md` |
+| Offbeat Zoo (@offbeat.zoo, **Animal Dancing #2 — deadpan/exotic**, ex-`quranatnoon`, **2×/day `13:00/19:30 PT`**, IG-only) | `offbeatzoo/PLAYBOOK.md`, `REBRAND_HANDOFF.md` |
+| past the hill (@past.the.hill, **Dreamcore #2 — sunlit skyward meadows**, ex-`gitaatnoon`, **2×/day `11:30/17:30 PT`**, IG-only) | `pastthehill/PLAYBOOK.md`, `REBRAND_HANDOFF.md` |
+| The Same Street (@the.same.street, uniform dreamcore; Facebook Page + TikTok; **2×/day `12:00/18:00 PT`, queued through Dec 24**) | `samestreet/PLAYBOOK.md`, `endlessplace/PLAYBOOK.md` → "Uniform dreamcore" |
+| 88chimes (@88chimes, satisfying 3D & Elevated-2.5D made in Blender, multi-template; **3×/day `12:00/16:00/20:00 PT`, IG/FB queued through Dec 23 (`07–28`), TikTok via Buffer Free through Dec 19 noon (`07–16`)**) | `88chimes/PLAYBOOK.md`, `88chimes/lab/README.md`, `marble/README.md` |
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:
@@ -133,7 +137,7 @@ max-quality rule above). Chrome's TikTok **and Instagram** are logged in
 as **the.same.street** now (2026-12-11) (how to switch: `endlessplace/PLAYBOOK.md` →
 Status). Use the newest image model (Nano Banana 3) everywhere.
 
-**Update (2026-12-15 night):** **88chimes** now posts 3×/day (`12:00, 16:00, 20:00 PT`). Reels `01–06` are live across Instagram, Facebook, and TikTok (all links recorded in `88chimes/state.json`). Reels `07–28` (`22` Reels, including the new Elevated-2.5D Studio batch `24–28` and Moonlight Sonata v2 `23`) are queued on IG/FB through **Dec 23 12:00 PT**. TikTok for `@88chimes` was permanently moved off TikTok Studio web (which silently drops uploads for `@88chimes`) onto **Buffer Free** (official TikTok Content Posting API; `07–16` filled `10/10` rolling slots through **Dec 19 12:00 PT**; upload recipe in `88chimes/PLAYBOOK.md`, login in `HANDOFF.private.md`). Top up Buffer with Reels `17–28` as slots open after Dec 16–18. The History pilot idea was dropped and cleaned up.
+**Update (2026-12-15 late night):** Completed the full 4-account rebrand and 2×/day upgrade across the entire repo (full handoff in **`REBRAND_HANDOFF.md`**). Retired scripture posting (`accounts/{christianity,islam,hinduism}.json` disabled; `refresh-token.yml` stays active) and rebranded all 4 IG profiles live (handles, display names, 1080×1080 avatars, bios, and old grids wiped): **`@feral.footwork`** (`feralfootwork/`, Animal Dance #1, `10:30/16:30 PT`), **`@offbeat.zoo`** (`offbeatzoo/`, Animal Dance #2, `13:00/19:30 PT`), **`@never.places`** (`neverplaces/`, Dreamcore #1 — sunlit liminal waters, `11:00/17:00 PT`), and **`@past.the.hill`** (`pastthehill/`, Dreamcore #2 — sunlit skyward meadows, `11:30/17:30 PT`). Added native `instagram_login` support to `reelpost` so the 3 repurposed accounts post to Instagram using their existing auto-refreshing `IG_ACCESS_TOKEN_*` secrets, and upgraded `@the.endless.place` to 2×/day (`12:30/18:30 PT`, remaining Reels `10–16` run through Dec 19 12:30 PT). Every active account in the repo now posts at least 2×/day.
 
 **Handoff (2026-12-09 evening, second PC done for the day):** never.places
 is scheduled through **Sun Dec 13** on all three platforms: 04 trip walker

@@ -2,8 +2,15 @@
 
 One uploader for every video account after Soft Spots (The Endless Place first,
 then each new account). Each account is a folder with an `account.json`
-"posting" section and a `reels/` folder of finished Reels. Instagram gets a
-direct (resumable) upload; the linked Facebook Page gets its own upload.
+"posting" section and a `reels/` folder of finished Reels.
+- Default `"auth": "facebook_page"`: Instagram gets a direct (resumable) upload and
+  the linked Facebook Page gets its own upload (`<PREFIX>IG_USER_ID`, `<PREFIX>FB_PAGE_ID`,
+  `<PREFIX>FB_PAGE_TOKEN`).
+- Optional `"auth": "instagram_login"` (added 2026-12-15 for the 3 repurposed scripture accounts
+  `feralfootwork`, `offbeatzoo`, `pastthehill`): posts Instagram-only via `graph.instagram.com/v26.0`
+  using existing auto-refreshing `IG_USER_ID_*` + `IG_ACCESS_TOKEN_*` secrets (explicit `"secrets"`
+  map in `account.json`) and fetches the video from its public GitHub raw URL — always push
+  `reels/NN/reel.mp4` to `main` before posting.
 Standard-library Python only, so the workflow installs nothing.
 
 Soft Spots keeps its own code (`softspots/`): it renders its Reels while

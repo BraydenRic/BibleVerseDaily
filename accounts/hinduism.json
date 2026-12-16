@@ -1,6 +1,6 @@
 {
   "id": "hinduism",
-  "enabled": true,
+  "enabled": false,
   "tradition": "hinduism",
   "start_date": "2026-10-20",
   "plans": [

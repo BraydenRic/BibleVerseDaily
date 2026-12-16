@@ -7,6 +7,12 @@ this file whenever something is learned or decided** (the user asked for it,
 
 ## Status (update every session)
 
+**2026-12-15 night — Upgraded to 2×/day (`12:30, 18:30 PT`):** Per user direction to move every
+account to at least 2 posts/day, `endlessplace/account.json` now schedules `12:30` and `18:30`
+Pacific (staggered 30 min from `@the.same.street`), and the 7 remaining queued Reels (`10–16`) were
+rescheduled to `Dec 16 12:30` through **`Dec 19 12:30 PT`**. Next empty IG/FB slot: **Dec 19 18:30 PT**.
+*(TikTok remains scheduled 1×/day in TikTok Studio through Dec 22 as set on Dec 10.)*
+
 **2026-12-10 afternoon:** Reels **13-16** ("I've been here before":
 13 Summer '07, 14 After school, 15 Grandma's house, 16 Night drive)
 approved and scheduled **Dec 19-22 12:00** on Instagram/Facebook (post.json)

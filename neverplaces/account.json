@@ -1,20 +1,21 @@
 {
-  "_about": "Posting settings for @never.places (name chosen by the user 2026-12-07, after nowhere.visions was refused at Instagram sign-up), the multi-theme account: it rotates through the styles in docs/style-library.md. Read by reelpost (python -m reelpost neverplaces …). Reels are neverplaces/reels/NN/ folders, posted in name order. Secrets: NEVERPLACES_IG_USER_ID, NEVERPLACES_FB_PAGE_ID, NEVERPLACES_FB_PAGE_TOKEN (locally neverplaces/.env).",
+  "_about": "Posting settings for @never.places (rebranded 2026-12-15 night from multi-theme into Sunlit Liminal Waters & Glass Horizons dreamcore, inspired by @the.same.street's high-definition daylight formula). Read by reelpost (python -m reelpost neverplaces ...). Reels are neverplaces/reels/NN/ folders (new rebranded Reels start at 10; pre-rebrand queued folders 10-16 were parked in neverplaces/pre_rebrand_queue/). Secrets: NEVERPLACES_IG_USER_ID, NEVERPLACES_FB_PAGE_ID, NEVERPLACES_FB_PAGE_TOKEN.",
   "posting": {
     "instagram_username": "never.places",
     "secret_prefix": "NEVERPLACES_",
     "reels_folder": "reels",
     "video": "reel.mp4",
-    "caption": "never places 💭",
+    "caption": "places you almost remember 🌊",
     "facebook": true,
     "enabled": true,
     "schedule": {
       "timezone": "America/Los_Angeles",
       "post_times": [
-        "12:00"
+        "11:00",
+        "17:00"
       ],
       "min_hours_between_posts": 3,
-      "note": "Noon Pacific every day (the user's call, 2026-12-08, after GitHub skipped every run between 10:38 and 17:37 that day). Was 17:00 before. Same time as Soft Spots' first slot; separate workflow, so no clash. TikTok times are set separately in TikTok Studio."
+      "note": "Upgraded to 2x/day (11:00 and 17:00 Pacific, staggered from other accounts) during the 2026-12-15 rebrand."
     }
   }
 }

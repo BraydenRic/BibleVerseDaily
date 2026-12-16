@@ -19,6 +19,9 @@ from pathlib import Path
 
 GRAPH_VERSION = "v27.0"
 GRAPH = f"https://graph.facebook.com/{GRAPH_VERSION}"
+IG_LOGIN_GRAPH_VERSION = "v26.0"
+IG_LOGIN_GRAPH = f"https://graph.instagram.com/{IG_LOGIN_GRAPH_VERSION}"
+IG_LOGIN_ATTEMPTS = 3
 TIMEOUT_SECONDS = 30
 UPLOAD_TIMEOUT_SECONDS = 300
 # Processing a short Reel usually takes well under a minute; five minutes
@@ -81,6 +84,26 @@ def graph_post(path: str, **params: str) -> dict:
     body = urllib.parse.urlencode(params).encode()
     request = urllib.request.Request(f"{GRAPH}/{path.lstrip('/')}", data=body, method="POST")
     return send(request, f"POST {path}")
+
+
+def ig_login_get(path: str, token: str, **params: str) -> dict:
+    query = f"?{urllib.parse.urlencode(params)}" if params else ""
+    request = urllib.request.Request(
+        f"{IG_LOGIN_GRAPH}/{path.lstrip('/')}{query}",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    return send(request, f"IG GET {path.split('?')[0]}")
+
+
+def ig_login_post(path: str, token: str, **params) -> dict:
+    body = json.dumps(params).encode()
+    request = urllib.request.Request(
+        f"{IG_LOGIN_GRAPH}/{path.lstrip('/')}",
+        data=body,
+        method="POST",
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+    )
+    return send(request, f"IG POST {path}")
 
 
 def _upload_file(url: str, token: str, video: Path, label: str) -> None:
@@ -153,6 +176,51 @@ def post_instagram_reel(ig_user_id: str, token: str, video: Path, caption: str, 
         return PostResult(container_id=container_id)
     media_id = graph_post(f"{ig_user_id}/media_publish", creation_id=container_id, access_token=token)["id"]
     permalink = graph_get(media_id, fields="permalink", access_token=token).get("permalink")
+    return PostResult(container_id=container_id, media_id=media_id, permalink=permalink)
+
+
+def post_instagram_login_reel(ig_user_id: str, token: str, video_url: str, caption: str, *,
+                              cover_url: str | None = None, publish: bool = True,
+                              progress=print, sleep=time.sleep) -> PostResult:
+    """Publish a Reel via Instagram API with Instagram Login (graph.instagram.com).
+
+    Used for accounts authenticated with IG_ACCESS_TOKEN_* (no Facebook Page).
+    Instagram fetches the video from its public GitHub raw URL (push before posting).
+    """
+    progress("creating the Instagram Reel (Instagram Login)")
+    cover = {"cover_url": cover_url} if cover_url else {"thumb_offset": 0}
+    last_error: MetaError | None = None
+    container_id = ""
+    for attempt in range(1, IG_LOGIN_ATTEMPTS + 1):
+        container_id = ig_login_post(
+            f"{ig_user_id}/media", token, media_type="REELS", video_url=video_url,
+            caption=caption, share_to_feed=True, **cover,
+        )["id"]
+        progress(f"waiting for Instagram to fetch & process {video_url.rsplit('/', 1)[-1]} (try {attempt}/{IG_LOGIN_ATTEMPTS})")
+
+        def failure(info: dict) -> str | None:
+            if info.get("status_code") in {"ERROR", "EXPIRED"}:
+                return f"Instagram couldn't process the Reel ({info['status_code']}): {info.get('status', 'no details')}"
+            return None
+
+        try:
+            _poll(lambda: ig_login_get(container_id, token, fields="status_code,status"),
+                  lambda info: info.get("status_code") == "FINISHED",
+                  failure, "Instagram processing", sleep=sleep)
+            break
+        except MetaError as error:
+            last_error = error
+            progress(f"{error} (try {attempt} of {IG_LOGIN_ATTEMPTS})")
+            if attempt == IG_LOGIN_ATTEMPTS:
+                raise
+            sleep(UPLOAD_RETRY_SECONDS)
+    else:
+        raise last_error or MetaError("Instagram processing failed")
+    if not publish:
+        progress("checked: Instagram accepted the video (not published)")
+        return PostResult(container_id=container_id)
+    media_id = ig_login_post(f"{ig_user_id}/media_publish", token, creation_id=container_id)["id"]
+    permalink = ig_login_get(media_id, token, fields="permalink").get("permalink")
     return PostResult(container_id=container_id, media_id=media_id, permalink=permalink)
 
 

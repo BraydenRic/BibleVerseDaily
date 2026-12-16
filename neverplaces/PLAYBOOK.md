@@ -1,6 +1,21 @@
 # never.places playbook (@never.places)
 
-The multi-theme account: one account, several distinct styles in rotation
+> **REBRAND (2026-12-15 night — see `REBRAND_HANDOFF.md` for full cross-account details):**
+> Pivoted out of the flat multi-theme rotation (`9` posts, median `118` views, `0` shares) into a
+> razor-focused **Sunlit Liminal Waters & Glass Horizons Dreamcore** lane (inspired by
+> `@the.same.street`'s proven high-def bright-sky daylight formula, without duplicating suburban
+> streets).
+> - **Handle kept:** `@never.places` (`never places`) so the existing Facebook Page & TikTok stay
+>   intact with zero Meta Page-rename rejection.
+> - **Visual refresh LIVE (IG + FB Page):** New 1080×1080 avatar (`neverplaces/brand/profile.jpg` —
+>   solitary white archway standing in crystal turquoise shallow water under bright cerulean sky and
+>   sculpted cumulus clouds), new IG bio (`places you almost remember 🌊`), and all 9 old mixed-theme
+>   IG Reels cleared.
+> - **Queue & schedule:** Upgraded to **2×/day (`11:00, 17:00 PT`)**. The 7 old mixed-theme queued
+>   folders (`10–16`) were moved cleanly to `neverplaces/pre_rebrand_queue/` so no off-brand posts
+>   fire. Start new sunlit liminal-waters Reels at `neverplaces/reels/10/`.
+
+The multi-theme account (historical notes below): one account, several distinct styles in rotation
 (the user's call, 2026-12-07: "a number of different themes, not as specific"
 as The Endless Place). Style formulas and the reference research live in
 **`docs/style-library.md`**; this file holds the account's own status and

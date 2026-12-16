@@ -1,0 +1,27 @@
+{
+  "_about": "Posting settings for @offbeat.zoo (rebranded 2026-12-15 night from quranatnoon). Lane: Animal Dancing #2 — deadpan, absurd, smooth exotic animal dancers (capybaras, penguins, red pandas, ducks, frogs, otters) hitting viral dance trends via Google Flow. Instagram-only via Instagram Login tokens (reuses auto-refreshing IG_USER_ID_ISLAM / IG_ACCESS_TOKEN_ISLAM secrets; no Facebook Page or TikTok). Read by reelpost (python -m reelpost offbeatzoo ...).",
+  "posting": {
+    "instagram_username": "offbeat.zoo",
+    "auth": "instagram_login",
+    "secret_prefix": "",
+    "secrets": {
+      "IG_USER_ID": "IG_USER_ID_ISLAM",
+      "IG_ACCESS_TOKEN": "IG_ACCESS_TOKEN_ISLAM"
+    },
+    "reels_folder": "reels",
+    "video": "reel.mp4",
+    "caption": "zero thoughts, immaculate timing 🐧",
+    "facebook": false,
+    "enabled": true,
+    "ai_generated": true,
+    "schedule": {
+      "timezone": "America/Los_Angeles",
+      "post_times": [
+        "13:00",
+        "19:30"
+      ],
+      "min_hours_between_posts": 3,
+      "note": "2x/day (13:00 and 19:30 Pacific, staggered from all other accounts). Uses existing auto-refreshing Instagram Login token via graph.instagram.com + GitHub raw video_url (push reels/NN/reel.mp4 to main before posting)."
+    }
+  }
+}

@@ -40,6 +40,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # Where Instagram can fetch a Reel's cover.jpg (this repo is public).
 PUBLIC_FILES = "https://raw.githubusercontent.com/BraydenRic/BibleVerseDaily/main/"
 SECRET_KEYS = ("IG_USER_ID", "FB_PAGE_ID", "FB_PAGE_TOKEN")
+IG_LOGIN_SECRET_KEYS = ("IG_USER_ID", "IG_ACCESS_TOKEN")
+AUTH_MODES = ("facebook_page", "instagram_login")
 
 # Instagram's hard limits (Meta's media reference).
 MAX_CAPTION_CHARACTERS = 2200
@@ -62,6 +64,9 @@ class Reel:
     # (Instagram's cover_url must be a public link; the repo is public). The
     # file has to be pushed before the post runs.
     cover_url: str | None = None
+    # Public GitHub raw URL for the Reel's video file, used by instagram_login
+    # accounts (graph.instagram.com pulls Reels from a public video_url).
+    video_url: str | None = None
 
     @property
     def name(self) -> str:
@@ -83,6 +88,12 @@ class Account:
     # TikTok's AI-generated label must match how the videos are made: on for
     # the Flow (AI video) accounts, off for real 3D renders (88chimes).
     ai_generated: bool = True
+    # "facebook_page" (graph.facebook.com + rupload + optional FB Page) or
+    # "instagram_login" (graph.instagram.com using IG_ACCESS_TOKEN + video_url).
+    auth: str = "facebook_page"
+    # Optional explicit mapping from logical key (e.g. "IG_USER_ID") to exact
+    # GitHub secret / env var name (e.g. "IG_USER_ID_CHRISTIANITY").
+    secrets_map: dict[str, str] = field(default_factory=dict)
 
     @property
     def state_path(self) -> Path:
@@ -92,10 +103,18 @@ class Account:
     def env_path(self) -> Path:
         return self.folder / ".env"
 
+    def secret_key_name(self, key: str) -> str:
+        if key in self.secrets_map:
+            return self.secrets_map[key]
+        return self.secret_prefix + key
+
     def secret_names(self) -> list[str]:
         """The GitHub secret names the workflow must pass for this account."""
-        keys = SECRET_KEYS if self.facebook else ("IG_USER_ID", "FB_PAGE_TOKEN")
-        return [self.secret_prefix + key for key in keys]
+        if self.auth == "instagram_login":
+            keys = IG_LOGIN_SECRET_KEYS
+        else:
+            keys = SECRET_KEYS if self.facebook else ("IG_USER_ID", "FB_PAGE_TOKEN")
+        return [self.secret_key_name(key) for key in keys]
 
 
 def load_account(name: str, root: Path = REPO_ROOT) -> Account:
@@ -106,23 +125,33 @@ def load_account(name: str, root: Path = REPO_ROOT) -> Account:
     posting = json.loads(path.read_text()).get("posting")
     if not posting:
         raise AccountError(f"{path} has no \"posting\" section, so reelpost doesn't handle it")
-    missing = [key for key in ("instagram_username", "secret_prefix", "video", "caption") if not posting.get(key)]
+    auth = posting.get("auth", "facebook_page")
+    if auth not in AUTH_MODES:
+        raise AccountError(f"{path} \"posting.auth\" must be one of {', '.join(AUTH_MODES)}")
+    secrets_map = dict(posting.get("secrets") or {})
+    required = ["instagram_username", "video", "caption"]
+    if not secrets_map:
+        required.append("secret_prefix")
+    missing = [key for key in required if not posting.get(key)]
     if missing:
         raise AccountError(f"{path} \"posting\" is missing: {', '.join(missing)}")
     schedule = posting.get("schedule", {})
+    default_facebook = False if auth == "instagram_login" else True
     account = Account(
         name=name,
         folder=folder,
         instagram_username=posting["instagram_username"],
-        secret_prefix=posting["secret_prefix"],
+        secret_prefix=posting.get("secret_prefix", ""),
         reels_folder=folder / posting.get("reels_folder", "reels"),
         # One name, or a list rotated across the Reels (e.g. alternating sounds).
         video_names=tuple(posting["video"]) if isinstance(posting["video"], list) else (posting["video"],),
         caption=posting["caption"],
-        facebook=bool(posting.get("facebook", True)),
+        facebook=bool(posting.get("facebook", default_facebook)),
         # Off unless switched on, so a new account never starts posting by surprise.
         enabled=posting.get("enabled") is True,
         ai_generated=posting.get("ai_generated", True) is not False,
+        auth=auth,
+        secrets_map=secrets_map,
         schedule={"timezone": schedule.get("timezone", "America/Los_Angeles"),
                   "post_times": schedule.get("post_times", ["12:00"]),
                   "min_hours_between_posts": schedule.get("min_hours_between_posts", 3)},
@@ -169,9 +198,11 @@ def read_secrets(account: Account, environ: dict[str, str] | None = None) -> dic
             key, value = line.split("=", 1)
             # Tolerate pasted quotes and stray spaces, the most common paste slips.
             values[key.strip()] = value.strip().strip("'\"")
-    for key in SECRET_KEYS:
-        if environ.get(account.secret_prefix + key):
-            values[key] = environ[account.secret_prefix + key]
+    keys = IG_LOGIN_SECRET_KEYS if account.auth == "instagram_login" else SECRET_KEYS
+    for key in keys:
+        env_name = account.secret_key_name(key)
+        if environ.get(env_name):
+            values[key] = environ[env_name]
     return values
 
 
@@ -232,4 +263,7 @@ def load_reel(account: Account, folder: Path) -> Reel | None:
     if cover.is_file():
         relative = f"{account.folder.name}/{folder.relative_to(account.folder).as_posix()}/cover.jpg"
         cover_url = PUBLIC_FILES + relative
-    return Reel(folder=folder, video=video, caption=caption, not_before=not_before, cover_url=cover_url)
+    video_relative = f"{account.folder.name}/{video.relative_to(account.folder).as_posix()}"
+    video_url = PUBLIC_FILES + video_relative
+    return Reel(folder=folder, video=video, caption=caption, not_before=not_before,
+                cover_url=cover_url, video_url=video_url)

@@ -1,0 +1,27 @@
+{
+  "_about": "Posting settings for @past.the.hill (rebranded 2026-12-15 night from gitaatnoon). Lane: Dreamcore #2 — sunlit skyward meadows, alpine green cliffs, solitary impossible pastel structures & staircases against bright summer blue skies and towering clouds (inspired by @the.same.street's proven high-def daylight formula, distinct from suburban streets and @never.places' coastal waters). Instagram-only via Instagram Login tokens (reuses auto-refreshing IG_USER_ID_HINDUISM / IG_ACCESS_TOKEN_HINDUISM secrets; no Facebook Page or TikTok). Read by reelpost (python -m reelpost pastthehill ...).",
+  "posting": {
+    "instagram_username": "past.the.hill",
+    "auth": "instagram_login",
+    "secret_prefix": "",
+    "secrets": {
+      "IG_USER_ID": "IG_USER_ID_HINDUISM",
+      "IG_ACCESS_TOKEN": "IG_ACCESS_TOKEN_HINDUISM"
+    },
+    "reels_folder": "reels",
+    "video": "reel.mp4",
+    "caption": "somewhere past the last hill ☁️",
+    "facebook": false,
+    "enabled": true,
+    "ai_generated": true,
+    "schedule": {
+      "timezone": "America/Los_Angeles",
+      "post_times": [
+        "11:30",
+        "17:30"
+      ],
+      "min_hours_between_posts": 3,
+      "note": "2x/day (11:30 and 17:30 Pacific, staggered from all other accounts). Uses existing auto-refreshing Instagram Login token via graph.instagram.com + GitHub raw video_url (push reels/NN/reel.mp4 to main before posting)."
+    }
+  }
+}

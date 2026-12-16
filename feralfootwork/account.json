@@ -1,0 +1,27 @@
+{
+  "_about": "Posting settings for @feral.footwork (rebranded 2026-12-15 night from bibleatnoon). Lane: Animal Dancing #1 — high-energy street, hip-hop, and viral choreography with real human dancers replaced by expressive hyper-real animals via Google Flow. Instagram-only via Instagram Login tokens (reuses auto-refreshing IG_USER_ID_CHRISTIANITY / IG_ACCESS_TOKEN_CHRISTIANITY secrets; no Facebook Page or TikTok). Read by reelpost (python -m reelpost feralfootwork ...).",
+  "posting": {
+    "instagram_username": "feral.footwork",
+    "auth": "instagram_login",
+    "secret_prefix": "",
+    "secrets": {
+      "IG_USER_ID": "IG_USER_ID_CHRISTIANITY",
+      "IG_ACCESS_TOKEN": "IG_ACCESS_TOKEN_CHRISTIANITY"
+    },
+    "reels_folder": "reels",
+    "video": "reel.mp4",
+    "caption": "untrained, still on beat 🐾",
+    "facebook": false,
+    "enabled": true,
+    "ai_generated": true,
+    "schedule": {
+      "timezone": "America/Los_Angeles",
+      "post_times": [
+        "10:30",
+        "16:30"
+      ],
+      "min_hours_between_posts": 3,
+      "note": "2x/day (10:30 and 16:30 Pacific, staggered from all other accounts). Uses existing auto-refreshing Instagram Login token via graph.instagram.com + GitHub raw video_url (push reels/NN/reel.mp4 to main before posting)."
+    }
+  }
+}

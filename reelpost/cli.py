@@ -28,7 +28,8 @@ from pathlib import Path
 from .account import (REPO_ROOT, SECRET_KEYS, Account, AccountError, default_video_name, discover_accounts,
                       load_account, load_reel,
                       read_secrets, reel_folders, write_secrets)
-from .meta import MetaError, find_page_for, post_facebook_reel, post_instagram_reel, token_expiry
+from .meta import (MetaError, find_page_for, post_facebook_reel, post_instagram_login_reel,
+                   post_instagram_reel, token_expiry)
 from . import tiktok_studio
 from .schedule import is_due, load_state, next_slot, posted_folders, record_extra, record_post
 
@@ -58,7 +59,7 @@ def _next_reel(account: Account, now: datetime | None = None):
 def _require(values: dict[str, str], account: Account, *keys: str) -> list[str]:
     missing = [key for key in keys if not values.get(key)]
     if missing:
-        names = ", ".join(account.secret_prefix + key for key in missing)
+        names = ", ".join(account.secret_key_name(key) for key in missing)
         raise AccountError(f"missing {', '.join(missing)}: set them in {account.env_path} or as secrets {names}")
     return [values[key] for key in keys]
 
@@ -108,8 +109,11 @@ def _wait(args: argparse.Namespace, now: datetime | None = None, sleep=time.slee
         if not account.enabled:
             continue
         if is_due(load_state(account.state_path), account.schedule, now=now)[0]:
-            print(f"{name}: a slot is open now, no wait")
-            return 0
+            if _next_reel(account, now)[0] is not None:
+                print(f"{name}: a slot is open now, no wait")
+                return 0
+            print(f"{name}: slot open now, but nothing ready; skipping wait check")
+            continue
         slot = next_slot(account.schedule, now)
         if _next_reel(account, slot)[0] is None:
             print(f"{name}: nothing ready for {slot:%b %d %H:%M}, not waiting for it")
@@ -159,12 +163,17 @@ def _post(account: Account, folder: Path, args: argparse.Namespace) -> int:
         print(f"error: {folder} has no {default_video_name(account, folder)}", file=sys.stderr)
         return 1
     secrets = read_secrets(account)
-    ig_user_id, token = _require(secrets, account, "IG_USER_ID", "FB_PAGE_TOKEN")
     print(f"@{account.instagram_username}: {reel.name} ({reel.video.name})")
     print("caption:\n  " + reel.caption.replace("\n", "\n  "))
     print(f"cover: {reel.cover_url or 'first frame (no cover.jpg)'}")
-    result = post_instagram_reel(ig_user_id, token, reel.video, reel.caption, cover_url=reel.cover_url,
-                                 publish=not args.check)
+    if account.auth == "instagram_login":
+        ig_user_id, token = _require(secrets, account, "IG_USER_ID", "IG_ACCESS_TOKEN")
+        result = post_instagram_login_reel(ig_user_id, token, reel.video_url, reel.caption,
+                                           cover_url=reel.cover_url, publish=not args.check)
+    else:
+        ig_user_id, token = _require(secrets, account, "IG_USER_ID", "FB_PAGE_TOKEN")
+        result = post_instagram_reel(ig_user_id, token, reel.video, reel.caption, cover_url=reel.cover_url,
+                                     publish=not args.check)
     if args.check:
         return 0
     # Instagram is recorded before Facebook is tried, so a Facebook problem can
@@ -235,13 +244,17 @@ def _connect(account: Account, args: argparse.Namespace) -> int:
 
 def _push_secrets(account: Account, args: argparse.Namespace) -> int:
     values = read_secrets(account, environ={})
-    keys = [name.removeprefix(account.secret_prefix) for name in account.secret_names()]
+    if account.auth == "instagram_login":
+        keys = ("IG_USER_ID", "IG_ACCESS_TOKEN")
+    else:
+        keys = SECRET_KEYS if account.facebook else ("IG_USER_ID", "FB_PAGE_TOKEN")
     _require(values, account, *keys)
     for key in keys:
+        secret_name = account.secret_key_name(key)
         # The value goes through stdin, never the command line or the log.
-        subprocess.run(["gh", "secret", "set", account.secret_prefix + key], input=values[key].encode(),
+        subprocess.run(["gh", "secret", "set", secret_name], input=values[key].encode(),
                        check=True, cwd=REPO_ROOT, stdout=subprocess.DEVNULL)
-        print(f"set {account.secret_prefix + key}")
+        print(f"set {secret_name}")
     return 0
 
 

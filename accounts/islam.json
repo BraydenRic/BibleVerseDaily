@@ -1,6 +1,6 @@
 {
   "id": "islam",
-  "enabled": true,
+  "enabled": false,
   "tradition": "islam",
   "start_date": "2026-10-20",
   "plans": [

@@ -391,3 +391,103 @@ def test_instagram_gives_up_without_publishing(monkeypatch, tmp_path):
     with pytest.raises(meta.UploadRejected):
         post()
     assert calls == {"containers": meta.UPLOAD_ATTEMPTS, "published": []}
+
+
+# ---- Instagram Login auth (graph.instagram.com + public video_url) -------------
+
+def test_instagram_login_account_uses_explicit_secrets_and_posts_without_facebook(tmp_path, monkeypatch, capsys):
+    folder = make_account(
+        tmp_path,
+        instagram_username="feral.footwork",
+        auth="instagram_login",
+        secret_prefix="",
+        secrets={"IG_USER_ID": "IG_USER_ID_CHRISTIANITY", "IG_ACCESS_TOKEN": "IG_ACCESS_TOKEN_CHRISTIANITY"},
+    )
+    add_reel(folder, "01")
+    (folder / "reels" / "01" / "cover.jpg").write_bytes(b"jpeg")
+    account = load_account("dreamy", tmp_path)
+    assert account.auth == "instagram_login"
+    assert account.facebook is False
+    assert account.secret_names() == ["IG_USER_ID_CHRISTIANITY", "IG_ACCESS_TOKEN_CHRISTIANITY"]
+
+    monkeypatch.setenv("IG_USER_ID_CHRISTIANITY", "17841458868136012")
+    monkeypatch.setenv("IG_ACCESS_TOKEN_CHRISTIANITY", "ig-login-secret")
+    monkeypatch.setattr(cli, "load_account", lambda name: load_account(name, tmp_path))
+
+    calls = []
+
+    def ig_post(path, token, **params):
+        calls.append(("post", path, token, params))
+        if path.endswith("/media"):
+            return {"id": "igc1"}
+        if path.endswith("/media_publish"):
+            return {"id": "igm1"}
+        return {}
+
+    def ig_get(path, token, **params):
+        calls.append(("get", path, token, params))
+        if params.get("fields") == "status_code,status":
+            return {"status_code": "FINISHED"}
+        if params.get("fields") == "permalink":
+            return {"permalink": "https://www.instagram.com/reel/iglogin1/"}
+        return {}
+
+    monkeypatch.setattr(meta, "ig_login_post", ig_post)
+    monkeypatch.setattr(meta, "ig_login_get", ig_get)
+
+    assert cli.main(["dreamy", "next", "--check"]) == 0
+    assert not any(c[1].endswith("/media_publish") for c in calls)
+    assert not (folder / "state.json").exists()
+
+    assert cli.main(["dreamy", "next"]) == 0
+    create = next(c for c in calls if c[0] == "post" and c[1].endswith("/media"))
+    assert create[3]["video_url"] == (
+        "https://raw.githubusercontent.com/BraydenRic/BibleVerseDaily/main/dreamy/reels/01/reel.mp4")
+    assert create[3]["cover_url"] == (
+        "https://raw.githubusercontent.com/BraydenRic/BibleVerseDaily/main/dreamy/reels/01/cover.jpg")
+    state = load_state(folder / "state.json")
+    assert state["posted"][0]["permalink"] == "https://www.instagram.com/reel/iglogin1/"
+    assert "facebook" not in state["posted"][0]
+    assert "ig-login-secret" not in capsys.readouterr().out
+
+
+def test_instagram_login_retries_transient_processing_error(monkeypatch):
+    attempts = {"n": 0}
+
+    def ig_post(path, token, **params):
+        if path.endswith("/media"):
+            attempts["n"] += 1
+            return {"id": f"c{attempts['n']}"}
+        return {"id": "m_ok"}
+
+    def ig_get(path, token, **params):
+        if params.get("fields") == "permalink":
+            return {"permalink": "https://www.instagram.com/reel/ok/"}
+        return {"status_code": "ERROR" if path == "c1" else "FINISHED", "status": "fetch retry"}
+
+    monkeypatch.setattr(meta, "ig_login_post", ig_post)
+    monkeypatch.setattr(meta, "ig_login_get", ig_get)
+    res = meta.post_instagram_login_reel("ig1", "tok", "https://example.com/r.mp4", "cap",
+                                         progress=lambda m: None, sleep=lambda s: None)
+    assert res.permalink == "https://www.instagram.com/reel/ok/"
+    assert attempts["n"] == 2
+
+
+def test_wait_ignores_open_slot_on_empty_account(tmp_path, monkeypatch):
+    empty = make_account(tmp_path, schedule={"timezone": "America/Los_Angeles", "post_times": ["10:30"],
+                                             "min_hours_between_posts": 3})
+    ready = tmp_path / "readyacct"
+    (ready / "reels").mkdir(parents=True)
+    (ready / "account.json").write_text(json.dumps({"posting": {
+        "instagram_username": "ready.test", "secret_prefix": "READY_", "video": "reel.mp4",
+        "caption": "ok", "enabled": True,
+        "schedule": {"timezone": "America/Los_Angeles", "post_times": ["12:00"], "min_hours_between_posts": 3},
+    }}))
+    add_reel(ready, "01")
+
+    monkeypatch.setattr(cli, "discover_accounts", lambda: ["dreamy", "readyacct"])
+    monkeypatch.setattr(cli, "load_account", lambda name: load_account(name, tmp_path))
+    slept = []
+    args = cli.argparse.Namespace(up_to=330)
+    assert cli._wait(args, now=at(16, 11, 30), sleep=slept.append) == 0
+    assert slept == [30 * 60 + 30]

@@ -1,14 +1,14 @@
-# Handoff: what is in progress (updated 2026-12-15 22:50 Pacific)
+# Handoff: what is in progress (updated 2026-12-15 late night Pacific)
 
-> **2026-12-15 Night Summary (all clean, queued & verified):**
-> - **@88chimes LIVE on IG, FB & TikTok (Reels `01–06`):** All 6 live posts (including `05` Xmas Tree Bells and `06` Doubling Balls) have their IG, FB, and TikTok URLs recorded in `88chimes/state.json`.
-> - **@88chimes TikTok PERMANENTLY UNLOCKED via Buffer Free:** TikTok Studio desktop web silently drops `@88chimes` posts even on `"Post now"` / Incognito (`POST /tiktok/web/project/post/v1/` returns `status_code: 0`, then deletes the item ~2 s later), while the account itself is healthy. Connected `@88chimes` to **Buffer Free** (official TikTok Content Posting API, channel `6b222fcdb77058c040e11d87`, schedule `12:00 / 16:00 / 20:00 PT`; login in `HANDOFF.private.md`). **Reels `07–16` (10/10 free rolling slots)** are scheduled in Buffer (`Dec 16 12:00` – `Dec 19 12:00 PT`), matching IG & FB slot-for-slot. Full repeatable Buffer upload recipe: `88chimes/PLAYBOOK.md`.
-> - **@88chimes IG + FB Queue Stacked Through Dec 23 (`22 Reels`, `07–28` at `12:00 / 16:00 / 20:00 PT`):**
->   - `07–22`: owner-approved 3D Cycles lab renders (`bell` v2, `shatter`, `gravity`, `race`, `grow`, `magnet`, `escape`, `sides`, `infect`, `moonlight`, `domino`, `laser`, `canon`, `survive`, `orbit`, `wave`).
->   - `23`: longer 3D `Moonlight Sonata v2` harp (`Dec 21 16:00`).
->   - `24–28`: **Elevated-2.5D Studio** batch (`Sword vs Spear`, `Growing Ball Gap Trap`, `Red Grows vs Blue Shrinks`, `Axe vs Daggers 1-HP Clutch`, `1 Red vs 60 Blue Infection`; `Dec 21 20:00` – `Dec 23 12:00`). Additional staged Batch 2 scripts ready to render anytime: `double_2d`, `sync_2d`, `laser_2d` (plus Batch 1 prototypes in `88chimes/lab/`).
-> - **Cleanup complete:** Dropped History documentary pilot (removed from git, `~/88lab`, and Downloads), deleted all temp render frames and Downloads copies from this session, stopped stale overnight daemons & `tiktok-serve`. GPU is 100% idle.
-> - **Next action needed for `@88chimes`:** Around **Dec 17–19**, as Buffer slots free up, queue **Reels `17–28`** (`Dec 19 16:00` – `Dec 23 12:00 PT`) into Buffer Free using the GitHub-raw `DataTransfer` recipe in `88chimes/PLAYBOOK.md`.
+> **2026-12-15 Late Night Rebrand & 2×/day Upgrade — FULL DETAILS IN `REBRAND_HANDOFF.md`:**
+> - **4 Accounts Fully Rebranded LIVE & Wired to `reelpost` at 2×/day:**
+>   1. **`@feral.footwork`** (`feralfootwork/`, ex-`bibleatnoon`): **Animal Dancing #1** (street/hype), `10:30 / 16:30 PT` (IG-only via `instagram_login`).
+>   2. **`@offbeat.zoo`** (`offbeatzoo/`, ex-`quranatnoon`): **Animal Dancing #2** (deadpan/smooth/exotic), `13:00 / 19:30 PT` (IG-only via `instagram_login`).
+>   3. **`@never.places`** (`neverplaces/`, handle kept): **Dreamcore #1** (sunlit liminal waters & glass horizons), `11:00 / 17:00 PT` (IG + FB Page avatar refreshed, old mixed-theme Reels parked in `neverplaces/pre_rebrand_queue/`).
+>   4. **`@past.the.hill`** (`pastthehill/`, ex-`gitaatnoon`): **Dreamcore #2** (sunlit skyward meadows & solitary horizons), `11:30 / 17:30 PT` (IG-only via `instagram_login`).
+> - **Old scripture posting disabled** (`accounts/{christianity,islam,hinduism}.json` set to `"enabled": false`); weekly token refresh (`refresh-token.yml`) stays active so `IG_ACCESS_TOKEN_*` tokens never expire.
+> - **ALL active accounts now post ≥ 2×/day** (staggered across the day): `@the.endless.place` upgraded to `12:30 / 18:30 PT` (`10–16` now run through **Dec 19 12:30 PT**).
+> - **@88chimes LIVE on IG, FB & TikTok (Reels `01–06`):** All 6 links recorded in `88chimes/state.json`. IG + FB queued `07–28` (`3×/day` through **Dec 23 12:00 PT**); TikTok queued `07–16` (`10/10` rolling slots through **Dec 19 12:00 PT**) in **Buffer Free** (`88chimes/PLAYBOOK.md`). Next Buffer top-up (`17–28`) starting ~Dec 17–19.
 
 For the AI agent taking over from Claude. You have this repo but not the chat. The owner is moving
 to you because the Claude subscription is ending; they talk by voice, so requests can be loose.
@@ -28,10 +28,13 @@ The goal is growth from short videos that people watch to the end and send to fr
 |---|---|---|---|---|
 | Soft Spots (`softspots/`) | "pick one" choice Reels | 12:00, 19:00 | Dec 28 (`26` ready) | Dec 26 12:00 |
 | The Same Street (`samestreet/`) | clean, uniform dreamcore; **best performer** | 12:00, 18:00 | Dec 24 18:00 (`18` ready) | Dec 24 18:00 |
-| The Endless Place (`endlessplace/`) | dreamcore worlds | 12:00 | Dec 22 12:00 (`7` ready) | Dec 22 |
-| never.places (`neverplaces/`) | many themes | 12:00 | Dec 22 12:00 (`7` ready) | Dec 22 |
+| The Endless Place (`endlessplace/`) | dreamcore worlds | **12:30, 18:30** | **Dec 19 12:30** (`7` ready) | Dec 22 (1×/day) |
 | **88chimes (`88chimes/`)** | satisfying 3D + Elevated-2.5D Blender | 12:00, 16:00, 20:00 | **Dec 23 12:00 (`22` ready, `07–28`)** | **Dec 19 12:00 (`10/10` in Buffer, `07–16`)** |
-| Scripture accounts | daily verses, automatic | daily | about a year | none |
+| **Feral Footwork (`feralfootwork/`)** | Animal Dancing #1 (street/hype, ex-`bibleatnoon`) | **10:30, 16:30** | Ready for Reel `01` (IG-only) | none |
+| **Offbeat Zoo (`offbeatzoo/`)** | Animal Dancing #2 (deadpan/exotic, ex-`quranatnoon`) | **13:00, 19:30** | Ready for Reel `01` (IG-only) | none |
+| **never.places (`neverplaces/`)** | Dreamcore #1 (sunlit liminal waters) | **11:00, 17:00** | Ready for Reel `10` (IG + FB) | Dec 22 (pre-rebrand) |
+| **past the hill (`pastthehill/`)** | Dreamcore #2 (sunlit skyward meadows, ex-`gitaatnoon`) | **11:30, 17:30** | Ready for Reel `01` (IG-only) | none |
+| Scripture (`dailyverse/`) | retired Dec 15 night (accounts rebranded above) | disabled | off (`refresh-token.yml` stays active) | none |
 
 The owner said not to worry about the scripture accounts. All 4 `reelpost` accounts + Soft Spots were verified caught up on Dec 15 night (zero overdue slots).
 

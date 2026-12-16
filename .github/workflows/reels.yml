@@ -25,7 +25,7 @@ on:
   push:
     # Run the tests when the video accounts change. Pushes never post.
     branches: [main]
-    paths: ["reelpost/**", "endlessplace/**", ".github/workflows/reels.yml"]
+    paths: ["reelpost/**", "*/account.json", ".github/workflows/reels.yml"]
 
 permissions:
   contents: write   # save each account's state.json after a post
@@ -100,6 +100,12 @@ jobs:
           CHIMES88_IG_USER_ID: ${{ secrets.CHIMES88_IG_USER_ID }}
           CHIMES88_FB_PAGE_ID: ${{ secrets.CHIMES88_FB_PAGE_ID }}
           CHIMES88_FB_PAGE_TOKEN: ${{ secrets.CHIMES88_FB_PAGE_TOKEN }}
+          IG_USER_ID_CHRISTIANITY: ${{ secrets.IG_USER_ID_CHRISTIANITY }}
+          IG_ACCESS_TOKEN_CHRISTIANITY: ${{ secrets.IG_ACCESS_TOKEN_CHRISTIANITY }}
+          IG_USER_ID_ISLAM: ${{ secrets.IG_USER_ID_ISLAM }}
+          IG_ACCESS_TOKEN_ISLAM: ${{ secrets.IG_ACCESS_TOKEN_ISLAM }}
+          IG_USER_ID_HINDUISM: ${{ secrets.IG_USER_ID_HINDUISM }}
+          IG_ACCESS_TOKEN_HINDUISM: ${{ secrets.IG_ACCESS_TOKEN_HINDUISM }}
           ACCOUNTS: ${{ steps.due.outputs.accounts }}
           MODE: ${{ inputs.mode || 'scheduled' }}
         run: |

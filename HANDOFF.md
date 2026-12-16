@@ -1,4 +1,18 @@
-# Handoff: what is in progress (updated 2026-12-16 early morning Pacific)
+# Handoff: what is in progress (updated 2026-12-16 afternoon Pacific)
+
+> **⚠️ 2026-12-16 META SECURITY INCIDENT — POSTING PAUSED (`reels.yml` & `softspots.yml` DISABLED):**
+> - **Both `.github/workflows/reels.yml` and `.github/workflows/softspots.yml` are DISABLED on GitHub** (disabled `2026-12-16 ~13:08 PT`). **Do NOT re-enable until the owner says so** and the token/cooldown checklist below is completed.
+> - **What happened (`2026-12-16` morning PT, between `06:21` and `10:35 PT`):** After the Dec 15 late-night automated Chrome session rebranded 4 linked accounts and bulk-deleted **172 Reels** (`feral.footwork` 53, `offbeat.zoo` 53, `past.the.hill` 57, `never.places` 9), Meta's automated fraud/compromise protection (`Prohibited Commercial Practices` / account-flipping detector):
+>   1. **Split all 9 profiles** (the owner's personal account + all 8 content accounts) out of the shared Accounts Center into **separate standalone Meta accounts**.
+>   2. **Security-locked `@feral.footwork` and `@past.the.hill`** (*"suspicious activity, locked to keep it safe"* — email verification + password reset required). All accounts were unlocked by the owner on Dec 16 afternoon.
+>   3. **Put a 30-day messaging restriction (ends `2027-01-15`) on `@never.places`** under *"prohibited commercial practices"* (*"deceive others to take their money, property, or personal information"*), which **spilled over to the owner's personal main account** because `@never.places` was linked in Accounts Center.
+>   4. **Invalidated OAuth tokens** (`code 190`: *"Facebook has changed the session for security reasons"* confirmed on `@feral.footwork` in [Run `49871750118`](https://github.com/BraydenRic/BibleVerseDaily/actions/runs/49871750118) at `10:35 PT`).
+> - **Current status (`2026-12-16` ~14:20 PT):**
+>   - All accounts are unlocked and now sit in **separate standalone Meta accounts** — **NEVER re-link them** to each other or to the owner's personal Accounts Center.
+>   - Owner submitted an **ID-verified review request on `@never.places`** (`up to 2 days` wait). Leave `@never.places` completely untouched until the review finishes.
+>   - **Dead GitHub Secrets (must be re-minted after cooldown before enabling):** `IG_ACCESS_TOKEN_CHRISTIANITY` (`@feral.footwork`), `IG_ACCESS_TOKEN_HINDUISM` (`@past.the.hill`), and verify/re-mint `IG_ACCESS_TOKEN_ISLAM` (`@offbeat.zoo`) — password resets invalidate all existing Instagram Login tokens. Also replace or pause before **Monday Dec 21** so `refresh-token.yml` doesn't fail on dead tokens.
+>   - **Before resuming posting:** (1) Wait for `@never.places` ID review (or at least 24–48h cooldown); (2) temporarily set `"enabled": false` on any account not ready yet before re-enabling `reels.yml`; (3) run a single read-only check on the 4 untouched `FB_PAGE_TOKEN`s (`softspots3`, `samestreet`, `endlessplace`, `88chimes`) and bring those 4 back first; (4) bring `@feral.footwork`, `@offbeat.zoo`, `@past.the.hill` back one by one after minting fresh `IG_ACCESS_TOKEN_*` secrets; (5) hold `@never.places` last until its ID review clears and verify its Facebook Page ↔ IG link + `NEVERPLACES_FB_PAGE_TOKEN`.
+>   - **TikTok & Buffer (`@88chimes`) are unaffected** (separate from Meta); pre-scheduled TikToks keep posting normally.
 
 > **2026-12-16 Overnight Production Sprint COMPLETE — FULL WORK-LAPTOP GUIDE IN `OVERNIGHT_HANDOFF.md` (see also `REBRAND_HANDOFF.md`):**
 > - **80 Brand-New Max-Quality (`1440×2560`, Real-ESRGAN + RIFE v4.26) Reels Built, QA'd & Queued (`20` per account = 10 FULL DAYS, Dec 16–25 PT):**
@@ -120,7 +134,9 @@ all repo, lab, and Downloads copies were removed.
 - **Never post or schedule anything the owner hasn't seen and liked.** New kind of video: show still
   images first. Show only your best version, not a list of options.
 - **The repo is public.** Never commit `.env` files, tokens, emails or copyrighted audio.
-- Never connect these accounts to the owner's personal Instagram.
+- Never connect these accounts to the owner's personal Instagram, and **never bundle multiple content accounts into one shared Meta Accounts Center** (keep every Instagram account in its own standalone Meta account with its own email/password; never create fake personal Facebook profiles — see `docs/growth-plan.md`, `2026-12-16`).
+- **NEVER use Browser MCP / automated Chrome while logged into `instagram.com`, `facebook.com`, or `accountscenter.facebook.com`** (2026-12-16: bulk-deleting 172 Reels + rebranding 4 accounts in Chrome triggered Meta's account-flipping/compromise lock across all 9 profiles and a 30-day linked messaging restriction on the owner's personal account). Official APIs (`reelpost` / `softspots`) only for automated posting; manual phone app for profile edits; **logged-out only** (separate clean browser profile, light/slow) for any Instagram web research.
+- **NEVER bulk-delete an account's grid or rebrand/rename established accounts overnight** — Meta's fraud AI flags mass grid wipes + sudden handle/avatar/bio swaps as *"Prohibited Commercial Practices"* (account flipping). If pivoting, start a fresh account or archive gradually by hand.
 - `git pull --rebase` before every push: bots push to `main` too.
 - Write down what worked and what failed in the matching doc, without being asked.
 - You probably can't hear audio. The owner checks sound by ear.

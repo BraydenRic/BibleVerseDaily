@@ -1,5 +1,7 @@
 # never.places playbook (@never.places)
 
+> **⚠️ 2026-12-16 STATUS — ON HOLD (ID REVIEW PENDING):** After the Dec 15 night rebrand + 172-Reel bulk delete across 4 accounts in Chrome, Meta split all 9 profiles into separate Meta accounts and placed a 30-day messaging restriction (ends `2027-01-15`, *"prohibited commercial practices"*) on `@never.places`, which spilled onto the owner's personal account via Accounts Center. Owner reset `@never.places`'s password, recovered access (now in its own standalone Meta account — **never re-link**), and submitted an **ID-verified review** (`up to 2 days`). Both `reels.yml` and `softspots.yml` are paused on GitHub. **Leave `@never.places` untouched until the ID review finishes**, then verify Facebook Page ↔ Instagram link (`Settings → Linked accounts → Instagram`) and `NEVERPLACES_FB_PAGE_TOKEN` before resuming.
+
 > **REBRAND (2026-12-15 night — see `REBRAND_HANDOFF.md` for full cross-account details):**
 > Pivoted out of the flat multi-theme rotation (`9` posts, median `118` views, `0` shares) into a
 > razor-focused **Sunlit Liminal Waters & Glass Horizons Dreamcore** lane (inspired by

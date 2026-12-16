@@ -1,5 +1,7 @@
 # Rebrand & 2×/Day Upgrade Handoff (`REBRAND_HANDOFF.md`)
 
+> **⚠️ 2026-12-16 UPDATE (POSTING PAUSED — READ `HANDOFF.md` FIRST):** The late-night bulk deletion of 172 Reels + 4-account rebrand in Chrome triggered Meta's account-flipping/compromise protection the next morning: all 9 profiles were split into separate Meta accounts, `@feral.footwork` and `@past.the.hill` were security-locked (all accounts unlocked Dec 16 afternoon), `@never.places` received a 30-day *"prohibited commercial practices"* messaging restriction (spilled to the personal account; ID-verified review submitted, up to 2 days), and `IG_ACCESS_TOKEN_{CHRISTIANITY,ISLAM,HINDUISM}` were invalidated (`code 190`). Both `reels.yml` and `softspots.yml` are currently **disabled** on GitHub. Do not re-enable until cooldown/review clears and dead tokens are re-minted. **Never repeat bulk deletes or logged-in browser automation on Instagram/Meta.**
+
 **Completed:** 2026-12-15 late night Pacific — **ALL 4 account rebrands are 100% LIVE on Instagram, ALL old off-brand grids are wiped clean, ALL 3 repurposed scripture accounts are wired into `reelpost` + `.github/workflows/reels.yml`, and EVERY active account in the repo now posts at least 2×/day on staggered schedules.**
 
 This document is written specifically for the viral Reel generation session taking over content production & scheduling for these accounts.

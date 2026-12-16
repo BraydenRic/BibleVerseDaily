@@ -1,5 +1,7 @@
 # Overnight Production Handoff (2026-12-16 — Ready for Work Laptop)
 
+> **⚠️ 2026-12-16 AFTERNOON STATUS — POSTING PAUSED (`reels.yml` & `softspots.yml` DISABLED):** All 80 queued Reels (`feralfootwork/01–20`, `offbeatzoo/01–20`, `neverplaces/10–29`, `pastthehill/01–20`) are intact in git, **but automatic posting is paused** following this morning's Meta security split/restriction triggered by last night's 172-Reel bulk delete & 4-account rebrand. See the top of **`HANDOFF.md`** before re-enabling workflows: `@never.places` has an ID-verified review pending (up to 2 days), and `IG_ACCESS_TOKEN_{CHRISTIANITY,ISLAM,HINDUISM}` must be re-minted after password resets (`code 190` confirmed on `@feral.footwork` in Run `49871750118`).
+
 Everything from the overnight production sprint is **built, visually QA'd, audited (`80/80` zero-error `ffprobe` + `PIL` + `pytest`), committed, and pushed to `origin/main`**. You can safely shut down the home PC and run everything from your work laptop with `git pull origin main`.
 
 ## 1. Executive Summary

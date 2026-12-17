@@ -5,9 +5,9 @@
     "secret_prefix": "NEVERPLACES_",
     "reels_folder": "reels",
     "video": "reel.mp4",
-    "caption": "places you almost remember 🌊",
+    "caption": "places you almost remember \ud83c\udf0a",
     "facebook": true,
-    "enabled": true,
+    "enabled": false,
     "schedule": {
       "timezone": "America/Los_Angeles",
       "post_times": [

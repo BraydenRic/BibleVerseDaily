@@ -1,5 +1,5 @@
 {
-  "_about": "Posting settings for @past.the.hill (rebranded 2026-12-15 night from gitaatnoon). Lane: Dreamcore #2 — sunlit skyward meadows, alpine green cliffs, solitary impossible pastel structures & staircases against bright summer blue skies and towering clouds (inspired by @the.same.street's proven high-def daylight formula, distinct from suburban streets and @never.places' coastal waters). Instagram-only via Instagram Login tokens (reuses auto-refreshing IG_USER_ID_HINDUISM / IG_ACCESS_TOKEN_HINDUISM secrets; no Facebook Page or TikTok). Read by reelpost (python -m reelpost pastthehill ...).",
+  "_about": "Posting settings for @past.the.hill (rebranded 2026-12-15 night from gitaatnoon). Lane: Dreamcore #2 \u2014 sunlit skyward meadows, alpine green cliffs, solitary impossible pastel structures & staircases against bright summer blue skies and towering clouds (inspired by @the.same.street's proven high-def daylight formula, distinct from suburban streets and @never.places' coastal waters). Instagram-only via Instagram Login tokens (reuses auto-refreshing IG_USER_ID_HINDUISM / IG_ACCESS_TOKEN_HINDUISM secrets; no Facebook Page or TikTok). Read by reelpost (python -m reelpost pastthehill ...).",
   "posting": {
     "instagram_username": "past.the.hill",
     "auth": "instagram_login",
@@ -10,9 +10,9 @@
     },
     "reels_folder": "reels",
     "video": "reel.mp4",
-    "caption": "somewhere past the last hill ☁️",
+    "caption": "somewhere past the last hill \u2601\ufe0f",
     "facebook": false,
-    "enabled": true,
+    "enabled": false,
     "ai_generated": true,
     "schedule": {
       "timezone": "America/Los_Angeles",

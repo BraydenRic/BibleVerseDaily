@@ -21,7 +21,7 @@ Rebranded **2026-12-15 night** from `quranatnoon` (IG ID `17841417122041875`; ol
   4. Verify with `python3 -m reelpost offbeatzoo queue` and `python3 -m pytest -q reelpost`.
   5. Optional dry run: `gh workflow run reels.yml -f account=offbeatzoo -f mode=check`.
 
-## Production Pipeline & Status (Updated 2026-12-16 Evening)
+## Production Pipeline & Status (Updated 2026-12-16 Evening — Full Verbatim Recipe in `feralfootwork/RECIPE.md`)
 - **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Animal Dance Lab` (`1e10e7ca-356a-408f-b847-f32e9c297f8e`)
 - **Status:** Account **PAUSED** (`"enabled": false`) with `01` posted live (kept up) and **`0` queued** (all old future Reels cleared per owner instruction on 2026-12-16 evening so we replace the entire queue with true 1:1 Flow direct video-edit viral dance swaps — see `docs/google-flow.md` & `feralfootwork/PLAYBOOK.md`, including the 2026-12-16 **Owner-Approved TikTok Viral Dance Reference Bank**: `T02`, `T10`, `T11`, `A02`, `A05`).
 

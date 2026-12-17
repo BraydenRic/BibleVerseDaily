@@ -1,5 +1,5 @@
 {
-  "_about": "Posting settings for @unmade.frames (created 2026-12-17). Flexible standalone AI-video account (Instagram Login API via Bible at Noon Poster; auto-refreshing IG_USER_ID_UNMADEFRAMES / IG_ACCESS_TOKEN_UNMADEFRAMES). Read by reelpost (python -m reelpost unmadeframes ...).",
+  "_about": "Posting settings for @unmade.frames (created 2026-12-17). Dedicated Zero-White Prismatic Retrofuturism account (1980s vaporwave/chrome monuments & coral/peach/violet sunbeams, 0-credit Veo 3.1 Lite + GPU Real-ESRGAN 1440x2560; Instagram Login API via Bible at Noon Poster; auto-refreshing IG_USER_ID_UNMADEFRAMES / IG_ACCESS_TOKEN_UNMADEFRAMES). Read by reelpost (python -m reelpost unmadeframes ...).",
   "posting": {
     "instagram_username": "unmade.frames",
     "auth": "instagram_login",
@@ -12,7 +12,7 @@
     "video": "reel.mp4",
     "caption": "frames that never happened 🎞️",
     "facebook": false,
-    "enabled": false,
+    "enabled": true,
     "ai_generated": true,
     "schedule": {
       "timezone": "America/Los_Angeles",
@@ -21,7 +21,7 @@
         "19:30"
       ],
       "min_hours_between_posts": 3,
-      "note": "2x/day (13:30 and 19:30 Pacific, staggered from all other accounts). Enable once token & first Reels are approved and pushed to main."
+      "note": "2x/day (13:30 and 19:30 Pacific, staggered from all other accounts). Dedicated Zero-White Prismatic Retrofuturism lane; Reels 01-10 queued 2026-12-18 through 2026-12-22."
     }
   }
 }

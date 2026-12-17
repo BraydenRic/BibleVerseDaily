@@ -1,4 +1,11 @@
-# Handoff: what is in progress (updated 2026-12-16 afternoon Pacific)
+# Handoff: what is in progress (updated 2026-12-17 afternoon Pacific)
+
+> **🚀 2026-12-17 AFTERNOON UPDATE — 20 ALL-ANIMATED `0-CREDIT` 1440p REELS ENABLED & QUEUED (`@near.unreal` + `@unmade.frames`); BATCH 3 PAUSED ON FLOW ANTI-BOT GATE:**
+> - **Total Flow Credits Spent: `0`!** All 20 Reels were generated free (`Nano Banana 3` / `Nano Banana Pro` + `Veo 3.1 - Lite [Lower Priority]` `4s` & `6s`) and locally GPU-rendered via RIFE v4.26 (`24→30fps`) + Real-ESRGAN `realesr-general-x4v3` (`1440×2560`), with 100% frame-locked cut verification and visual QA strips checked:
+>   1. **`@near.unreal` (`nearunreal/reels/01–10`, ENABLED, `10:00 / 16:00 PT`, Dec 18–22):** **10 / 10 Ultra-Futuristic Dreamcore Reels** (67 unique animated Year-2500 worlds across `35_memory_reboot`, `26_snowfall`, `32_subwoofer_lullaby`, `main_4scene`). Flow project: `68fdd005-8ad0-4349-84db-74c64d139df6`.
+>   2. **`@unmade.frames` (`unmadeframes/reels/01–10`, ENABLED, `13:30 / 19:30 PT`, Dec 18–22):** **10 / 10 Zero-White Prismatic Retrofuturism Reels** (55 unique animated 1980s vaporwave/chrome/terrazzo worlds across `main_4scene`, `26_snowfall`, `32_subwoofer_lullaby`). Flow project: `f40bb61f-cb46-457e-a4f1-48d90aca7b16`.
+>   3. **Batch 3 (`10` Uniform `u-style.jpg` Dreamcore Reels for `@never.places 18–22` & `@past.the.hill 08–12`) — PAUSED ON FLOW ANTI-BOT GATE:** Created Flow project `16678f19-f20a-4844-be2f-db44878a6d83` (`Dreamcore Uniform Batch - u-style`), uploaded `samestreet/brand/u-style.jpg`, generated **15 / 15 spotless Wave 3A coastal megastructure stills** (`Nano Banana Pro`, `0 credits`), and animated 2 (`#1` Skyscrapers rising, `#13` Giant trees) before Google Flow gated further Veo animations with `"We noticed some unusual activity. Note that browser extensions that modify the page may cause issues"` after ~124 same-day videos. Stopped immediately without attempting to bypass. Both `@never.places` (`12–17` through Dec 19 `17:00 PT`) and `@past.the.hill` (`03–07` through Dec 19 `11:30 PT`) remain safely queued.
+> - **All 20 queued Reels are live to watch with audio on `http://localhost:8780`**, `pytest reelpost` passed (`35/35`), Windows `Downloads` verified `0` leftover files, and everything is pushed to `main`.
 
 > **✅ 2026-12-16 META HIJACK-LOCK FALSE POSITIVE — RESOLVED; ALL 8 ACCOUNTS BACK ONLINE:**
 > - **Both `.github/workflows/reels.yml` and `.github/workflows/softspots.yml` are RE-ENABLED and active on GitHub** (`2026-12-16 ~15:37 PT`).
@@ -44,8 +51,10 @@ The goal is growth from short videos that people watch to the end and send to fr
 | **88chimes (`88chimes/`)** | satisfying 3D + Elevated-2.5D Blender | 12:00, 16:00, 20:00 | **Dec 23 12:00 (`22` ready, `07–28`)** | **Dec 19 12:00 (`10/10` in Buffer, `07–16`)** |
 | **Feral Footwork (`feralfootwork/`)** | Animal Dancing #1 (street/hype, ex-`bibleatnoon`) | **10:30, 16:30** | **PAUSED (`0` queued — cleared for 1:1 viral dance swaps; `01` posted)** | none |
 | **Offbeat Zoo (`offbeatzoo/`)** | Animal Dancing #2 (deadpan/exotic, ex-`quranatnoon`) | **13:00, 19:30** | **PAUSED (`0` queued — cleared for 1:1 viral dance swaps; `01` posted)** | none |
-| **never.places (`neverplaces/`)** | Dreamcore #1 (`u-style.jpg` uniform ocean dreamcore + `main.m4a`) | **11:00, 17:00** | **Dec 18 17:00 (`4` ready: `12–15`; `10–11` posted)** | Dec 22 (pre-rebrand) |
-| **past the hill (`pastthehill/`)** | Dreamcore #2 (`u-style.jpg` uniform sky/hill dreamcore + `main.m4a`) | **11:30, 17:30** | **Dec 18 17:30 (`4` ready: `03–06`; `01–02` posted)** | none |
+| **never.places (`neverplaces/`)** | Dreamcore #1 (`u-style.jpg` uniform ocean dreamcore + Retrofuturism) | **11:00, 17:00** | **Dec 19 17:00 (`6` ready: `12–17`; `01–11` posted)** | Dec 22 (pre-rebrand) |
+| **past the hill (`pastthehill/`)** | Dreamcore #2 (`u-style.jpg` uniform sky/hill dreamcore + Retrofuturism) | **11:30, 17:30** | **Dec 19 11:30 (`5` ready: `03–07`; `01–02` posted)** | none |
+| **near.unreal (`nearunreal/`)** | **Ultra-Futuristic Dreamcore** (Year-2500 serene megastructures, `0 cr` Veo + 1440p) | **10:00, 16:00** | **Dec 22 16:00 (`10` ready: `01–10`)** | none |
+| **unmade.frames (`unmadeframes/`)** | **Zero-White Prismatic Retrofuturism** (1980s chrome/terrazzo, `0 cr` Veo + 1440p) | **13:30, 19:30** | **Dec 22 19:30 (`10` ready: `01–10`)** | none |
 | Scripture (`dailyverse/`) | retired Dec 15 night (accounts rebranded above) | disabled | off (`refresh-token.yml` stays active) | none |
 
 The owner said not to worry about the scripture accounts. All 4 `reelpost` accounts + Soft Spots were verified caught up on Dec 15 night (zero overdue slots).

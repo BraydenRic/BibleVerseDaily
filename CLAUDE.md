@@ -7,6 +7,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 
 | Part | Read first |
 |---|---|
+| **Locked Beat-Cut Timings (`main V2`, `Memory Reboot`, `Subwoofer Lullaby`, `Snowfall`)** | **`docs/dreamcore-beat-templates.json`**, **`docs/retrofuturism-recipe.md`** |
 | **4-account rebrand + 2×/day handoff (2026-12-15 late night)** | **`REBRAND_HANDOFF.md`** |
 | **What is in progress right now** | **`HANDOFF.md`** |
 | Scripture accounts (retired 2026-12-15; IG accounts rebranded to `feralfootwork`, `offbeatzoo`, `pastthehill`) | `README.md`, `SPEC.md`, `REBRAND_HANDOFF.md` |
@@ -20,7 +21,9 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | never.places (@never.places, **rebranded 2026-12-15: Sunlit Liminal Waters Dreamcore**, **2×/day `11:00/17:00 PT`**) | `neverplaces/PLAYBOOK.md`, `REBRAND_HANDOFF.md` |
 | Feral Footwork (@feral.footwork, **Animal Dancing #1 — street/hype**, ex-`bibleatnoon`, **2×/day `10:30/16:30 PT`**, IG-only) | `feralfootwork/PLAYBOOK.md`, `REBRAND_HANDOFF.md` |
 | Offbeat Zoo (@offbeat.zoo, **Animal Dancing #2 — deadpan/exotic**, ex-`quranatnoon`, **2×/day `13:00/19:30 PT`**, IG-only) | `offbeatzoo/PLAYBOOK.md`, `REBRAND_HANDOFF.md` |
-| past the hill (@past.the.hill, **Dreamcore #2 — sunlit skyward meadows**, ex-`gitaatnoon`, **2×/day `11:30/17:30 PT`**, IG-only) | `pastthehill/PLAYBOOK.md`, `REBRAND_HANDOFF.md` |
+| past the hill (@past.the.hill, **Dreamcore #2 + Sunset Retrofuturism**, ex-`gitaatnoon`, **2×/day `11:30/17:30 PT`**, IG + TikTok via Buffer Free 3/3) | `pastthehill/PLAYBOOK.md`, `REBRAND_HANDOFF.md` |
+| near.unreal (@near.unreal, **standalone AI-video account #9**, created 2026-12-17, **2×/day `10:00/16:00 PT`**, `instagram_login` via `Bible at Noon Poster`) | `nearunreal/account.json` |
+| unmade.frames (@unmade.frames, **standalone AI-video account #10**, created 2026-12-17, **2×/day `13:30/19:30 PT`**, `instagram_login` via `Bible at Noon Poster`) | `unmadeframes/account.json` |
 | The Same Street (@the.same.street, uniform dreamcore; Facebook Page + TikTok; **2×/day `12:00/18:00 PT`, queued through Dec 24**) | `samestreet/PLAYBOOK.md`, `endlessplace/PLAYBOOK.md` → "Uniform dreamcore" |
 | 88chimes (@88chimes, satisfying 3D & Elevated-2.5D made in Blender, multi-template; **3×/day `12:00/16:00/20:00 PT`, IG/FB queued through Dec 23 (`07–28`), TikTok via Buffer Free through Dec 19 noon (`07–16`)**) | `88chimes/PLAYBOOK.md`, `88chimes/lab/README.md`, `marble/README.md` |
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
@@ -53,7 +56,13 @@ Standing rules from the user:
      - Download `720p Original`, upscale to `1440×2560` via local GPU Real-ESRGAN, and mux the **exact original TikTok viral audio** back on at `1.00×` speed! (Note: Flow can slightly slow motion by a tiny fraction on dense cuts — visually QA every result before posting.)
   3. For **Retrofuturism × Prismatic Dreamcore** (locked & owner-approved 2026-12-16: *"literally perfect"*), follow the exact verbatim recipe in **`docs/retrofuturism-recipe.md`** (Google Flow project `5043d04b-78b9-40d4-aa8e-e68d9456a82c`):
      - Generate `2K` `9:16` keyframes directly inside Google Flow (`/image`, `Nano Banana 3 · 2K · High · x2 · 0 credits`) — **STRICTLY ZERO generic white walls/tiles** (replace white with coral-pink/lavender glazed tiles, blush-pink/turquoise terrazzo, rose-gold chrome, electric royal-cobalt mirror water, blazing rainbow prism beams, and soft airbrushed neon halation).
-     - Animate stills for **`0 credits` (FREE on AI Ultra!)** using **`Veo 3.1 - Lite [Lower Priority]` (`4s`, `9:16`, verified `720×1280 @ 6.2 Mbps` in <45s!)**, upscale to `1440×2560` via local Real-ESRGAN, and assemble on proven **`endlessplace/sounds/main.m4a`** templates (4-scene `[3.622, 7.245, 10.879]` or 22-slot `samestreet/beats/04-template`)! Save paid credits exclusively for `Omni 1.2 Flash` Direct Video Editing.
+     - Animate stills for **`0 credits` (FREE on AI Ultra!)** using **`Veo 3.1 - Lite [Lower Priority]` (`4s`, `9:16`, verified `720×1280 @ 6.2 Mbps` in <45s!)**, upscale to `1440×2560` via local Real-ESRGAN, and assemble on **ONLY our 4 owner-approved, `0.5×`-verified millisecond-locked templates in `docs/dreamcore-beat-templates.json`**:
+       - `main.m4a`: 4-scene (`[0, 108, 217, 326, 435]`) or **22-slot V2** (`[0, 14, 28, 41, 54, 108, 122, 136, 150, 163, 217, 231, 245, 259, 266, 273, 326, 340, 354, 368, 375, 381, 435]`, `start=0.012`, `end=14.512`, FIXED second half!).
+       - `35 · Memory Reboot` (`15.9s`, `16` shots, `0.995s` snare-locked — **owner call: ultra-vibrant pastel-neon futuristic / cyberpunk worlds!**).
+       - `32 · Subwoofer Lullaby` (`16.2s`, `7` shots, `4.17s` intro + `2.00s` piano+sub chord-locked).
+       - `26 · Snowfall` (`17.7s`, `6` shots, `start=9.391s`, drop at `2.53s` + `2.53s` chords + `5.07s` bridge + swell at `12.63s`).
+       - *(Slow-glide / non-cut tracks: `33 · Resonance`, `34 · Space Song`, `20 · Lagoon`.)*
+       Save paid Flow credits exclusively for `Omni 1.2 Flash` Direct Video Editing.
   4. Build 1–2 samples (images first for dreamcore) and get explicit user approval before scaling.
 - The repo is public, and that's fine. Never commit `.env` or tokens.
 - Clean up after any test (test downloads, test images in Flow, test posts) without being asked (2026-12-06).

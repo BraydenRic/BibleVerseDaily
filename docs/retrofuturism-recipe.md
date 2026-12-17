@@ -43,13 +43,15 @@
 
 ---
 
-### Step 2: Animate Stills Credit-Efficiently Inside Google Flow
-- **Verified Flow Video Credit Table (`9:16`):**
-  - **`Veo 3.1 - Lite [Lower Priority]` (`4s` / `6s` / `8s`):** **`0 credits` (FREE on AI Ultra!)** — test/use for rapid-cut montages and Dreamcore drift loops!
-  - **`Veo 3.1 - Lite` (`4s`):** **`5 credits`**
-  - **`Omni 1.2 Flash · 360p` (`3s`):** **`3 credits`**
-  - **`Omni 1.2 Flash · 720p` (`3s` / `4s`):** **`9 credits` / `12 credits`** (highest fidelity for hero showcase shots)
-- **Rule:** ALWAYS animate stills (keeps the look ultra-premium!), and ALWAYS pick the lowest-credit tier that passes visual QA (`Veo 3.1 - Lite [Lower Priority]` at `0 cr` or `Omni 1.2 Flash` at `3s` minimum = `9 cr`):
+### Step 2: Animate Stills for `0 CREDITS` Inside Google Flow (`Veo 3.1 - Lite [Lower Priority]`)
+- **DEFAULT (VERIFIED 2026-12-16): `Veo 3.1 - Lite [Lower Priority]` (`4s`, `9:16`) = `0 CREDITS` (FREE on AI Ultra!)**
+  - Verified live: renders in **< 45 seconds**, delivers full **`720×1280` @ `24 fps`, `6.2 Mbps`**, zero text morphing, silky camera glide & shimmering water/prism reflections!
+  - Use **`0-credit` `Veo 3.1 - Lite [Lower Priority]` (`4s`)** as the **DEFAULT** for ALL Retrofuturism & Dreamcore animations (both 4-scene AND 22-scene all-unique beat-cut montages = **`0 credits` per Reel**, saving your 20,000 credits exclusively for `Omni 1.2 Flash` Direct Video Editing / Animal Dances!).
+- **Other Verified Flow Tiers (only if Lower Priority queue is ever busy):**
+  - `Veo 3.1 - Lite` (`4s`): `5 credits`
+  - `Omni 1.2 Flash · 360p` (`3s`): `3 credits`
+  - `Omni 1.2 Flash · 720p` (`3s` / `4s`): `9 credits` / `12 credits`
+- **Proven Templates (both using `endlessplace/sounds/main.m4a`, `14.5s`):**
   - **Proven Template 1 — 4-Scene `main.m4a` Bass Cuts (`14.5s`, exact cuts `[3.622, 7.245, 10.879]`):**
     - Click **`Animate`** on 4 cohesive `2K` images → **`Omni 1.2 Flash` · `9:16` · `720p` · `3s` minimum (`9 cr` each = `36 credits` total!)** and stretch smoothly ×1.21 via `architecture/rife_slowmo.py` to fill each `3.62s` slot (or `4s` = `48 cr` total when zero slow-mo is needed).
     - **Motion prompt template:** `Slow, hypnotic, weightless camera glide forward/orbiting gently through the spotless retrofuturistic scene. Subtle living motion: soft neon reflections rippling gently across the mirror water, distant clouds drifting lazily, rainbow prism light beams shimmering softly across the glossy tiles, stars faintly twinkling. Completely smooth, serene, zero morphing, zero people, zero sudden cuts, dreamy analog film texture.`

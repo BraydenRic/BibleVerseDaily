@@ -34,7 +34,18 @@ Standing rules from the user:
 - Don't guess UI click paths (Meta, TikTok, GitHub, Flow). Check the live
   page or official docs first, or ask for a screenshot.
 - Never post or schedule anything unchecked. Verify images before use and
-  regenerate weak ones.
+  regenerate weak ones. **HARD RULE (2026-12-16 post-mortem):** NEVER mass-generate
+  untested overnight batches (burning credits across 4 accounts without showing
+  samples first caused 67/76 Reels to be cut). Always:
+  1. Read the proven account playbook (`samestreet/PLAYBOOK.md`, `endlessplace/PLAYBOOK.md`)
+     BEFORE generating anything — for uniform dreamcore (`@the.same.street`, `@never.places`,
+     `@past.the.hill`), **always attach `samestreet/brand/u-style.jpg`** as Flow's style
+     reference, **use `endlessplace/sounds/main.m4a`** (not random songs), and build around
+     **impossible everyday dream events** (never indoor tiled poolrooms — worst performer).
+  2. For animal dancing (`@feral.footwork`, `@offbeat.zoo`), only do **actual recognizable
+     viral dances** with **expressive movement** synced 1:1 to each dance's real song — NEVER
+     slap recycled songs onto random AI freestyle or unrelated stock clips.
+  3. Build 1–2 samples (images first for dreamcore) and get explicit user approval before scaling.
 - The repo is public, and that's fine. Never commit `.env` or tokens.
 - Clean up after any test (test downloads, test images in Flow, test posts) without being asked (2026-12-06).
   Copies put in Downloads for the user to watch are temporary: once a thing

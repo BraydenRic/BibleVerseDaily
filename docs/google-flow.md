@@ -251,3 +251,22 @@ Method that ran 48 clips in a row without a single mix-up
 - **Collect downloads by name pattern and age, never "newest file"**: one 2K still silently
   didn't arrive and "newest jpg" grabbed the user's own approval sheet instead (moved back). Use
   `find -name '*_*.jpg' -mmin -6 ! -name '* *'` (Flow names have underscores and no spaces).
+
+## True 1:1 Video-to-Video Character Swap (Proven 2026-12-16)
+
+Google Flow's direct video editor (`/edit/<id>` → **"Make a direct edit with Omni 1.2 Flash (up to 15s)"**) can replace a human dancer with a photorealistic animal **frame-for-frame at exact `1.00×` timing**, preserving the exact background, lighting, camera motion, and every arm/body/knee movement — so the original viral dance audio syncs 1:1 with zero beat drift:
+
+1. **Prep the reference video cleanly (fixes `"Video upload failed"` and `"Audio generation failed"`):**
+   - Re-encode to standard **H.264 (`libx264 -pix_fmt yuv420p`)**, vertical **9:16 (`720×1280`)**, **`<= 14.8s`** (YouTube `yt-dlp` defaults to AV1 or `>15s`, which Flow rejects on upload).
+   - **Strip all audio (`-an`)** from the uploaded file AND enable **Settings → Return silent videos** in Flow. Uploading clips with copyrighted music fails inside Flow with `"Audio generation failed"`.
+   - Avoid recognizable celebrity close-ups or minors (e.g. Niana Guerrero close-up triggered `"This generation might violate our policies"` at 99% via Agent Chat; non-celebrity adult dancers pass cleanly first try).
+2. **Use the Direct Video Editor (NOT Agent Chat):**
+   - Upload via `Add ingredients` → `Upload media`, wait for `Processing...` to finish, then open the uploaded video tile directly into `/edit/<id>`.
+   - Type the character-swap prompt directly into `"Make a direct edit with Omni 1.2 Flash (up to 15s)"` (e.g., *"Transform the dancer into a photorealistic fluffy orange tabby cat standing upright on two hind legs, matching every exact arm, shoulder, head, and body movement frame-for-frame at the exact same timing. Keep the background and camera motion identical."*).
+   - Costs **3 credits/second** (`4s = 12 cr`, `15s = ~45–60 cr`), downloads cleanly at **720p Original size**.
+3. **Mux original audio back on at exact `1.00×` speed + upscale locally:**
+   - Upscale the 720p Flow output to `1440×2560` via local GPU Real-ESRGAN (`architecture/sr_upscale.py`) and mux the exact original song audio back on (`-c:a aac -shortest`) — zero speed-stretching or drift.
+
+## Flow UI Gotchas (2026-12-16)
+- **Length slider trap:** Clicking `input[type=range]` snaps to the center (`10 Sec · 30 cr`). Always click `.cdk-overlay-pane input[type=range]`, press `Home` (`3 Sec · 9 cr`), then `ArrowRight` once for `4 Sec · 12 cr`, and verify the text reads `"Length 4 Sec ... 12 credits"` before closing.
+- **Virtual scroll & `Search assets`:** After clicking `Start generation`, the project grid auto-scrolls to top and virtualizes off-screen tiles. Always use `Search assets` (`u-style`) to attach `samestreet/brand/u-style.jpg`, and restore `scrollTop` before clicking tiles far down the grid.

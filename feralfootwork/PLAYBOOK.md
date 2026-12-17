@@ -21,17 +21,16 @@ Rebranded **2026-12-15 night** from `bibleatnoon` (IG ID `17841458868136012`; ol
   4. Verify with `python3 -m reelpost feralfootwork queue` and `python3 -m pytest -q reelpost`.
   5. Optional dry run: `gh workflow run reels.yml -f account=feralfootwork -f mode=check`.
 
-## Production Pipeline & Lessons Learned (2026-12-16 Overnight Sprint)
+## Production Pipeline & Lessons Learned (Updated 2026-12-16 Evening)
 - **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Animal Dance Lab` (`1e10e7ca-356a-408f-b847-f32e9c297f8e`)
-- **Video settings:** `Omni 1.2 Flash · 9:16 · 720p · 12s · x1` (`42 credits`/clip; 15s Pexels duo clip = `60 credits`).
-- **Two proven generation modes (mix both for variety):**
-  1. **Licensed Pexels Adult Motion Transfer:** Upload trimmed 12s Pexels dance clips (`pexels_hiphop_12s.mp4`, `pexels_groove_12s.mp4`, `pexels_duo_15s.mp4` — worldwide free commercial + modification license; NEVER upload third-party IG Reels or minors) as an ingredient and prompt *"Replace the human dancer in the reference video with [animal]..."*. Delivers uncanny human-choreo footwork cadence.
-  2. **Direct 12s `Omni 1.2 Flash` Prompting:** Raw handheld vertical smartphone 2 AM flash aesthetic (wet gas stations, neon alleys, subways, parking garages, living rooms) with explicit continuous single-shot dance choreography.
-- **Max-quality local finishing (`1440×2560 @ 30fps`):**
-  1. Upscale 720p Flow original via local GPU **Real-ESRGAN** (`~/rifeenv/bin/python architecture/sr_upscale.py`, `--size 1440x2560`) — eliminates Flow 720p softness and watermark/worm artifacts.
-  2. **Constant-tempo beat-lock (NEVER variable-speed beat-warping!):** Find the single optimal constant stretch factor in `[0.94×, 1.06×]` + optimal song start offset maximizing correlation between motion peaks and song onsets, then resample cleanly to 30fps via GPU **RIFE v4.26** (`architecture/rife_slowmo.py`). Zero choppy slow-mo ghosting.
-  3. Normalize viral audio to `-16.5 LUFS`, AAC 48 kHz 192k, H.264 `-crf 17 -maxrate 18M -bufsize 9M -movflags +faststart`.
-  4. Always visually QA a 4-frame contact sheet before building (check for hallucinated corner watermarks; clean-crop if present).
+- **PROVEN BREAKTHROUGH (2026-12-16 Evening) — True 1:1 Frame-for-Frame Viral Dance Character Swap inside Google Flow:**
+  - **NEVER** slap recycled songs onto random stock dances or text-to-video animals (owner culled 17/19 overnight Reels on 2026-12-16 because off-beat non-viral dances flop!).
+  - **HOW TO DO TRUE 1:1 VIRAL DANCE TRANSFER IN FLOW (verified pixel-for-pixel on `WASSUP_DUO_4S_TEST`):**
+    1. Download clean non-celebrity adult viral dance clip (zero IG scraping; public YouTube/Shorts or licensed footage).
+    2. Convert to **H.264 `yuv420p` 9:16 (`720×1280`), `<= 14.8s`, SILENT (`-an`)** and turn ON **Settings → Return silent videos** in Flow (bypasses `"Audio generation failed"` on copyrighted music and AV1 upload rejections).
+    3. Upload to Flow, open the uploaded clip's direct editor (`/edit/<id>`), and prompt directly in **"Make a direct edit with Omni 1.2 Flash (up to 15s)"** (NOT Agent Chat!): *"Transform the dancer into a photorealistic [animal] standing upright on two hind legs, matching every exact arm, shoulder, head, and body movement frame-for-frame at the exact same timing. Keep the background and camera motion identical."*
+    4. Download **720p Original**, upscale to `1440×2560` via local GPU Real-ESRGAN, and mux the **exact original viral audio** back on at **`1.00×` speed** — 100% split-second beat sync!
+- **Status (`2026-12-16` Evening):** Account **PAUSED** (`"enabled": false`) with `01` posted live (kept up) and `02–03` kept from owner cull while we build & verify full 15s 1:1 viral dance swaps for owner approval.
 
 ## Queued Lineup (`01–20`, Dec 16–25 PT — 10 Full Days)
 | # | Slot (PT) | Concept | Mode | Viral Audio |

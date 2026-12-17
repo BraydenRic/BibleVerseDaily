@@ -14,13 +14,11 @@
 >     2. **3 `instagram_login` accounts** (`@feral.footwork`, `@offbeat.zoo`, `@past.the.hill`): fresh 60-day tokens generated in **`Bible at Noon Poster`**, verified live via `graph.instagram.com/v26.0/me` + `content_publishing_limit`, saved to local git-ignored `.env` files, and pushed to `IG_ACCESS_TOKEN_{CHRISTIANITY,ISLAM,HINDUISM}` (Monday's `refresh-token.yml` stays active).
 >   - **TikTok & Buffer (`@88chimes`) were unaffected** (separate from Meta); pre-scheduled TikToks continued normally.
 
-> **2026-12-16 Overnight Production Sprint COMPLETE — FULL WORK-LAPTOP GUIDE IN `OVERNIGHT_HANDOFF.md` (see also `REBRAND_HANDOFF.md`):**
-> - **80 Brand-New Max-Quality (`1440×2560`, Real-ESRGAN + RIFE v4.26) Reels Built, QA'd & Queued (`20` per account = 10 FULL DAYS, Dec 16–25 PT):**
->   1. **`@feral.footwork`** (`feralfootwork/reels/01..20`, ex-`bibleatnoon`): **Animal Dancing #1** (street/hype), `10:30 / 16:30 PT` (IG-only via `instagram_login`) — **20 ready through Dec 25 16:30 PT**.
->   2. **`@offbeat.zoo`** (`offbeatzoo/reels/01..20`, ex-`quranatnoon`): **Animal Dancing #2** (deadpan/smooth/exotic + 2 AM flash), `13:00 / 19:30 PT` (IG-only via `instagram_login`) — **20 ready through Dec 25 19:30 PT**.
->   3. **`@never.places`** (`neverplaces/reels/10..29`, handle kept): **Dreamcore #1** (sunlit liminal waters & glass horizons), `11:00 / 17:00 PT` (IG + FB Page) — **20 ready through Dec 25 17:00 PT** (`15` animated + `5` beat-cut).
->   4. **`@past.the.hill`** (`pastthehill/reels/01..20`, ex-`gitaatnoon`): **Dreamcore #2** (sunlit skyward meadows & solitary horizons), `11:30 / 17:30 PT` (IG-only via `instagram_login`) — **20 ready through Dec 25 17:30 PT** (`15` animated + `5` beat-cut).
-> - **Flow Credit Spend:** **`2,745 / 3,000` credits** (`24,362` → **`21,617`** live verified in Chrome; `255 cr` under cap).
+> **2026-12-16 Evening Update — 10 Owner-Approved `u-style.jpg` Dreamcore Reels LIVE & 1:1 Flow Video-to-Video Cat-Swap Proven:**
+> - **Owner reviewed & culled the Dec 16 overnight sprint:** Kept `01` posted live on all 4 accounts (NEVER bulk-delete posted Reels per 2026-12-16 Meta anti-hijack rule), paused `@feral.footwork` (`02–03` kept) and `@offbeat.zoo` (`02–03` kept), and replaced all unposted Dreamcore queues with **10 brand-new owner-approved `u-style.jpg` creative uniform dreamcore Reels** (`1440×2560`, native `stretch x1.00`, all on `endlessplace/sounds/main.m4a`):
+>   1. **`@past.the.hill`** (`pastthehill/reels/02..06`, **ACTIVE**, `11:30 / 17:30 PT`, IG-only): **5 approved Reels through Dec 18 17:30 PT** (`P1–P5`).
+>   2. **`@never.places`** (`neverplaces/reels/11..15`, **ACTIVE**, `11:00 / 17:00 PT`, IG + FB Page): **5 approved Reels through Dec 18 17:00 PT** (`N1–N5`).
+>   3. **`@feral.footwork`** (`feralfootwork/reels/02..03`, **PAUSED**) & **`@offbeat.zoo`** (`offbeatzoo/reels/02..03`, **PAUSED**): Proven **TRUE 1:1 frame-for-frame Video-to-Video Animal Dance Motion Transfer** inside Google Flow's direct video editor (`/edit/<id>` → `Omni 1.2 Flash` on silent H.264 `<= 15s` adult dance clip + `"Return silent videos"` ON → mux original viral audio at `1.00×` speed — see `docs/google-flow.md`). Ready for owner review of side-by-side proof before unpausing.
 > - **Old scripture posting disabled** (`accounts/{christianity,islam,hinduism}.json` set to `"enabled": false`); weekly token refresh (`refresh-token.yml`) stays active so `IG_ACCESS_TOKEN_*` tokens never expire.
 > - **ALL active accounts post ≥ 2×/day** (staggered across the day): `@the.endless.place` runs through **Dec 19 12:30 PT** (`7` ready, `10–16`); `@88chimes` IG/FB runs through **Dec 23 12:00 PT** (`22` ready, `07–28`) with TikTok Buffer Free (`07–16`) through **Dec 19 12:00 PT** (top up `17–28` Dec 17–19).
 
@@ -46,8 +44,8 @@ The goal is growth from short videos that people watch to the end and send to fr
 | **88chimes (`88chimes/`)** | satisfying 3D + Elevated-2.5D Blender | 12:00, 16:00, 20:00 | **Dec 23 12:00 (`22` ready, `07–28`)** | **Dec 19 12:00 (`10/10` in Buffer, `07–16`)** |
 | **Feral Footwork (`feralfootwork/`)** | Animal Dancing #1 (street/hype, ex-`bibleatnoon`) | **10:30, 16:30** | **PAUSED (`2` kept: `02–03`, `01` posted)** | none |
 | **Offbeat Zoo (`offbeatzoo/`)** | Animal Dancing #2 (deadpan/exotic, ex-`quranatnoon`) | **13:00, 19:30** | **PAUSED (`2` kept: `02–03`, `01` posted)** | none |
-| **never.places (`neverplaces/`)** | Dreamcore #1 (dreamcore — redo with `u-style.jpg` + `main.m4a`) | **11:00, 17:00** | **PAUSED (`4` kept: `11–14`, `10` posted)** | Dec 22 (pre-rebrand) |
-| **past the hill (`pastthehill/`)** | Dreamcore #2 (dreamcore — redo with `u-style.jpg` + `main.m4a`) | **11:30, 17:30** | **PAUSED (`1` kept: `02`, `01` posted)** | none |
+| **never.places (`neverplaces/`)** | Dreamcore #1 (`u-style.jpg` uniform ocean dreamcore + `main.m4a`) | **11:00, 17:00** | **Dec 18 17:00 (`5` ready: `11–15`, `10` posted)** | Dec 22 (pre-rebrand) |
+| **past the hill (`pastthehill/`)** | Dreamcore #2 (`u-style.jpg` uniform sky/hill dreamcore + `main.m4a`) | **11:30, 17:30** | **Dec 18 17:30 (`5` ready: `02–06`, `01` posted)** | none |
 | Scripture (`dailyverse/`) | retired Dec 15 night (accounts rebranded above) | disabled | off (`refresh-token.yml` stays active) | none |
 
 The owner said not to worry about the scripture accounts. All 4 `reelpost` accounts + Soft Spots were verified caught up on Dec 15 night (zero overdue slots).

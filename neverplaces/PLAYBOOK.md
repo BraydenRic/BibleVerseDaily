@@ -23,36 +23,22 @@
 - **Exact prompt header:** `Uncanny dreamcore landscape, vertical 9:16. Everything is too perfect, too clean and too uniform, like a place from a dream. Smooth and soft, very slightly stylised like a pristine 3D render or a miniature model, with a tiny bit of fine leaf texture in the trees and grass, sharp and clean, no grain, no haze, no people, no text. Lighting: calm bright turquoise shallow water stretching to the horizon, a vivid deep blue sky with a few smooth round cartoon-soft white clouds, crisp even midday light, soft clean shadows, saturated colours. Scene: <creative water/coastal uniform building concept>. Use the reference image ONLY for its visual style (rendering, smoothness, texture, colour saturation). Do NOT copy its composition, its street or its time of day: follow the scene and the lighting described here, with a completely new camera position.`
 - **Audio:** Always `endlessplace/sounds/main.m4a` (`[3.622, 7.245, 10.879]`, `14.5s` animated; exact 21 melody cuts for 22-image beat-cuts).
 
-## Production Pipeline & Queued Lineup (`10–29`, 2026-12-16 Overnight Sprint — CULLED to `11–14`)
-- **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Never Places Waters` (`a0422976-9f67-4982-9a91-67f00c869348`)
-- **Two alternating max-quality (`1440×2560 @ 30fps`) formats:**
-  1. **4-Shot Animated Water Worlds (`15` Reels):** `Nano Banana 3` (`0 cr`, native `1530×2720`) or `Nano Banana 2.1` (`0 cr`, unlimited `768×1376` upscaled locally via `~/rifeenv/bin/python architecture/sr_image.py` to `1520×2720`) → `Omni 1.2 Flash · 9:16 · 720p · 3s · x1` (`9 cr`/shot = **`36 cr`/Reel**; reset Length slider to `3 Sec` after animal batches!) → local GPU `architecture/build_tour.py` (Real-ESRGAN `1440×2560` + RIFE v4.26 slow-mo lock to song cuts).
-  2. **22-Image Melody Beat-Cuts (`5` Reels — `0 credits` each!):** 22 distinct sunlit coastal/poolroom/bioluminescent stills → `samestreet/build_beats.py` locked to `endlessplace/sounds/main.m4a` exact 21 melody cuts (`zoom_per_second: 0.015`, `zoom_max: 0.025`, `1440×2560`).
-- **Sound rotation:** `neverplaces/sounds/20-lagoon-hotel-pools.m4a` (`12.0s`), `endlessplace/sounds/main.m4a` (`14.5s`), `endlessplace/sounds/heavens.m4a` (`13.6s`), `neverplaces/sounds/26-snowfall-oneheart.m4a` (`13.9s`).
-- **Queued `10–29` (10 Full Days, Dec 16–25 PT):**
+## Production Pipeline & Approved Queued Lineup (`11–15`, 2026-12-16 Evening — Owner Approved ALL 5!)
+- **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Past The Hill` (`d3e762b0-b968-42c2-96d5-465c87e305fb`, shared `u-style.jpg` asset library) / `Never Places Waters` (`a0422976-9f67-4982-9a91-67f00c869348`)
+- **Approved Max-Quality Pipeline (`1440×2560 @ 30fps`, native real-time speed):**
+  1. **Images (`0 cr`):** `Nano Banana 3 · 9:16 · 2K · High · x2` (`1530×2720`) with `samestreet/brand/u-style.jpg` attached via `Search assets: u-style` on EVERY prompt + exact `week1` miniature-3D header + water/coastal mega-scale pastel buildings/structures (NEVER indoor tiled poolrooms). Always show owner all stills before animating.
+  2. **Video (`12 cr`/shot = `48 cr`/Reel):** `Omni 1.2 Flash · 9:16 · 720p · 4s · x1` (`3.92s` native duration → **`stretch x1.00`**, zero slow-mo morphing artifacts!). Visually QA every clip start/mid/end before assembling.
+  3. **Assembly:** Local GPU `architecture/build_tour.py` (Real-ESRGAN `1440×2560` + `endlessplace/sounds/main.m4a`, `song_start: 0.012`, `cuts: [3.622, 7.245, 10.879]`, `song_end: 14.5`).
+- **Posted (`10`, kept live per 2026-12-16 Meta anti-hijack rule) & Approved Queue (`11–15`, Dec 16–18 PT):**
 
-| # | Slot (PT) | Format | Sound | Hook / Theme |
+| # | Slot (PT) | Format | Sound | Hook / Theme (`u-style.jpg` Creative Ocean Dreamcore) |
 |---|---|---|---|---|
-| 10 | Dec 16 11:00 | 4-shot Animated | Lagoon (`12.0s`) | `would you walk through it? 🌊` (sunlit turquoise arches & glass walkways) |
-| 11 | Dec 16 17:00 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `pick one place to swim forever 🌊🫧` (sunlit pools & water horizons) |
-| 12 | Dec 17 11:00 | 4-shot Animated | Main (`14.5s`) | `would you swim here forever? 🫧🌊` (crystal tiled poolrooms & sunlit lagoons) |
-| 13 | Dec 17 17:00 | 4-shot Animated | Lagoon (`12.0s`) | `the glass hotel at the end of the sea 🌊✨` (floating glass atrium & piers) |
-| 14 | Dec 18 11:00 | 4-shot Animated | Snowfall (`13.9s`) | `the water glows after sunset 🌙🌊` (twilight glowing waters & starlight pools) |
-| 15 | Dec 18 17:00 | 4-shot Animated | Main (`14.5s`) | `somewhere past the last buoy 🌊☁️` (open turquoise sea & floating architecture) |
-| 16 | Dec 19 11:00 | 4-shot Animated | Heavens (`13.6s`) | `golden hour on the quietest sea 🌅🌊` (amber sunset reflections & glass decks) |
-| 17 | Dec 19 17:00 | 4-shot Animated | Snowfall (`13.9s`) | `midnight poolrooms under the stars 🌙🫧` (lantern-lit night poolrooms) |
-| 18 | Dec 20 11:00 | 4-shot Animated | Lagoon (`12.0s`) | `would you swim here all summer? 🌊🏛️` (white colonnades & infinity pools) |
-| 19 | Dec 20 17:00 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `pick one place to float forever 🌊🫧` (daylight ocean portals & glass docks) |
-| 20 | Dec 21 11:00 | 4-shot Animated | Main (`14.5s`) | `open the door in the middle of the sea 🚪🌊` (solitary ocean doors & piers) |
-| 21 | Dec 21 17:00 | 4-shot Animated | Heavens (`13.6s`) | `sunset on a sea that doesn't exist 🌅🌊` (pastel twilight ocean horizons) |
-| 22 | Dec 22 11:00 | 4-shot Animated | Snowfall (`13.9s`) | `where the water glows after midnight 🌌🫧` (bioluminescent nocturnal tides) |
-| 23 | Dec 22 17:00 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `which horizon would you wake up to? 🌅🌌` (golden-hour to starlight water worlds) |
-| 24 | Dec 23 11:00 | 4-shot Animated | Lagoon (`12.0s`) | `walk through the arches into the turquoise sea 🌊🏛️` (arches bridge, oculus poolroom, cabana) |
-| 25 | Dec 23 17:00 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `which ocean world would you pick? 🌊✨` (22 NB2.1+SR sunlit ocean worlds) |
-| 26 | Dec 24 11:00 | 4-shot Animated | Main (`14.5s`) | `a quiet island in the middle of nowhere 🌊☁️` (clock tower, sunken chessboard, floating ring) |
-| 27 | Dec 24 17:00 | 4-shot Animated | Heavens (`13.6s`) | `mirror water at golden hour 🌅🌊` (spiral lighthouse, sunset infinity terrace, sailboat + lamp) |
-| 28 | Dec 25 11:00 | 4-shot Animated | Snowfall (`13.9s`) | `walk straight to the moon across the water 🌙🌊` (moonlit lantern jetty, glowing poolroom, bio bridge) |
-| 29 | Dec 25 17:00 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `when the water turns electric after midnight 🌌🫧` (22 NB2.1+SR sunset-to-bioluminescent worlds) |
+| 10 | Dec 16 11:00 | 4-shot Animated | Lagoon (`12.0s`) | *(POSTED LIVE — kept up)* `would you walk through it? 🌊` |
+| 11 | Dec 16 17:00 | 4-shot 4s Native | `main.m4a` (`14.5s`) | **N1:** `would you live out here in the sea? 🌊🏠` (pastel house-skyscrapers rising from turquoise sea, stilt boardwalks, floating lawn-islands & ocean pyramid) |
+| 12 | Dec 17 11:00 | 4-shot 4s Native | `main.m4a` (`14.5s`) | **N2:** `places you only see in dreams 🌊☁️` (concentric floating pastel house-rings, sea-bridge to clouds, spiral ocean house-tower & calm turquoise grid) |
+| 13 | Dec 17 17:00 | 4-shot 4s Native | `main.m4a` (`14.5s`) | **N3:** `sunset on a sea that doesn't exist 🌅🌊` (pink-orange sunset mirror ocean with glowing pastel house towers, piers & floating lawn-islands) |
+| 14 | Dec 18 11:00 | 4-shot 10s→3.6s Native | `main.m4a` (`14.5s`) | **N4:** `when the ocean glows at 3am 🌙🌊` (deep starry moonlit sea with glowing-window pastel house-skyscrapers, piers & ocean rings) |
+| 15 | Dec 18 17:00 | 4-shot 10s→3.6s Native | `main.m4a` (`14.5s`) | **N5:** `pick one ocean world to stay in forever ☁️🌊` (waterfall pastel house island, sakura canal village, pastel coastal spiral & cloud-ring lighthouse town) |
 
 The multi-theme account (historical notes below): one account, several distinct styles in rotation
 (the user's call, 2026-12-07: "a number of different themes, not as specific"

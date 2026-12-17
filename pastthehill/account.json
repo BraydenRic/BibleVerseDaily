@@ -12,7 +12,7 @@
     "video": "reel.mp4",
     "caption": "somewhere past the last hill \u2601\ufe0f",
     "facebook": false,
-    "enabled": false,
+    "enabled": true,
     "ai_generated": true,
     "schedule": {
       "timezone": "America/Los_Angeles",

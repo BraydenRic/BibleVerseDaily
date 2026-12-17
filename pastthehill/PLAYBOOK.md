@@ -30,33 +30,19 @@ Rebranded **2026-12-15 night** from `gitaatnoon` (IG ID `17841415865939791`; old
 - **Audio:** Always `endlessplace/sounds/main.m4a` (`[3.622, 7.245, 10.879]`, `14.5s` animated; exact 21 melody cuts for 22-image beat-cuts).
 - **Approved reference concepts (`v3` & `v4`, 2026-12-16):** 50-storey skyscraper of stacked pastel houses with lawn balconies piercing a cloud ring; extreme-wide aerial of thousands of pastel houses in concentric rings around a turquoise pond; floating square-lawn house sky-city connected by white ladders; mile-tall step-pyramid covered in thousands of pastel houses; sky-bridge of pastel houses over clouds; grid of identical green domes each topped with a pastel house; colossal pastel tower on hill.
 
-## Production Pipeline & Queued Lineup (`01–20`, 2026-12-16 Overnight Sprint — CULLED to `02`)
+## Production Pipeline & Approved Queued Lineup (`02–06`, 2026-12-16 Evening — Owner Approved ALL 5!)
 - **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Past The Hill` (`d3e762b0-b968-42c2-96d5-465c87e305fb`)
-- **Two alternating max-quality (`1440×2560 @ 30fps`) formats:**
-  1. **4-Shot Animated Skyward Meadows (`15` Reels):** `Nano Banana 3` (`0 cr`) or `Nano Banana 2.1` (`0 cr` + local Real-ESRGAN `architecture/sr_image.py` → `1520×2720`) → `Omni 1.2 Flash · 9:16 · 720p · 3s · x1` (`9 cr`/shot = **`36 cr`/Reel**) → local GPU `architecture/build_tour.py` (Real-ESRGAN `1440×2560` + RIFE v4.26 slow-mo lock to song cuts).
-  2. **22-Image Melody Beat-Cuts (`5` Reels — `0 credits` each!):** 22 distinct emerald hilltop/cloud-staircase/moonlit-meadow stills → `samestreet/build_beats.py` locked to `endlessplace/sounds/main.m4a` exact 21 melody cuts (`zoom_per_second: 0.015`, `zoom_max: 0.025`, `1440×2560`).
-- **Sound rotation:** `endlessplace/sounds/heavens.m4a` (`13.6s`), `endlessplace/sounds/main.m4a` (`14.5s`), `neverplaces/sounds/20-lagoon-hotel-pools.m4a` (`12.0s`), `neverplaces/sounds/26-snowfall-oneheart.m4a` (`13.9s`).
-- **Queued `01–20` (10 Full Days, Dec 16–25 PT):**
+- **Approved Max-Quality Pipeline (`1440×2560 @ 30fps`, native real-time speed):**
+  1. **Images (`0 cr`):** `Nano Banana 3 · 9:16 · 2K · High · x2` (`1530×2720`) with `samestreet/brand/u-style.jpg` attached via `Search assets: u-style` on EVERY prompt + exact `week1` miniature-3D header + wildly creative mega-scale pastel buildings/structures. Always show owner all stills before animating.
+  2. **Video (`12 cr`/shot = `48 cr`/Reel):** `Omni 1.2 Flash · 9:16 · 720p · 4s · x1` (`3.92s` native duration → **`stretch x1.00`**, zero slow-mo morphing artifacts!). Visually QA every clip start/mid/end before assembling.
+  3. **Assembly:** Local GPU `architecture/build_tour.py` (Real-ESRGAN `1440×2560` + `endlessplace/sounds/main.m4a`, `song_start: 0.012`, `cuts: [3.622, 7.245, 10.879]`, `song_end: 14.5`).
+- **Posted (`01`, kept live per 2026-12-16 Meta anti-hijack rule) & Approved Queue (`02–06`, Dec 16–18 PT):**
 
-| # | Slot (PT) | Format | Sound | Hook / Theme |
+| # | Slot (PT) | Format | Sound | Hook / Theme (`u-style.jpg` Creative Dreamcore) |
 |---|---|---|---|---|
-| 01 | Dec 16 11:30 | 4-shot Animated | Heavens (`13.6s`) | `would you climb it? ☁️` (skyward white spiral staircases & ridge portals) |
-| 02 | Dec 16 17:30 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `pick one hill to wake up on ☁️🌿` (sunlit emerald meadows & impossible hills) |
-| 03 | Dec 17 11:30 | 4-shot Animated | Main (`14.5s`) | `pick one hill to stay on forever 🌿☁️` (endless rolling pastures & cloud bridges) |
-| 04 | Dec 17 17:30 | 4-shot Animated | Lagoon (`12.0s`) | `would you cross to the other side? 🌿☁️` (ridge walkways & hilltop pavilions) |
-| 05 | Dec 18 11:30 | 4-shot Animated | Snowfall (`13.9s`) | `the hill after sunset 🌅🌙` (dusk silhouettes & glowing hilltop lanterns) |
-| 06 | Dec 18 17:30 | 4-shot Animated | Heavens (`13.6s`) | `built on a hill nobody remembers 🏛️☁️` (solitary marble domes & white arches) |
-| 07 | Dec 19 11:30 | 4-shot Animated | Main (`14.5s`) | `golden hour above the clouds 🌅☁️` (amber sunlit ridges over cumulus seas) |
-| 08 | Dec 19 17:30 | 4-shot Animated | Snowfall (`13.9s`) | `when the hills go quiet at 3am 🌙✨` (starlit hills & floating night beacons) |
-| 09 | Dec 20 11:30 | 4-shot Animated | Heavens (`13.6s`) | `walk through the arch at the top of the hill 🏛️☁️` (hilltop white portals & sunlit grass) |
-| 10 | Dec 20 17:30 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `pick one hill to stay on forever ☁️🌿` (daylight meadow landmarks & observatories) |
-| 11 | Dec 21 11:30 | 4-shot Animated | Lagoon (`12.0s`) | `the hill you remember from childhood 🌿☁️` (lone oak, swing, breezy sunlit hilltop) |
-| 12 | Dec 21 17:30 | 4-shot Animated | Main (`14.5s`) | `pastel twilight past the last hill 🌅☁️` (pink-blue twilight horizons & grass ridges) |
-| 13 | Dec 22 11:30 | 4-shot Animated | Snowfall (`13.9s`) | `stairs to the moon after midnight 🌙✨` (moonlit staircases & starry sky meadows) |
-| 14 | Dec 22 17:30 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `which door would you open at 3am? 🚪🌙` (twilight & moonlit hilltop doors) |
-| 15 | Dec 23 11:30 | 4-shot Animated | Lagoon (`12.0s`) | `cross the bridge above the clouds ☁️🌿` (cloud bridge, hilltop gate, stone stairs) |
-| 16 | Dec 23 17:30 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `pick one hill to explore all afternoon ☁️🌿` (22 NB2.1+SR sunlit emerald hilltop relics) |
-| 17 | Dec 24 11:30 | 4-shot Animated | Main (`14.5s`) | `floating over a hill nobody can find ☁️✨` (floating meadow island, marble temple, grass spiral) |
-| 18 | Dec 24 17:30 | 4-shot Animated | Heavens (`13.6s`) | `sunset from the quietest hill 🌅☁️` (amber hill bench, golden arch, clouds below ridge) |
-| 19 | Dec 25 11:30 | 4-shot Animated | Snowfall (`13.9s`) | `lantern stairs all the way to the moon 🌙✨` (lantern staircase, glowing hill gazebo, full moon) |
-| 20 | Dec 25 17:30 | 22-img Beat-Cut (`0 cr`) | Main (`14.5s`) | `when the hills glow after midnight 🌙✨` (22 NB2.1+SR sunset-to-starlight meadows) |
+| 01 | Dec 16 11:30 | 4-shot Animated | Heavens (`13.6s`) | *(POSTED LIVE — kept up)* `would you climb it? ☁️` |
+| 02 | Dec 16 17:30 | 4-shot 4s Native | `main.m4a` (`14.5s`) | **P1:** `which floor would you live on? 🏠☁️` (50-storey pastel house skyscrapers, floating sky-city & white ladders) |
+| 03 | Dec 17 11:30 | 4-shot 4s Native | `main.m4a` (`14.5s`) | **P2:** `pick one hill to stay on forever 🌿🏠` (mile-tall pastel house step-pyramid, concentric hill rings, dome grid & spiral hill) |
+| 04 | Dec 17 17:30 | 4-shot 4s Native | `main.m4a` (`14.5s`) | **P3:** `it's always 6:58pm here 🌅🏠` (pink-gold sunset pastel skyscraper, glowing hillside neighborhood, sunset sky-bridge & dome) |
+| 05 | Dec 18 11:30 | 4-shot 4s Native | `main.m4a` (`14.5s`) | **P4:** `don't leave your house after midnight 🌙✨` (deep-indigo starry night glowing-window pastel house mega-structures) |
+| 06 | Dec 18 17:30 | 4-shot 4s Native | `main.m4a` (`14.5s`) | **P5:** `which world would you wake up in? 🌸❄️` (snow-covered & cherry-blossom pastel house pyramids, sky-bridges & concentric hills) |

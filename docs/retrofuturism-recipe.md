@@ -70,7 +70,7 @@
    ```bash
    ~/rifeenv/bin/python architecture/sr_upscale.py clip_720p.mp4 clip_1440p.mp4 --size 1440x2560
    ```
-2. **Use `endlessplace/sounds/main.m4a` with exact integer-frame (`30 fps`) beat cuts** until dedicated beat-cut templates are mapped for newer songs (`33-resonance-home.m4a`, `35-memory-reboot-voj-narvent.m4a`, `31-aria-math-c418.m4a`). Level to `-16.5 LUFS` with a `0.4s` fade-out at `14.5s`, H.264 `crf 17`, `maxrate 18M`, AAC `48 kHz`.
+2. **Locked Beat-Cut Song Library ([docs/dreamcore-beat-templates.json](dreamcore-beat-templates.json)):** Always use exact `30 fps` integer-frame cuts from our ear-verified templates (`main.m4a` 4-scene & 22-slot V2, **`35 · Memory Reboot`** 16-slot `0.995s` snare-locked, **`32 · Subwoofer Lullaby`** 7-slot `2.00s` chord-locked, **`26 · Snowfall`** 6-slot drop & swell-locked; keep `33 · Resonance`, `34 · Space Song`, `20 · Lagoon` for slow continuous glides). Level to `-16.5 LUFS` with a `0.4s` fade-out, H.264 `crf 17`, `maxrate 18M`, AAC `48 kHz`.
 
 ---
 

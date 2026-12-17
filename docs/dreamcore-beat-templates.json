@@ -1,0 +1,107 @@
+{
+  "_about": "Owner-approved, spectrogram + 0.5x ear-verified millisecond-locked beat-cut templates for Dreamcore & Retrofuturism Reels (30 fps integer frames, -5ms perceptual lead, 0.00ms audio mux drift). Generated & verified 2026-12-17.",
+  "templates": {
+    "main_4scene": {
+      "title": "main.m4a — 4-Scene Bass Drops",
+      "song": "endlessplace/sounds/main.m4a",
+      "bpm": 132.30,
+      "start": 0.012,
+      "end": 14.512,
+      "fps": 30,
+      "total_frames": 435,
+      "segments": 4,
+      "attack_times_sec": [3.630, 7.259, 10.887],
+      "cut_frames": [0, 108, 217, 326, 435],
+      "vibe": "Hypnotic 4-world slow animated tour (3.6s/shot)."
+    },
+    "main_22slot_v2": {
+      "title": "main.m4a — 22-Slot Millisecond-Locked Melody Beat-Cut (V2)",
+      "song": "endlessplace/sounds/main.m4a",
+      "bpm": 132.30,
+      "start": 0.012,
+      "end": 14.512,
+      "fps": 30,
+      "total_frames": 435,
+      "segments": 22,
+      "attack_times_sec": [
+        0.488, 0.938, 1.378, 1.828,
+        3.630, 4.098, 4.558, 5.008, 5.458,
+        7.259, 7.720, 8.192, 8.655, 8.882, 9.105,
+        10.887, 11.348, 11.820, 12.283, 12.510, 12.733
+      ],
+      "cut_frames": [
+        0, 14, 28, 41, 54,
+        108, 122, 136, 150, 163,
+        217, 231, 245, 259, 266, 273,
+        326, 340, 354, 368, 375, 381, 435
+      ],
+      "vibe": "High-retention 22-slot prismatic montage (owner-approved 100%)."
+    },
+    "35_memory_reboot": {
+      "title": "35 · Memory Reboot — VØJ & Narvent (16-Slot Snare-Locked)",
+      "song": "neverplaces/sounds/35-memory-reboot-voj-narvent.m4a",
+      "bpm": 120.58,
+      "period_sec": 0.9951,
+      "start": 0.000,
+      "end": 15.900,
+      "fps": 30,
+      "total_frames": 477,
+      "segments": 16,
+      "attack_times_sec": [
+        0.980, 1.973, 2.970, 3.965, 4.959,
+        5.954, 6.951, 7.945, 8.940, 9.935,
+        10.931, 11.925, 12.921, 13.915, 14.912
+      ],
+      "cut_frames": [
+        0, 29, 59, 89, 119, 149,
+        178, 208, 238, 268, 298,
+        328, 358, 387, 417, 447, 477
+      ],
+      "vibe": "High-energy Neon Retrofuturism / Cobalt Midnight rapid ~1.00s snare-locked montage."
+    },
+    "32_subwoofer_lullaby": {
+      "title": "32 · Subwoofer Lullaby — C418 (7-Slot Piano+Sub Chord-Locked)",
+      "song": "neverplaces/sounds/32-subwoofer-lullaby-c418.m4a",
+      "bpm": 60.00,
+      "period_sec": 2.001,
+      "start": 0.000,
+      "end": 16.200,
+      "fps": 30,
+      "total_frames": 486,
+      "segments": 7,
+      "attack_times_sec": [4.182, 6.184, 8.182, 10.190, 12.183, 14.192],
+      "cut_frames": [0, 125, 185, 245, 306, 365, 426, 486],
+      "vibe": "Warm nostalgic Dreamcore: dreamy 4.17s opening hold, then crisp 2.00s chord cuts."
+    },
+    "26_snowfall": {
+      "title": "26 · Snowfall — Øneheart (6-Slot Drop & Swell-Locked)",
+      "song": "neverplaces/sounds/26-snowfall-oneheart.m4a",
+      "bpm": 94.70,
+      "period_sec": 2.529,
+      "start": 9.391,
+      "end": 27.091,
+      "short_end": 24.558,
+      "extended_extra_cut_sec": 27.075,
+      "fps": 30,
+      "total_frames": 531,
+      "segments": 6,
+      "attack_times_sec": [11.919, 14.442, 16.964, 22.017, 24.547],
+      "cut_frames": [0, 76, 151, 227, 379, 455, 531],
+      "vibe": "Emotional/atmospheric Retrofuturism & Dreamcore: 2.53s intro → massive bass drop at 2.53s → 2.53s chords → 5.07s emotional bridge → soaring high-synth swell at 12.63s."
+    }
+  },
+  "slow_glide_vibe_only_songs": {
+    "33_resonance_home": {
+      "song": "neverplaces/sounds/33-resonance-home.m4a",
+      "note": "Continuous floating retrofuturism arpeggio (no sharp beat drops) — use 1 unbroken glide or slow 3–4 scene crossfades."
+    },
+    "34_space_song": {
+      "song": "neverplaces/sounds/34-space-song-beach-house.m4a",
+      "note": "Melancholic nocturnal vibe ('laying in grass under stars') — use 1 slow dreamy shot or 3–4 slow nocturnal dissolves, not snappy beat cuts."
+    },
+    "20_lagoon_hotel_pools": {
+      "song": "neverplaces/sounds/20-lagoon-hotel-pools.m4a",
+      "note": "Smooth synthwave chill — slow glides, no snappy beat cuts."
+    }
+  }
+}

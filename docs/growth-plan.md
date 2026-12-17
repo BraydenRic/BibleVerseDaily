@@ -649,5 +649,6 @@ Soft Spots best-friend Reels use this look.
   - *Concept (user spotted viral IG Reel, 2026-12-16):* A tiny baby kitten holding a tiny sword stands bravely in front of a massive towering dragon with tense/building "aura" music in the background — and right on the beat drop, a colossal armored knight-cat carrying a huge greatsword steps up behind the kitten to back it up.
   - *Why it works:* Instant 1-second visual contrast (cute/tiny vs. colossal monster), built-in curiosity gap ("what happens to the little cat?"), massive emotional payoff + chills right on the beat drop, and huge "send to your big bro / duo / gym partner" shareability.
   - *Variations to test (future standalone account or epic fantasy/aura format):* Baby duckling vs. hydra → giant armored war-goose; tiny puppy vs. shadow giant → colossal armored wolf knight; tiny frog vs. leviathan → towering samurai toad. Flow `Omni 1.2 Flash` 9:16 720p + Real-ESRGAN `1440×2560` + RIFE lock to the beat drop.
+  - *Recommended Aura Audio (owner tip, 2026-12-16):* **`LONOWN & riserayss – "worry" (Slowed)`**, saved in `neverplaces/sounds/36-worry-slowed-lonown-riserayss.m4a`.
 
 

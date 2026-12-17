@@ -34,6 +34,7 @@ in `neverplaces/WALKER.md`.
 | 33 | 33-resonance-home.m4a | **HOME – "Resonance" (slowed + reverb)** | SoundCloud / viral nostalgic synth | 30 s | **Owner approved 2026-12-16** (saved for future Dreamcore batches — not wired yet) |
 | 34 | 34-space-song-beach-house.m4a | **Beach House – "Space Song" (slowed + reverb)** | SoundCloud / viral dreamy surreal | 30 s | **Owner approved 2026-12-16** (saved for future Dreamcore batches — not wired yet) |
 | 35 | 35-memory-reboot-voj-narvent.m4a | **VØJ & Narvent – "Memory Reboot" (slowed + reverb)** | SoundCloud / viral dark-dreamcore | 30 s | **Owner approved 2026-12-16** (saved for future Dreamcore batches — not wired yet) |
+| 36 | 36-worry-slowed-lonown-riserayss.m4a | **LONOWN & riserayss – "worry" (Slowed)** | SoundCloud / viral TikTok aura audio | 30 s | **Owner tip 2026-12-16** — top pick for **Aura / Aura Reveal** videos (`docs/growth-plan.md`; saved, not wired yet) |
 | 18 | patrick-jane.m4a | "the Patrick Jane viral one", original audio @lucasf1lmsss | 27266544026288480 (57 Reels) | 22 s | song name unknown; check for dialogue |
 
 **Song hunt for a later Reel (user, 2026-12-08):** "a song with large beat

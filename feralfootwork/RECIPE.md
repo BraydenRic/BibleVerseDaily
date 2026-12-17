@@ -73,5 +73,6 @@
   - `11s` viral dance = **`66 credits`**
   - `14.5s` viral dance = **`87 credits`**
 - **Account lane split (never cross-post the same video):**
-  - **`@feral.footwork`** (`10:30, 16:30 PT`): high-energy / hype / street animals (cats in sunglasses, dogs, raccoons, bears, huskies, foxes).
-  - **`@offbeat.zoo`** (`13:00, 19:30 PT`): deadpan / absurd / smooth exotic animals (capybaras, penguins, red pandas, ducks, frogs, otters, owls, pandas).
+  - **`@feral.footwork`** (`10:30, 16:30 PT`): high-energy / hype / street animals (cats in sunglasses, dogs, raccoons, bears, huskies, foxes — plus cute **fluffy baby animals** like baby puppies/kittens/cubs!).
+  - **`@offbeat.zoo`** (`13:00, 19:30 PT`): deadpan / absurd / smooth exotic animals (capybaras, penguins, red pandas, ducks, frogs, otters, owls, pandas — plus adorable **baby exotic animals**!).
+  - **Owner taste note (2026-12-16):** Mix in **fluffy baby animals** (baby kittens, baby golden retriever/corgi puppies, baby pandas, baby red pandas, baby penguins, baby raccoons) — cuter & super shareable!

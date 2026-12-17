@@ -21,12 +21,11 @@ Rebranded **2026-12-15 night** from `quranatnoon` (IG ID `17841417122041875`; ol
   4. Verify with `python3 -m reelpost offbeatzoo queue` and `python3 -m pytest -q reelpost`.
   5. Optional dry run: `gh workflow run reels.yml -f account=offbeatzoo -f mode=check`.
 
-## Production Pipeline & Lessons Learned (2026-12-16 Overnight Sprint)
+## Production Pipeline & Status (Updated 2026-12-16 Evening)
 - **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Animal Dance Lab` (`1e10e7ca-356a-408f-b847-f32e9c297f8e`)
-- **Style formula that crushes:** Deadpan, straight-faced exotic animals in mundane 2 AM fluorescent/flash locations (laundromats, convenience stores, subways, Ring porches, foggy parking lots, bars, wet piers) PLUS raw chaotic 2 AM night-flash comedy (shadow-boxing cats, sparring trash-can raccoons, upright highway kittens, shoebill storks, sheep in headlights).
-- **Max-quality local finishing (`1440×2560 @ 30fps`):** Identical Real-ESRGAN `1440×2560` + RIFE v4.26 constant-tempo beat-lock (`0.94–1.06×`) pipeline as `feralfootwork/PLAYBOOK.md`, strictly keeping separate animal casts & scenes so zero videos cross-duplicate.
+- **Status:** Account **PAUSED** (`"enabled": false`) with `01` posted live (kept up) and **`0` queued** (all old future Reels cleared per owner instruction on 2026-12-16 evening so we replace the entire queue with true 1:1 Flow direct video-edit viral dance swaps — see `docs/google-flow.md` & `feralfootwork/PLAYBOOK.md`).
 
-## Queued Lineup (`01–20`, Dec 16–25 PT — 10 Full Days)
+## Historical Queued Lineup (`01` Posted; `02–20` Culled/Cleared 2026-12-16)
 | # | Slot (PT) | Concept | Mode | Audio |
 |---|---|---|---|---|
 | 01 | Dec 16 13:00 | Deadpan capybara in silver headphones in 2 AM laundromat | Direct | Rihanna — *Lovin'* |

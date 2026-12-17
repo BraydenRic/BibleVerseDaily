@@ -42,10 +42,10 @@ The goal is growth from short videos that people watch to the end and send to fr
 | The Same Street (`samestreet/`) | clean, uniform dreamcore; **best performer** | 12:00, 18:00 | Dec 24 18:00 (`18` ready) | Dec 24 18:00 |
 | The Endless Place (`endlessplace/`) | dreamcore worlds | **12:30, 18:30** | **Dec 19 12:30** (`7` ready) | Dec 22 (1×/day) |
 | **88chimes (`88chimes/`)** | satisfying 3D + Elevated-2.5D Blender | 12:00, 16:00, 20:00 | **Dec 23 12:00 (`22` ready, `07–28`)** | **Dec 19 12:00 (`10/10` in Buffer, `07–16`)** |
-| **Feral Footwork (`feralfootwork/`)** | Animal Dancing #1 (street/hype, ex-`bibleatnoon`) | **10:30, 16:30** | **PAUSED (`2` kept: `02–03`, `01` posted)** | none |
-| **Offbeat Zoo (`offbeatzoo/`)** | Animal Dancing #2 (deadpan/exotic, ex-`quranatnoon`) | **13:00, 19:30** | **PAUSED (`2` kept: `02–03`, `01` posted)** | none |
-| **never.places (`neverplaces/`)** | Dreamcore #1 (`u-style.jpg` uniform ocean dreamcore + `main.m4a`) | **11:00, 17:00** | **Dec 18 17:00 (`5` ready: `11–15`, `10` posted)** | Dec 22 (pre-rebrand) |
-| **past the hill (`pastthehill/`)** | Dreamcore #2 (`u-style.jpg` uniform sky/hill dreamcore + `main.m4a`) | **11:30, 17:30** | **Dec 18 17:30 (`5` ready: `02–06`, `01` posted)** | none |
+| **Feral Footwork (`feralfootwork/`)** | Animal Dancing #1 (street/hype, ex-`bibleatnoon`) | **10:30, 16:30** | **PAUSED (`0` queued — cleared for 1:1 viral dance swaps; `01` posted)** | none |
+| **Offbeat Zoo (`offbeatzoo/`)** | Animal Dancing #2 (deadpan/exotic, ex-`quranatnoon`) | **13:00, 19:30** | **PAUSED (`0` queued — cleared for 1:1 viral dance swaps; `01` posted)** | none |
+| **never.places (`neverplaces/`)** | Dreamcore #1 (`u-style.jpg` uniform ocean dreamcore + `main.m4a`) | **11:00, 17:00** | **Dec 18 17:00 (`4` ready: `12–15`; `10–11` posted)** | Dec 22 (pre-rebrand) |
+| **past the hill (`pastthehill/`)** | Dreamcore #2 (`u-style.jpg` uniform sky/hill dreamcore + `main.m4a`) | **11:30, 17:30** | **Dec 18 17:30 (`4` ready: `03–06`; `01–02` posted)** | none |
 | Scripture (`dailyverse/`) | retired Dec 15 night (accounts rebranded above) | disabled | off (`refresh-token.yml` stays active) | none |
 
 The owner said not to worry about the scripture accounts. All 4 `reelpost` accounts + Soft Spots were verified caught up on Dec 15 night (zero overdue slots).

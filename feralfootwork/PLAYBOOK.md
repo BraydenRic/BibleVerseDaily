@@ -30,7 +30,7 @@ Rebranded **2026-12-15 night** from `bibleatnoon` (IG ID `17841458868136012`; ol
     2. Convert to **H.264 `yuv420p` 9:16 (`720×1280`), `<= 14.8s`, SILENT (`-an`)** and turn ON **Settings → Return silent videos** in Flow (bypasses `"Audio generation failed"` on copyrighted music and AV1 upload rejections).
     3. Upload to Flow, open the uploaded clip's direct editor (`/edit/<id>`), and prompt directly in **"Make a direct edit with Omni 1.2 Flash (up to 15s)"** (NOT Agent Chat!): *"Transform the dancer into a photorealistic [animal] standing upright on two hind legs, matching every exact arm, shoulder, head, and body movement frame-for-frame at the exact same timing. Keep the background and camera motion identical."*
     4. Download **720p Original**, upscale to `1440×2560` via local GPU Real-ESRGAN, and mux the **exact original viral audio** back on at **`1.00×` speed** — 100% split-second beat sync!
-- **Status (`2026-12-16` Evening):** Account **PAUSED** (`"enabled": false`) with `01` posted live (kept up) and `02–03` kept from owner cull while we build & verify full 15s 1:1 viral dance swaps for owner approval.
+- **Status (`2026-12-16` Evening):** Account **PAUSED** (`"enabled": false`) with `01` posted live (kept up) and **`0` queued** (all old future Reels `02–03` cleared per owner instruction so we replace the entire queue with true 1:1 viral dance motion-transfer swaps!).
 
 ## Queued Lineup (`01–20`, Dec 16–25 PT — 10 Full Days)
 | # | Slot (PT) | Concept | Mode | Viral Audio |

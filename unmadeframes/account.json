@@ -1,0 +1,27 @@
+{
+  "_about": "Posting settings for @unmade.frames (created 2026-12-17). Flexible standalone AI-video account (Instagram Login API via Bible at Noon Poster; auto-refreshing IG_USER_ID_UNMADEFRAMES / IG_ACCESS_TOKEN_UNMADEFRAMES). Read by reelpost (python -m reelpost unmadeframes ...).",
+  "posting": {
+    "instagram_username": "unmade.frames",
+    "auth": "instagram_login",
+    "secret_prefix": "",
+    "secrets": {
+      "IG_USER_ID": "IG_USER_ID_UNMADEFRAMES",
+      "IG_ACCESS_TOKEN": "IG_ACCESS_TOKEN_UNMADEFRAMES"
+    },
+    "reels_folder": "reels",
+    "video": "reel.mp4",
+    "caption": "frames that never happened 🎞️",
+    "facebook": false,
+    "enabled": false,
+    "ai_generated": true,
+    "schedule": {
+      "timezone": "America/Los_Angeles",
+      "post_times": [
+        "13:30",
+        "19:30"
+      ],
+      "min_hours_between_posts": 3,
+      "note": "2x/day (13:30 and 19:30 Pacific, staggered from all other accounts). Enable once token & first Reels are approved and pushed to main."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_about": "Posting settings for @near.unreal (created 2026-12-17). Flexible standalone AI-video account (Instagram Login API via Bible at Noon Poster; auto-refreshing IG_USER_ID_NEARUNREAL / IG_ACCESS_TOKEN_NEARUNREAL). Read by reelpost (python -m reelpost nearunreal ...).",
+  "posting": {
+    "instagram_username": "near.unreal",
+    "auth": "instagram_login",
+    "secret_prefix": "",
+    "secrets": {
+      "IG_USER_ID": "IG_USER_ID_NEARUNREAL",
+      "IG_ACCESS_TOKEN": "IG_ACCESS_TOKEN_NEARUNREAL"
+    },
+    "reels_folder": "reels",
+    "video": "reel.mp4",
+    "caption": "almost real ✨",
+    "facebook": false,
+    "enabled": false,
+    "ai_generated": true,
+    "schedule": {
+      "timezone": "America/Los_Angeles",
+      "post_times": [
+        "10:00",
+        "16:00"
+      ],
+      "min_hours_between_posts": 3,
+      "note": "2x/day (10:00 and 16:00 Pacific, staggered from all other accounts). Enable once token & first Reels are approved and pushed to main."
+    }
+  }
+}

@@ -107,6 +107,10 @@ jobs:
           IG_ACCESS_TOKEN_ISLAM: ${{ secrets.IG_ACCESS_TOKEN_ISLAM }}
           IG_USER_ID_HINDUISM: ${{ secrets.IG_USER_ID_HINDUISM }}
           IG_ACCESS_TOKEN_HINDUISM: ${{ secrets.IG_ACCESS_TOKEN_HINDUISM }}
+          IG_USER_ID_NEARUNREAL: ${{ secrets.IG_USER_ID_NEARUNREAL }}
+          IG_ACCESS_TOKEN_NEARUNREAL: ${{ secrets.IG_ACCESS_TOKEN_NEARUNREAL }}
+          IG_USER_ID_UNMADEFRAMES: ${{ secrets.IG_USER_ID_UNMADEFRAMES }}
+          IG_ACCESS_TOKEN_UNMADEFRAMES: ${{ secrets.IG_ACCESS_TOKEN_UNMADEFRAMES }}
           ACCOUNTS: ${{ steps.due.outputs.accounts }}
           MODE: ${{ inputs.mode || 'scheduled' }}
         run: |

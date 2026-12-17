@@ -204,8 +204,10 @@ def cmd_refresh_tokens(args) -> int:
     """
     from .instagram import refresh_token
     failures = 0
+    seen_secrets: set[str] = set()
     for acct in list_accounts(enabled_only=False):
         name = acct["secrets"]["access_token"]
+        seen_secrets.add(name)
         if not os.environ.get(name) and not acct.get("enabled", True):
             log(f"[{acct['id']}] no token yet; skipping")
             continue
@@ -217,6 +219,28 @@ def cmd_refresh_tokens(args) -> int:
         except Exception as e:
             failures += 1
             log(f"::error::[{acct['id']}] {e}")
+    # Also refresh any reelpost instagram_login accounts with their own token secret
+    from . import library
+    from reelpost.account import discover_accounts, load_account as load_rp_account
+    for rp_name in discover_accounts(library.ROOT):
+        rp_acct = load_rp_account(rp_name, library.ROOT)
+        if rp_acct.auth != "instagram_login":
+            continue
+        tok_name = rp_acct.secrets.get("IG_ACCESS_TOKEN") or f"{rp_acct.secret_prefix}IG_ACCESS_TOKEN"
+        if tok_name in seen_secrets:
+            continue
+        seen_secrets.add(tok_name)
+        if not os.environ.get(tok_name) and not rp_acct.enabled:
+            log(f"[{rp_name}] no token yet; skipping")
+            continue
+        try:
+            new, expires = refresh_token(secret(tok_name))
+            print(f"::add-mask::{new}", flush=True)
+            subprocess.run(["gh", "secret", "set", tok_name, "--body", new], check=True)
+            log(f"[{rp_name}] token refreshed, valid for {expires // 86400} days")
+        except Exception as e:
+            failures += 1
+            log(f"::error::[{rp_name}] {e}")
     return 1 if failures else 0
 
 

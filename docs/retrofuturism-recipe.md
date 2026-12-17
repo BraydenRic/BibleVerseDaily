@@ -43,30 +43,28 @@
 
 ---
 
-### Step 2: Animate Stills Credit-Efficiently Inside Google Flow (`Omni 1.2 Flash` `720p`)
-- **Rule:** ALWAYS animate stills (don't ship static Ken Burns slideshows for this premium lane!), keeping clip lengths tight to stretch Flow credits (`3 cr/s` at `720p`):
-  - **Format 1 — 4-Scene Ethereal Drift Showcase (`16s` Reel = `4 × 4s` = `48 credits` total!):**
-    - Click **`Animate`** on each of 4 cohesive `2K` images → **`Omni 1.2 Flash` · `9:16` · `720p` · `4s` · `x1`** (`12 credits` per scene).
+### Step 2: Animate Stills Credit-Efficiently Inside Google Flow
+- **Verified Flow Video Credit Table (`9:16`):**
+  - **`Veo 3.1 - Lite [Lower Priority]` (`4s` / `6s` / `8s`):** **`0 credits` (FREE on AI Ultra!)** — test/use for rapid-cut montages and Dreamcore drift loops!
+  - **`Veo 3.1 - Lite` (`4s`):** **`5 credits`**
+  - **`Omni 1.2 Flash · 360p` (`3s`):** **`3 credits`**
+  - **`Omni 1.2 Flash · 720p` (`3s` / `4s`):** **`9 credits` / `12 credits`** (highest fidelity for hero showcase shots)
+- **Rule:** ALWAYS animate stills (keeps the look ultra-premium!), and ALWAYS pick the lowest-credit tier that passes visual QA (`Veo 3.1 - Lite [Lower Priority]` at `0 cr` or `Omni 1.2 Flash` at `3s` minimum = `9 cr`):
+  - **Proven Template 1 — 4-Scene `main.m4a` Bass Cuts (`14.5s`, exact cuts `[3.622, 7.245, 10.879]`):**
+    - Click **`Animate`** on 4 cohesive `2K` images → **`Omni 1.2 Flash` · `9:16` · `720p` · `3s` minimum (`9 cr` each = `36 credits` total!)** and stretch smoothly ×1.21 via `architecture/rife_slowmo.py` to fill each `3.62s` slot (or `4s` = `48 cr` total when zero slow-mo is needed).
     - **Motion prompt template:** `Slow, hypnotic, weightless camera glide forward/orbiting gently through the spotless retrofuturistic scene. Subtle living motion: soft neon reflections rippling gently across the mirror water, distant clouds drifting lazily, rainbow prism light beams shimmering softly across the glossy tiles, stars faintly twinkling. Completely smooth, serene, zero morphing, zero people, zero sudden cuts, dreamy analog film texture.`
-  - **Format 2 — Fast-Cut Prismatic Montage (`14–16s` Reel = `8–10` scenes × `1.5–2.0s` cut from `3s` minimum clips = `72–90 credits` total!):**
-    - Click **`Animate`** on each `2K` image → **`Omni 1.2 Flash` · `9:16` · `720p` · `3s` (minimum slider `val=0`!) · `x1`** (`9 credits` per scene!).
-    - Trim the smoothest `1.6s–2.0s` of motion from each `3s` clip and cut cleanly on musical downbeats!
+  - **Proven Template 2 — 22-Slot Owner-Tapped Melody Beat-Cut (`samestreet/beats/04-template/beats.json`, `14.5s` on `main.m4a`):**
+    - Exact 21 cuts (`start: 0.012`, `end: 14.500`): `[0.493, 0.94, 1.376, 1.829, 3.628, 4.122, 4.563, 5.01, 5.451, 7.448, 7.726, 8.202, 8.667, 8.87, 9.143, 11.105, 11.401, 11.848, 12.307, 12.51, 12.823]`.
+    - Put the **4 hero animated scenes** on the 4 long hold slots (`slots 4, 9, 15, 21`: `1.68s–2.00s` each) and use Flow's **`3s` minimum (`9 cr`)** clips across the rapid `0.20s–0.49s` melody cuts (multiple non-overlapping `0.4s` slices can even be pulled from one `3s` clip to save credits!).
 
 ---
 
-### Step 3: Local GPU `1440×2560` Real-ESRGAN Upscale + Approved Dreamcore/Synth Audio Mux
-1. Upscale each downloaded `720p` animated clip to crisp **`1440×2560`** on RTX 4070 Ti SUPER:
+### Step 3: Local GPU `1440×2560` Real-ESRGAN Upscale + Proven Original Audio (`endlessplace/sounds/main.m4a`)
+1. Upscale each `720p` animated clip to crisp **`1440×2560`** on RTX 4070 Ti SUPER:
    ```bash
    ~/rifeenv/bin/python architecture/sr_upscale.py clip_720p.mp4 clip_1440p.mp4 --size 1440x2560
    ```
-2. Stitch scenes cleanly (`concat` at `30 fps`, hard cuts on downbeats for Format 2 or silky `0.35s` crossfade/clean cuts for Format 1) and mux an owner-approved retro/dreamcore track from `neverplaces/sounds/` (`33-resonance-home.m4a`, `35-memory-reboot-voj-narvent.m4a`, `31-aria-math-c418.m4a`, `34-space-song-beach-house.m4a`, `29-six-forty-seven-instupendo.m4a`):
-   ```bash
-   ffmpeg -y -i stitched_1440p.mp4 -i neverplaces/sounds/33-resonance-home.m4a \
-     -map 0:v:0 -map 1:a:0 \
-     -r 30 -c:v libx264 -pix_fmt yuv420p -crf 17 -maxrate 18M -bufsize 9M \
-     -af "afade=t=in:st=0:d=0.3,afade=t=out:st=15.0:d=1.0,loudnorm=I=-16.5:TP=-1.5:LRA=11" \
-     -c:a aac -ar 48000 -b:a 192k -shortest -movflags +faststart reel.mp4
-   ```
+2. **Use `endlessplace/sounds/main.m4a` with exact integer-frame (`30 fps`) beat cuts** until dedicated beat-cut templates are mapped for newer songs (`33-resonance-home.m4a`, `35-memory-reboot-voj-narvent.m4a`, `31-aria-math-c418.m4a`). Level to `-16.5 LUFS` with a `0.4s` fade-out at `14.5s`, H.264 `crf 17`, `maxrate 18M`, AAC `48 kHz`.
 
 ---
 

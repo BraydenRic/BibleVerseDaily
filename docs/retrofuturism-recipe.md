@@ -55,9 +55,13 @@
   - **Proven Template 1 — 4-Scene `main.m4a` Bass Cuts (`14.5s`, exact cuts `[3.622, 7.245, 10.879]`):**
     - Click **`Animate`** on 4 cohesive `2K` images → **`Omni 1.2 Flash` · `9:16` · `720p` · `3s` minimum (`9 cr` each = `36 credits` total!)** and stretch smoothly ×1.21 via `architecture/rife_slowmo.py` to fill each `3.62s` slot (or `4s` = `48 cr` total when zero slow-mo is needed).
     - **Motion prompt template:** `Slow, hypnotic, weightless camera glide forward/orbiting gently through the spotless retrofuturistic scene. Subtle living motion: soft neon reflections rippling gently across the mirror water, distant clouds drifting lazily, rainbow prism light beams shimmering softly across the glossy tiles, stars faintly twinkling. Completely smooth, serene, zero morphing, zero people, zero sudden cuts, dreamy analog film texture.`
-  - **Proven Template 2 — 22-Slot Owner-Tapped Melody Beat-Cut (`samestreet/beats/04-template/beats.json`, `14.5s` on `main.m4a`):**
-    - Exact 21 cuts (`start: 0.012`, `end: 14.500`): `[0.493, 0.94, 1.376, 1.829, 3.628, 4.122, 4.563, 5.01, 5.451, 7.448, 7.726, 8.202, 8.667, 8.87, 9.143, 11.105, 11.401, 11.848, 12.307, 12.51, 12.823]`.
-    - Put the **4 hero animated scenes** on the 4 long hold slots (`slots 4, 9, 15, 21`: `1.68s–2.00s` each) and use Flow's **`3s` minimum (`9 cr`)** clips across the rapid `0.20s–0.49s` melody cuts (multiple non-overlapping `0.4s` slices can even be pulled from one `3s` clip to save credits!).
+  - **Proven Template 2 — 22-Slot Millisecond-Locked Melody Beat-Cut (`14.500s` on `main.m4a`, FIXED V2 — Owner-Approved 2026-12-17):**
+    - **Why V2 replaced `samestreet/beats/04-template`:** Forensic spectrogram + `0.5×` click-track testing caught that `04-template` missed Section 3 & 4's massive bass drops (`7.259s` & `10.887s`) by **`+196 ms / +225 ms`** (baked-in human tap reaction delay) and landed `+73–123 ms` late on the final triple-hit notes (`9.105s` & `12.733s`).
+    - **LOCKED V2 exact musical attacks (`start: 0.012`, `end: 14.512`, `435 frames @ 30 fps`):**
+      - Song attack times (raw `main.m4a`): `[0.488, 0.938, 1.378, 1.828, 3.630, 4.098, 4.558, 5.008, 5.458, 7.259, 7.720, 8.192, 8.655, 8.882, 9.105, 10.887, 11.348, 11.820, 12.283, 12.510, 12.733]`
+      - **EXACT 30 fps integer cut frames (`round((t - 0.005 - 0.012) * 30)`):** `[0, 14, 28, 41, 54, 108, 122, 136, 150, 163, 217, 231, 245, 259, 266, 273, 326, 340, 354, 368, 375, 381, 435]`
+      - Verified `0.00 ms` audio drift vs raw `main.m4a` and every cut within `-21 ms` to `+7 ms` (`±0.5` frames) of its bass/melody attack (verified by ear at `0.5×` speed + owner `100%` approval).
+    - Put the **4 hero animated scenes** on the 4 long hold slots (`slots 4, 9, 15, 21`: `1.80s` each) and use **`0-credit` `Veo 3.1 - Lite [Lower Priority]` (`4s`)** across all rapid `0.20s–0.47s` melody cuts (multiple non-overlapping slices can be pulled from one `4s` clip, or 22 unique `0-cr` clips!).
 
 ---
 

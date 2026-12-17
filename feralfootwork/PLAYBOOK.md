@@ -25,11 +25,12 @@ Rebranded **2026-12-15 night** from `bibleatnoon` (IG ID `17841458868136012`; ol
 - **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Animal Dance Lab` (`1e10e7ca-356a-408f-b847-f32e9c297f8e`)
 - **PROVEN BREAKTHROUGH (2026-12-16 Evening) — True 1:1 Frame-for-Frame Viral Dance Character Swap inside Google Flow:**
   - **NEVER** slap recycled songs onto random stock dances or text-to-video animals (owner culled 17/19 overnight Reels on 2026-12-16 because off-beat non-viral dances flop!).
-  - **HOW TO DO TRUE 1:1 VIRAL DANCE TRANSFER IN FLOW (verified pixel-for-pixel on `WASSUP_DUO_4S_TEST`):**
-    1. Download clean non-celebrity adult viral dance clip (zero IG scraping; public YouTube/Shorts or licensed footage).
+  - **HOW TO DO TRUE 1:1 VIRAL DANCE TRANSFER IN FLOW (2-Step Pipeline — Owner Approved 2026-12-16 on `T02` 3-Cat Wassup!):**
+    1. Source clean native `9:16` vertical everyday viral TikTok dance clips (zero horizontal-to-vertical zoom-in, zero bystanders, zero text overlays; avoid celebrity close-ups or minors).
     2. Convert to **H.264 `yuv420p` 9:16 (`720×1280`), `<= 14.8s`, SILENT (`-an`)** and turn ON **Settings → Return silent videos** in Flow (bypasses `"Audio generation failed"` on copyrighted music and AV1 upload rejections).
-    3. Upload to Flow, open the uploaded clip's direct editor (`/edit/<id>`), and prompt directly in **"Make a direct edit with Omni 1.2 Flash (up to 15s)"** (NOT Agent Chat!): *"Transform the dancer into a photorealistic [animal] standing upright on two hind legs, matching every exact arm, shoulder, head, and body movement frame-for-frame at the exact same timing. Keep the background and camera motion identical."*
-    4. Download **720p Original**, upscale to `1440×2560` via local GPU Real-ESRGAN, and mux the **exact original viral audio** back on at **`1.00×` speed** — 100% split-second beat sync!
+    3. **Step 1 (Characters ONLY, `3 cr/s`):** Upload to Flow, open `/edit/<id>`, and prompt directly in **"Make a direct edit with Omni 1.2 Flash (up to 15s)"** (NOT Agent Chat!) to swap ONLY the human dancers into photorealistic upright animals (natural fur, no human clothes) while keeping the original background, lighting, cuts, and camera motion locked.
+    4. **Step 2 (Hyper-Realistic Background ONLY, `3 cr/s`, on V2):** Keep the exact dancing animals & moves untouched and swap **ONLY** the background to an **extremely hyper-realistic, mundane raw handheld iPhone location** (weathered suburban driveway, ordinary asphalt parking lot, plain streetlights at night — **NEVER** AI-looking fantasy beaches, glowing clouds, or starry skies!).
+    5. Download **720p Original**, upscale to `1440×2560` via local GPU Real-ESRGAN, and mux the **exact original TikTok viral audio** back on at **`1.00×` speed** — 100% split-second beat sync and 100% original visuals! *(Note: check Shot 2 for occasional slight Flow micro-slowdown; visually QA every clip before posting.)*
 - **Status (`2026-12-16` Evening):** Account **PAUSED** (`"enabled": false`) with `01` posted live (kept up) and **`0` queued** (all old future Reels `02–03` cleared per owner instruction so we replace the entire queue with true 1:1 viral dance motion-transfer swaps!).
 
 ## Owner-Approved TikTok Viral Dance Reference Bank (2026-12-16)

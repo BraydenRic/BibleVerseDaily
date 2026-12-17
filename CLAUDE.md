@@ -45,9 +45,12 @@ Standing rules from the user:
      - Use the exact `week1` smooth miniature-3D header (*"Smooth and soft, very slightly stylised like a pristine 3D render or a miniature model… smooth round cartoon-soft white clouds"*) — NEVER photo-realistic wording, NEVER indoor tiled poolrooms!
      - Keep the **EXACT same style**, push **wildly creative mega-scale buildings/structures** (50-storey stacked-house skyscrapers, thousands of houses zoomed way back in concentric rings, floating square-lawn sky-cities with ladders, mile-tall step-pyramids of houses, slender pastel house-skyscrapers rising from turquoise water, sky-bridges of houses over clouds).
      - Always use **`endlessplace/sounds/main.m4a`** (`[3.622, 7.245, 10.879]`, `14.5s`).
-  2. For animal dancing (`@feral.footwork`, `@offbeat.zoo`), only do **actual recognizable
-     viral dances** with **expressive movement** synced 1:1 to each dance's real song — NEVER
-     slap recycled songs onto random AI freestyle or unrelated stock clips.
+  2. For animal dancing (`@feral.footwork`, `@offbeat.zoo`), use the **Proven 2-Step Hyper-Realistic TikTok 1:1 Swap Workflow (approved 2026-12-16)**:
+     - Source native `9:16` vertical everyday viral TikTok dances (clean framing, zero bystanders/text — e.g. `T02` Wassup, `T10` Like Jennie, `T11` Maps, `A02`, `A05` in `feralfootwork/PLAYBOOK.md`).
+     - Strip audio (`-an`), upload H.264 `<= 15s` to Flow with **Settings → Return silent videos** ON, open `/edit/<id>` (**Direct Video Editor**, NOT Agent Chat):
+       - **Step 1 (`3 cr/s`):** Swap humans → photorealistic upright animals on the **locked original background** (keeps exact limb/body choreo sync).
+       - **Step 2 (`3 cr/s`, run on V2):** Keep the exact dancing animals & moves untouched and swap **ONLY** the background to an **extremely hyper-realistic, mundane raw handheld iPhone location** (ordinary suburban driveway / concrete parking lot / street / living room — **NEVER** AI-looking fantasy beaches, starry skies, or stylized clouds!).
+     - Download `720p Original`, upscale to `1440×2560` via local GPU Real-ESRGAN, and mux the **exact original TikTok viral audio** back on at `1.00×` speed! (Note: Flow can slightly slow motion by a tiny fraction on dense cuts — visually QA every result before posting.)
   3. Build 1–2 samples (images first for dreamcore) and get explicit user approval before scaling.
 - The repo is public, and that's fine. Never commit `.env` or tokens.
 - Clean up after any test (test downloads, test images in Flow, test posts) without being asked (2026-12-06).

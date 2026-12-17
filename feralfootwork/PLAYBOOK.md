@@ -32,6 +32,14 @@ Rebranded **2026-12-15 night** from `bibleatnoon` (IG ID `17841458868136012`; ol
     4. Download **720p Original**, upscale to `1440×2560` via local GPU Real-ESRGAN, and mux the **exact original viral audio** back on at **`1.00×` speed** — 100% split-second beat sync!
 - **Status (`2026-12-16` Evening):** Account **PAUSED** (`"enabled": false`) with `01` posted live (kept up) and **`0` queued** (all old future Reels `02–03` cleared per owner instruction so we replace the entire queue with true 1:1 viral dance motion-transfer swaps!).
 
+## Owner-Approved TikTok Viral Dance Reference Bank (2026-12-16)
+Saved locally in `/home/lm1/88lab/approved_dance_refs/` (native `9:16` vertical, real TikTok audio, zero horizontal zoom-in):
+- **`T02` — Wassup / Been a Minute (Native 9:16 Trio, `11.0s`, `930K` views):** `@cadelandmia/video/7712560342324235527` — owner favorite (*"T2 is really good!"*), clean outdoor trio, zero bystanders, zero text.
+- **`T10` — Like Jennie (`20.0s`, `33.1M` views / `2.0M` likes):** `@karinaavx__/video/7484493936317205802` — clean outdoor solo dancer, zero text.
+- **`T11` — Wait They Don't Love You / Maps (`7.9s`, `22.6M` views / `654K` likes):** `@shirin.d24/video/7434256850461265184` — clean night outdoor duo, zero text.
+- **`A02` — Viral Night Beach Kittens + Viral Song (`7.8s`, `2.3M` views / `78K` likes):** `@its_pantherr/video/7670299563797892365` — owner noted this exact song is everywhere right now; recreate with our own animals/settings.
+- **`A05` — Viral Chubby Closet Cats (`11.1s`, `300K` views / `32.5K` likes):** `@smithvrs/video/7713017303583018241` — trending right now; recreate with our own animals/settings.
+
 ## Queued Lineup (`01–20`, Dec 16–25 PT — 10 Full Days)
 | # | Slot (PT) | Concept | Mode | Viral Audio |
 |---|---|---|---|---|

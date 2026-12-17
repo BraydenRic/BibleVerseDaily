@@ -23,7 +23,7 @@ Rebranded **2026-12-15 night** from `quranatnoon` (IG ID `17841417122041875`; ol
 
 ## Production Pipeline & Status (Updated 2026-12-16 Evening)
 - **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Animal Dance Lab` (`1e10e7ca-356a-408f-b847-f32e9c297f8e`)
-- **Status:** Account **PAUSED** (`"enabled": false`) with `01` posted live (kept up) and **`0` queued** (all old future Reels cleared per owner instruction on 2026-12-16 evening so we replace the entire queue with true 1:1 Flow direct video-edit viral dance swaps — see `docs/google-flow.md` & `feralfootwork/PLAYBOOK.md`).
+- **Status:** Account **PAUSED** (`"enabled": false`) with `01` posted live (kept up) and **`0` queued** (all old future Reels cleared per owner instruction on 2026-12-16 evening so we replace the entire queue with true 1:1 Flow direct video-edit viral dance swaps — see `docs/google-flow.md` & `feralfootwork/PLAYBOOK.md`, including the 2026-12-16 **Owner-Approved TikTok Viral Dance Reference Bank**: `T02`, `T10`, `T11`, `A02`, `A05`).
 
 ## Historical Queued Lineup (`01` Posted; `02–20` Culled/Cleared 2026-12-16)
 | # | Slot (PT) | Concept | Mode | Audio |

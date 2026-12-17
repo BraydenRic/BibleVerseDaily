@@ -51,7 +51,10 @@ Standing rules from the user:
        - **Step 1 (`3 cr/s`):** Swap humans → photorealistic upright animals on the **locked original background** (keeps exact limb/body choreo sync).
        - **Step 2 (`3 cr/s`, run on V2):** Keep the exact dancing animals & moves untouched and swap **ONLY** the background to an **extremely hyper-realistic, mundane raw handheld iPhone location** (ordinary suburban driveway / concrete parking lot / street / living room — **NEVER** AI-looking fantasy beaches, starry skies, or stylized clouds!).
      - Download `720p Original`, upscale to `1440×2560` via local GPU Real-ESRGAN, and mux the **exact original TikTok viral audio** back on at `1.00×` speed! (Note: Flow can slightly slow motion by a tiny fraction on dense cuts — visually QA every result before posting.)
-  3. Build 1–2 samples (images first for dreamcore) and get explicit user approval before scaling.
+  3. For **Retrofuturism × Prismatic Dreamcore** (locked & owner-approved 2026-12-16: *"literally perfect"*), follow the exact verbatim recipe in **`docs/retrofuturism-recipe.md`** (Google Flow project `5043d04b-78b9-40d4-aa8e-e68d9456a82c`):
+     - Generate `2K` `9:16` keyframes directly inside Google Flow (`/image`, `Nano Banana 3 · 2K · High · x2 · 0 credits`) — **STRICTLY ZERO generic white walls/tiles** (replace white with coral-pink/lavender glazed tiles, blush-pink/turquoise terrazzo, rose-gold chrome, electric royal-cobalt mirror water, blazing rainbow prism beams, and soft airbrushed neon halation).
+     - Animate stills credit-efficiently in Flow (`Omni 1.2 Flash · 720p · 9:16`: `4s` = `12 cr` for 4-scene drift Reels; `3s` minimum = `9 cr` for 8–10-scene fast-cut montages), upscale to `1440×2560` via Real-ESRGAN, and mux owner-approved synth/dreamcore tracks (`neverplaces/sounds/33-resonance-home.m4a`, `35-memory-reboot-voj-narvent.m4a`, `31-aria-math-c418.m4a`).
+  4. Build 1–2 samples (images first for dreamcore) and get explicit user approval before scaling.
 - The repo is public, and that's fine. Never commit `.env` or tokens.
 - Clean up after any test (test downloads, test images in Flow, test posts) without being asked (2026-12-06).
   Copies put in Downloads for the user to watch are temporary: once a thing

@@ -23,7 +23,14 @@ Rebranded **2026-12-15 night** from `gitaatnoon` (IG ID `17841415865939791`; old
   4. Verify with `python3 -m reelpost pastthehill queue` and `python3 -m pytest -q reelpost`.
   5. Optional dry run: `gh workflow run reels.yml -f account=pastthehill -f mode=check`.
 
-## Production Pipeline & Queued Lineup (`01–20`, 2026-12-16 Overnight Sprint)
+## Approved Style Formula (LOCKED 2026-12-16 — Owner: *"Yes, this is it! Amazing!"*)
+- **EXACT SAME smooth miniature-3D uniform dreamcore style as `@the.same.street`, pushed to wildly creative mega-scale buildings/structures** (NEVER realistic photos, NEVER resort architecture, NEVER non-`main` songs).
+- **Flow settings (`0 cr` images):** `Nano Banana 3 · 9:16 · 2K · High · x2`, **`samestreet/brand/u-style.jpg` attached via `Search assets: u-style` on EVERY prompt**.
+- **Exact prompt header:** `Uncanny dreamcore landscape, vertical 9:16. Everything is too perfect, too clean and too uniform, like a place from a dream. Smooth and soft, very slightly stylised like a pristine 3D render or a miniature model, with a tiny bit of fine leaf texture in the trees and grass, sharp and clean, no grain, no haze, no people, no text. Lighting: every lawn one single bright green, a vivid deep blue sky with a few smooth round cartoon-soft white clouds, crisp even midday light, soft clean shadows, saturated colours. Scene: <creative mega-scale building/structure concept>. Use the reference image ONLY for its visual style (rendering, smoothness, texture, colour saturation). Do NOT copy its composition, its street or its time of day: follow the scene and the lighting described here, with a completely new camera position.`
+- **Audio:** Always `endlessplace/sounds/main.m4a` (`[3.622, 7.245, 10.879]`, `14.5s` animated; exact 21 melody cuts for 22-image beat-cuts).
+- **Approved reference concepts (`v3` & `v4`, 2026-12-16):** 50-storey skyscraper of stacked pastel houses with lawn balconies piercing a cloud ring; extreme-wide aerial of thousands of pastel houses in concentric rings around a turquoise pond; floating square-lawn house sky-city connected by white ladders; mile-tall step-pyramid covered in thousands of pastel houses; sky-bridge of pastel houses over clouds; grid of identical green domes each topped with a pastel house; colossal pastel tower on hill.
+
+## Production Pipeline & Queued Lineup (`01–20`, 2026-12-16 Overnight Sprint — CULLED to `02`)
 - **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Past The Hill` (`d3e762b0-b968-42c2-96d5-465c87e305fb`)
 - **Two alternating max-quality (`1440×2560 @ 30fps`) formats:**
   1. **4-Shot Animated Skyward Meadows (`15` Reels):** `Nano Banana 3` (`0 cr`) or `Nano Banana 2.1` (`0 cr` + local Real-ESRGAN `architecture/sr_image.py` → `1520×2720`) → `Omni 1.2 Flash · 9:16 · 720p · 3s · x1` (`9 cr`/shot = **`36 cr`/Reel**) → local GPU `architecture/build_tour.py` (Real-ESRGAN `1440×2560` + RIFE v4.26 slow-mo lock to song cuts).

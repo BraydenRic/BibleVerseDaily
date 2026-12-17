@@ -17,7 +17,13 @@
 >   folders (`10–16`) were moved cleanly to `neverplaces/pre_rebrand_queue/` so no off-brand posts
 >   fire. Start new sunlit liminal-waters Reels at `neverplaces/reels/10/`.
 
-## Production Pipeline & Queued Lineup (`10–29`, 2026-12-16 Overnight Sprint)
+## Approved Style Formula (LOCKED 2026-12-16 — Owner: *"Yes, this is it! Amazing!"*)
+- **EXACT SAME smooth miniature-3D uniform dreamcore style as `@the.same.street`**, differentiated via **water / coastal mega-scale uniform buildings & structures** (e.g., hundreds of slender pastel house-skyscrapers rising in dead-straight grids out of calm turquoise sea, pastel stilt-house boardwalks over mirror-still turquoise water, floating pastel house islands & bridges — **NEVER indoor tiled poolrooms**, NEVER realistic resorts, NEVER non-`main` songs!).
+- **Flow settings (`0 cr` images):** `Nano Banana 3 · 9:16 · 2K · High · x2`, **`samestreet/brand/u-style.jpg` attached via `Search assets: u-style` on EVERY prompt**.
+- **Exact prompt header:** `Uncanny dreamcore landscape, vertical 9:16. Everything is too perfect, too clean and too uniform, like a place from a dream. Smooth and soft, very slightly stylised like a pristine 3D render or a miniature model, with a tiny bit of fine leaf texture in the trees and grass, sharp and clean, no grain, no haze, no people, no text. Lighting: calm bright turquoise shallow water stretching to the horizon, a vivid deep blue sky with a few smooth round cartoon-soft white clouds, crisp even midday light, soft clean shadows, saturated colours. Scene: <creative water/coastal uniform building concept>. Use the reference image ONLY for its visual style (rendering, smoothness, texture, colour saturation). Do NOT copy its composition, its street or its time of day: follow the scene and the lighting described here, with a completely new camera position.`
+- **Audio:** Always `endlessplace/sounds/main.m4a` (`[3.622, 7.245, 10.879]`, `14.5s` animated; exact 21 melody cuts for 22-image beat-cuts).
+
+## Production Pipeline & Queued Lineup (`10–29`, 2026-12-16 Overnight Sprint — CULLED to `11–14`)
 - **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Never Places Waters` (`a0422976-9f67-4982-9a91-67f00c869348`)
 - **Two alternating max-quality (`1440×2560 @ 30fps`) formats:**
   1. **4-Shot Animated Water Worlds (`15` Reels):** `Nano Banana 3` (`0 cr`, native `1530×2720`) or `Nano Banana 2.1` (`0 cr`, unlimited `768×1376` upscaled locally via `~/rifeenv/bin/python architecture/sr_image.py` to `1520×2720`) → `Omni 1.2 Flash · 9:16 · 720p · 3s · x1` (`9 cr`/shot = **`36 cr`/Reel**; reset Length slider to `3 Sec` after animal batches!) → local GPU `architecture/build_tour.py` (Real-ESRGAN `1440×2560` + RIFE v4.26 slow-mo lock to song cuts).

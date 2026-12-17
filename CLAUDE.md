@@ -38,10 +38,13 @@ Standing rules from the user:
   untested overnight batches (burning credits across 4 accounts without showing
   samples first caused 67/76 Reels to be cut). Always:
   1. Read the proven account playbook (`samestreet/PLAYBOOK.md`, `endlessplace/PLAYBOOK.md`)
-     BEFORE generating anything — for uniform dreamcore (`@the.same.street`, `@never.places`,
-     `@past.the.hill`), **always attach `samestreet/brand/u-style.jpg`** as Flow's style
-     reference, **use `endlessplace/sounds/main.m4a`** (not random songs), and build around
-     **impossible everyday dream events** (never indoor tiled poolrooms — worst performer).
+     BEFORE generating anything — for ALL 3 uniform dreamcore accounts (`@the.same.street`,
+     `@never.places`, `@past.the.hill`), **ALWAYS use the exact locked `u-style.jpg` smooth
+     miniature-3D style** (approved 2026-12-16: *"Yes, this is it! Amazing!"*):
+     - Attach **`samestreet/brand/u-style.jpg`** via `Search assets: u-style` on EVERY prompt (`Nano Banana 3 · 9:16 · 2K · High · x2`).
+     - Use the exact `week1` smooth miniature-3D header (*"Smooth and soft, very slightly stylised like a pristine 3D render or a miniature model… smooth round cartoon-soft white clouds"*) — NEVER photo-realistic wording, NEVER indoor tiled poolrooms!
+     - Keep the **EXACT same style**, push **wildly creative mega-scale buildings/structures** (50-storey stacked-house skyscrapers, thousands of houses zoomed way back in concentric rings, floating square-lawn sky-cities with ladders, mile-tall step-pyramids of houses, slender pastel house-skyscrapers rising from turquoise water, sky-bridges of houses over clouds).
+     - Always use **`endlessplace/sounds/main.m4a`** (`[3.622, 7.245, 10.879]`, `14.5s`).
   2. For animal dancing (`@feral.footwork`, `@offbeat.zoo`), only do **actual recognizable
      viral dances** with **expressive movement** synced 1:1 to each dance's real song — NEVER
      slap recycled songs onto random AI freestyle or unrelated stock clips.

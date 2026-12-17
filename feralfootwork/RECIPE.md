@@ -72,7 +72,11 @@
   - `8s` viral dance = **`48 credits`**
   - `11s` viral dance = **`66 credits`**
   - `14.5s` viral dance = **`87 credits`**
+- **Owner-Locked Animal Cast & Sync Rules (2026-12-16):**
+  - **Approved core cast (HIGHEST VIRALITY + AGILE LIMBS):** **baby cats (kittens), baby dogs (puppies — husky, golden retriever, corgi, etc.), baby raccoons, and baby rats/mice** (plus agile sleek cats/dogs/raccoons).
+  - **NEVER cast stiff/barrel-bodied animals** (penguins, capybaras, etc.) whose flippers or stubby torsos cannot hit high arm snaps, arm crosses, or sharp beat accents — those look stiff and off-beat!
+  - **Prefer clean viral HUMAN TikTok dances** over converting other creators' existing AI animal videos.
+  - **Tailor every Step-1 & Step-2 prompt to that specific dance's signature beat moves:** Extract a 10–20 frame dense contact sheet of the reference BEFORE prompting, explicitly describe its signature hits (e.g., sharp chest arm-crosses, wide arm-flings, kicks, hops, cuts) in Step 1, and explicitly forbid Step 2 from softening or altering those limb motions!
 - **Account lane split (never cross-post the same video):**
-  - **`@feral.footwork`** (`10:30, 16:30 PT`): high-energy / hype / street animals (cats in sunglasses, dogs, raccoons, bears, huskies, foxes — plus cute **fluffy baby animals** like baby puppies/kittens/cubs!).
-  - **`@offbeat.zoo`** (`13:00, 19:30 PT`): deadpan / absurd / smooth exotic animals (capybaras, penguins, red pandas, ducks, frogs, otters, owls, pandas — plus adorable **baby exotic animals**!).
-  - **Owner taste note (2026-12-16):** Mix in **fluffy baby animals** (baby kittens, baby golden retriever/corgi puppies, baby pandas, baby red pandas, baby penguins, baby raccoons) — cuter & super shareable!
+  - **`@feral.footwork`** (`10:30, 16:30 PT`): high-energy / hype / street baby cats, baby dogs, sleek cats, baby raccoons.
+  - **`@offbeat.zoo`** (`13:00, 19:30 PT`): ultra-cute / chaotic / funny baby rats/mice, baby raccoons, baby puppies & kittens.

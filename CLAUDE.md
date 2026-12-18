@@ -7,6 +7,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 
 | Part | Read first |
 |---|---|
+| **Overnight V2 Perfection Recipes (Glass ASMR, Rainy Lofts, 2D Cartoon Storm, GPU Blender 60fps)** | **`docs/overnight-v2-recipes.md`** |
 | **Locked Beat-Cut Timings (`main V2`, `Memory Reboot`, `Subwoofer Lullaby`, `Snowfall`)** | **`docs/dreamcore-beat-templates.json`**, **`docs/retrofuturism-recipe.md`** |
 | **4-account rebrand + 2×/day handoff (2026-12-15 late night)** | **`REBRAND_HANDOFF.md`** |
 | **What is in progress right now** | **`HANDOFF.md`** |

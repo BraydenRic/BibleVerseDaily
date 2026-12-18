@@ -1,4 +1,18 @@
-# Handoff: what is in progress (updated 2026-12-17 night Pacific)
+# Handoff: what is in progress (updated 2026-12-18 early morning Pacific)
+
+> **🔥 2026-12-18 OVERNIGHT V2 PERFECTION RUN COMPLETE — 22 QA-VERIFIED REELS STAGED LIVE ON `http://localhost:8780` (ZERO UNAPPROVED LIVE POSTING!):**
+> - **Total Flow Credits Spent:** Only **`18 cr`** (one `Omni 1.2 Flash` A/B test; free `Veo 3.1 - Lite [Lower Priority]` with `Return silent videos = false` beat paid Omni cleanly on locked macro glass-cutting!). Remaining Flow balance: `~20,016` credits.
+> - **All 22 Overnight V2 Reels** were visually 8-frame QA-verified (weak takes rejected & regenerated!) and staged at the top of `http://localhost:8780` for owner Pick/Skip review before any scheduling (full repeatable recipes & fixes in **`docs/overnight-v2-recipes.md`**):
+>   1. **Pillar 1 — 5× Perfected Macro Glass Cutting ASMR (`18s · 1440×2560 @ 30fps · 0 cr · native 48kHz crunch audio`):** 15/15 intact-to-sliced horizontal crystal cuts (`V2_GLASS_01–05`: Sushi/Kiwi/Tuna, Dragonfruit/Mango/Watermelon, Volcanic Molten Obsidian/Matcha Cake/Honeycomb, Croissant/Butter/Cinnamon Swirl, Rainbow-Opal Prism/Sakura Swiss Roll/Pomegranate Terrine).
+>   2. **Pillar 2 — 5× Inside-the-Room Rainy Cozy Sanctuaries (`8s · 1440×2560 @ 30fps · 0 cr · native rain/thunder/hearth audio`):** Zero floating exterior borders (`V2_LOFT_01–05`: Vaulted City Storm Loft, Underwater Ocean Penthouse + Gliding Manta Ray, Alpine Blizzard Aurora Chalet, Tokyo Cedar Tatami Rain Loft, Golden LED Cove Loft).
+>   3. **Pillar 3 — 5× Original Cozy 2D Cartoon Storm Sanctuaries (`7–8s · 1440×2560 @ 30fps · 0 cr · native storm + Snowfall`):** 100% original non-train settings with dry interiors (`V2_TOON_01–05`: Rooftop Hero Clubhouse + Emerald-Eyed Sorcerer, Retro Brass Submarine + Blinking Abyssal Leviathan, 90s Attic Fort + Rooftop Giant on Skylight, Mountain Firetower + Blizzard Yeti, 1950s Midnight Diner + Emerald UFO Beam).
+>   4. **Pillar 4 — 4× Local GPU Blender Cycles 60fps Masterpieces (`1080×1920 @ 60fps · $0 / 0 cr`):**
+>      - `88chimes/lab/double_2d/` (**35s** Obsidian & 18k Gold Doubling Sequel + molten Voronoi cracks + 16-shard shatter)
+>      - `88chimes/lab/double_rings_2d/` (**38s** 3-Concentric-Shattering-Platinum-Rings Doubling Sequel in `midnight_jewel`)
+>      - `88chimes/lab/magnet_escalation_3d/` (**21s** Sweep #19 `50 → 250 → 1000 Magnet Power`, 968 gunmetal spheres)
+>      - `88chimes/lab/chains_escalation_3d/` (**21s** Sweep #19 `18 → 100 → 320 Solid 24k Gold Chains` PBD pile on weathered oak planks)
+>   5. **Bonus Pillar 5 — 3× Proven Ultra-Futuristic Dreamcore Top-Up Reels (`14.5s · 1440×2560 @ 30fps · main.m4a · 0 cr`):** 12 new Year-2500 worlds (`V2_DREAMCORE_01–03`) ready to drop straight into `@the.endless.place` (next empty slot **Dec 19 18:30 PT**) or `@near.unreal`.
+> - **Pending quick owner action:** Sign into `@unmade.frames` in Chrome whenever convenient so we can upload its saved `unmadeframes/brand/avatar.jpg` + bio (`@near.unreal` profile is already live!).
 
 > **🚀 2026-12-17 NIGHT UPDATE — ALL 30 / 30 ALL-ANIMATED `0-CREDIT` 1440p REELS COMPLETE, QA'd, QUEUED & PUSHED:**
 > - **Total Flow Credits Spent: `0`!** All 30 Reels (172 completely unique worlds) were generated free (`Nano Banana 3` / `Nano Banana Pro` + `Veo 3.1 - Lite [Lower Priority]` `4s` & `6s`) and locally GPU-rendered via RIFE v4.26 (`24→30fps`) + Real-ESRGAN `realesr-general-x4v3` (`1440×2560`), with 100% frame-locked cut verification and every visual QA strip checked:

@@ -1,50 +1,52 @@
-# Offbeat Zoo playbook (@offbeat.zoo)
+# Offbeat Zoo Playbook (`@offbeat.zoo` — Satisfying Macro ASMR)
 
-Rebranded **2026-12-15 night** from `quranatnoon` (IG ID `17841417122041875`; old scripture posting disabled in `accounts/islam.json`, weekly token refresh still active via `refresh-token.yml`).
+Rebranded **2026-12-15** from `quranatnoon` (IG ID `17841417122041875`; scripture posting disabled in `accounts/islam.json`, weekly token refresh stays active via `.github/workflows/refresh-token.yml`).
+**Pivoted 2026-12-18** to **Satisfying Macro ASMR** (`"enabled": true`, **2×/day** at `13:00` and `19:30` PT).
+> **Meta Anti-Hijack Safety Rule:** Leave `reels/01` and `reels/02` untouched on Instagram (never bulk-delete) and wait until **~Dec 30, 2026** (14-day cooldown since Dec 15) before renaming the handle to a dedicated ASMR brand name.
 
-## Brand & Creative Lane (Animal Dancing #2 — Deadpan / Smooth / Exotic)
-- **Handle:** `@offbeat.zoo` | **Display Name:** `Offbeat Zoo`
-- **Bio:** `zero thoughts. immaculate timing. 🐧`
-- **Avatar:** `offbeatzoo/brand/profile.jpg` (deadpan capybara wearing silver retro over-ear studio headphones against pastel sky blue)
-- **Lane:** Viral smooth, deadpan, or synchronized duo dance trends where the human dancer(s) are replaced via Google Flow with absurdly calm or unexpected animals — capybaras, penguins, red pandas, ducks, frogs, otters, llamas, owls — keeping completely straight faces while executing razor-clean moves.
-- **Distinct from `@feral.footwork`:** `@offbeat.zoo` leans into **dry comedy, smooth/groovy choreography, duos, and chill exotic animals**; `@feral.footwork` leans into **high-energy street/hype** dancers. Never cross-post the same video across both accounts.
-- **Captions:** Short, deadpan one-liners (e.g. `zero thoughts, immaculate timing 🐧`, `straight face the whole time`, `bro moves better than me`).
+---
 
-## Posting & Automation
-- **Platforms:** Instagram only (user opted out of TikTok/Facebook for the 3 repurposed scripture accounts).
-- **Schedule:** **2×/day** at **`13:00` and `19:30` America/Los_Angeles** (staggered from all other accounts).
-- **Auth:** `instagram_login` (`graph.instagram.com/v26.0`, reusing `IG_USER_ID_ISLAM` + `IG_ACCESS_TOKEN_ISLAM`, refreshed every Monday by `.github/workflows/refresh-token.yml`).
-- **How to queue a Reel:**
-  1. Put `reel.mp4` (H.264, AAC 48 kHz, under 25 Mbps peak, 9:16 1440×2560 or 1080×1920) into `offbeatzoo/reels/NN/` (`01`, `02`, `03`, ...).
-  2. Optional: `caption.txt`, `cover.jpg` (9:16 JPEG under 8 MB), `post.json` (`{"not_before": "2026-12-16T13:00"}`).
-  3. Commit and push to `main` (required before posting so `video_url` is live on GitHub raw).
-  4. Verify with `python3 -m reelpost offbeatzoo queue` and `python3 -m pytest -q reelpost`.
-  5. Optional dry run: `gh workflow run reels.yml -f account=offbeatzoo -f mode=check`.
+## Brand & Creative Pillars (Owner-Approved 2026-12-18)
+1. **Pillar 1 — V5 Stay-Upright Glass Cutting ASMR (`15–16.5s`, `3` cuts/Reel, `1440×2560 @ 30fps`)** — **LOCKED & APPROVED (`03–07` queued!)**
+2. **Pillar 2 — Red-Hot Glowing Metal Melting Through Crystal Ice (`15–16s`, `3` cuts/Reel, `1440×2560`)** — slower sink + realistic cooling shift (`white-orange → cherry-red → dark smoking charcoal steel`) + loud steam hiss & ice cracking ASMR.
+3. **Pillar 3 — Obsidian Labyrinth Molten Metal Pours (`15–16s`, `3` cuts/Reel, `1440×2560`)** — molten gold/copper/silver pouring smoothly into carved dark basalt/obsidian mazes with loud sizzling pour ASMR.
+4. **Pillar 4 — Impossible Crystal Ice & Honey Mechanical Keycaps (`15–16s`, `3` cuts/Reel, `1440×2560`)** — blank translucent ice/honey/sea-glass/obsidian keycaps pressed by brass stylus (zero text/letters on keys!) with crisp thocky crystal-click ASMR.
 
-## Production Pipeline & Status (Updated 2026-12-16 Evening — Full Verbatim Recipe in `feralfootwork/RECIPE.md`)
-- **Flow project (`/u/5/`, `fullstach@gmail.com`):** `Animal Dance Lab` (`1e10e7ca-356a-408f-b847-f32e9c297f8e`)
-- **Status:** Account **PAUSED** (`"enabled": false`) with `01` posted live (kept up) and **`0` queued** (all old future Reels cleared per owner instruction on 2026-12-16 evening so we replace the entire queue with true 1:1 Flow direct video-edit viral dance swaps — see `docs/google-flow.md` & `feralfootwork/PLAYBOOK.md`, including the 2026-12-16 **Owner-Approved TikTok Viral Dance Reference Bank**: `T02`, `T10`, `T11`, `A02`, `A05`).
+---
 
-## Historical Queued Lineup (`01` Posted; `02–20` Culled/Cleared 2026-12-16)
-| # | Slot (PT) | Concept | Mode | Audio |
-|---|---|---|---|---|
-| 01 | Dec 16 13:00 | Deadpan capybara in silver headphones in 2 AM laundromat | Direct | Rihanna — *Lovin'* |
-| 02 | Dec 16 19:30 | Orange tabby cat shadow-boxing in rainy 2 AM strip-mall lot | Direct | Shadowbox beat |
-| 03 | Dec 17 13:00 | 2 deadpan emperor penguins synced on wet 2 AM crosswalk | Direct | Diana Ross — *Upside Down* |
-| 04 | Dec 17 19:30 | 2 tiny kittens sprinting upright on dark highway shoulder | Direct | Highway kittens beat |
-| 05 | Dec 18 13:00 | Deadpan red panda grooving in 2 AM convenience store aisle | Direct | Jackson 5 — *ABC* |
-| 06 | Dec 18 19:30 | Deadpan pigeon head-bobbing on floral armchair | Direct | *MAMA MA* slowed drop |
-| 07 | Dec 19 13:00 | 3 mallard ducks lockstep sync on rain-wet night dock | Direct | Viral Swiss dance mix |
-| 08 | Dec 19 19:30 | Deadpan barn owl hypnotic head-tilts on 2 AM porch rail | Direct | *7 Weeks & 3 Days* |
-| 09 | Dec 20 13:00 | 2 deadpan river otters synced in 2 AM convenience store | Pexels duo transfer (15s) | Silk Sonic Intro |
-| 10 | Dec 20 19:30 | Deadpan white llama staring into 2 AM Ring porch bulb | Direct | Maison Kitsune — *lonely* |
-| 11 | Dec 21 13:00 | 2 raccoons intense sparring match next to backyard bins | Direct | Yuki Chiba — *Annyeonghaseyo* |
-| 12 | Dec 21 19:30 | Massive deadpan shoebill stork in foggy wet 2 AM parking lot | Direct | *MAMA MA* slowed drop |
-| 13 | Dec 22 13:00 | Deadpan pug in silver headphones on empty 2 AM subway | Direct | Rihanna — *Lovin'* |
-| 14 | Dec 22 19:30 | 3 fluffy white sheep upright step-touch in car headlights | Direct | Viral 25.2M dance track |
-| 15 | Dec 23 13:00 | Deadpan alpaca hitting sassy poses in 2 AM produce aisle | Pexels groove transfer | Diana Ross — *Upside Down* |
-| 16 | Dec 23 19:30 | Chunky green tree frog upright grooving on 2 AM bar counter | Direct | Maison Kitsune — *lonely* |
-| 17 | Dec 24 13:00 | Deadpan gray koala hugging wet 2 AM streetlamp pole swaying | Direct | Rihanna — *Lovin'* |
-| 18 | Dec 24 19:30 | Deadpan spotted hyena two-stepping in 2 AM laundromat | Direct | Shadowbox beat |
-| 19 | Dec 25 13:00 | 2 deadpan pink flamingos high-stepping outside neon motel | Direct | Viral 25.2M dance track |
-| 20 | Dec 25 19:30 | Chubby harbor seal in silver headphones on wet 2 AM pier | Direct | *7 Weeks & 3 Days* |
+## Repeatable V5 Glass ASMR Recipe & Pitfall Checklist (Locked 2026-12-18)
+- **Flow Project (`/u/5/`, `fullstach@gmail.com`):** `09b05b67-2faa-4f96-99cb-8a91042fb718` (Glass) & `ccc3dac1-4255-4ae4-a527-5f3a2b794e88` (New Satisfying ASMR).
+- **Step 1 — Frame-0 Stills (`Nano Banana 3 · 9:16 · 2K · High · x2 · 0 credits`):**
+  - Always generate a **sleek 2-inch-tall rectangular horizontal blown-glass bar** (never bulky 4-inch bricks or rounded loaves, which cause mid-cut stops and lava/volume collapse).
+  - Visually verify EVERY still before animating: gleaming Japanese chef knife must hover cleanly **1–2 inches ABOVE** the 100% intact uncut bar (reject any pre-sliced slot or crack).
+- **Step 2 — Animation (`Omni 1.2 Flash · 720p · 6s · 18 cr · Return silent videos = OFF`):**
+  - Queue max **2 clips per batch spaced `15s` apart** using pure native Browser MCP `click` + `type` (never synthetic JS clicks).
+  - Download **`720p Original`** only (never Flow's wormy 1080p upscale) and keep Windows `Downloads` at `0` leftovers.
+  - **Prompt Rules (all 3 learned from real faults):**
+    1. **Zero Sideways Phase-Over:** Instruct the blade to descend **STRAIGHT VERTICALLY DOWN** at the *exact* spot where it already sits in Frame 0 (never say "move to the right third" when Frame 0 sits near center).
+    2. **Continuous Crunch from First Contact:** Explicitly state loud, continuous glass-crunching ASMR starts the *exact instant* the blade edge touches the top surface all the way into the oak board tap (prevents silent-entry / single-late-pop clips).
+    3. **Tight Blade-Nudged Seam (~5mm):** Instruct the flat side of the blade to gently nudge the cut right block by **only ~5mm** before lifting (never say "slides gently half an inch as the knife lifts away", which creates an unnatural wide floating gap without the blade pushing it).
+- **Step 3 — Mandatory `$0` 3-Layer QA Gate (`scripts/qa_full.py`) BEFORE Upscaling:**
+  ```bash
+  ~/rifeenv/bin/python scripts/qa_full.py <clip.mp4> --out <qa_dir>
+  ```
+  Inspect BOTH `anomalies_burst.png` AND `xray.jpg` with your own eyes:
+  - `anomalies_burst.png`: zero 41ms morphs, vanishing chunks, or white top-face flickers.
+  - `xray.jpg`: intact Frame 0 air gap, straight vertical cut to oak board, tight natural `~3–8mm` seam, conserved silhouette (`EdgeRatio ≈ 0.95–1.05`), zero `SPARSE_AUDIO` alert (`active_audio_sec >= 0.40s` preferred).
+  - Local GPU Oxford **`Synchformer` (`qa_synchformer.py`)**: `IN_SYNC` (`p0 >= 0.70`, `|exp| <= 0.08s`).
+- **Step 4 — Upscale & Audio Mastering (`/home/lm1/88lab/glass_v5_factory/build_v5_reels.py`):**
+  - **NEVER** use single-pass dynamic `loudnorm=I=-15` on sparse ASMR (pumps `-45 dB` silence and Omni's `5.5s` end-of-clip ghost pops by `+30 dB` and hurts AV sync!).
+  - Use **constant static linear gain** targeting `-2.2 dBFS` active peak (capped at `+10 dB` boost) + gentle soft-clip above `0.82` + `30ms/60ms` boundary fades, and trim each 6s clip cleanly at `5.20–5.40s` right after the knife leaves (excising Omni's `5.5s` ghost tail pops). Upscale via GPU RIFE v4.26 (`24→30fps`) + Real-ESRGAN `realesr-general-x4v3` (`1440×2560`).
+
+---
+
+## Posting & Active Queue (`2×/day` `13:00` & `19:30` PT, IG-only via `instagram_login`)
+| # | Slot (PT) | Status | Concept |
+|---|---|---|---|
+| `01` | Dec 16 13:00 | Posted (kept) | Legacy animal dance (left untouched for Meta safety) |
+| `02` | Dec 16 19:30 | Posted (kept) | Legacy animal dance (left untouched for Meta safety) |
+| `03` | Dec 19 13:00 | **Queued** | `V5_GLASS_01` — Honey Mango · Ruby Watermelon · Amethyst Dragonfruit (`16.4s · 1440p`) |
+| `04` | Dec 19 19:30 | **Queued** | `V5_GLASS_02` — Volcanic Obsidian · Sapphire Gold Lapis · Emerald Jade Geode (`15.7s · 1440p`) |
+| `05` | Dec 20 13:00 | **Queued** | `V5_GLASS_03` — Salmon Avocado Sushi · Ruby Tuna Sashimi · Bioluminescent Coral (`15.8s · 1440p`) |
+| `06` | Dec 20 19:30 | **Queued** | `V5_GLASS_04` — Rainbow-Opal Prism · Golden Honeycomb · Caramel Patisserie (`15.9s · 1440p`) |
+| `07` | Dec 21 13:00 | **Queued** | `V5_GLASS_05` — Emerald Kiwi · Cosmic Nebula Galaxy · Sakura Strawberry Cake (`15.7s · 1440p`) |

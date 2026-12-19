@@ -597,6 +597,12 @@ and minimal uncluttered HUD compositing (`elevated_hud.py`, `-14 LUFS linear` lo
   - `twins_2d/` (`reels/26`, Dec 22 16:00): Red grows vs Blue shrinks duel (`red or blue? 🔴🔵`)
   - `axe_vs_daggers_2d/` (`reels/27`, Dec 22 20:00): Heavy Battle Axe vs Twin Daggers 1-HP clutch (`axe or daggers? ⚔️`)
   - `infect_2d/` (`reels/28`, Dec 23 12:00): 1 Red vs 60 Blue last-survivor infection (`can 1 blue survive? 🔴🔵`)
+  - `double_honest_2d/` (`reels/29`, Dec 23 16:00 — **owner-approved V3 recipe 2026-12-18**: `"Every bounce, it doubles"`):
+    - **Zero fake cooldowns / 100% honest physics (`sim.py`):** Every single split (`649/649`) happens strictly on an actual ring-wall impact (`r = 1.0000`, `vn >= 0.05`) — ZERO artificial cooldown timers, ZERO forced mid-air splits, ZERO forced shatter.
+    - **Slower dreamy gravity & edge-to-edge packing:** `G = 0.24`, **650 smaller jewel pearls (`r = 0.036`)** packing **84.2% solid edge-to-edge all the way to the top rim** (`22.2s @ 60fps`, `1080×1920`).
+    - **Zero visual clutter (`scene.py` + `hud_encode.py`):** ZERO wall-hit halos, ZERO ring-border flash/highlight, ZERO `BALLS` counter — only minimal `"Every bounce, it doubles"` title fading cleanly out at `3.5s`.
+    - **Calm ASMR ceramic pops (`audio.py`):** Minimalist `-7.5 dBFS` soft ceramic/wood-pop hits (no music, no harsh high-volume synth), linear gain mastering.
+    - **WSL → Windows GPU render fix:** Copy `88chimes/lab/double_honest_2d/*.py` + `sim.npz` into local Windows `C:\Users\brays\AppData\Local\Temp\<job>\` and run `blender.exe` with `< /dev/null` (`0.77s/f` on RTX 4070 Ti SUPER — never load `.py`/`.npz` over `\\wsl.localhost\...` UNC paths, which hang Blender at 2.5 MB RAM).
 - **Staged & ready to render (code, sim, audio & GPU hero stills verified):**
   - Batch 2: `double_2d/`, `sync_2d/`, `laser_2d/`
   - Batch 1 prototypes: `race_2d/`, `turf_war_2d/`, `escape_2d/`, `survive_2d/`, `dvd_2d/`

@@ -26,7 +26,7 @@ user asked for this to happen often (2026-12-06). Put dates on decisions.
 | near.unreal (@near.unreal, **Dedicated Ultra-Futuristic Dreamcore account #9**, enabled 2026-12-17, **2×/day `10:00/16:00 PT`**, `01–10` queued Dec 18–22, `instagram_login` via `Bible at Noon Poster`) | `nearunreal/account.json` |
 | unmade.frames (@unmade.frames, **Dedicated Zero-White Prismatic Retrofuturism account #10**, enabled 2026-12-17, **2×/day `13:30/19:30 PT`**, `01–10` queued Dec 18–22, `instagram_login` via `Bible at Noon Poster`) | `unmadeframes/account.json` |
 | The Same Street (@the.same.street, uniform dreamcore; Facebook Page + TikTok; **2×/day `12:00/18:00 PT`, queued through Dec 24**) | `samestreet/PLAYBOOK.md`, `endlessplace/PLAYBOOK.md` → "Uniform dreamcore" |
-| 88chimes (@88chimes, satisfying 3D & Elevated-2.5D made in Blender, multi-template; **3×/day `12:00/16:00/20:00 PT`, IG/FB queued through Dec 23 (`07–28`), TikTok via Buffer Free through Dec 19 noon (`07–16`)**) | `88chimes/PLAYBOOK.md`, `88chimes/lab/README.md`, `marble/README.md` |
+| 88chimes (@88chimes, satisfying 3D & Elevated-2.5D made in Blender, multi-template; **3×/day `12:00/16:00/20:00 PT`, IG/FB queued through Dec 23 16:00 PT (`07–29`), TikTok via Buffer Free through Dec 19 noon (`07–16`)**) | `88chimes/PLAYBOOK.md`, `88chimes/lab/README.md`, `marble/README.md` |
 | Planned "turn your phone sideways / wear headphones" account | `docs/growth-plan.md`; local branch `dreamy-style-wip` on the other PC (slowed Snowman + Aurora "Runaway") |
 
 Standing rules from the user:
@@ -110,6 +110,17 @@ Standing rules from the user:
   `architecture/sr_upscale.py`; both models from their authors, sha256
   checked, MIT/BSD, free, local on the GPU). Stills (beat cuts) render at
   1440x2560 too. Details: `samestreet/PLAYBOOK.md` → "Best-quality pipeline".
+- **Mandatory `$0` 3-Layer Video & Audio-Sync QA Gate (`scripts/qa_full.py`, 2026-12-18):**
+  NEVER rely on built-in 1-FPS video reads (which miss 41ms morphs, sideways phase-overs, and AV desyncs) and NEVER spend paid Gemini API credits on QA. Before upscaling or approving ANY AI video clip, run:
+  ```bash
+  ~/rifeenv/bin/python scripts/qa_full.py clip1.mp4 [clip2.mp4 ...] --out /tmp/qa_out
+  ```
+  It runs 100% locally (`$0`) on CPU + RTX 4070 Ti SUPER in ~3s/clip across 3 layers:
+  1. **Every-Frame Morph/Flicker Bursts (`video-qa` skill -> `anomalies_burst.png`)**: scans every frame at native FPS (`8×6` local morph + 2nd-order jerk) to catch 41ms disappearances/jumps/blurs.
+  2. **Plumb-Line X-Ray + Silhouette Conservation + Audio-Pop Detector (`scripts/qa_xray.py` -> `xray.jpg`)**: zoomed `4×4` contact sheet with plumb lines, synced audio waveform, Frame-0 cyan contour overlay onto the final settled frame, and intro/tail pop alerts.
+  3. **Local GPU Oxford `Synchformer` (`scripts/qa_synchformer.py`, isolated venv `/home/lm1/88lab/tools/syncenv`)**: AudioSet model (`24-01-04T16-39-21`) predicting AV offset (`±0.1s` precision) and `p(0.00s)`.
+  Always visually inspect BOTH `anomalies_burst.png` AND `xray.jpg` before passing a clip.
+  - **ASMR Audio Mastering Rule (2026-12-18 fault fix):** NEVER use single-pass dynamic `loudnorm=I=-15` on sparse ASMR clips — it pumps silent `-35..-50 dB` pre-cut ambience and Omni 1.2 Flash's `~5.5s` end-of-generation pops up by `+30 dB` (causing intro/tail audio blasts and making audio sound early/off-sync!). Always use **static linear gain** (`volume=+XdB` + gentle `alimiter`, zero dynamic pumping) and trim raw Omni 6s clips cleanly before any `5.5s` tail pop (`~5.2–5.3s` + soft fade-out).
 - **A template = the same song + the same cut points** (user, 2026-12-09:
   "a template is almost always a type of video with the same audio … we don't
   want to have to line up the new audio every time"). A new Reel from a

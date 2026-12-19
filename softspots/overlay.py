@@ -32,13 +32,12 @@ INSTRUCTION_GAP = round(46 * SCALE)
 QUESTION_MAX_WIDTH = round(880 * SCALE)
 QUESTION_CENTER_Y = round(HEIGHT * 0.40)
 QUESTION_LINE_HEIGHT = 1.22
-# Dims the opening screen slightly so the question is the clear focus.
-QUESTION_SCRIM_ALPHA = 60
+# Dims the opening screen slightly so the question stays crisp without muddying sharp animated cover.mp4 hooks.
+QUESTION_SCRIM_ALPHA = 30
 
-# The number: small and quiet, so the place is the star, but still easy to
-# find near the top. Instagram's own header sits above about y=200.
+# The number: clear of Instagram's 14% top Reels header while keeping the center room wide open.
 NUMBER_FONT_SIZE = round(84 * SCALE)
-NUMBER_TOP_Y = round(225 * SCALE)
+NUMBER_TOP_Y = round(275 * SCALE)
 
 # The label (2026-12-14, user: "the text on the screen could pop up, like hot air balloon, flamingo
 # raft … describe what it is, to make it more clear"): a short name under the number, for Reels

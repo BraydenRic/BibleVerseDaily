@@ -8,9 +8,12 @@ Rebranded **2026-12-15** from `quranatnoon` (IG ID `17841417122041875`; scriptur
 
 ## Brand & Creative Pillars (Owner-Approved 2026-12-18)
 1. **Pillar 1 — V5 Stay-Upright Glass Cutting ASMR (`15–16.5s`, `3` cuts/Reel, `1440×2560 @ 30fps`)** — **LOCKED & APPROVED (`03–07` queued!)**
-2. **Pillar 2 — Red-Hot Glowing Metal Melting Through Crystal Ice (`15–16s`, `3` cuts/Reel, `1440×2560`)** — slower sink + realistic cooling shift (`white-orange → cherry-red → dark smoking charcoal steel`) + loud steam hiss & ice cracking ASMR.
-3. **Pillar 3 — Obsidian Labyrinth Molten Metal Pours (`15–16s`, `3` cuts/Reel, `1440×2560`)** — molten gold/copper/silver pouring smoothly into carved dark basalt/obsidian mazes with loud sizzling pour ASMR.
-4. **Pillar 4 — Impossible Crystal Ice & Honey Mechanical Keycaps (`15–16s`, `3` cuts/Reel, `1440×2560`)** — blank translucent ice/honey/sea-glass/obsidian keycaps pressed by brass stylus (zero text/letters on keys!) with crisp thocky crystal-click ASMR.
+2. **Pillar 2 — Red-Hot Glowing Metal Melting Through Crystal Ice (`17.5s`, `3` cuts/Reel, `1440×2560`)** — **APPROVED (`08` queued!)** Slower sink + realistic cooling shift (`white-orange → cherry-red → dark smoking charcoal steel`) + loud steam hiss & ice cracking ASMR.
+   - *Audio Polish Rule:* Always apply a smooth `~0.45s` audio ramp-in (and `-3.5 dB` trim if raw contact happens `<0.5s`) so cut #2/#3 transitions never start jarring/too loud.
+3. **Pillar 3 — Obsidian Labyrinth Molten Metal Pours (`17.5s`, `3` cuts/Reel, `1440×2560`)** — **APPROVED (`09` queued!)** Molten gold/copper/silver pouring smoothly into carved dark basalt/obsidian mazes with static linear-boosted sizzling pour ASMR (`+8..+14 dB`).
+   - *Future Upgrade Note (owner 2026-12-18):* Generate **`8s` clips** instead of `6s` so each labyrinth fills even more deeply and holds on the glowing payoff longer!
+4. **Pillar 4 — Impossible Crystal & Gem Mechanical Keycaps (`16.3s`, `3` cuts/Reel, `1440×2560`)** — **APPROVED (`10` queued!)** 100%-blank translucent ice/honey/sea-glass/obsidian keycaps pressed by stylus (strictly ZERO text/letters on keys!) with crisp thocky crystal-click ASMR.
+   - *Future Upgrade Note (owner 2026-12-18):* Push creativity & pacing higher so it never feels static/slow — e.g., faster rhythmic 6–8 press cascades, glowing fluid/lava-filled keycaps that light up/ripple on impact, frost-cracking/magnetic-levitation keys, or reactive RGB/crystal glow waves on every press!
 
 ---
 
@@ -50,3 +53,6 @@ Rebranded **2026-12-15** from `quranatnoon` (IG ID `17841417122041875`; scriptur
 | `05` | Dec 20 13:00 | **Queued** | `V5_GLASS_03` — Salmon Avocado Sushi · Ruby Tuna Sashimi · Bioluminescent Coral (`15.8s · 1440p`) |
 | `06` | Dec 20 19:30 | **Queued** | `V5_GLASS_04` — Rainbow-Opal Prism · Golden Honeycomb · Caramel Patisserie (`15.9s · 1440p`) |
 | `07` | Dec 21 13:00 | **Queued** | `V5_GLASS_05` — Emerald Kiwi · Cosmic Nebula Galaxy · Sakura Strawberry Cake (`15.7s · 1440p`) |
+| `08` | Dec 21 19:30 | **Queued** | `ASMR_NEW_01` — Red-Hot Metal vs Crystal Ice (Clear Sphere · Cooling Arctic Sphere · Cooling Emerald Cube, `17.5s · 1440p`) |
+| `09` | Dec 22 13:00 | **Queued** | `ASMR_NEW_02` — Obsidian Labyrinth Molten Pours (24k Gold Hex · Copper Spiral · Silver Sunburst, `17.5s · 1440p`) |
+| `10` | Dec 22 19:30 | **Queued** | `ASMR_NEW_03` — Impossible Blank Crystal Keycaps (Ice-Honey · Sea-Glass Pearl · Obsidian Amber, `16.3s · 1440p`) |

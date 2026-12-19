@@ -117,7 +117,7 @@ Standing rules from the user:
   ```
   It runs 100% locally (`$0`) on CPU + RTX 4070 Ti SUPER in ~3s/clip across 3 layers:
   1. **Every-Frame Morph/Flicker Bursts (`video-qa` skill -> `anomalies_burst.png`)**: scans every frame at native FPS (`8×6` local morph + 2nd-order jerk) to catch 41ms disappearances/jumps/blurs.
-  2. **Plumb-Line X-Ray + Silhouette Conservation + Audio-Pop Detector (`scripts/qa_xray.py` -> `xray.jpg`)**: zoomed `4×4` contact sheet with plumb lines, synced audio waveform, Frame-0 cyan contour overlay onto the final settled frame, and intro/tail pop alerts.
+  2. **Plumb-Line X-Ray + Silhouette Conservation + Audio-Pop & Sparse-Audio Detector (`scripts/qa_xray.py` -> `xray.jpg`)**: zoomed `4×4` contact sheet with plumb lines, synced audio waveform, Frame-0 cyan contour overlay onto the final settled frame, intro/tail pop alerts, and `SPARSE_AUDIO` (`active_audio_sec < 0.25s`, catches silent-cut / single-pop audio).
   3. **Local GPU Oxford `Synchformer` (`scripts/qa_synchformer.py`, isolated venv `/home/lm1/88lab/tools/syncenv`)**: AudioSet model (`24-01-04T16-39-21`) predicting AV offset (`±0.1s` precision) and `p(0.00s)`.
   Always visually inspect BOTH `anomalies_burst.png` AND `xray.jpg` before passing a clip.
   - **ASMR Audio Mastering Rule (2026-12-18 fault fix):** NEVER use single-pass dynamic `loudnorm=I=-15` on sparse ASMR clips — it pumps silent `-35..-50 dB` pre-cut ambience and Omni 1.2 Flash's `~5.5s` end-of-generation pops up by `+30 dB` (causing intro/tail audio blasts and making audio sound early/off-sync!). Always use **static linear gain** (`volume=+XdB` + gentle `alimiter`, zero dynamic pumping) and trim raw Omni 6s clips cleanly before any `5.5s` tail pop (`~5.2–5.3s` + soft fade-out).

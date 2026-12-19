@@ -130,6 +130,8 @@ def main() -> None:
             alerts.append(f"AV_DESYNC(top1={sync_row['top1_offset_sec']:+.2f}s,p0={p0:.2f})")
         elif sync_grade == "WARN_SYNC":
             alerts.append(f"AV_SOFT_SYNC(p0={p0:.2f},exp={sync_row['expected_offset_sec']:+.2f}s)")
+        if xray_res.get("sparse_audio"):
+            alerts.append(f"SPARSE_AUDIO({xray_res.get('active_audio_sec', 0):.2f}s)")
         if xray_res.get("intro_pop_db") is not None:
             alerts.append(f"INTRO_AUDIO_POP({xray_res['intro_pop_db']}dB)")
         if xray_res.get("tail_pop_db") is not None:
@@ -150,6 +152,8 @@ def main() -> None:
             "sync": sync_row,
             "peak_db": xray_res["peak_db"],
             "loud_range": xray_res["loud_range"],
+            "active_audio_sec": xray_res.get("active_audio_sec"),
+            "sparse_audio": xray_res.get("sparse_audio"),
             "intro_pop_db": xray_res["intro_pop_db"],
             "tail_pop_db": xray_res["tail_pop_db"],
             "silhouette": xray_res["silhouette"],

@@ -186,6 +186,13 @@ def build_xray(
     loud_thresh_db = max(-18.0, overall_peak_db - 10.0)
     loud_times = [round(b * 0.05, 2) for b in range(n_bins) if bin_db[b] >= loud_thresh_db]
 
+    # Active audio duration (bins within 18 dB of clip peak, excluding tail pops > 5.2s)
+    # Catches single-needle / silent-cut defects (e.g. old R4 V1 RainbowPrism = 0.10s) with 0 false positives
+    active_thresh_db = max(-32.0, overall_peak_db - 18.0)
+    active_bins = [b for b in range(n_bins) if (b * 0.05 < 5.20) and (bin_db[b] >= active_thresh_db)]
+    active_audio_sec = round(len(active_bins) * 0.05, 2)
+    sparse_audio = active_audio_sec < 0.25
+
     # Detect stray tail pop (loud spike in last 0.85s while motion is near-still)
     tail_pop_db = None
     if dur >= 4.5:
@@ -287,6 +294,8 @@ def build_xray(
     loud_range = f"{loud_times[0]:.2f}s..{loud_times[-1]:.2f}s" if loud_times else "SILENT"
     gl_str = ", ".join(f"{gt:.2f}s({gv:.1f})" for gt, gv in glitch_frames[:4]) if glitch_frames else "none"
     flags = []
+    if sparse_audio:
+        flags.append(f"SPARSE_AUDIO({active_audio_sec:.2f}s)")
     if intro_pop_db is not None:
         flags.append(f"INTRO_AUDIO_POP({intro_pop_db}dB)")
     if tail_pop_db is not None:
@@ -335,6 +344,8 @@ def build_xray(
         "duration_sec": round(dur, 3),
         "peak_db": round(overall_peak_db, 1),
         "loud_range": loud_range,
+        "active_audio_sec": active_audio_sec,
+        "sparse_audio": sparse_audio,
         "glitch_count": len(glitch_frames),
         "glitches": gl_str,
         "intro_pop_db": intro_pop_db,

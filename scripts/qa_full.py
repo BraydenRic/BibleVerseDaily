@@ -84,7 +84,11 @@ def classify_sync(sync_row: dict | None) -> tuple[str, float]:
 
 
 def measure_indoor_specks(video: Path) -> tuple[float, int]:
-    """Detect transient 1-frame bright speckles (Veo indoor snow/rain leaks) in lower-35% indoor foreground."""
+    """Detect true transient 1-frame bright particle leaks (Veo indoor snow/rain/sparks) in lower-32% indoor foreground.
+
+    Uses a motion-invariant 9x9 spatial-max transient filter so slow dolly push-ins over textured
+    rugs/slate floors do NOT cause false positives, while floating snow/sparks jump out immediately.
+    """
     probe = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0",
          "-show_entries", "stream=width,height", "-of", "csv=p=0", str(video)],
@@ -96,16 +100,18 @@ def measure_indoor_specks(video: Path) -> tuple[float, int]:
          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
         capture_output=True, check=True,
     ).stdout
+    import cv2
     import numpy as np
     fs = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3)
     if len(fs) < 4:
         return 0.0, 0
-    # Lower 32% of frame (wood/stone floor, rug, bed foreground — never sky/windows)
     crop = fs[:, int(h * 0.68):, :, :].astype(np.float32).mean(axis=3)
-    med_nb = 0.5 * (crop[:-2] + crop[2:])
-    specks = (crop[1:-1] - med_nb) > 16.0
+    kernel = np.ones((9, 9), np.uint8)
+    dilated = np.stack([cv2.dilate(f, kernel) for f in crop], axis=0)
+    # True isolated 1-frame bright pop: > 16 luma brighter than EVERY pixel in a 9x9 neighborhood in BOTH prev & next frames
+    specks = ((crop[1:-1] - dilated[:-2]) > 16.0) & ((crop[1:-1] - dilated[2:]) > 16.0)
     per_frame = specks.sum(axis=(1, 2))
-    return round(float(per_frame.mean()), 1), int(per_frame.max())
+    return round(float(per_frame.mean()), 2), int(per_frame.max())
 
 
 def main() -> None:

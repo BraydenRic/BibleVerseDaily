@@ -43,12 +43,11 @@ def decode_av_ffmpeg(path: Path, t_start: float = 0.0, t_end: float | None = Non
     sw = int(round(ow * scale)) // 2 * 2
     sh = int(round(oh * scale)) // 2 * 2
 
-    common = ["ffmpeg", "-nostdin", "-v", "error"]
+    common = ["ffmpeg", "-nostdin", "-v", "error", "-i", str(path)]
     if t_start > 0:
         common += ["-ss", f"{t_start:.3f}"]
     if t_end is not None:
         common += ["-t", f"{max(0.1, t_end - t_start):.3f}"]
-    common += ["-i", str(path)]
 
     v_cmd = common + [
         "-vf", f"fps={VFPS},scale={sw}:{sh}:flags=lanczos",

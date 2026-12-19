@@ -83,6 +83,31 @@ def classify_sync(sync_row: dict | None) -> tuple[str, float]:
     return "IN_SYNC", p0
 
 
+def measure_indoor_specks(video: Path) -> tuple[float, int]:
+    """Detect transient 1-frame bright speckles (Veo indoor snow/rain leaks) in lower-35% indoor foreground."""
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=width,height", "-of", "csv=p=0", str(video)],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip().split(",")
+    w, h = int(probe[0]), int(probe[1])
+    raw = subprocess.run(
+        ["ffmpeg", "-nostdin", "-v", "error", "-i", str(video),
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+        capture_output=True, check=True,
+    ).stdout
+    import numpy as np
+    fs = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3)
+    if len(fs) < 4:
+        return 0.0, 0
+    # Lower 32% of frame (wood/stone floor, rug, bed foreground — never sky/windows)
+    crop = fs[:, int(h * 0.68):, :, :].astype(np.float32).mean(axis=3)
+    med_nb = 0.5 * (crop[:-2] + crop[2:])
+    specks = (crop[1:-1] - med_nb) > 16.0
+    per_frame = specks.sum(axis=(1, 2))
+    return round(float(per_frame.mean()), 1), int(per_frame.max())
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Unified $0 3-Layer Video & Audio-Sync QA")
     ap.add_argument("videos", nargs="+", type=Path)
@@ -91,6 +116,7 @@ def main() -> None:
     ap.add_argument("--fps", type=float, default=6.0, help="Filmstrip FPS for video_qa.py (default: 6.0)")
     ap.add_argument("--top-anomalies", type=int, default=4, help="Top anomaly burst rows (default: 4)")
     ap.add_argument("--no-sync", action="store_true", help="Skip Synchformer AV-sync check (for silent videos)")
+    ap.add_argument("--check-indoor-specks", action="store_true", help="Flag transient bright particle leaks (Veo indoor snow/rain) on indoor foreground")
     args = ap.parse_args()
 
     vids = [v.resolve() for v in args.videos]
@@ -140,6 +166,11 @@ def main() -> None:
             alerts.append(f"FREEZE({len(vqa['freezes'])})")
         if vqa.get("black_frames") or vqa.get("white_frames"):
             alerts.append("FLASH_FRAME")
+        indoor_specks_mean, indoor_specks_max = (None, None)
+        if args.check_indoor_specks:
+            indoor_specks_mean, indoor_specks_max = measure_indoor_specks(vp)
+            if indoor_specks_mean > 4.0:
+                alerts.append(f"INDOOR_PARTICLE_LEAK(mean={indoor_specks_mean}/f,max={indoor_specks_max})")
         top_anom = vqa.get("top_anomalies", [])
         max_anom = float(vqa.get("stats", {}).get("max_anomaly_score", 0.0))
 
@@ -157,6 +188,8 @@ def main() -> None:
             "intro_pop_db": xray_res["intro_pop_db"],
             "tail_pop_db": xray_res["tail_pop_db"],
             "silhouette": xray_res["silhouette"],
+            "indoor_specks_mean": indoor_specks_mean,
+            "indoor_specks_max": indoor_specks_max,
             "max_anomaly_score": round(max_anom, 1),
             "top_anomalies": top_anom,
             "alerts": alerts,

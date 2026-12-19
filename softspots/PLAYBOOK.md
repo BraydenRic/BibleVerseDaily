@@ -170,6 +170,11 @@ As of **2026-12-06**:
     loads while scrolling, so confirm by scrolling it all or searching the caption.
     Instagram/Facebook and TikTok now show different Reels after Dec 18; that's fine.
 
+- **2026-12-18 — Soft Spots V2 Upgrade (Unblurred Animated Hook + 6 All-Animated Options, `21.66s`, `Ark Patrol - Let Go`):**
+  - **Opening Hook (`cover.mp4`, `3.627s`):** Replace blurred scene-1 intros with a **sharp, unblurred scroll-stopping animated hook clip** (e.g. POV snowy timber cabin door swinging wide open into a blazing hearth right into the `3.627s` drum drop). `softspots/reel.py` already skips blur whenever `cover.mp4` exists; `softspots/overlay.py` updated to `QUESTION_SCRIM_ALPHA = 30` and `NUMBER_TOP_Y = 275 * SCALE` (clear of IG top bar).
+  - **6 All-Animated Options (`01.mp4..06.mp4`, `21.66s` total):** Keep `@softspots3`'s exact **`Ark Patrol - Let Go`** song (`softspots/out/song-1246341937166910.m4a`, `-1.1 dB`) and measured 7-hit beat timings (`[3.627, 6.260, 9.385, 12.689, 15.897, 18.525, 21.660]`). **Pure clean song only** — ZERO AI ambient background noise (Veo ambient hiss overpowered rooms), and **NO closing 2×2 recap grid**.
+  - **CRITICAL FAULT FIX — Zero Indoor Snow/Rain Particle Leaks:** `Veo 3.1 - Lite` smears falling-snow / falling-rain / blizzard words globally across dark indoor walls & floors (`18–52` bright specks/frame!). **NEVER** put falling snow/rain/blizzard motion words in a `Veo 3.1 - Lite` prompt for an indoor room: keep snowy pines/frosted glass inside the `Nano Banana 3` still, animate ONLY localized interior warmth (firelight, candles, fairy lights, rising mug/bath steam, breathing pet, gentle dolly push-in) with *"crystal-clear still dry indoor air, zero falling particles"*, and ALWAYS gate every clip through `scripts/qa_full.py --crop 0.0,1.0 --no-sync --check-indoor-specks` (`indoor_specks_mean <= 4.0`).
+
 ## The user's decisions (with dates)
 
 - **Format:** only text is the question and a small number per scene. Font
